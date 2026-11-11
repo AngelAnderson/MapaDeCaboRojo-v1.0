@@ -1249,7 +1249,7 @@ async function handle_municipio(req: any, res: any) {
       { label: 'Verif. en 90 días', value: `${fresh90d.toLocaleString('es-PR')} · ${freshnessPct}%`, icon: '🛡️', color: freshnessPct >= 80 ? '#16a34a' : freshnessPct >= 60 ? '#ca8a04' : '#dc2626', tooltip: tooltipFrescas },
       { label: 'Búsquedas al *7711 (30d)', value: totalSearches30d.toLocaleString('es-PR'), icon: '🔍', color: '#0369a1', tooltip: 'Suma de las 10 categorías más buscadas al *7711 en los últimos 30 días. El total absoluto es mayor — esto es la concentración de demanda en lo más pedido.' },
       { label: 'Eventos próximos', value: upcomingEvents.length.toString(), icon: '📅', color: '#ea580c', tooltip: 'Eventos públicos en CR con fecha futura, mostrando los 6 más cercanos. Click en cada uno para detalles + cómo llegar.' },
-      { label: 'Negocios sponsor', value: sponsorCount.toString(), icon: '⭐', color: '#7c3aed', tooltip: 'Negocios con Vitrina pagada o featured manualmente. Por hoy: Luis David Refrigeración (sponsor activo $700/año saldado) + Marina Puerto Real. Modelo: $799/año.' },
+      { label: 'Negocios sponsor', value: sponsorCount.toString(), icon: '⭐', color: '#7c3aed', tooltip: 'Negocios con Vitrina pagada o featured manualmente. Por hoy: Luis David Refrigeración + Marina Puerto Real. Detalles en caborojo.com/vitrina.' },
     ].map((c) => `
     <div title="${esc(c.tooltip)}" style="background:#fff;border-radius:12px;padding:20px 16px;box-shadow:0 1px 3px rgba(0,0,0,0.08);border-top:3px solid ${c.color};cursor:help;">
       <div style="font-size:24px;margin-bottom:8px;">${c.icon}</div>
@@ -2296,15 +2296,10 @@ async function handle_demanda(req: any, res: any) {
       </div>
 
       <div style="border:1px solid #fcd34d;border-radius:12px;padding:18px 20px;background:#fffbeb;">
-        <div style="display:inline-block;background:#fef3c7;color:#92400e;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:8px;">LA VITRINA · desde $40</div>
-        <h3 style="margin:0 0 4px;font-size:16px;color:#0f172a;">Que el pueblo te vea cada semana</h3>
-        <p style="margin:0 0 6px;color:#64748b;font-size:14px;">No te vendo un anuncio — te ayudo a aparecer con intención. Tú das el contenido, nosotros lo publicamos:</p>
-        <ul style="margin:0 0 14px;padding-left:18px;color:#475569;font-size:13.5px;">
-          <li><strong>$40</strong> — sal esta semana con una publicación</li>
-          <li><strong>$150</strong> — sal 4 semanas corridas (una por semana)</li>
-          <li><strong>$799/año</strong> — domina tu categoría: una semanal todo el año + exclusividad</li>
-        </ul>
-        <a href="https://caborojo.com/patrocina" style="display:inline-block;background:#d4603a;color:white;text-decoration:none;padding:10px 22px;border-radius:8px;font-weight:700;font-size:14px;">Quiero salir en La Vitrina →</a>
+        <div style="display:inline-block;background:#fef3c7;color:#92400e;font-size:16px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:8px;">LA VITRINA</div>
+        <h3 style="margin:0 0 4px;font-size:18px;color:#0f172a;">Que el pueblo te vea cada semana</h3>
+        <p style="margin:0 0 14px;color:#475569;font-size:16px;">1 publicación por semana en el Facebook de CaboRojo.com, tu ficha completa con fotos reales y una página hecha para que Google te encuentre. Mira qué incluye en caborojo.com/vitrina. Para empezar, textea VITRINA al 787-417-7711.</p>
+        <a href="https://caborojo.com/vitrina" style="display:inline-block;background:#d4603a;color:white;text-decoration:none;padding:12px 22px;border-radius:8px;font-weight:700;font-size:16px;">Ver La Vitrina →</a>
       </div>
 
       <a href="${waLink}" style="display:block;text-align:center;margin-top:14px;background:#f1f5f9;color:#0f766e;text-decoration:none;padding:12px;border-radius:8px;font-weight:700;font-size:14px;">💬 Textear al Veci · 787-417-7711</a>

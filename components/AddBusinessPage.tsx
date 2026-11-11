@@ -337,7 +337,7 @@ const AddBusinessPage: React.FC = () => {
             <h3 className="text-3xl font-black text-ink mb-4">¡Recibido, gracias!</h3>
             <p className="text-ink-soft text-lg leading-relaxed max-w-md mx-auto">
               Lo revisamos y te escribimos por WhatsApp cuando tu negocio esté en el directorio.
-              {wantsVitrina && ' Y te cuento cómo destacarlo para que aparezca primero.'}
+              {wantsVitrina && ' Y te cuento de La Vitrina en caborojo.com/vitrina.'}
             </p>
             <div className="mt-12 space-y-3">
               <Button label="Añadir otro negocio" onClick={() => window.location.reload()} variant="secondary" icon="plus" />

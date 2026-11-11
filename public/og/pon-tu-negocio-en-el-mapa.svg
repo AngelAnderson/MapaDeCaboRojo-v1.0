@@ -19,7 +19,7 @@
 
   <rect x="430" y="445" width="320" height="80" rx="12" fill="rgba(94,234,212,0.25)" stroke="#5eead4" stroke-width="2"/>
   <text x="450" y="478" font-family="-apple-system, system-ui, sans-serif" font-size="18" font-weight="700" fill="#5eead4">VITRINA</text>
-  <text x="450" y="510" font-family="-apple-system, system-ui, sans-serif" font-size="26" font-weight="800" fill="#ffffff">$799 / año · opcional</text>
+  <text x="450" y="510" font-family="-apple-system, system-ui, sans-serif" font-size="26" font-weight="800" fill="#ffffff">Opcional</text>
 
   <text x="80" y="585" font-family="-apple-system, system-ui, sans-serif" font-size="20" font-weight="600" fill="#94a3b8">mapadecaborojo.com/pon-tu-negocio-en-el-mapa</text>
 </svg>

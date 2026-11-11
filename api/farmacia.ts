@@ -276,8 +276,8 @@ ${veciSmsScript()}
     // La promesa de ranking es de Cabo Rojo. Fuera de CR se ofrece La Vitrina sin prometer
     // un pueblo que no servimos: la página ya dice el pueblo real arriba.
     standOut: (l: string, cr: boolean) => cr
-      ? `Feature your ${l.toLowerCase()} with La Vitrina. Photos, services, verified hours, and rank first when people search ${l.toLowerCase()}s in Cabo Rojo. Bring us your idea and we work it out 1-on-1.`
-      : `Feature your ${l.toLowerCase()} with La Vitrina. Photos, services, verified hours, and your own page like this one. Bring us your idea and we work it out 1-on-1.`,
+      ? `Feature your ${l.toLowerCase()} with La Vitrina. Photos, services, verified hours, and a weekly post on the CaboRojo.com Facebook page. Details at caborojo.com/vitrina.`
+      : `Feature your ${l.toLowerCase()} with La Vitrina. Photos, services, verified hours, and your own page like this one. Details at caborojo.com/vitrina.`,
     learnVitrina: 'Learn about La Vitrina',
     waPreText: (n: string) => `Hello, I found ${n} on ${brandDomain} — I'd like to make an appointment / ask a question.`,
     ctaSubtitle: (n: string) => `Need something from ${n}?`,
@@ -296,8 +296,8 @@ ${veciSmsScript()}
     // La promesa de ranking es de Cabo Rojo. Fuera de CR se ofrece La Vitrina sin prometer
     // un pueblo que no servimos: la página ya dice el pueblo real arriba.
     standOut: (l: string, cr: boolean) => cr
-      ? `Destaca tu ${l.toLowerCase()} con La Vitrina. Fotos, servicios, horarios verificados, y apareces primero cuando busquen ${l.toLowerCase()}s en Cabo Rojo. Tráeme tu idea y lo cuadramos 1 a 1.`
-      : `Destaca tu ${l.toLowerCase()} con La Vitrina. Fotos, servicios, horarios verificados, y tu propia página como esta. Tráeme tu idea y lo cuadramos 1 a 1.`,
+      ? `Destaca tu ${l.toLowerCase()} con La Vitrina. Fotos, servicios, horarios verificados y 1 publicación por semana en el Facebook de CaboRojo.com. Detalles en caborojo.com/vitrina.`
+      : `Destaca tu ${l.toLowerCase()} con La Vitrina. Fotos, servicios, horarios verificados y tu propia página como esta. Detalles en caborojo.com/vitrina.`,
     learnVitrina: 'Conoce La Vitrina',
     waPreText: (n: string) => `Hola, encontré ${n} en ${brandDomain} — quisiera agendar cita / hacer una pregunta.`,
     ctaSubtitle: (n: string) => `¿Necesitas algo de ${n}?`,

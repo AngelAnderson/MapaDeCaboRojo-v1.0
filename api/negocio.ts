@@ -734,10 +734,10 @@ export default async function handler(req: any, res: any) {
     </div>`
       : `<div style="background: linear-gradient(135deg, #0f766e 0%, #f97316 100%); border-radius: 12px; padding: 1.75rem 1.5rem; text-align: center; margin-bottom: 1rem;">
       <h2 style="color: white; font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem;">¿Es tu negocio?</h2>
-      <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin-bottom: 1.25rem;">Verifica tu información, actualiza horarios, y aparece primero cuando busquen tu categoría.</p>
+      <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin-bottom: 1.25rem;">Verifica tu información y actualiza tus horarios.</p>
       <a href="https://wa.me/17874177711?text=RECLAMAR%20${encodeURIComponent(place.name)}" style="display: inline-block; background: white; color: #0f766e; text-decoration: none; padding: 0.75rem 1.75rem; border-radius: 8px; font-weight: 700; font-size: 1rem; margin-bottom: 1rem;">Verificar mi información</a>
       <br>
-      <a href="https://wa.me/17874177711?text=VITRINA%20${encodeURIComponent(place.name)}" style="color: rgba(255,255,255,0.9); font-size: 1rem; text-decoration: underline;">Destaca tu negocio con La Vitrina. Tráeme tu idea →</a>
+      <a href="https://wa.me/17874177711?text=VITRINA%20${encodeURIComponent(place.name)}" style="color: rgba(255,255,255,0.9); font-size: 1rem; text-decoration: underline;">Mira La Vitrina en caborojo.com/vitrina →</a>
       <p style="color: rgba(255,255,255,0.75); font-size: 1rem; margin-top: 0.75rem; margin-bottom: 0;">Textea al 787-417-7711 y El Veci te guía paso a paso.</p>
     </div>`}
 

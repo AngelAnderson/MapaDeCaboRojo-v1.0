@@ -1339,7 +1339,7 @@ function handleEquipo(_req: any, res: any) {
 
 <h2>La filosofía</h2>
 <blockquote>"No estamos en el negocio de contenido como producto. La demanda de Vitrina emerge de la operación, no de perseguir clientes. No buscamos a nadie."</blockquote>
-<p>El mapa existe primero para servir al pueblo. Los sponsors (Vitrina $799/año) son consecuencia, no objetivo.</p>
+<p>El mapa existe primero para servir al pueblo. Los sponsors (La Vitrina) son consecuencia, no objetivo.</p>
 
 <div class="bg-teal-50 border border-teal-200 rounded-lg p-6 mt-8">
 <h3 class="font-bold">¿Eres alcalde / periodista / dev que quiere replicar este modelo?</h3>
@@ -1402,7 +1402,7 @@ function handleVision(_req: any, res: any) {
 <tr><td>Mayo 2026</td><td>Lanzamiento sistema autónomo · 13 empleados invisibles</td></tr>
 <tr><td>Junio 23 2026 (sem 6)</td><td>80% del subset crítico (top 200) verificado al día</td></tr>
 <tr><td>Julio 28 2026 (sem 12)</td><td>Expandir scope a top 500 negocios</td></tr>
-<tr><td>Agosto 2026</td><td>5 negocios pagando Vitrina ($799/año)</td></tr>
+<tr><td>Agosto 2026</td><td>5 negocios con La Vitrina</td></tr>
 <tr><td>Noviembre 2026</td><td>Primer mercado de replicación · municipios clonando el modelo</td></tr>
 <tr><td>Mayo 2027</td><td>1-año retrospective público (build-in-public)</td></tr>
 </table>
@@ -1412,7 +1412,7 @@ function handleVision(_req: any, res: any) {
 <ol class="list-decimal pl-5">
 <li><strong>Al residente</strong> — encuentra lo que necesita sin dar vueltas. La vecina con goteo a las 9 PM necesita el plomero que SÍ contesta. No los 12 que aparecen en Google.</li>
 <li><strong>Al turista</strong> — disfruta Cabo Rojo sin perder medio día buscando. Laundromat · farmacia domingo · plomero por un goteo. NO necesita "los 10 mejores restaurantes" — eso lo encuentra solo.</li>
-<li><strong>Al negocio local</strong> — aparece cuando alguien ya está buscando. Badge "verificado" gratis si alguien llama y confirma. Vitrina ($799/año) opcional.</li>
+<li><strong>Al negocio local</strong> — aparece cuando alguien ya está buscando. Badge "verificado" gratis si alguien llama y confirma. La Vitrina es opcional (caborojo.com/vitrina).</li>
 <li><strong>Al emprendedor</strong> — mira demanda antes de copiar. Qué se busca, qué falta, qué zona se mueve, qué categoría puede estar saturada.</li>
 <li><strong>Al inversionista</strong> — ve señales antes de poner dinero. Movimiento real, zonas calientes, demanda local antes de firmar contrato.</li>
 <li><strong>Al pueblo</strong> — convierte información regada en decisiones mejores. Cabo Rojo más fácil de vivir, visitar, apoyar e invertir.</li>
@@ -1532,10 +1532,10 @@ function handleMoonshots(_req: any, res: any) {
 <div class="bg-fuchsia-50 border-l-4 border-fuchsia-400 p-5 my-4">
 <h3 class="font-bold">🚀 #3 — Reverse Vitrina · gratis si dueño self-verifies weekly</h3>
 <p class="text-sm text-slate-500 mt-1">Status: CONSIDERANDO (high risk) · Decision deadline: 2026-07-15</p>
-<p class="mt-2"><strong>El bet:</strong> Ofrecer Vitrina GRATIS a dueños que texteen weekly a *7711 confirmando datos. Trade $799/yr revenue por verification velocity.</p>
+<p class="mt-2"><strong>El bet:</strong> Ofrecer Vitrina GRATIS a dueños que texteen weekly a *7711 confirmando datos. Trade el ingreso de la Vitrina por verification velocity.</p>
 <ul class="text-sm mt-2">
 <li><strong>Shipping requires:</strong> opt-in flow + tracking + 30-day pilot con 5 dueños</li>
-<li><strong>Downside:</strong> -$15,980 al año si 20 dueños toman gratis · sponsors actuales molestos</li>
+<li><strong>Downside:</strong> se pierde el ingreso de la Vitrina si 20 dueños toman gratis · sponsors actuales molestos</li>
 <li><strong>Upside:</strong> top 200 freshness 80% en 4 sem (no 8) · community ownership</li>
 </ul>
 </div>
@@ -1774,7 +1774,7 @@ function handlePonTuNegocio(_req: any, res: any) {
 <h2>La frase de venta</h2>
 <blockquote>No es pagar por aparecer. Es pagar por no seguir escondido.</blockquote>
 
-<p>El badge "verificado" es gratis si alguien (Angel o Noelia) llama a tu negocio y confirma que sigue abierto. La Vitrina es opcional, pa' los que quieren más visibilidad y aparecer primero en su categoría.</p>
+<p>El badge "verificado" es gratis si alguien (Angel o Noelia) llama a tu negocio y confirma que sigue abierto. La Vitrina es opcional, pa' los que quieren una página y publicaciones semanales de CaboRojo.com. Mira los detalles en <a href="https://caborojo.com/vitrina" class="text-teal-600 hover:underline">caborojo.com/vitrina</a>.</p>
 
 <h2>Qué incluye tu ficha de negocio</h2>
 <ul>
@@ -1788,7 +1788,7 @@ function handlePonTuNegocio(_req: any, res: any) {
 <li>Descripción corta</li>
 <li>Servicios principales que ofreces</li>
 <li>Métricas básicas de cuántas veces aparece tu negocio en búsquedas</li>
-<li>Opción de Vitrina destacada ($799/año, opcional)</li>
+<li>Opción de La Vitrina (opcional, detalles en caborojo.com/vitrina)</li>
 </ul>
 
 <h2>Las 2 opciones</h2>
@@ -1801,10 +1801,9 @@ function handlePonTuNegocio(_req: any, res: any) {
     <p class="mt-4"><a href="sms:+17874177711?body=NEGOCIO" class="text-teal-600 font-bold underline">Textea NEGOCIO al ${PHONE_CTA}</a></p>
   </div>
   <div class="bg-teal-50 border-2 border-teal-400 rounded-lg p-5">
-    <div class="text-xs font-bold text-teal-700 uppercase tracking-wide">$799/año · Opcional</div>
-    <h3 class="text-xl font-bold mt-1">Vitrina</h3>
-    <p class="text-sm text-slate-600 mt-2">Todo lo de Verificado + apareces primero en tu categoría + post mensual en FB · email mention · perfil destacado · El Veci recomienda tu negocio cuando matchea.</p>
-    <p class="text-xs text-teal-700 mt-3">Garantía 60 días · upfront.</p>
+    <div class="text-xs font-bold text-teal-700 uppercase tracking-wide">Opcional</div>
+    <h3 class="text-xl font-bold mt-1">La Vitrina</h3>
+    <p class="text-sm text-slate-600 mt-2">1 publicación por semana en el Facebook de CaboRojo.com, ficha completa con fotos reales y una página en CaboRojo.com hecha para que Google te encuentre. Detalles en <a href="https://caborojo.com/vitrina" class="text-teal-700 font-bold underline">caborojo.com/vitrina</a>.</p>
     <p class="mt-4"><a href="sms:+17874177711?body=VITRINA" class="text-teal-700 font-bold underline">Textea VITRINA al ${PHONE_CTA}</a></p>
   </div>
 </div>
@@ -1824,8 +1823,8 @@ function handlePonTuNegocio(_req: any, res: any) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8')
   res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=3600')
   res.status(200).send(layout({
-    title: 'Pon tu negocio en el mapa · Verificado gratis · Vitrina $799/año',
-    description: 'Pon tu negocio donde la gente ya está buscando. Verificación gratis. Vitrina opcional pa\' visibilidad premium. Aparece en el momento correcto, no solo "estás en un mapa".',
+    title: 'Pon tu negocio en el mapa · Verificado gratis · La Vitrina',
+    description: 'Pon tu negocio donde la gente ya está buscando. Verificación gratis. La Vitrina es opcional (detalles en caborojo.com/vitrina). Aparece en el momento correcto, no solo "estás en un mapa".',
     slug: 'pon-tu-negocio-en-el-mapa',
     ogImage: '/og/pon-tu-negocio-en-el-mapa.png',
     bodyHtml: body,
@@ -1833,7 +1832,7 @@ function handlePonTuNegocio(_req: any, res: any) {
       '@context': 'https://schema.org',
       '@type': 'Service',
       name: 'Pon tu negocio en el mapa · MapaDeCaboRojo.com',
-      description: 'Listing gratis + Vitrina opcional ($799/año) pa\' negocios locales de Cabo Rojo PR.',
+      description: 'Listing gratis + La Vitrina opcional (caborojo.com/vitrina) pa\' negocios locales de Cabo Rojo PR.',
       url: `${SITE_URL}/pon-tu-negocio-en-el-mapa`,
       provider: {
         '@type': 'Organization',
@@ -1844,12 +1843,6 @@ function handlePonTuNegocio(_req: any, res: any) {
           '@type': 'Offer',
           name: 'Verificado',
           price: '0',
-          priceCurrency: 'USD',
-        },
-        {
-          '@type': 'Offer',
-          name: 'Vitrina',
-          price: '799',
           priceCurrency: 'USD',
         },
       ],
@@ -2432,7 +2425,7 @@ function handleMenosRevolu(_req: any, res: any) {
   </a>
   <a href="/pon-tu-negocio-en-el-mapa" class="block bg-white border border-slate-200 hover:border-teal-400 rounded-lg p-4 no-underline">
     <div class="text-xs font-bold text-teal-700 uppercase">Al negocio local</div>
-    <p class="text-sm text-slate-700 mt-1">Aparece cuando alguien ya está buscando. Badge "verificado" gratis. Vitrina ($799/año) opcional. <span class="text-teal-700 font-semibold">→ Ver oferta</span></p>
+    <p class="text-sm text-slate-700 mt-1">Aparece cuando alguien ya está buscando. Badge "verificado" gratis. La Vitrina es opcional. <span class="text-teal-700 font-semibold">→ Ver oferta</span></p>
   </a>
   <a href="/mira-la-vuelta" class="block bg-white border border-slate-200 hover:border-teal-400 rounded-lg p-4 no-underline">
     <div class="text-xs font-bold text-teal-700 uppercase">Al emprendedor</div>
@@ -2476,7 +2469,7 @@ function handleMenosRevolu(_req: any, res: any) {
 <h2>Pon tu negocio en el mapa</h2>
 <p>Si tu negocio no aparece cuando la gente está buscando, estás perdiendo oportunidades.</p>
 <blockquote>No es pagar por aparecer. Es pagar por no seguir escondido.</blockquote>
-<p>Dos opciones: <strong>Verificado gratis</strong> (badge si confirmamos que estás abierto) · <strong>Vitrina $799/año</strong> (apareces primero en tu categoría + el bot te recomienda + post mensual en FB).</p>
+<p>Dos opciones: <strong>Verificado gratis</strong> (badge si confirmamos que estás abierto) · <strong>La Vitrina</strong> (1 publicación por semana en el Facebook de CaboRojo.com + ficha completa + página en CaboRojo.com). Detalles en <a href="https://caborojo.com/vitrina" class="underline">caborojo.com/vitrina</a>.</p>
 <p><a href="/pon-tu-negocio-en-el-mapa" class="text-teal-600 hover:underline font-semibold">→ Ver detalles + reclamar perfil gratis</a></p>
 
 <!-- §14: Mira la vuelta -->
@@ -2563,7 +2556,7 @@ const FAQ_ENTRIES: Array<{ q: string; a: string }> = [
   },
   {
     q: '¿Cuánto cuesta poner mi negocio en el mapa?',
-    a: 'Verificado: gratis pa\' siempre. Si alguien (Angel o Noelia) llama a tu número y confirma que sigues abierto, te entra el badge "verificado" sin costo. Vitrina: $799/año (opcional) — apareces primero en tu categoría, El Veci te recomienda en el bot, post mensual en Facebook, perfil destacado. Garantía 60 días. Detalles en /pon-tu-negocio-en-el-mapa.',
+    a: 'Verificado: gratis pa\' siempre. Si alguien (Angel o Noelia) llama a tu número y confirma que sigues abierto, te entra el badge "verificado" sin costo. La Vitrina (opcional): 1 publicación por semana en el Facebook de CaboRojo.com, ficha completa con fotos reales y una página en CaboRojo.com hecha para que Google te encuentre. Detalles y precio en caborojo.com/vitrina. El Veci no se vende: recomienda lo que le sirve al vecino, no importa quién pague.',
   },
   {
     q: '¿Cómo se diferencia de Google Maps o Yelp?',
@@ -2574,8 +2567,8 @@ const FAQ_ENTRIES: Array<{ q: string; a: string }> = [
     a: 'Cada lunes el sistema cuenta cuántos del subset crítico (top 200 más buscados) están al día. Marca los 20 más urgentes. Angel y Noelia llaman 4-5 al día durante la semana. Si nadie contesta después de 2 intentos, se marca para visita en persona. Los números viven en /transparencia · updated diario sin filtros.',
   },
   {
-    q: '¿Qué es la Vitrina y vale los $799?',
-    a: 'Es la opción premium pa\' negocios que quieren más visibilidad. Incluye: aparición #1 en tu categoría, recomendación del bot *7711, post mensual en la página Facebook (~15K alcance/mes), badge especial, garantía 60 días. La frase: "No es pagar por aparecer. Es pagar por no seguir escondido." Si tu negocio depende de que la gente te encuentre primero — sí, vale. Si tu boca-a-boca ya te llena la agenda, gratis verificado es suficiente.',
+    q: '¿Qué es la Vitrina?',
+    a: 'Es la opción pa\' negocios que quieren más presencia en CaboRojo.com. Incluye 1 publicación por semana en el Facebook de CaboRojo.com, tu ficha completa en el directorio con fotos reales, una página en CaboRojo.com hecha para que Google te encuentre, 1 línea cada 3 meses con lo que se entregó y 1 reporte al año. El Veci no se vende: recomienda lo que le sirve al vecino, no importa quién pague. Detalles y precio en caborojo.com/vitrina. Si tu boca-a-boca ya te llena la agenda, el verificado gratis es suficiente.',
   },
   {
     q: '¿Qué es el bot *7711 (El Veci)?',
@@ -2587,7 +2580,7 @@ const FAQ_ENTRIES: Array<{ q: string; a: string }> = [
   },
   {
     q: '¿Es gratis usar el mapa?',
-    a: 'Sí, gratis pa\' siempre. Buscar negocios · ver listings · usar el bot *7711 · leer /transparencia · /senales-del-pueblo · /pueblo-en-numeros · /mira-la-vuelta · todo gratis. La única cosa de pago es la Vitrina opcional pa\' dueños de negocio que quieran promocionarse ($799/año).',
+    a: 'Sí, gratis pa\' siempre. Buscar negocios · ver listings · usar el bot *7711 · leer /transparencia · /senales-del-pueblo · /pueblo-en-numeros · /mira-la-vuelta · todo gratis. La única cosa de pago es la Vitrina opcional pa\' dueños de negocio que quieran promocionarse (detalles en caborojo.com/vitrina).',
   },
   {
     q: '¿Cuántos negocios tienen?',
@@ -2712,8 +2705,8 @@ function handleHistoria(_req: any, res: any) {
 
 <h2>2025 mayo-julio · El primer Vitrina</h2>
 <p>Un día llegó un dueño de negocio (Luis David Refrigeración) y dijo: <em>"Quiero que tu mapa me ayude a aparecer cuando alguien busque AC un domingo a las 9 de la noche."</em></p>
-<p>Le dije: <em>"Verificado es gratis. Pero si quieres aparecer #1 en tu categoría + post mensual + recomendación del bot, son $799 al año."</em></p>
-<p>Aceptó. Ese fue el primer Vitrina. Eso pagó el costo de mantener todo el resto andando. La hipótesis se confirmó: <strong>servir bien al pueblo crea valor que algunos negocios pagan voluntariamente.</strong> Sin VC. Sin "monetizar la atención."</p>
+<p>Le dije: <em>"Verificado es gratis. Pero si quieres que te publiquemos cada semana y tener tu propia página, eso es La Vitrina."</em></p>
+<p>Aceptó. Esa fue la primera Vitrina. Eso pagó el costo de mantener todo el resto andando. La hipótesis se confirmó: <strong>servir bien al pueblo crea valor que algunos negocios pagan voluntariamente.</strong> Sin VC. Sin "monetizar la atención."</p>
 
 <h2>2026 abril · La pregunta del alcalde</h2>
 <p>Un alcalde de otro municipio me escribió: <em>"¿Cómo replico esto en mi pueblo?"</em></p>
@@ -22505,13 +22498,9 @@ ${CIVIC_FORM_SCRIPT}
 // =============== /tienda — La Tienda del Mapa ===============
 // The storefront for the ecosystem's real products. Vecino is the hero, the mapa
 // is the guide. Only verified products/prices/links (no guessed Stripe links).
-// PRICING DOCTRINE 2026-07-09/27 (orden directa de Angel): pago ANUAL únicamente.
-// Prueba $40, Mensual $150 y Boost $29 ELIMINADOS. Único low-ticket: Un Post $40
-// (el negocio trae SU foto/video). El ranking activo del Veci NO se promociona en
-// público: $1,800 se vende como "Vitrina + Contenido" (1 día de grabación, 1x7).
-//   · La Vitrina Anual $799 → textea (Angel qualifies)
-//   · Vitrina + Contenido $1,800 → textea CONTENIDO
-//   · Un Post $40 → textea POST (cliente trae el contenido)
+// DOCTRINA 11 nov 2026 (Angel): La Vitrina es UNA oferta. El precio se muestra SOLO en
+// caborojo.com/vitrina; aqui va sin precio y con enlace. El Veci no se vende.
+//   · La Vitrina → https://caborojo.com/vitrina (textea VITRINA)
 //   · Verificado gratis → textea
 //   · Libro AJORÁO PDF $9.99 → Stripe checkout directo (link verificado en canon)
 //   · El Conserje 24/7 (hoteles) → textea (B2B, requiere conversación)
@@ -22538,27 +22527,14 @@ function handleTienda(_req: any, res: any) {
 </div>
 
 <!-- ============ LA VITRINA ============ -->
-<h2 id="vitrina">La Vitrina · tu negocio en el mapa</h2>
-<p>Cuando alguien busca lo que tú vendes, apareces. No es "estar en un mapa". Es aparecer en el momento correcto, frente a gente con intención de comprar. <strong>Se vende por año, pagado completo.</strong> Si funciona, se renueva. Si no, no.</p>
+<h2 id="vitrina">La Vitrina · tu negocio en CaboRojo.com</h2>
+<p>Una sola oferta, por año. Incluye 1 publicación por semana en el Facebook de CaboRojo.com, tu ficha completa en el directorio con fotos reales, una página en CaboRojo.com hecha para que Google te encuentre, 1 línea cada 3 meses con lo que se entregó y 1 reporte al año. El Veci no se vende: él recomienda lo que le sirve al vecino, sin importar quién paga.</p>
 
-<div class="grid sm:grid-cols-2 gap-4 mt-4 not-prose">
-
-  <div class="bg-teal-50 border-2 border-teal-400 rounded-xl p-5 flex flex-col relative">
-    <div class="absolute -top-3 left-5 bg-teal-500 text-white text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded">Anual · pago completo</div>
-    <h3 class="text-xl font-bold mt-1">La Vitrina Anual</h3>
-    <p class="text-2xl font-black text-slate-900 mt-1">$799<span class="text-sm font-semibold text-slate-500">/año</span></p>
-    <p class="text-sm text-slate-600 mt-2 flex-1">52 publicaciones (una por semana todo el año) + exclusividad de tu categoría + 1 reporte anual con números reales antes de renovar + trato directo conmigo.</p>
-    <a href="${wa('VITRINA ANUAL')}" data-store="vitrina_anual" data-action="whatsapp" target="_blank" rel="noopener" class="mt-4 block text-center px-4 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold">Textea VITRINA ANUAL</a>
-  </div>
-
-  <div class="bg-slate-900 text-white rounded-xl p-5 flex flex-col">
-    <div class="text-xs font-bold text-teal-300 uppercase tracking-wide">Premium · upfront</div>
-    <h3 class="text-xl font-bold mt-1">Vitrina + Contenido</h3>
-    <p class="text-2xl font-black mt-1">$1,800<span class="text-sm font-semibold text-slate-400">/año</span></p>
-    <p class="text-sm text-slate-300 mt-2 flex-1">Todo lo de La Vitrina + 1 día de grabación en tu negocio (yo te ayudo a crear el contenido) + ese material te promueve los 12 meses + garantía de 60 días.</p>
-    <a href="${wa('CONTENIDO')}" data-store="vitrina_contenido" data-action="whatsapp" target="_blank" rel="noopener" class="mt-4 block text-center px-4 py-2.5 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-900 text-sm font-bold">Textea CONTENIDO</a>
-  </div>
-
+<div class="bg-teal-50 border-2 border-teal-400 rounded-xl p-5 mt-4 not-prose">
+  <h3 class="text-xl font-bold">La Vitrina</h3>
+  <p class="text-sm text-slate-600 mt-2">Mira qué incluye y cuánto cuesta en <a href="https://caborojo.com/vitrina" class="text-teal-700 font-bold underline">caborojo.com/vitrina</a>.</p>
+  <a href="https://caborojo.com/vitrina" data-store="vitrina_anual" data-action="link" target="_blank" rel="noopener" class="mt-4 block text-center px-4 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold">Ver La Vitrina</a>
+  <a href="${wa('VITRINA')}" data-store="vitrina_anual" data-action="whatsapp" target="_blank" rel="noopener" class="mt-3 block text-center px-4 py-2.5 rounded-lg border border-teal-600 text-teal-700 text-sm font-bold">Textea VITRINA al ${PHONE_CTA}</a>
 </div>
 
 <p class="text-sm text-slate-500 mt-3 italic">Antes de cobrarte, te pregunto qué tipo de negocio tienes y qué quieres lograr. Por eso La Vitrina se cuadra por texto, no con un botón.</p>
@@ -22568,17 +22544,6 @@ function handleTienda(_req: any, res: any) {
 <div class="bg-white border border-slate-200 rounded-xl p-5 mt-3 not-prose">
   <p class="text-sm text-slate-600">Tu negocio en el directorio, en el mapa, y en las búsquedas de El Veci. Si Angel o Noelia llaman y confirman que sigues abierto, te ponemos el badge "verificado". <strong>No cuesta nada.</strong> No es pagar por aparecer. La Vitrina es opcional, pa' los que quieren más visibilidad.</p>
   <a href="${wa('NEGOCIO')}" data-store="verificado" data-action="whatsapp" target="_blank" rel="noopener" class="mt-4 inline-block px-4 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold">Textea NEGOCIO + tu nombre</a>
-</div>
-
-<!-- ============ UN POST ============ -->
-<h2 id="post">Un Post</h2>
-<div class="bg-amber-50 border border-amber-200 rounded-xl p-5 mt-3 not-prose">
-  <div class="flex items-baseline gap-3">
-    <p class="text-2xl font-black text-slate-900">$40</p>
-    <p class="text-sm font-semibold text-amber-700">tú mandas tu foto o video, nosotros publicamos</p>
-  </div>
-  <p class="text-sm text-slate-600 mt-2">1 publicación en el Facebook de CaboRojo.com con el material que TÚ mandas. Sin contrato, sin renovación, sin producción. Bueno pa' un evento, una promoción o un anuncio puntual.</p>
-  <a href="${wa('POST')}" data-store="un_post" data-action="whatsapp" target="_blank" rel="noopener" class="mt-4 inline-block px-4 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold">Textea POST</a>
 </div>
 
 <!-- ============ EL LIBRO ============ -->
@@ -22635,12 +22600,9 @@ function handleTienda(_req: any, res: any) {
     '@context': 'https://schema.org',
     '@type': 'Store',
     name: 'La Tienda del Mapa · MapaDeCaboRojo.com',
-    description: 'Productos del ecosistema de Cabo Rojo: La Vitrina pa\' negocios, el libro AJORÁO, El Conserje 24/7 pa\' hoteles.',
+    description: 'Productos del ecosistema de Cabo Rojo: La Vitrina pa\' negocios (detalles en caborojo.com/vitrina), el libro AJORÁO, El Conserje 24/7 pa\' hoteles.',
     url: `${SITE_URL}/tienda`,
     makesOffer: [
-      { '@type': 'Offer', name: 'La Vitrina Anual', price: '799', priceCurrency: 'USD' },
-      { '@type': 'Offer', name: 'Vitrina + Contenido', price: '1800', priceCurrency: 'USD' },
-      { '@type': 'Offer', name: 'Un Post', price: '40', priceCurrency: 'USD' },
       { '@type': 'Offer', name: 'Libro AJORÁO NO ES UN PLAN (PDF)', price: '9.99', priceCurrency: 'USD', url: BOOK_STRIPE_URL },
     ],
   }
@@ -22649,7 +22611,7 @@ function handleTienda(_req: any, res: any) {
   res.setHeader('Cache-Control', 'public, max-age=1800, s-maxage=1800')
   res.status(200).send(layout({
     title: 'La Tienda del Mapa · La Vitrina, el libro AJORÁO, El Conserje',
-    description: 'Los productos de Cabo Rojo en un solo sitio. La Vitrina Anual pa\' que tu negocio aparezca todo el año. El libro AJORÁO ($9.99 PDF). El Conserje 24/7 pa\' hoteles. Menos revolú, más sistema.',
+    description: 'Los productos de Cabo Rojo en un solo sitio. La Vitrina pa\' que tu negocio salga todo el año (detalles en caborojo.com/vitrina). El libro AJORÁO ($9.99 PDF). El Conserje 24/7 pa\' hoteles. Menos revolú, más sistema.',
     slug: 'tienda',
     bodyHtml: body,
     jsonLd,

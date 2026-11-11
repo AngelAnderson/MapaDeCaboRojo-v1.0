@@ -63,7 +63,7 @@ Vistas en Supabase: `v_demanda_oeste` (message-level, PII, **acceso solo service
 
 ## Para dueños de negocio
 
-Aparecer en el directorio verificado es **gratis** — [ponte en el mapa](https://wa.me/17874177711?text=Quiero%20mi%20negocio%20en%20el%20mapa). Destacarte tiene precio claro: [La Vitrina — $799/año](https://caborojo.com/patrocina).
+Aparecer en el directorio verificado es **gratis** — [ponte en el mapa](https://wa.me/17874177711?text=Quiero%20mi%20negocio%20en%20el%20mapa). Destacarte es opcional: [La Vitrina](https://caborojo.com/vitrina).
 
 ---
 
