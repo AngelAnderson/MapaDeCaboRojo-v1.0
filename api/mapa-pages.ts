@@ -5638,17 +5638,36 @@ async function handlePorQueExiste(req: any, res: any) {
     cnt(supabase.from('registro_events').select('id', { count: 'exact', head: true }).eq('event', 'click_to_call').gte('created_at', desde7)),
   ])
   // qué pasó cuando un vecino llamó (90 d; solo los que contaron algo)
-  const res90: Array<{ ficha: string; resultado: string }> = []
+  // 12 nov 2026: se pagina (PostgREST corta en 1,000 filas y la página decía "1,000 reportes" con 1,417 en la tabla)
+  // y se cuenta igual que /quien-contesta: 1 reporte = 1 llamada (cid); "otra opción" después de un "No" es no contestaron.
+  const res90: Array<{ ficha: string; resultado: string; cid: string }> = []
+  const dijoNo = new Set<string>()
   let res90ok = false
   try {
-    const { data, error } = await supabase.from('registro_resultados_llamada').select('ficha,resultado')
-      .gte('llamo_pr', desde90).in('resultado', ['no_contestaron', 'contesto', 'contesto_no_resolvio', 'cita', 'resuelto', 'no_aceptan', 'otra_opcion', 'numero_malo', 'otro_numero']).not('ficha', 'like', '/prueba%').limit(5000)
-    if (!error) { res90ok = true; for (const r of (data || [])) res90.push({ ficha: String(r.ficha || ''), resultado: String(r.resultado || '') }) }
-  } catch { /* aditivo */ }
+    let ok = true
+    for (let i = 0; i < 20; i++) {
+      const { data, error } = await supabase.from('registro_resultados_llamada').select('ficha,resultado,cid')
+        .gte('llamo_pr', desde90).in('resultado', ['no_contestaron', 'contesto', 'contesto_no_resolvio', 'cita', 'resuelto', 'no_aceptan', 'otra_opcion', 'numero_malo', 'otro_numero']).not('ficha', 'like', '/prueba%')
+        .order('llamo_pr', { ascending: true }).order('cid', { ascending: true }).range(i * 1000, i * 1000 + 999)
+      if (error) { ok = false; break }
+      for (const r of (data || [])) res90.push({ ficha: String(r.ficha || ''), resultado: String(r.resultado || ''), cid: String(r.cid || '') })
+      if ((data || []).length < 1000) break
+    }
+    for (let i = 0; ok && i < 20; i++) {
+      const { data, error } = await supabase.from('registro_events').select('cid')
+        .eq('event', 'call_outcome').eq('target', 'no_contestaron').gte('created_at', desde90)
+        .order('created_at', { ascending: true }).order('id', { ascending: true }).range(i * 1000, i * 1000 + 999)
+      if (error) { ok = false; break }
+      for (const r of (data || [])) if (r.cid) dijoNo.add(String(r.cid))
+      if ((data || []).length < 1000) break
+    }
+    res90ok = ok
+    if (!ok) res90.length = 0
+  } catch { res90.length = 0 }
   const tot = res90.length
   const n = (k: string) => res90.filter(r => r.resultado === k).length
   const vivo = res90ok && tot > 0
-  const T = vivo ? tot : 954, NOCONT = vivo ? n('no_contestaron') : 572, CITA = vivo ? n('cita') + n('resuelto') : 49, NOACEP = vivo ? n('no_aceptan') : 37
+  const T = vivo ? tot : 1193, NOCONT = vivo ? n('no_contestaron') + res90.filter(r => r.resultado === 'otra_opcion' && dijoNo.has(r.cid)).length : 849, CITA = vivo ? n('cita') + n('resuelto') : 53, NOACEP = vivo ? n('no_aceptan') : 46
   const de10 = (x: number) => T ? Math.round((x / T) * 10) : 0
   let acepta: number | null = null
   try {
@@ -5678,7 +5697,7 @@ async function handlePorQueExiste(req: any, res: any) {
   const v = (live: number | null, resp: number) => ({ n: live ?? resp, f: live === null ? `al ${RESPALDO_FECHA}` : `hoy, ${hoy}` })
   const P_NPI = v(npiPR, 30612), P_COT = v(cotejadas7, 1470), P_CLI = v(clics7, 2009), P_ACE = v(acepta, 29)
   const P_CR = { npi: v(crNpi, 241), tel: v(crTel, 233), c90: v(cr90, 72) }
-  const fLlam = vivo ? `hoy, ${hoy}` : `al ${RESPALDO_FECHA}`
+  const fLlam = vivo ? `hoy, ${hoy}` : `del 28 de septiembre al 9 de noviembre de 2026`
   const fDes = desiertosVivo ? `hoy, ${hoy}` : `al ${RESPALDO_FECHA}`
   const tile = (big: string, txt: string, f: string) => `<div class="bg-white border-2 border-slate-200 rounded-2xl p-5"><div class="text-3xl font-black text-teal-800 leading-none">${big}</div><div class="text-[17px] text-slate-800 mt-2">${txt}</div><div class="text-base text-slate-600 mt-2">${f}</div></div>`
   const btn = (href: string, txt: string, cls = 'bg-teal-700 hover:bg-teal-800 text-white') => `<a href="${href}" class="inline-flex items-center justify-center gap-2 ${cls} font-bold px-5 rounded-full text-[17px]" style="min-height:48px">${txt}</a>`
@@ -5689,7 +5708,7 @@ async function handlePorQueExiste(req: any, res: any) {
 <section class="max-w-3xl mx-auto px-4 pt-10 prose-narrative" lang="es">
 <p class="text-base font-bold uppercase tracking-wide text-rose-700 m-0">Por qué existe el Registro</p>
 <h1 class="font-display mt-2">¿Cuántas llamadas hay que hacer para conseguir un médico en Puerto Rico?</h1>
-<p class="text-xl text-slate-900"><strong>De cada 10 vecinos que nos contaron cómo les fue, ${de10(NOCONT)} no consiguieron que contestaran.</strong> <span class="text-base text-slate-600">${nf(T)} reportes en 90 días, ${fLlam}.</span></p>
+<p class="text-xl text-slate-900"><strong>De cada 10 llamadas a un médico que la gente nos contó, en ${de10(NOCONT)} no contestaron.</strong> <span class="text-base text-slate-600">${nf(T)} llamadas contadas en 90 días, ${fLlam}. <a href="/quien-contesta" class="underline text-teal-800">Lee el informe</a>.</span></p>
 <p class="text-xl font-semibold text-slate-900">Vine a conseguir clientes. Terminé buscando soluciones para pacientes.</p>
 <p class="text-[17px]">Soy <strong>Angel Anderson</strong>. Regresé a Puerto Rico en 2021 a ayudar negocios a conseguir clientes. Creé <a href="https://caborojo.com">CaboRojo.com</a> y El Veci, un vecino que contesta por texto al <strong>787-417-7711</strong>. Terminé investigando por qué es tan difícil conseguir cuidado médico.</p>
 
@@ -5715,7 +5734,7 @@ async function handlePorQueExiste(req: any, res: any) {
 <p class="text-base text-slate-700">Cada número con su fecha y su fuente. Ninguno proyectado. Se recalculan solos cada hora.</p>
 <div class="not-prose grid sm:grid-cols-2 gap-4 my-4">
 ${tile(nf(P_NPI.n), 'proveedores de salud con número federal en Puerto Rico', `NPPES · ${P_NPI.f}`)}
-${tile(`${de10(NOCONT)} de 10`, `vecinos que nos contaron cómo les fue no consiguieron que contestaran. ${de10(CITA)} de 10 salieron con cita. ${NOACEP ? nf(NOACEP) + ' oficinas dijeron que no aceptan pacientes nuevos.' : ''}`, `${nf(T)} reportes de vecinos en 90 días · ${fLlam}`)}
+${tile(`${de10(NOCONT)} de 10`, `llamadas que la gente nos contó: no contestaron. ${nf(CITA)} de ${nf(T)} terminaron en cita. ${NOACEP ? 'En ' + nf(NOACEP) + ' dijeron que no aceptan pacientes nuevos o ese plan.' : ''}`, `${nf(T)} llamadas contadas en 90 días · ${fLlam}`)}
 ${tile(nf(P_ACE.n), 'oficinas confirmaron directo que están cogiendo pacientes nuevos en los últimos 90 días', `confirmación de la oficina · ${P_ACE.f}`)}
 ${tile(nf(desiertos[0].pueblos_sin_ninguno), `pueblos sin ningún ${esp(desiertos[0].especialidad)}${desiertos.slice(1).map(d => `; ${nf(d.pueblos_sin_ninguno)} sin ${esp(d.especialidad)}`).join('')}`, `fichas con número federal por municipio · ${fDes}`)}
 </div>
@@ -5760,7 +5779,7 @@ ${btn('/tu-ficha', 'Qué controlas tú en tu ficha', 'bg-white border-2 border-t
 
 <div class="not-prose bg-slate-100 rounded-2xl p-5 my-6">
 <p class="font-black text-slate-900 m-0 text-[17px]">Vuelve</p>
-<p class="text-[17px] text-slate-800 mt-2 m-0">Esta página cambia sola: los números de arriba se recalculan cada hora con lo que los vecinos y las oficinas van contando. El informe mensual <em>¿Quién contesta en Puerto Rico?</em> sale el sábado 7 de noviembre, aquí mismo.</p>
+<p class="text-[17px] text-slate-800 mt-2 m-0">Esta página cambia sola: los números de arriba se recalculan cada hora con lo que los vecinos y las oficinas van contando. El informe <a href="/quien-contesta" class="underline text-teal-800"><em>¿Quién contesta en Puerto Rico?</em></a> ya salió: edición 1, llamadas del 28 de septiembre al 9 de noviembre.</p>
 </div>
 
 <div class="not-prose mt-8 mb-2">
@@ -5796,6 +5815,77 @@ ${btn('/tu-ficha', 'Qué controlas tú en tu ficha', 'bg-white border-2 border-t
       about: EDITOR_REGISTRO,
       publisher: EDITOR_REGISTRO,
     },
+  }))
+}
+
+// =============== /quien-contesta - Informe "¿Quién contesta en Puerto Rico?" edición 1, llamadas del 28 sep al 9 nov 2026 ===============
+// Texto estático. Cada número sale de 1 consulta con corte fijo: Dropbox/Claude/Outbox/Registro/quien-contesta-edicion-1.sql (recalculado el 10 nov 2026 tras el abogado contrario y el panel).
+// Publicada el 12 nov 2026 con el ok de Angel sobre la versión corregida (vio el preview completo). Los 4 planes salen con nombre por decisión suya del 11 nov.
+async function handleQuienContesta(req: any, res: any) {
+  const btn = (href: string, txt: string, cls = 'bg-teal-700 hover:bg-teal-800 text-white') => `<a href="${href}" class="inline-flex items-center justify-center gap-2 ${cls} font-bold px-5 rounded-full text-[17px]" style="min-height:48px">${txt}</a>`
+  const row = (a: string, b: string) => `<tr><td class="border border-slate-300 px-3 py-2 text-[17px]">${a}</td><td class="border border-slate-300 px-3 py-2 text-[17px] font-bold">${b}</td></tr>`
+  const body = `
+<section class="max-w-3xl mx-auto px-4 pt-10 prose-narrative" lang="es">
+<h1 class="font-display">¿Quién contesta en Puerto Rico?</h1>
+<p class="text-[17px] text-slate-700">Estado del acceso a la salud en Puerto Rico · Edición 1 · llamadas del 28 de septiembre al 9 de noviembre de 2026</p>
+<p class="text-xl text-slate-900"><strong>De cada 10 llamadas a un médico que la gente nos contó, en 7 no contestaron.</strong></p>
+
+<h2 class="font-display">Qué pasó cuando llamaron</h2>
+<p class="text-[17px]">En 43 días, unas 800 personas nos contaron qué pasó en 1,193 llamadas hechas desde el Registro.</p>
+<div class="not-prose my-4" style="overflow-x:auto"><table class="w-full border-collapse"><thead><tr><th class="border border-slate-300 px-3 py-2 text-[17px] text-left bg-slate-100">Qué pasó</th><th class="border border-slate-300 px-3 py-2 text-[17px] text-left bg-slate-100">Llamadas</th></tr></thead><tbody>
+${row('No contestaron', '849')}${row('El número estaba malo', '78')}${row('Contestaron', '248')}${row('Buscó otra opción y no dijo si contestaron', '18')}
+</tbody></table></div>
+<p class="text-[17px]">“Contestaron” quiere decir que alguien cogió el teléfono. De esas 248 llamadas, 53 terminaron en cita, en 60 no se resolvió, en 46 dijeron que no aceptan pacientes nuevos o ese plan, en 10 dieron otro número y en 79 no nos contaron más. Terminó en cita menos de 1 de cada 20 llamadas.</p>
+
+<h2 class="font-display">No es el plan</h2>
+<p class="text-[17px]">Mirando solo los teléfonos que salen en el libro de algún plan (942 llamadas, 614 teléfonos), contestaron 2 de cada 10 en los 4: Triple-S Advantage 183 de 791, MMM 172 de 729, MCS Advantage 166 de 722 y First Medical 136 de 599. Se parecen porque muchos teléfonos salen en más de 1 libro: 399 de esas llamadas fueron a teléfonos que están en los 4. Los teléfonos que no salen en ningún libro contestaron menos: 37 de 251.</p>
+
+<h2 class="font-display">No es la región</h2>
+<p class="text-[17px]">Contestaron 2 de cada 10 en todas: Metro 81 de 390, Sur 39 de 207, Este 46 de 200, Oeste 39 de 180, Norte 25 de 120. Centro tiene 14 llamadas, muy pocas para decir algo.</p>
+
+<h2 class="font-display">No es la hora</h2>
+<p class="text-[17px]">Antes de las 10 de la mañana contestaron 65 de 286; de 10 a 2, 128 de 611; de 2 a 5, 50 de 271.</p>
+
+<h2 class="font-display">Por especialidad hay algo más de diferencia</h2>
+<p class="text-[17px]">Hay pocas llamadas de cada una, así que se lee como señal y no como nota. Las 8 con 50 llamadas o más: psiquiatra 34 de 175 (3 citas), fisiatra 23 de 79, neurólogo 14 de 67, reumatólogo 12 de 65, dentista 13 de 59, generalista 11 de 54, podiatra 6 de 52 y cardiólogo 9 de 51. Fisiatra fue donde más contestaron y podiatra donde menos.</p>
+
+<h2 class="font-display">Lo que no sabemos</h2>
+<p class="text-[17px]">Quien nos cuenta cómo le fue se escoge solo, y la mala experiencia se cuenta más. En esos 43 días la gente tocó “llamar” 10,252 veces: en 7,272 no supimos más, en 1,713 cerraron la pregunta sin contestarla y en 74 dijeron que no llegaron a llamar. Las 1,193 llamadas vienen de unas 800 personas, y 26 de ellas contaron 5 o más. Contando solo la primera llamada de cada persona, no contestaron en casi 8 de cada 10. La región y la especialidad son las de la página desde donde se llamó. Un teléfono de central cuenta para todos los médicos que lo comparten. Son 43 días, no un año. Por eso decimos “de cada 10” y nunca un por ciento con decimales.</p>
+
+<div class="not-prose bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 my-4">
+<p class="font-black text-slate-900 m-0 text-[17px]">Y en Cabo Rojo</p>
+<p class="text-[17px] text-slate-800 mt-2 m-0">14 llamadas contadas desde páginas de Cabo Rojo en 43 días: en 6 contestaron y 1 terminó en cita. Muy pocas para sacar una conclusión del pueblo.</p>
+</div>
+
+<h2 class="font-display">¿Cuántos hay y dónde?</h2>
+<p class="text-[17px]">30,613 proveedores de salud activos con número federal (10 de noviembre): Metro 14,383 · Oeste 4,584 · Este 4,516 · Sur 3,634 · Norte 2,702 · Centro 722 · sin región 72. Casi igual que el 8 de octubre. Punto ciego: el registro federal cuenta licencias con dirección en Puerto Rico, no médicos ejerciendo.</p>
+
+<h2 class="font-display">¿Aparecen en el libro de tu plan?</h2>
+<p class="text-[17px]">9,648 de 30,613 aparecen en al menos 1 de los 4 libros (9,611 el 8 de octubre); 1,844 en los 4. Punto ciego: “no aparece” no es “no acepta”; el libro de Triple-S que tenemos es de 2025 y se dice.</p>
+
+<h2 class="font-display">¿Qué tan fresco es lo nuestro?</h2>
+<p class="text-[17px]">33 de cada 100 fichas de salud se cotejaron en los últimos 90 días (el 8 de octubre eran 16). La meta del 7 de noviembre era pasar de 40 y no se llegó. Cabo Rojo: 82 de 242 fichas con número federal, 34 de cada 100. Punto ciego: cotejar contra el registro federal confirma el número, no que alguien conteste.</p>
+
+<p class="text-[17px] text-slate-700">En la próxima edición vienen los capítulos de dónde no hay nadie y qué busca la gente. Esta vez no se volvieron a medir.</p>
+
+<div class="not-prose flex flex-col gap-3 my-6">
+${btn('/los-que-si', 'Ver quién sí contestó')}
+${btn('sms:+17874177711', 'Textea al 787-417-7711', 'bg-white border-2 border-teal-700 text-teal-800 hover:bg-teal-50')}
+</div>
+</section>
+`
+  res.setHeader('Content-Type', 'text/html; charset=utf-8')
+  res.setHeader('Cache-Control', 'public, max-age=600, s-maxage=3600, stale-while-revalidate=86400')
+  res.status(200).send(layout({
+    bareTitle: true,
+    title: '¿Quién contesta en Puerto Rico?',
+    description: 'Estado del acceso a la salud en Puerto Rico, edición 1: de cada 10 llamadas a un médico que la gente nos contó, en 7 no contestaron.',
+    slug: 'quien-contesta',
+    lang: 'es',
+    ogImage: REGISTRO_OG,
+    host: req.headers?.host, canonicalHost: 'https://registromedicopr.com',
+    canonicalUrl: 'https://registromedicopr.com/quien-contesta',
+    bodyHtml: body,
   }))
 }
 
@@ -24709,6 +24799,7 @@ export default async function handler(req: any, res: any) {
     case 'como-sabemos': return await handleComoSabemos(req, res)
     case 'quien-esta-detras': return await handleQuienEstaDetras(req, res)
     case 'por-que-existe': return await handlePorQueExiste(req, res)
+    case 'quien-contesta': return await handleQuienContesta(req, res)
     case 'observatorio': return await handleObservatorio(req, res)
     case 'promesas': return handlePromesas(req, res)
     case 'calculadora': return handleCalculadora(req, res)

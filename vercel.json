@@ -316,6 +316,10 @@
       "destination": "/api/mapa-pages?page=por-que-existe"
     },
     {
+      "source": "/quien-contesta",
+      "destination": "/api/mapa-pages?page=quien-contesta"
+    },
+    {
       "source": "/raras",
       "destination": "/api/mapa-pages?page=raras"
     },
