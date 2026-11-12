@@ -1791,8 +1791,8 @@ function handlePonTuNegocio(_req: any, res: any) {
 <li>Opción de La Vitrina (opcional, detalles en caborojo.com/vitrina)</li>
 </ul>
 
-<h2>Las 2 opciones</h2>
-<div class="grid sm:grid-cols-2 gap-4 mt-3 not-prose">
+<h2>Las 3 opciones</h2>
+<div class="grid sm:grid-cols-3 gap-4 mt-3 not-prose">
   <div class="bg-white border border-slate-200 rounded-lg p-5">
     <div class="text-xs font-bold text-slate-500 uppercase tracking-wide">Gratis</div>
     <h3 class="text-xl font-bold mt-1">Verificado</h3>
@@ -1803,10 +1803,17 @@ function handlePonTuNegocio(_req: any, res: any) {
   <div class="bg-teal-50 border-2 border-teal-400 rounded-lg p-5">
     <div class="text-xs font-bold text-teal-700 uppercase tracking-wide">Opcional</div>
     <h3 class="text-xl font-bold mt-1">La Vitrina</h3>
-    <p class="text-sm text-slate-600 mt-2">1 publicación por semana en el Facebook de CaboRojo.com, ficha completa con fotos reales y una página en CaboRojo.com hecha para que Google te encuentre. Detalles en <a href="https://caborojo.com/vitrina" class="text-teal-700 font-bold underline">caborojo.com/vitrina</a>.</p>
-    <p class="mt-4"><a href="sms:+17874177711?body=VITRINA" class="text-teal-700 font-bold underline">Textea VITRINA al ${PHONE_CTA}</a></p>
+    <p class="text-sm text-slate-600 mt-2">1 publicación por semana en el Facebook de CaboRojo.com, ficha completa con fotos reales y una página en CaboRojo.com hecha para que Google te encuentre. Tú mandas las fotos y las novedades.</p>
+    <p class="mt-4"><a href="https://caborojo.com/vitrina/?de=mapa" class="text-teal-700 font-bold underline">Mira qué incluye y cuánto cuesta</a></p>
+  </div>
+  <div class="bg-white border-2 border-teal-700 rounded-lg p-5">
+    <div class="text-xs font-bold text-teal-700 uppercase tracking-wide">Opcional</div>
+    <h3 class="text-xl font-bold mt-1">Vitrina + Producción</h3>
+    <p class="text-sm text-slate-600 mt-2">Todo lo de La Vitrina, y nosotros vamos a tu negocio a hacer las fotos y los videos: 1 visita, 20 fotos y 6 videos cortos.</p>
+    <p class="mt-4"><a href="https://caborojo.com/vitrina/?de=mapa" class="text-teal-700 font-bold underline">Mira qué incluye y cuánto cuesta</a></p>
   </div>
 </div>
+<p class="mt-3">¿Ya sabes cuál quieres? <a href="sms:+17874177711?body=VITRINA" class="text-teal-700 font-bold underline">Textea VITRINA al ${PHONE_CTA}</a>.</p>
 
 <h2>Por qué este mapa y no Google</h2>
 <p><strong>Google tiene datos. Facebook tiene ruido. Nosotros tenemos contexto local.</strong></p>
