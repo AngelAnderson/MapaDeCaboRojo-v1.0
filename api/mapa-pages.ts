@@ -7126,7 +7126,11 @@ async function handleEspecialista(req: any, res: any) {
 
   const spec = REGISTRY_BYSUB[place.subcategory] || null
   const specLabel = spec ? spec.l : (place.subcategory || 'Proveedor de salud')
-  const specLabelClean = cleanSpecLabel(specLabel)
+  // Título que la persona pidió para SU ficha (manda sobre la etiqueta de la categoría en el
+  // encabezado, el título de la página y la imagen; el hub y "otros ..." siguen con la categoría).
+  const tituloPropio = TITULO_PROPIO[place.slug] || null
+  const specLabelShown = tituloPropio || specLabel
+  const specLabelClean = tituloPropio || cleanSpecLabel(specLabel)
   const specEmoji = spec ? spec.e : '🩺'
   const isMD = spec ? spec.md : true
   const name = cleanProviderName(place.name)
@@ -7910,13 +7914,13 @@ ${puertaHub}
   </script>`
 
   const body = `
-<nav class="not-prose text-sm text-slate-500 mb-3"><a href="/registro" class="hover:text-teal-700">Registro Médico PR</a> <span class="text-slate-300">/</span> <a href="/registro" class="hover:text-teal-700">${escapeHtml(specLabel)}</a> <span class="text-slate-300">/</span> <span class="text-slate-700">${escapeHtml(name)}</span></nav>
+<nav class="not-prose text-sm text-slate-500 mb-3"><a href="/registro" class="hover:text-teal-700">Registro Médico PR</a> <span class="text-slate-300">/</span> <a href="/registro" class="hover:text-teal-700">${escapeHtml(specLabelShown)}</a> <span class="text-slate-300">/</span> <span class="text-slate-700">${escapeHtml(name)}</span></nav>
 
 <div class="not-prose flex items-start gap-4">
   <div class="text-5xl leading-none">${specEmoji}</div>
   <div>
     <h1 class="text-3xl font-black text-slate-900 leading-tight">${escapeHtml(name)}</h1>
-    <p class="text-lg text-slate-600 mt-1">${escapeHtml(specLabel)} · ${escapeHtml(muni)}${region ? ` · ${escapeHtml(region)}` : ''}</p>
+    <p class="text-lg text-slate-600 mt-1">${escapeHtml(specLabelShown)} · ${escapeHtml(muni)}${region ? ` · ${escapeHtml(region)}` : ''}</p>
     ${conteoHtml}
     ${(place.cms_rating != null || !isMD) ? `<div class="mt-2 flex flex-wrap gap-2">
       ${place.cms_rating != null ? `<span class="inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-800 font-semibold px-3 py-1 rounded-full text-sm"><span class="text-amber-500">${starRating(Number(place.cms_rating))}</span> ${Number(place.cms_rating)}/5 ${lang === 'en' ? 'CMS rating' : 'estrellas CMS'}</span>` : ''}
@@ -8049,7 +8053,7 @@ ${SHARE_COPY_SCRIPT}
     bodyHtml: body + (lang !== 'en' && /registromedicopr\.com/i.test(String(req.headers?.host || '')) ? libroBloqueRegistro(`especialista-${place.slug}`, 'especialista') : '') + `<p class="text-xs text-slate-500 mt-8 border-t border-slate-200 pt-3">${t('¿Eres tú y no quieres salir aquí?', 'Is this you and you don\'t want to be listed?')} <a href="/especialista/${escapeHtml(place.slug)}/remover" rel="nofollow" class="text-teal-700 font-semibold underline">${t('Quita tu ficha en 1 clic', 'Remove your listing in 1 click')}</a>.</p>`,
     jsonLd,
     // Tarjeta OG personalizada por proveedor (motor /api/og, theme medico) — cubre todo el registro
-    ogImage: `https://registromedicopr.com/api/og?theme=medico&t=${encodeURIComponent(name)}&k=${encodeURIComponent(specLabel)}&sub=${encodeURIComponent(`${muni}, Puerto Rico · NPI ${npi}`)}&badge=${encodeURIComponent(npiVivo ? 'NPI activo' : 'NPI no vigente')}&site=registromedicopr.com`,
+    ogImage: `https://registromedicopr.com/api/og?theme=medico&t=${encodeURIComponent(name)}&k=${encodeURIComponent(specLabelShown)}&sub=${encodeURIComponent(`${muni}, Puerto Rico · NPI ${npi}`)}&badge=${encodeURIComponent(npiVivo ? 'NPI activo' : 'NPI no vigente')}&site=registromedicopr.com`,
     host: req.headers?.host,
     canonicalHost: 'https://registromedicopr.com',
     lang,
@@ -20822,6 +20826,13 @@ function specToUrl(sub: string): string {
 // Los <title> compiten a 60 caracteres. El paréntesis explicativo ("Endocrinólogo (diabetes)")
 // sirve dentro de la página pero en el SERP se come el espacio que necesita el pueblo y el
 // conteo. Se quita solo del título y la meta; el body sigue con la etiqueta completa.
+// Títulos que la persona pidió para su propia ficha, con la fuente al lado. Solo con su palabra.
+// (12 nov 2026: se intentó como columna places.titulo_ficha; el ALTER en producción no se permitió.
+// Si esta lista pasa de 5, se vuelve columna.)
+const TITULO_PROPIO: Record<string, string> = {
+  // Dra. Escabí, correo 12 nov 2026 (hilo 1a1c76d26e8badf6): "si puede decir psicóloga - neuropsicóloga".
+  'yamilet-escabi-hormigueros-6150': 'Psicóloga - neuropsicóloga',
+}
 function cleanSpecLabel(label: string): string {
   return String(label || '').replace(/\s*\([^)]*\)/g, '').trim()
 }
