@@ -7935,7 +7935,7 @@ ${place.cms_rating != null ? `<div class="not-prose mt-4 bg-amber-50 border bord
 ${actionBtns}${lineaPAS(place.subcategory, lang === 'en')}${citaLunes}${testigosCard}
 ${dataRows}
 
-${waFamiliaBlock({ name, specLabel, muni, phone: place.phone, url: pageUrl, en: lang === 'en' })}
+${waFamiliaBlock({ name, specLabel: specLabelShown, muni, phone: place.phone, url: pageUrl, en: lang === 'en' })}
 
 ${antesDeLlamar({ specLabel, en: lang === 'en' })}
 
@@ -7977,7 +7977,7 @@ ${SHARE_COPY_SCRIPT}
     '@context': 'https://schema.org',
     '@type': isMD ? 'Physician' : 'MedicalBusiness',
     name,
-    medicalSpecialty: specLabel,
+    medicalSpecialty: specLabelShown,
     telephone: telLd,
     url: pageUrl,
     address: {
