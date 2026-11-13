@@ -4441,7 +4441,17 @@ function lineaPAS(sub: string | null | undefined, en = false): string {
 // vocal lleva s; las etiquetas de 2+ palabras se quedan como están (no se inventa el plural).
 function specPluralEs(n: number, label: string): string {
   const c = cleanSpecLabel(label).toLocaleLowerCase('es')
-  return (n !== 1 && /^[a-záéíóúñ]+$/.test(c) && /[aeiou]$/.test(c)) ? c + 's' : c
+  if (n === 1) return c
+  if (/^[a-záéíóúñ]+$/.test(c) && /[aeiou]$/.test(c)) return c + 's'
+  // 13 nov 2026: etiquetas de persona de 2+ palabras ("médico de familia" -> "médicos de familia",
+  // "cirujano general" -> "cirujanos generales"). Solo con estas personas; "medicina de familia" se queda igual.
+  const w = c.split(' ')
+  const pl = (x: string) => /[aeiouáéíóú]$/.test(x) ? x + 's' : /[lrn]$/.test(x) ? x + 'es' : x
+  if (/^(médico|medico|terapeuta|terapista|cirujano|dentista|enfermera|trabajador)$/.test(w[0])) {
+    if (w[1] === 'de' || w[1] === 'del') return [pl(w[0]), ...w.slice(1)].join(' ')
+    if (w.length === 2) return pl(w[0]) + ' ' + pl(w[1])
+  }
+  return c
 }
 
 function antesDeLlamar(opts: { specLabel?: string; en?: boolean } = {}): string {
