@@ -7221,13 +7221,13 @@ async function handleEspecialista(req: any, res: any) {
     // teléfono no promete nada nuevo. Desde hoy El Veci le pregunta a las oficinas por ti.
     verified: npiVivo ? 'Verified · federal NPI' : (npiDesactivado ? 'Federal NPI deactivated' : 'Not in the federal registry'), call: 'Call', wa: 'WhatsApp', veci: 'Have El Veci ask for you',
     addr: 'Address', regionH: 'Region', specialtyH: 'Specialty', npiH: 'Federal NPI',
-    othersH: `Other ${specLabel.toLowerCase()}s in ${regionLabel || 'PR'}`,
+    othersH: `Other ${cleanSpecLabel(specLabel).toLowerCase()}s in ${regionLabel || 'PR'}`,
     claimH: 'Is this your profile?', notFound: 'Not who you were looking for?',
   } : {
     sub: `${place.phone ? `Teléfono: ${place.phone}. ` : ''}${specLabelClean} en ${muni}, PR. ${npiVivo ? `NPI ${npi} activo en el registro federal NPPES${verifiedDate ? `, al ${verifiedDate}` : ''}` : `El NPI ${npi} ya no aparece en el registro federal NPPES`}. Gratis y sin cuenta.`,
     verified: npiVivo ? 'Verificado · NPI federal' : (npiDesactivado ? 'NPI federal desactivado' : 'Ya no está en el registro federal'), call: 'Llamar', wa: 'WhatsApp', veci: 'Que el Veci pregunte por ti',
     addr: 'Dirección', regionH: 'Región', specialtyH: 'Especialidad', npiH: 'NPI federal',
-    othersH: `Otros ${specLabel.toLowerCase()} en el ${regionLabel || 'PR'}`,
+    othersH: `Otros ${specPluralEs(2, specLabel)} en el ${regionLabel || 'PR'}`,  // 13 nov 2026: era "Otros psicólogo (terapia)"
     claimH: '¿Es tu perfil?', notFound: '¿No es a quien buscabas?',
   }
 
@@ -7927,7 +7927,7 @@ ${puertaHub}
         <span class="text-xs text-slate-500 whitespace-nowrap">${escapeHtml(o.municipality || '')}</span>
       </a>`).join('')}
     </div>
-    <p class="text-sm text-slate-500 mt-2"><a href="/registro" class="text-teal-700 font-semibold">Ver los ${spec ? spec.t : ''} ${escapeHtml(specLabel.toLowerCase())} de toda la isla →</a></p>` : ''
+    <p class="text-sm text-slate-500 mt-2"><a href="/registro" class="text-teal-700 font-semibold">Ver los ${spec ? spec.t : ''} ${escapeHtml(specPluralEs(2, specLabel))} de toda la isla →</a></p>` : ''
 
   // Claim form (Product 4 — the monetization + data loop)
   const claimForm = `<div class="not-prose mt-8 bg-amber-50 border-2 border-amber-200 rounded-2xl p-5">
