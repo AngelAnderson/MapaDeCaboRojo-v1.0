@@ -4447,7 +4447,7 @@ function specPluralEs(n: number, label: string): string {
   // "cirujano general" -> "cirujanos generales"). Solo con estas personas; "medicina de familia" se queda igual.
   const w = c.split(' ')
   const pl = (x: string) => /[aeiouáéíóú]$/.test(x) ? x + 's' : /[lrn]$/.test(x) ? x + 'es' : x
-  if (/^(médico|medico|terapeuta|terapista|cirujano|dentista|enfermera|trabajador)$/.test(w[0])) {
+  if (/^(médico|medico|terapeuta|terapista|cirujano|dentista|enfermera|trabajador|laboratorio)$/.test(w[0])) {
     if (w[1] === 'de' || w[1] === 'del') return [pl(w[0]), ...w.slice(1)].join(' ')
     if (w.length === 2) return pl(w[0]) + ' ' + pl(w[1])
   }
