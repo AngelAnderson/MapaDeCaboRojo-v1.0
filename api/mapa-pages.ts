@@ -7789,7 +7789,8 @@ async function handleEspecialista(req: any, res: any) {
       [t('Pueblo', 'Town'), muni],
       ...(region ? [[T.regionH, region]] : []),
       [T.npiH, `${npi} · ${T.verified}`],
-      ...(place.hours ? [[t('Horario', 'Hours'), String(place.hours)]] : []),
+      // horasLegibles: la misma función que usa el HTML (775 fichas traen el horario como JSON).
+      ...(place.hours ? [[t('Horario', 'Hours'), plano(horasLegibles(place.hours, t))]] : []),
     ]
     return enviarMd(res, {
       pregunta: `${nameTitle} · ${specLabelClean} ${t('en', 'in')} ${muni}, Puerto Rico`,
@@ -7803,7 +7804,9 @@ async function handleEspecialista(req: any, res: any) {
       ],
       verificacion: {
         quien: 'Registro Médico PR (registromedicopr.com), proyecto de Angel Anderson',
-        cuando: selloFecha || t('sin fecha de confirmación', 'no confirmation date'),
+        // Igual que el chip del HTML: la fecha solo sale cuando alguien confirmó (persona o
+        // fuente). En nivel registro, last_verified_at es la fecha de una importación.
+        cuando: (sello !== 'registro' && selloFecha) || t('sin fecha de confirmación', 'no confirmation date'),
         fuente: `NPPES/CMS (registro federal de proveedores), NPI ${npi}`,
         nivel: sello,
         cobertura: selloChip.txt,
