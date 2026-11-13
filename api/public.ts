@@ -102,7 +102,7 @@ async function handlePlaces(req: any, res: any) {
     total,
     results: shaped,
     powered_by: 'MapaDeCaboRojo.com — Un proyecto de Angel Anderson, Cabo Rojo PR',
-    api_docs: 'https://www.mapadecaborojo.com/.well-known/mcp.json',
+    api_docs: 'https://www.mapadecaborojo.com/llms.txt',
   });
 }
 

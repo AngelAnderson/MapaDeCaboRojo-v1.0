@@ -175,7 +175,10 @@ async function contarHit(req: any, porUrl: boolean): Promise<void> {
   } catch { /* el contador nunca rompe la respuesta */ }
 }
 
-export async function enviarMd(res: any, doc: DocMd, req?: any): Promise<void> {
+// `cache` (12 nov 2026): solo cuenta cuando la variante vive en la URL (?md=1 o .md). La ficha
+// del Registro la usa para guardar el markdown tanto como su HTML (24 h + 7 días): cada render
+// de esa ficha son ~10 consultas y el 8 oct los rastreadores tumbaron la base con eso.
+export async function enviarMd(res: any, doc: DocMd, req?: any, cache?: { sMaxage: number; swr: number }): Promise<void> {
   const cuerpo = construirMd(doc)
   res.setHeader('Content-Type', 'text/markdown; charset=utf-8')
   res.setHeader('Link', `<${doc.canonical}>; rel="canonical"`)
@@ -193,7 +196,7 @@ export async function enviarMd(res: any, doc: DocMd, req?: any): Promise<void> {
   // cache distinta y por lo tanto segura.
   const porUrl = String(req?.query?.md || '') === '1' || /\.md$/.test(String(req?.url || '').split('?')[0])
   if (porUrl) {
-    res.setHeader('Cache-Control', 'public, max-age=600, s-maxage=3600, stale-while-revalidate=86400')
+    res.setHeader('Cache-Control', `public, max-age=600, s-maxage=${cache?.sMaxage ?? 3600}, stale-while-revalidate=${cache?.swr ?? 86400}`)
   } else {
     res.setHeader('Cache-Control', 'private, no-store, max-age=0')
     res.setHeader('CDN-Cache-Control', 'no-store')

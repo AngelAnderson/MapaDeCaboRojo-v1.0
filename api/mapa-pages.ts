@@ -7044,7 +7044,10 @@ async function handleEspecialista(req: any, res: any) {
     }
   }
 
-  // Esta ruta NO tiene variante markdown: navegador, Googlebot, GPTBot y Accept:
+  // 12 nov 2026: la variante markdown de esta ruta vive SOLO en la URL (?md=1, más abajo,
+  // después de armar la hoja). Por User-Agent o por Accept NO: lo que sigue explica por qué.
+  //
+  // Esta ruta NO tiene variante markdown por header: navegador, Googlebot, GPTBot y Accept:
   // text/markdown reciben el MISMO HTML (medido 24 sep 2026). El `Vary: Accept,
   // User-Agent` que pone el dispatcher le partía la caché del CDN en una entrada por
   // cada User-Agent distinto: ~2,756 renders en 50 min, ~10 consultas a Supabase cada
@@ -7769,6 +7772,49 @@ async function handleEspecialista(req: any, res: any) {
     }
   }
 
+  // --- La misma ficha, en el formato que el agente lee (api/_lib/agente-md.ts) ---
+  // 12 nov 2026. En 30 días: 208 sesiones desde chatgpt.com, 171 lecturas de ChatGPT-User y 48
+  // llamadas a consultorios de gente que llegó desde ChatGPT (registro_events). Es la página
+  // donde cae el agente y era la única del Registro sin gemela.
+  // SOLO por URL (?md=1): es otra clave de caché y no parte la del HTML (ver arriba, 8 oct).
+  // Cero texto propio: la respuesta es la meta (T.sub), la tabla es la hoja de arriba (`filas`)
+  // y el sello sale de procedenciaSello(). Si la hoja cambia, esto cambia con ella.
+  if (String(req.query?.md || '') === '1') {
+    const plano = (h: string) => String(h || '').replace(/<[^>]+>/g, ' ')
+      .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'")
+      .replace(/\s+/g, ' ').replace(/\s+([.,:;])/g, '$1').trim()
+    const datos: string[][] = [
+      ...(place.phone ? [[t('Teléfono', 'Phone'), String(place.phone)]] : []),
+      [T.specialtyH, specLabelShown],
+      [t('Pueblo', 'Town'), muni],
+      ...(region ? [[T.regionH, region]] : []),
+      [T.npiH, `${npi} · ${T.verified}`],
+      ...(place.hours ? [[t('Horario', 'Hours'), String(place.hours)]] : []),
+    ]
+    return enviarMd(res, {
+      pregunta: `${nameTitle} · ${specLabelClean} ${t('en', 'in')} ${muni}, Puerto Rico`,
+      respuesta: T.sub,
+      canonical: pageUrl,
+      tablas: [
+        { encabezados: [t('Dato', 'Field'), t('Valor', 'Value')], filas: datos },
+        { titulo: t('Lo que sabemos, y quién lo dice', 'What we know, and who says so'),
+          encabezados: [t('Pregunta', 'Question'), t('Respuesta', 'Answer'), t('Quién lo dice', 'Who says so'), t('Detalle', 'Detail')],
+          filas: filas.map(f => [f.q, plano(f.a), t(SYM[f.nivel].es, SYM[f.nivel].en), plano(f.src || '')]) },
+      ],
+      verificacion: {
+        quien: 'Registro Médico PR (registromedicopr.com), proyecto de Angel Anderson',
+        cuando: selloFecha || t('sin fecha de confirmación', 'no confirmation date'),
+        fuente: `NPPES/CMS (registro federal de proveedores), NPI ${npi}`,
+        nivel: sello,
+        cobertura: selloChip.txt,
+      },
+      relacionadas: others.slice(0, 6).map((o: any) => ({
+        pregunta: `${cleanProviderName(o.name)} · ${o.municipality || 'Puerto Rico'}`,
+        url: `https://registromedicopr.com/especialista/${encodeURIComponent(o.slug)}`,
+      })),
+    }, req, { sMaxage: 86400, swr: 604800 })
+  }
+
   const conTestigo = filas.filter(f => f.nivel !== 'nadie').length
   const puntos = filas.map(f => `<span class="${SYM[f.nivel].cls}">${SYM[f.nivel].s}</span>`).join('')
   const conteoHtml = `<p class="m-0 mt-3 flex items-center gap-2.5 text-base text-stone-700"><span class="text-lg tracking-[3px]" aria-hidden="true">${puntos}</span><span><b class="tabular-nums">${conTestigo} ${t('de', 'of')} ${filas.length}</b> ${t('preguntas tienen testigo', 'questions have a witness')}</span></p>`
@@ -8057,7 +8103,8 @@ ${SHARE_COPY_SCRIPT}
     slug: `especialista/${place.slug}`,
     // Lo Que Viene (27 sep 2026) quitado de la ficha el 28 sep: 0 suscriptores en su primer día y la ficha
     // ganó la hoja "¿Cómo te fue con la llamada?" (Antes de añadir, quita). Sigue en angelanderson.com/loqueviene y el Veci.
-    bodyHtml: body + (lang !== 'en' && /registromedicopr\.com/i.test(String(req.headers?.host || '')) ? libroBloqueRegistro(`especialista-${place.slug}`, 'especialista') : '') + `<p class="text-xs text-slate-500 mt-8 border-t border-slate-200 pt-3">${t('¿Eres tú y no quieres salir aquí?', 'Is this you and you don\'t want to be listed?')} <a href="/especialista/${escapeHtml(place.slug)}/remover" rel="nofollow" class="text-teal-700 font-semibold underline">${t('Quita tu ficha en 1 clic', 'Remove your listing in 1 click')}</a>.</p>`,
+    md: true,  // 12 nov 2026: gemela en ?md=1 (solo por URL; ver el bloque después de `filas`)
+    bodyHtml: body + pieMd(pageUrl) + (lang !== 'en' && /registromedicopr\.com/i.test(String(req.headers?.host || '')) ? libroBloqueRegistro(`especialista-${place.slug}`, 'especialista') : '') + `<p class="text-xs text-slate-500 mt-8 border-t border-slate-200 pt-3">${t('¿Eres tú y no quieres salir aquí?', 'Is this you and you don\'t want to be listed?')} <a href="/especialista/${escapeHtml(place.slug)}/remover" rel="nofollow" class="text-teal-700 font-semibold underline">${t('Quita tu ficha en 1 clic', 'Remove your listing in 1 click')}</a>.</p>`,
     jsonLd,
     // Tarjeta OG personalizada por proveedor (motor /api/og, theme medico) — cubre todo el registro
     ogImage: `https://registromedicopr.com/api/og?theme=medico&t=${encodeURIComponent(name)}&k=${encodeURIComponent(specLabelShown)}&sub=${encodeURIComponent(`${muni}, Puerto Rico · NPI ${npi}`)}&badge=${encodeURIComponent(npiVivo ? 'NPI activo' : 'NPI no vigente')}&site=registromedicopr.com`,

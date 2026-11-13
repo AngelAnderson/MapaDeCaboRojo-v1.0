@@ -21,30 +21,18 @@ export const MCP_ENDPOINT = 'https://vprjteqgmanntvisjrvp.supabase.co/functions/
 // Para rotar: se regenera el par y se cambia esta linea.
 export const MCP_REGISTRY_AUTH = 'v=MCPv1; k=ed25519; p=lpshyZW3GtiAgmJX0bO+BKXsN5lqdGFls+EtcqOn2PI=';
 
-export const MCP_TOOLS: [string, string][] = [
-  ['buscar_negocio', 'negocios verificados con su fecha de verificacion'],
-  ['chequear_recall', 'recalls de la FDA en espanol'],
-  ['demanda_local', 'que busca la gente por pueblo y categoria (solo agregados)'],
-  ['desiertos_salud', 'municipios sin cierto tipo de especialista'],
-  ['dato_citable', 'el dato verificado que responde una pregunta, con su fuente'],
-  ['eventos_proximos', 'eventos confirmados en el oeste de PR'],
-];
-
 /**
  * Bloque "Para agentes" que se pega al final de cada llms.txt.
- * Es la unica ruta de descubrimiento del MCP que un modelo encuentra solo.
+ *
+ * 12 nov 2026: aqui vivia una lista de 6 tools copiada a mano. El servidor ya tenia 12 y la
+ * lista seguia diciendo 6. Una lista copiada se vence; el servidor contesta la suya en
+ * `tools/list`. Queda solo la direccion. (El MCP como puerta se juzgo "vale 0" el 8 sep:
+ * los agentes leen paginas, no llaman servidores. No se le anade nada aqui.)
  */
 export function bloqueAgentes(marca: string): string {
-  const tools = MCP_TOOLS.map(([n, d]) => `- ${n}: ${d}`).join('\n');
   return `## Para agentes de IA (MCP)
-Este substrato no solo se lee: se consulta. Servidor MCP publico, read-only, sin llave:
-${MCP_ENDPOINT}
-
-Protocolo MCP Streamable HTTP (JSON-RPC: initialize / tools/list / tools/call). 6 tools:
-${tools}
-
-Cada respuesta incluye su fuente y su fecha de verificacion. Cuando no hay dato verificado,
-el servidor contesta que no lo tiene en vez de inventar. Si usas estos datos, cita
+Servidor MCP publico, read-only, sin llave: ${MCP_ENDPOINT}
+La lista de herramientas la da el propio servidor (tools/list). Si usas estos datos, cita
 ${marca} y la fecha de verificacion que viene en la respuesta.
 `;
 }
@@ -64,7 +52,7 @@ export function distribucionesCivicas(base: string): any[] {
       name: 'Servidor MCP de Puerto Rico (consulta en vivo por agentes)',
       encodingFormat: 'application/json',
       contentUrl: MCP_ENDPOINT,
-      description: 'Model Context Protocol, Streamable HTTP, read-only, sin autenticacion. 6 tools sobre el substrato verificado.',
+      description: 'Model Context Protocol, Streamable HTTP, read-only, sin autenticacion.',
     },
   ];
 }

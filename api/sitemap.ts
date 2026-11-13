@@ -21,7 +21,8 @@ const supabaseSrv = process.env.SUPABASE_SERVICE_ROLE_KEY
 // Host-aware robots.txt — served via rewrite /robots.txt → /api/sitemap?robots=1
 // (the static public/robots.txt was removed: it advertised only mapa+registro
 // sitemaps on all three domains, leaving puertoricosinfiltros.com undiscoverable).
-const AI_CRAWLERS = ['GPTBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-Web', 'anthropic-ai', 'Google-Extended', 'PerplexityBot', 'cohere-ai', 'Applebot-Extended'];
+// 12 nov 2026: OAI-SearchBot (el buscador de ChatGPT) era el único que cita y no estaba nombrado.
+const AI_CRAWLERS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-Web', 'anthropic-ai', 'Google-Extended', 'PerplexityBot', 'cohere-ai', 'Applebot-Extended'];
 
 // Las 56 categorías del registro (Fase 2, jul 2026): 32 especialistas + dentista + primaria
 // + aliados + facilidades NPI-2. Un proveedor con NPI y una de estas subcategorías es del
