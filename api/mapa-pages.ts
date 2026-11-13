@@ -7294,7 +7294,8 @@ async function handleEspecialista(req: any, res: any) {
 
   let fmv: { pueblo: string | null; seccion: string | null; pagina: number | null; otroTel: string | null } | null = null
   {
-    const { data } = await supabase.from('fmvital_directorio')
+    // 13 nov 2026: lee v2 (fmvital_directorio_v2), edición 'jul-2026' (la 'ago-2026' tiene la sección de salud mental mal leída).
+    const { data } = await supabase.from('fmvital_directorio_v2')
       .select('pueblo_plan,seccion,pagina_pdf,telefonos')
       .eq('npi', npi).eq('edicion', 'jul-2026').limit(1)
     const r = (data || [])[0]
@@ -7328,6 +7329,26 @@ async function handleEspecialista(req: any, res: any) {
       tsAdv = { pueblo: r.town || null, seccion: r.section || null, otroTel: del.length ? del[0] : null }
     }
   }
+
+  // 13 nov 2026: Plan Vital (Medicaid) de las otras 3 aseguradoras. Cada una publica su propio directorio.
+  // Misma regla: solo el hallazgo positivo, solo npi_score >= 1 (tabla base, llave de servidor; falla cerrado),
+  // edición y revisión fijas. Nunca se escribe "acepta".
+  type VitalHit = { pueblo: string | null; seccion: string | null; otroTel: string | null } | null
+  const vitalDe = async (plan: string, edicion: string): Promise<VitalHit> => {
+    try {
+      const { data } = await supabase.from('plan_directory_snapshot')
+        .select('town,specialty,phones').eq('plan', plan).eq('edition_date', edicion).eq('revision', 1).eq('npi', npi).gte('npi_score', 1).limit(1)
+      const r = (data || [])[0]
+      if (!r) return null
+      const del: string[] = (r.phones || []).filter((x: string) => telMarcable(x) && x !== phoneDigits.slice(-10))
+      return { pueblo: r.town || null, seccion: r.specialty || null, otroTel: del.length ? del[0] : null }
+    } catch { return null }
+  }
+  const [vTs, vMmm, vMen] = await Promise.all([
+    vitalDe('Triple-S Vital', '2026-10-27'),
+    vitalDe('MMM Multihealth Vital', '2026-09-01'),
+    vitalDe('Menonita Vital', '2026-11-03'),
+  ])
 
   // MCS Advantage (MCS Classicare, PDF "actualizado al 10 de agosto de 2026"). Cargado el
   // 2 sep 2026: 18,283 filas, 44.9% cruzadas por NPI. Es el plan #1 de Cabo Rojo (5,066
@@ -7394,9 +7415,14 @@ async function handleEspecialista(req: any, res: any) {
     ${planDir.fuente ? `<p class="m-0 mt-2 text-xs"><a href="${escapeHtml(planDir.fuente)}" target="_blank" rel="noopener" class="text-amber-800 font-semibold underline">${t('Ver el directorio donde aparecía (PDF) →', 'See the directory where they appeared (PDF) →')}</a> · <a href="/expediente-mmm" class="text-amber-800 underline">${t('El expediente MMM', 'The MMM audit')}</a></p>` : `<p class="m-0 mt-2 text-xs"><a href="/expediente-mmm" class="text-amber-800 underline">${t('De dónde sale este cruce: el expediente MMM', 'Where this cross-check comes from: the MMM audit')}</a></p>`}
   </div>`
 
-  const fmvHtml = !fmv ? '' : `<li class="py-2 flex flex-wrap items-baseline gap-x-2"><strong class="text-teal-900">Plan Vital</strong> <span class="text-slate-700">${t('julio de 2026', 'July 2026')}${fmv.seccion ? ` · ${escapeHtml(fmv.seccion)}` : ''}${fmv.pueblo ? ` · ${t('bajo', 'under')} ${escapeHtml(tituloPueblo(fmv.pueblo))}` : ''}${fmv.pagina ? ` · ${t('pág.', 'p.')} ${fmv.pagina}` : ''}</span>${fmv.otroTel ? ` <span class="text-slate-700">· ${t('otro número:', 'other number:')} <a href="tel:${escapeHtml(fmv.otroTel)}" class="font-bold underline text-teal-800">${escapeHtml(fmv.otroTel.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3'))}</a></span>` : ''} <a href="/expediente-planvital" class="text-xs text-teal-700 underline">${t('el cruce', 'the audit')}</a></li>`
+  const fmvHtml = !fmv ? '' : `<li class="py-2 flex flex-wrap items-baseline gap-x-2"><strong class="text-teal-900">Plan Vital · First Medical</strong> <span class="text-slate-700">${t('julio de 2026', 'July 2026')}${fmv.seccion ? ` · ${escapeHtml(fmv.seccion)}` : ''}${fmv.pueblo ? ` · ${t('bajo', 'under')} ${escapeHtml(tituloPueblo(fmv.pueblo))}` : ''}${fmv.pagina ? ` · ${t('pág.', 'p.')} ${fmv.pagina}` : ''}</span>${fmv.otroTel ? ` <span class="text-slate-700">· ${t('otro número:', 'other number:')} <a href="tel:${escapeHtml(fmv.otroTel)}" class="font-bold underline text-teal-800">${escapeHtml(fmv.otroTel.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3'))}</a></span>` : ''} <a href="/expediente-planvital" class="text-xs text-teal-700 underline">${t('el cruce', 'the audit')}</a></li>`
 
   const tsHtml = !tsAdv ? '' : `<li class="py-2 flex flex-wrap items-baseline gap-x-2"><strong class="text-teal-900">Triple-S Advantage</strong> <span class="text-slate-700">${t('actualizado 9 sep 2025', 'updated Sep 9, 2025')}${tsAdv.seccion ? ` · ${escapeHtml(tituloPueblo(tsAdv.seccion))}` : ''}${tsAdv.pueblo ? ` · ${t('bajo', 'under')} ${escapeHtml(tsAdv.pueblo)}` : ''}</span>${tsAdv.otroTel ? ` <span class="text-slate-700">· ${t('otro número:', 'other number:')} <a href="tel:${escapeHtml(tsAdv.otroTel)}" class="font-bold underline text-teal-800">${escapeHtml(tsAdv.otroTel.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3'))}</a></span>` : ''}</li>`
+
+  const vitalLi = (v: VitalHit, nombre: string, es: string, en: string) => !v ? '' : `<li class="py-2 flex flex-wrap items-baseline gap-x-2"><strong class="text-teal-900">${nombre}</strong> <span class="text-slate-700">${t(es, en)}${v.seccion ? ` · ${escapeHtml(tituloPueblo(String(v.seccion).replace(/_/g, ' ')))}` : ''}${v.pueblo ? ` · ${t('bajo', 'under')} ${escapeHtml(tituloPueblo(v.pueblo))}` : ''}</span>${v.otroTel ? ` <span class="text-slate-700">· ${t('otro número:', 'other number:')} <a href="tel:${escapeHtml(v.otroTel)}" class="font-bold underline text-teal-800">${escapeHtml(v.otroTel.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3'))}</a></span>` : ''}</li>`
+  const vTsHtml = vitalLi(vTs, 'Plan Vital · Triple-S', 'actualizado 27 oct 2026', 'updated Oct 27, 2026')
+  const vMmmHtml = vitalLi(vMmm, 'Plan Vital · MMM', 'actualizado sep 2026', 'updated Sep 2026')
+  const vMenHtml = vitalLi(vMen, 'Plan Vital · Menonita', 'actualizado 3 nov 2026', 'updated Nov 3, 2026')
 
   const mcsHtml = !mcsAdv ? '' : `<li class="py-2 flex flex-wrap items-baseline gap-x-2"><strong class="text-teal-900">MCS Advantage</strong> <span class="text-slate-700">${t('actualizado 10 ago 2026', 'updated Aug 10, 2026')}${mcsAdv.seccion ? ` · ${escapeHtml(tituloPueblo(String(mcsAdv.seccion).replace(/_/g, ' ')))}` : ''}${mcsAdv.pueblo ? ` · ${t('bajo', 'under')} ${escapeHtml(tituloPueblo(mcsAdv.pueblo))}` : ''}</span>${mcsAdv.otroTel ? ` <span class="text-slate-700">· ${t('otro número:', 'other number:')} <a href="tel:${escapeHtml(mcsAdv.otroTel)}" class="font-bold underline text-teal-800">${escapeHtml(mcsAdv.otroTel.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3'))}</a></span>` : ''}</li>`
 
@@ -7501,15 +7527,15 @@ async function handleEspecialista(req: any, res: any) {
   </div>`
     }
   } catch { /* la ficha vive sin testigos */ }
-  const planRows = [planDirHtml, mcsHtml, tsHtml, fmvHtml].filter(h => h.startsWith('<li'))
+  const planRows = [planDirHtml, mcsHtml, tsHtml, fmvHtml, vTsHtml, vMmmHtml, vMenHtml].filter(h => h.startsWith('<li'))
   const planWarn = [planDirHtml].filter(h => h.startsWith('<div')).join('')
   const planesDirCard = (planRows.length ? `<div class="not-prose mt-5 bg-teal-50 border border-teal-200 rounded-xl p-4">
     <p class="m-0 text-xs uppercase tracking-wide text-teal-700 font-bold">${t('Aparece en el directorio de estos planes', 'Listed in these plans\' directories')}</p>
     <ul class="m-0 mt-1 p-0 list-none divide-y divide-teal-100 text-base">${planRows.join('')}</ul>
     <p class="m-0 mt-2 text-sm text-teal-800">${t('Es lo que cada plan publicó, no una confirmación de que te van a coger. Antes de ir, llama y pregunta si aceptan tu plan y si están cogiendo pacientes nuevos.', 'That is what each plan published, not a confirmation that they will take you. Before you go, call and ask whether they take your plan and whether they are accepting new patients.')}</p>
   </div>` : '') + planWarn
-  const planesNota = (planDirHtml || fmvHtml || tsHtml || mcsHtml || planesOficina.length > 0)
-    ? `<details class="not-prose mt-3 text-xs text-slate-500"><summary class="cursor-pointer text-teal-700 font-semibold">${t('¿Por qué "aparece en el directorio" no es "aceptan tu plan"?', 'Why "listed in the directory" is not "they take your plan"?')}</summary><p class="mt-2">${t('Ojo con la diferencia: el bloque verde es lo que dijo la oficina, y ese manda. Los demás dicen lo que cada plan imprimió en su directorio, no si te van a coger. Y si un plan no aparece aquí, eso NO quiere decir que el médico esté fuera de esa red: el cruce por número federal identifica el 33% de las filas del Plan Vital, el 51% de las de Triple-S Advantage y el 52% de las de MMM, así que casi siempre significa que esa fila no se pudo cruzar. Ojo también con las fechas: los directorios no salen el mismo día, así que uno puede estar más al día que otro. Antes de cambiarte de plan, confirma con la oficina.', 'These blocks say what each plan printed in its directory, not whether they will take you. And a plan missing here does NOT mean the provider is out of that network: the federal-number cross-check identifies 33% of Plan Vital directory rows, 51% of Triple-S Advantage\'s and 52% of MMM\'s, so it almost always means that row could not be matched. Note the dates too: these directories are not published on the same day, so one may be more current than another. Before switching plans, confirm with the office.')}</p></details>`
+  const planesNota = (planDirHtml || fmvHtml || tsHtml || mcsHtml || vTsHtml || vMmmHtml || vMenHtml || planesOficina.length > 0)
+    ? `<details class="not-prose mt-3 text-xs text-slate-500"><summary class="cursor-pointer text-teal-700 font-semibold">${t('¿Por qué "aparece en el directorio" no es "aceptan tu plan"?', 'Why "listed in the directory" is not "they take your plan"?')}</summary><p class="mt-2">${t('Ojo con la diferencia: el bloque verde es lo que dijo la oficina, y ese manda. Los demás dicen lo que cada plan imprimió en su directorio, no si te van a coger. Y si un plan no aparece aquí, eso NO quiere decir que el médico esté fuera de esa red: el cruce por número federal identifica entre el 28% y el 56% de las filas del Plan Vital según la aseguradora, el 51% de las de Triple-S Advantage y el 52% de las de MMM, así que casi siempre significa que esa fila no se pudo cruzar. Ojo también con las fechas: los directorios no salen el mismo día, así que uno puede estar más al día que otro. Antes de cambiarte de plan, confirma con la oficina.', 'These blocks say what each plan printed in its directory, not whether they will take you. And a plan missing here does NOT mean the provider is out of that network: the federal-number cross-check identifies between 28% and 56% of Plan Vital directory rows depending on the insurer, 51% of Triple-S Advantage\'s and 52% of MMM\'s, so it almost always means that row could not be matched. Note the dates too: these directories are not published on the same day, so one may be more current than another. Before switching plans, confirm with the office.')}</p></details>`
     : ''
 
   // ═══ El mismo negocio, visto desde la otra propiedad ═══
@@ -7637,7 +7663,10 @@ async function handleEspecialista(req: any, res: any) {
   const otroTelPlan = (planDir?.otroTel && { plan: 'MMM', tel: planDir.otroTel })
     || (mcsAdv?.otroTel && { plan: 'MCS', tel: mcsAdv.otroTel })
     || (tsAdv?.otroTel && { plan: 'Triple-S', tel: tsAdv.otroTel })
-    || (fmv?.otroTel && { plan: 'Plan Vital', tel: fmv.otroTel }) || null
+    || (fmv?.otroTel && { plan: 'Plan Vital · First Medical', tel: fmv.otroTel })
+    || (vTs?.otroTel && { plan: 'Plan Vital · Triple-S', tel: vTs.otroTel })
+    || (vMmm?.otroTel && { plan: 'Plan Vital · MMM', tel: vMmm.otroTel })
+    || (vMen?.otroTel && { plan: 'Plan Vital · Menonita', tel: vMen.otroTel }) || null
   const fmtTel = (d: string) => { const x = String(d).replace(/\D/g, '').slice(-10); return x.length === 10 ? `(${x.slice(0, 3)}) ${x.slice(3, 6)}-${x.slice(6)}` : d }
 
   const drVivo = tmReporteVivo((place as any).dato_reportado, place.last_verified_at)
@@ -8097,10 +8126,15 @@ ${SHARE_COPY_SCRIPT}
     // pasa a ser "dr fulano mmm". Nombrar en la descripción los planes que SÍ lo
     // listan es la diferencia entre salir o no en esa búsqueda. Solo positivos: la
     // ausencia de un plan aquí no dice nada (ver planesNota).
-    description: T.sub + ((planDir && planDir.ultima === EDICION_VIGENTE) || fmv
+    description: T.sub + ((planDir && planDir.ultima === EDICION_VIGENTE) || fmv || tsAdv || mcsAdv || vTs || vMmm || vMen
       ? ` ${t('Lo listan en su directorio:', 'Listed in the directory of:')} ${[
           planDir && planDir.ultima === EDICION_VIGENTE ? 'MMM' : null,
-          fmv ? 'Plan Vital' : null,
+          mcsAdv ? 'MCS Advantage' : null,
+          tsAdv ? 'Triple-S Advantage' : null,
+          fmv ? 'Plan Vital · First Medical' : null,
+          vTs ? 'Plan Vital · Triple-S' : null,
+          vMmm ? 'Plan Vital · MMM' : null,
+          vMen ? 'Plan Vital · Menonita' : null,
         ].filter(Boolean).join(' · ')}.`
       : ''),
     slug: `especialista/${place.slug}`,
@@ -21048,59 +21082,95 @@ async function resolveMuni(slug: string): Promise<{ name: string; region: string
 // Tampoco se muestra `acepta_nuevos`: 17,188 de 19,453 filas del Plan Vital dicen "Sí" y 8
 // dicen "No". El expediente ya probó que ese campo no distingue nada.
 const PLAN_ED_MMM = '2027-01-01' // 9 oct 2026: edición 2027 (antes 2026-06-01)
-const PLAN_ED_VITAL = 'ago-2026' // v2 (fmvital_directorio_v2, un solo lector para las 4 ediciones)
+const PLAN_ED_VITAL = 'jul-2026' // v2 (fmvital_directorio_v2, un solo lector para las 4 ediciones)
 // Triple-S Advantage: una sola edición cargada (el PDF dice "actualizado a 9/9/2025", año de plan 2026).
 // Estaba en Supabase desde el 28 ago y la ficha ya lo mostraba; el hub no. Misma regla: solo el positivo.
 const PLAN_ED_TSS = '2025-09-09'
 const PLAN_ED_MMM_ES = 'enero de 2027', PLAN_ED_MMM_EN = 'January 2027'
-const PLAN_ED_VITAL_ES = 'agosto de 2026', PLAN_ED_VITAL_EN = 'August 2026'
+const PLAN_ED_VITAL_ES = 'julio de 2026', PLAN_ED_VITAL_EN = 'July 2026'
 const PLAN_ED_TSS_ES = 'septiembre de 2025', PLAN_ED_TSS_EN = 'September 2025'
 // MCS Advantage (MCS Classicare): PDF "actualizado al 10 de agosto de 2026", cargado el 2 sep 2026
 // (18,283 filas, 44.9% cruzadas por NPI). Es el plan #1 de Cabo Rojo (5,066 afiliados MA, mayo
 // 2026 según CMS) y el hub no lo miraba. Misma regla que los otros 3: solo el positivo.
 const PLAN_ED_MCS = '2026-08-10'
 const PLAN_ED_MCS_ES = 'agosto de 2026', PLAN_ED_MCS_EN = 'August 2026'
-type PlanHit = { mmm: boolean; vital: boolean; tss: boolean; mcs: boolean }
+// 13 nov 2026: Plan Vital (Medicaid) de Triple-S, MMM y Menonita (plan_directory_snapshot, revision 1, npi_score >= 1).
+const PLAN_ED_VTS = '2026-10-27', PLAN_ED_VMMM = '2026-09-01', PLAN_ED_VMEN = '2026-11-03'
+const PLAN_ED_VTS_ES = '27 oct 2026', PLAN_ED_VTS_EN = 'Oct 27, 2026'
+const PLAN_ED_VMMM_ES = 'sep 2026', PLAN_ED_VMMM_EN = 'Sep 2026'
+const PLAN_ED_VMEN_ES = '3 nov 2026', PLAN_ED_VMEN_EN = 'Nov 3, 2026'
+type PlanHit = { mmm: boolean; vital: boolean; tss: boolean; mcs: boolean; vts: boolean; vmmm: boolean; vmen: boolean }
+
+// 13 nov 2026: PostgREST corta en 1,000 filas y un NPI de grupo sale hasta 605 veces en un directorio
+// de Vital. Se pregunta en tandas de 100 NPIs y se pagina cada tanda hasta que no quede nada.
+async function npisPresentes(build: (chunk: string[]) => any, list: string[]): Promise<string[]> {
+  const found = new Set<string>()
+  const chunks: string[][] = []
+  for (let i = 0; i < list.length; i += 100) chunks.push(list.slice(i, i + 100))
+  await Promise.all(chunks.map(async (chunk) => {
+    for (let from = 0; from < 20000; from += 1000) {
+      const { data, error } = await build(chunk).range(from, from + 999)
+      if (error || !data) return
+      for (const r of data) if (r.npi) found.add(String(r.npi))
+      if (data.length < 1000) return
+    }
+  }))
+  return Array.from(found)
+}
 
 async function planHitsByNpi(npis: any[]): Promise<Map<string, PlanHit>> {
   const out = new Map<string, PlanHit>()
   const list = Array.from(new Set(npis.filter(Boolean).map(String)))
   if (!list.length) return out
   try {
-    const [mRes, vRes, tRes, cRes] = await Promise.all([
+    const snap = (plan: string, ed: string, conRev = false) => (c: string[]) => {
+      let q = supabase.from('plan_directory_snapshot').select('npi').eq('plan', plan).eq('edition_date', ed).gte('npi_score', 1).in('npi', c)
+      if (conRev) q = q.eq('revision', 1)
+      return q
+    }
+    const [mRes, vRes, tRes, cRes, vtsRes, vmmmRes, vmenRes] = await Promise.all([
       // MMM y MCS: solo filas con npi_score >= 1 (10 oct 2026). La revisión a mano de las bajas de MMM
       // (Outbox/Registro/MMM-2027-Bajas-Revisadas-2026-10-10.md) halló 19 NPIs pegados a otra persona,
       // todos con score < 1 (0.667/0.75). La vista pública no trae npi_score, así que se lee la tabla
       // base (solo la columna npi, con la llave de servidor). Si la llave no la puede leer, el resultado
       // viene vacío y el hub no nombra el plan: falla cerrado, nunca dice de más.
-      supabase.from('plan_directory_snapshot').select('npi').eq('plan', 'MMM').eq('edition_date', PLAN_ED_MMM).gte('npi_score', 1).in('npi', list),
-      supabase.from('fmvital_directorio_v2').select('npi').eq('edicion', PLAN_ED_VITAL).in('npi', list),
-      supabase.from('plan_directory_snapshot').select('npi').eq('plan', 'Triple-S Advantage').eq('edition_date', PLAN_ED_TSS).gte('npi_score', 1).in('npi', list),
-      supabase.from('plan_directory_snapshot').select('npi').eq('plan', 'MCS Advantage').eq('edition_date', PLAN_ED_MCS).gte('npi_score', 1).in('npi', list),
+      npisPresentes(snap('MMM', PLAN_ED_MMM), list),
+      npisPresentes((c) => supabase.from('fmvital_directorio_v2').select('npi').eq('edicion', PLAN_ED_VITAL).in('npi', c), list),
+      npisPresentes(snap('Triple-S Advantage', PLAN_ED_TSS), list),
+      npisPresentes(snap('MCS Advantage', PLAN_ED_MCS), list),
+      npisPresentes(snap('Triple-S Vital', PLAN_ED_VTS, true), list),
+      npisPresentes(snap('MMM Multihealth Vital', PLAN_ED_VMMM, true), list),
+      npisPresentes(snap('Menonita Vital', PLAN_ED_VMEN, true), list),
     ])
-    const mark = (k: string, f: keyof PlanHit) => { const p = out.get(k) || { mmm: false, vital: false, tss: false, mcs: false }; p[f] = true; out.set(k, p) }
-    for (const r of (((mRes as any).data) || [])) mark(String(r.npi), 'mmm')
-    for (const r of (((vRes as any).data) || [])) mark(String(r.npi), 'vital')
-    for (const r of (((tRes as any).data) || [])) mark(String(r.npi), 'tss')
-    for (const r of (((cRes as any).data) || [])) mark(String(r.npi), 'mcs')
+    const mark = (k: string, f: keyof PlanHit) => { const p = out.get(k) || { mmm: false, vital: false, tss: false, mcs: false, vts: false, vmmm: false, vmen: false }; p[f] = true; out.set(k, p) }
+    for (const k of mRes) mark(k, 'mmm')
+    for (const k of vRes) mark(k, 'vital')
+    for (const k of tRes) mark(k, 'tss')
+    for (const k of cRes) mark(k, 'mcs')
+    for (const k of vtsRes) mark(k, 'vts')
+    for (const k of vmmmRes) mark(k, 'vmmm')
+    for (const k of vmenRes) mark(k, 'vmen')
   } catch { /* aditivo: si el cruce falla, el hub sigue sirviendo nombres y teléfonos */ }
   return out
 }
 
 const planBadges = (h: PlanHit | undefined, en: boolean) => {
-  if (!h || (!h.mmm && !h.vital && !h.tss && !h.mcs)) return `<span class="text-slate-500" title="${en ? 'This row could not be cross-matched. It does NOT mean out of network' : 'Esta fila no se pudo cruzar. NO quiere decir que esté fuera de la red'}"><span aria-hidden="true">–</span><span class="sr-only">${en ? 'no plan data' : 'sin dato de plan'}</span></span>`
+  if (!h || (!h.mmm && !h.vital && !h.tss && !h.mcs && !h.vts && !h.vmmm && !h.vmen)) return `<span class="text-slate-500" title="${en ? 'This row could not be cross-matched. It does NOT mean out of network' : 'Esta fila no se pudo cruzar. NO quiere decir que esté fuera de la red'}"><span aria-hidden="true">–</span><span class="sr-only">${en ? 'no plan data' : 'sin dato de plan'}</span></span>`
   const b: string[] = []
   if (h.mmm) b.push(`<span class="inline-block bg-teal-50 border border-teal-200 text-teal-800 font-bold text-[11px] px-2 py-0.5 rounded-full whitespace-nowrap">MMM</span>`)
   if (h.mcs) b.push(`<span class="inline-block bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-[11px] px-2 py-0.5 rounded-full whitespace-nowrap">MCS</span>`)
-  if (h.vital) b.push(`<span class="inline-block bg-indigo-50 border border-indigo-200 text-indigo-800 font-bold text-[11px] px-2 py-0.5 rounded-full whitespace-nowrap">Plan Vital</span>`)
+  if (h.vital) b.push(`<span class="inline-block bg-indigo-50 border border-indigo-200 text-indigo-800 font-bold text-[11px] px-2 py-0.5 rounded-full whitespace-nowrap" title="Plan Vital · First Medical">Vital FM</span>`)
+  if (h.vts) b.push(`<span class="inline-block bg-indigo-50 border border-indigo-200 text-indigo-800 font-bold text-[11px] px-2 py-0.5 rounded-full whitespace-nowrap" title="Plan Vital · Triple-S">Vital TS</span>`)
+  if (h.vmmm) b.push(`<span class="inline-block bg-indigo-50 border border-indigo-200 text-indigo-800 font-bold text-[11px] px-2 py-0.5 rounded-full whitespace-nowrap" title="Plan Vital · MMM">Vital MMM</span>`)
+  if (h.vmen) b.push(`<span class="inline-block bg-indigo-50 border border-indigo-200 text-indigo-800 font-bold text-[11px] px-2 py-0.5 rounded-full whitespace-nowrap" title="Plan Vital · Menonita">Vital Men</span>`)
   if (h.tss) b.push(`<span class="inline-block bg-sky-50 border border-sky-200 text-sky-800 font-bold text-[11px] px-2 py-0.5 rounded-full whitespace-nowrap">Triple-S</span>`)
   return `<span class="inline-flex flex-wrap gap-1">${b.join('')}</span>`
 }
 
 // La nota que evita el peor uso de la columna. Va debajo de toda tabla que la pinte.
 const planNotaHub = (en: boolean) => `<p class="not-prose mt-3 text-xs text-slate-500">${en
-  ? `The <strong>Plan</strong> column says what the plan printed in its own provider directory (MMM, ${PLAN_ED_MMM_EN} · MCS Advantage, ${PLAN_ED_MCS_EN} · Triple-S Advantage, ${PLAN_ED_TSS_EN} · Plan Vital / First Medical, ${PLAN_ED_VITAL_EN}), not whether they will take you. A dash does <strong>not</strong> mean the provider is out of that network: the federal-number cross-check identifies 33% of the Plan Vital directory rows and 52% of MMM's, so a dash almost always means that row could not be matched. Before switching plans, confirm with the office. <a href="/expediente-mmm?lang=en" class="text-teal-700 underline">The MMM audit</a> · <a href="/expediente-planvital?lang=en" class="text-teal-700 underline">the Plan Vital audit</a>.`
-  : `La columna <strong>Plan</strong> dice lo que el plan imprimió en su propio directorio (MMM, ${PLAN_ED_MMM_ES} · MCS Advantage, ${PLAN_ED_MCS_ES} · Triple-S Advantage, ${PLAN_ED_TSS_ES} · Plan Vital / First Medical, ${PLAN_ED_VITAL_ES}), no si te van a coger. Una raya <strong>no</strong> quiere decir que el médico esté fuera de esa red: el cruce por número federal identifica el 33% de las filas del directorio del Plan Vital y el 52% de las de MMM, así que casi siempre significa que esa fila no se pudo cruzar. Antes de cambiarte de plan, confirma con la oficina. <a href="/expediente-mmm" class="text-teal-700 underline">El expediente MMM</a> · <a href="/expediente-planvital" class="text-teal-700 underline">el expediente Plan Vital</a>.`}</p>`
+  ? `The <strong>Plan</strong> column says what the plan printed in its own provider directory (MMM, ${PLAN_ED_MMM_EN} · MCS Advantage, ${PLAN_ED_MCS_EN} · Triple-S Advantage, ${PLAN_ED_TSS_EN} · Plan Vital: First Medical ${PLAN_ED_VITAL_EN}, Triple-S ${PLAN_ED_VTS_EN}, MMM ${PLAN_ED_VMMM_EN}, Menonita ${PLAN_ED_VMEN_EN}), not whether they will take you. A dash does <strong>not</strong> mean the provider is out of that network: the federal-number cross-check identifies between 28% and 56% of the Plan Vital directory rows, depending on the insurer, and 52% of MMM's, so a dash almost always means that row could not be matched. Before switching plans, confirm with the office. <a href="/expediente-mmm?lang=en" class="text-teal-700 underline">The MMM audit</a> · <a href="/expediente-planvital?lang=en" class="text-teal-700 underline">the Plan Vital audit</a>.`
+  : `La columna <strong>Plan</strong> dice lo que el plan imprimió en su propio directorio (MMM, ${PLAN_ED_MMM_ES} · MCS Advantage, ${PLAN_ED_MCS_ES} · Triple-S Advantage, ${PLAN_ED_TSS_ES} · Plan Vital: First Medical ${PLAN_ED_VITAL_ES}, Triple-S ${PLAN_ED_VTS_ES}, MMM ${PLAN_ED_VMMM_ES}, Menonita ${PLAN_ED_VMEN_ES}), no si te van a coger. Una raya <strong>no</strong> quiere decir que el médico esté fuera de esa red: el cruce por número federal identifica entre el 28% y el 56% de las filas del directorio del Plan Vital, según la aseguradora, y el 52% de las de MMM, así que casi siempre significa que esa fila no se pudo cruzar. Antes de cambiarte de plan, confirma con la oficina. <a href="/expediente-mmm" class="text-teal-700 underline">El expediente MMM</a> · <a href="/expediente-planvital" class="text-teal-700 underline">el expediente Plan Vital</a>.`}</p>`
 
 // 9 oct 2026 (Angel miró /registro/geriatra/oeste: "deberían haber más"). Las listas de especialidad
 // salen por `subcategory` (la especialidad PRINCIPAL). Hay 9 médicos activos en PR con geriatría como
@@ -21272,12 +21342,12 @@ async function handleRegistroHub(req: any, res: any) {
     const partesEs: string[] = []
     if (conMMM) partesEs.push(`${conMMM} aparece${conMMM === 1 ? '' : 'n'} en el directorio de MMM (${PLAN_ED_MMM_ES})`)
     if (conMCS) partesEs.push(`${conMCS} en el de MCS Advantage (${PLAN_ED_MCS_ES})`)
-    if (conVital) partesEs.push(`${conVital} en el del Plan Vital, la reforma (${PLAN_ED_VITAL_ES})`)
+    if (conVital) partesEs.push(`${conVital} en el del Plan Vital de First Medical (${PLAN_ED_VITAL_ES})`)
     if (partesEs.length && !conMMM) partesEs[0] = partesEs[0].replace(/^(\d+) en el/, (_m, n) => `${n} aparece${Number(n) === 1 ? '' : 'n'} en el`)
     const partesEn: string[] = []
     if (conMMM) partesEn.push(`${conMMM} appear${conMMM === 1 ? 's' : ''} in MMM's provider directory (${PLAN_ED_MMM_EN})`)
     if (conMCS) partesEn.push(`${conMCS} in MCS Advantage's (${PLAN_ED_MCS_EN})`)
-    if (conVital) partesEn.push(`${conVital} in Plan Vital's, the Reforma (${PLAN_ED_VITAL_EN})`)
+    if (conVital) partesEn.push(`${conVital} in Plan Vital's First Medical (${PLAN_ED_VITAL_EN})`)
     if (partesEn.length && !conMMM) partesEn[0] = partesEn[0].replace(/^(\d+) in (.+?)'s/, (_m, n, who) => `${n} appear${Number(n) === 1 ? 's' : ''} in ${who}'s provider directory`)
     const frasePlanEs = joinEs(partesEs)
     const frasePlanEn = joinEn(partesEn)
@@ -21337,8 +21407,8 @@ async function handleRegistroHub(req: any, res: any) {
     const reformaEn = !nT ? '' : conVital
       ? `<strong>The Reforma (Plan Vital, ${PLAN_ED_VITAL_EN} edition):</strong> ${conVital} of the ${nT} in ${escapeHtml(muni.name)} appear${conVital === 1 ? 's' : ''} in its directory: ${escapeHtml(vitalNames.join(', '))}.`
       : `<strong>The Reforma (Plan Vital, ${PLAN_ED_VITAL_EN} edition):</strong> none of the ${nT} in ${escapeHtml(muni.name)} appear in its directory.${pvIsla && pvIsla.medicos ? ` Island-wide that directory lists ${pvIsla.medicos} in ${pvIsla.pueblos} town${pvIsla.pueblos === 1 ? '' : 's'}.` : ''}`
-    const reformaCaveatEs = ` Aparecer en el directorio no es que te cojan como paciente, y no aparecer no prueba que estén fuera de la red: el cruce por número federal identifica el 33% de las filas del Plan Vital. Confirma con la oficina.`
-    const reformaCaveatEn = ` Appearing in the directory is not the same as taking you as a patient, and not appearing does not prove they are out of network: the federal-number cross-match identifies 33% of Plan Vital's rows. Confirm with the office.`
+    const reformaCaveatEs = ` Aparecer en el directorio no es que te cojan como paciente, y no aparecer no prueba que estén fuera de la red: el cruce por número federal identifica el 56% de las filas del Plan Vital de First Medical. Confirma con la oficina.`
+    const reformaCaveatEn = ` Appearing in the directory is not the same as taking you as a patient, and not appearing does not prove they are out of network: the federal-number cross-match identifies 56% of Plan Vital's First Medical rows. Confirm with the office.`
     const reformaHtml = nT ? `<p class="text-slate-700 mt-3 border-l-4 border-indigo-300 pl-3">${t(reformaEs, reformaEn)}<span class="text-sm text-slate-500">${t(reformaCaveatEs, reformaCaveatEn)}</span></p>` : ''
     const reformaFaq = nT ? [{ '@type': 'Question', name: t(`¿Qué ${labelCorto} en ${muni.name} acepta la reforma (Plan Vital)?`, `Which ${labelCorto} in ${muni.name} takes the Reforma (Plan Vital)?`),
       acceptedAnswer: { '@type': 'Answer', text: (t(reformaEs, reformaEn) + t(reformaCaveatEs, reformaCaveatEn)).replace(/<[^>]+>/g, '') } }] : []
@@ -21353,7 +21423,7 @@ async function handleRegistroHub(req: any, res: any) {
     if (quiereMarkdown(req)) {
       const nivelDe = (pp: any) => {
         const h = planMap.get(String(pp.npi))
-        const planes = [h?.mmm && 'MMM', h?.mcs && 'MCS Advantage', h?.vital && 'Plan Vital (la reforma)'].filter(Boolean).join(', ')
+        const planes = [h?.mmm && 'MMM', h?.mcs && 'MCS Advantage', h?.tss && 'Triple-S Advantage', h?.vital && 'Plan Vital · First Medical', h?.vts && 'Plan Vital · Triple-S', h?.vmmm && 'Plan Vital · MMM', h?.vmen && 'Plan Vital · Menonita'].filter(Boolean).join(', ')
         return planes || '—'
       }
       const filaProv = (pp: any, conPueblo: boolean) => [
@@ -21496,8 +21566,8 @@ ${regDisclaimer(en)}`
         ...(hayPlan ? [{ '@type': 'Question', name: `¿Qué ${labelCorto} de ${muni.name} aparece en el directorio de MMM, MCS o del Plan Vital (la reforma)?`, acceptedAnswer: { '@type': 'Answer', text: [
           conMMM ? `En el directorio de proveedores de MMM (edición de ${PLAN_ED_MMM_ES}) aparecen ${conMMM}: ${inTown.filter((p: any) => planMap.get(String(p.npi))?.mmm).map((p: any) => cleanProviderName(p.name)).join(', ')}.` : '',
           conMCS ? `En el de MCS Advantage (edición de ${PLAN_ED_MCS_ES}) aparecen ${conMCS}: ${inTown.filter((p: any) => planMap.get(String(p.npi))?.mcs).map((p: any) => cleanProviderName(p.name)).join(', ')}.` : '',
-          conVital ? `En el del Plan Vital / First Medical (edición de ${PLAN_ED_VITAL_ES}) aparecen ${conVital}: ${inTown.filter((p: any) => planMap.get(String(p.npi))?.vital).map((p: any) => cleanProviderName(p.name)).join(', ')}.` : '',
-          `Esto es lo que el plan imprimió en su directorio, no una confirmación de que te van a coger, y que un médico no salga aquí no quiere decir que esté fuera de esa red: el cruce por número federal identifica el 33% de las filas del Plan Vital y el 52% de las de MMM. Confirma con la oficina antes de cambiarte de plan.`,
+          conVital ? `En el del Plan Vital · First Medical (edición de ${PLAN_ED_VITAL_ES}) aparecen ${conVital}: ${inTown.filter((p: any) => planMap.get(String(p.npi))?.vital).map((p: any) => cleanProviderName(p.name)).join(', ')}.` : '',
+          `Esto es lo que el plan imprimió en su directorio, no una confirmación de que te van a coger, y que un médico no salga aquí no quiere decir que esté fuera de esa red: el cruce por número federal identifica entre el 28% y el 56% de las filas del Plan Vital, según la aseguradora, y el 52% de las de MMM. Confirma con la oficina antes de cambiarte de plan.`,
         ].filter(Boolean).join(' ') } }] : []),
       ] },
       ...(itemListT.length ? [{ '@context': 'https://schema.org', '@type': 'ItemList', name: titleT, numberOfItems: allT.length, itemListElement: itemListT }] : []),
