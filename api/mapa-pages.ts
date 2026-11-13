@@ -4447,15 +4447,22 @@ function specPluralEs(n: number, label: string): string {
 function antesDeLlamar(opts: { specLabel?: string; en?: boolean } = {}): string {
   const en = !!opts.en
   const spec = opts.specLabel
+  // 13 nov 2026: salía "Muchos psicólogo (terapia) no te dan cita". Se limpia el paréntesis y se dice "oficinas de"
+  // (sirve para cualquier género y para etiquetas de 2 palabras como "medicina de familia").
+  const specEs = !spec ? 'Muchos especialistas'
+    : /^[A-Z]{2,4}$/.test(cleanSpecLabel(spec)) ? `Muchas oficinas del ${cleanSpecLabel(spec)}`  // VA: no "vas"
+    : `Muchas oficinas de ${specPluralEs(2, spec)}`
+  const specEnBase = spec ? cleanSpecLabel(spec).toLowerCase() : ''
+  const specEn = spec ? (specEnBase.endsWith('s') ? specEnBase : specEnBase + 's') : 'specialists'
   const items = en ? [
     ['Have your plan card and ID at hand', 'The first thing they ask. If it is for a relative, also their date of birth and plan number.'],
-    ['Ask your primary doctor for the referral first', `Many ${spec ? spec.toLowerCase() + 's' : 'specialists'} will not book you without one. Request it by phone, do not wait for your next visit.`],
+    ['Ask your primary doctor for the referral first', `Many ${specEn} will not book you without one. Request it by phone, do not wait for your next visit.`],
     ['Ask these two questions first', '"Do you accept my plan?" and "Are you taking new patients?" That saves you the whole trip.'],
     ['Ask how long the wait is, and to be put on the cancellation list', 'Someone cancels almost every week. Whoever is on the list gets that slot.'],
     ['Write down who you spoke with and the date', 'If anything gets tangled later, that note untangles it.'],
   ] : [
     ['Ten a mano tu tarjeta del plan y tu ID', 'Es lo primero que piden. Si la cita es pa\' un familiar, ten también su fecha de nacimiento y número de plan.'],
-    ['Pide el referido a tu médico primario antes', `Muchos ${spec ? spec.toLowerCase() : 'especialistas'} no te dan cita sin referido. Pídelo por teléfono, no esperes a la próxima visita.`],
+    ['Pide el referido a tu médico primario antes', `${specEs} no te dan cita sin referido. Pídelo por teléfono, no esperes a la próxima visita.`],
     ['Pregunta estas dos cosas primero', '"¿Aceptan mi plan?" y "¿Están cogiendo pacientes nuevos?" Eso te ahorra el viaje completo.'],
     ['Pregunta cuánto tarda la cita, y pide la lista de cancelaciones', 'Casi todas las semanas alguien cancela. El que está en la lista, coge ese espacio.'],
     ['Apunta con quién hablaste y la fecha', 'Si después algo se enreda, esa nota lo desenreda.'],
