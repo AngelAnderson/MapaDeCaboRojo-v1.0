@@ -40,6 +40,16 @@
   ],
   "rewrites": [
     {
+      "source": "/ads.txt",
+      "has": [{ "type": "host", "value": "registromedicopr.com" }],
+      "destination": "/api/mapa-pages?page=ads-txt"
+    },
+    {
+      "source": "/ads.txt",
+      "has": [{ "type": "host", "value": "www.registromedicopr.com" }],
+      "destination": "/api/mapa-pages?page=ads-txt"
+    },
+    {
       "source": "/robots.txt",
       "destination": "/api/sitemap?robots=1"
     },

@@ -247,6 +247,7 @@ function layout(opts: {
                          // alternate que devuelve HTML es peor que no anunciarlo.
   sinMaquina?: boolean   // PRSF: no colgar "Pásalo por la máquina" al pie. Páginas que deben cerrar
                          // sobre su propio tema (el marcador de /predicciones) y no diluirse.
+  anuncios?: boolean     // lista del Registro con anuncios: carga el script de AdSense (solo si hay ADSENSE_PUB)
   bareTitle?: boolean    // no " · Marca" al final: en páginas que compiten en el SERP por nombre
                          // de médico o por especialidad+pueblo, esos 20 caracteres son los que
                          // Google corta, y el dominio ya sale debajo del título de todos modos.
@@ -523,6 +524,8 @@ ${isPRSF ? '<meta name="google-site-verification" content="N42qvVBU_PKj99wLrOAEe
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${ogImageUrl}">
 ${isReg ? `<link rel="icon" type="image/svg+xml" href="/registro-favicon.svg">` : `<link rel="icon" href="/favicon.ico">`}
+${isReg && !isCuido && ADS_PUB ? `<meta name="google-adsense-account" content="${ADS_PUB}">` : ''}${opts.anuncios && isReg && !isCuido && ADS_PUB ? `
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS_PUB}" crossorigin="anonymous"></script>` : ''}
 ${GA ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA}');</script>` : ''}
 <script defer src="/_vercel/insights/script.js"></script>
@@ -4409,6 +4412,32 @@ const SYMPTOM_MAP: Array<{ k: string[]; s: string[]; u?: number; x?: string[] }>
 ]
 
 // Disclaimer canon (texto de Angel, verbatim). Claro, pero humano.
+// ── Anuncios en las LISTAS del Registro (16 nov 2026, decisión de Angel: "es un mango bajito que hay que hacerlo") ──
+// Reglas del canon (Registro-Quien-Contesta, idea 1): solo en páginas de lista, NUNCA en la ficha de un médico,
+// nunca arriba de la tabla de Llamar ni entre un nombre y su teléfono. Sin anuncios en las listas de salud mental
+// (llevan la línea PAS: quien llega en crisis no ve publicidad) ni en la versión en inglés.
+// Interruptor: sin ADSENSE_PUB (ca-pub-…) y sin el id de cada espacio, estas funciones devuelven '' y la página
+// sale idéntica a como salía. Los ids se validan por forma: nunca se imprime un valor de entorno sin validar.
+const ADS_PUB = /^ca-pub-\d{10,20}$/.test(process.env.ADSENSE_PUB || '') ? String(process.env.ADSENSE_PUB) : ''
+const ADS_SLOT: Record<number, string> = {
+  1: /^\d{6,20}$/.test(process.env.ADSENSE_SLOT_LISTA_1 || '') ? String(process.env.ADSENSE_SLOT_LISTA_1) : '',
+  2: /^\d{6,20}$/.test(process.env.ADSENSE_SLOT_LISTA_2 || '') ? String(process.env.ADSENSE_SLOT_LISTA_2) : '',
+}
+function anunciosEnLista(sub: string | null | undefined, en: boolean): boolean {
+  return !!ADS_PUB && !en && !SALUD_MENTAL_SUBS.has(String(sub || '').toLowerCase())
+}
+// Altura reservada (min-height) para que la página no brinque cuando carga el anuncio (CLS).
+function anuncioLista(n: 1 | 2, sub: string | null | undefined, en: boolean): string {
+  if (!anunciosEnLista(sub, en) || !ADS_SLOT[n]) return ''
+  return `
+<div class="not-prose my-8" data-anuncio="${n}" style="min-height:310px">
+  <p class="text-base text-slate-600 m-0 mb-1">Anuncio</p>
+  <ins class="adsbygoogle" style="display:block;min-height:250px" data-ad-client="${ADS_PUB}" data-ad-slot="${ADS_SLOT[n]}" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>${n === 2 ? `
+  <p class="text-base text-slate-600 mt-2 m-0">Los anuncios pagan este registro. Ningún médico ni plan paga por salir aquí.</p>` : ''}
+</div>`
+}
+
 function regDisclaimer(en = false): string {
   const t = en
     ? { h: 'One important thing, neighbor to neighbor', body: 'This is not a substitute for medical advice. We verify public data, but phone numbers, health plans, and availability change. Before you go, call and confirm.', tail: 'Spotted outdated info? Tell us and we fix it:' }
@@ -21507,6 +21536,7 @@ ${lineaPAS(x.s, en)}`
     // reforma. En Ponce el primer "Llamar" caía en y=1004 (debajo del pliegue a 390px) detrás
     // de un párrafo de 13 nombres; la persona vino a llamar, no a leer el directorio del plan.
     if (inTown.length) bodyT += `<div class="not-prose mt-5 overflow-auto border border-slate-200 rounded-xl"><table class="w-full text-sm">${theadOf(false)}<tbody>${rowsOf(inTown, false)}</tbody></table></div>`
+    if (inTown.length) bodyT += anuncioLista(1, x.s, en)
     bodyT += `
 ${reformaHtml}
 ${info.treats ? `<p class="text-slate-600 mt-1">${escapeHtml(info.treats)} ${escapeHtml(info.whenToGo)}</p>` : ''}
@@ -21566,6 +21596,7 @@ ${antesDeLlamar({ specLabel: x.l, en })}
   <p class="text-slate-600 text-sm mt-1 m-0">${t('Un texto desde el teléfono de la oficina: teléfono, planes que aceptan y si están cogiendo pacientes nuevos. Sale publicado con la fecha de hoy, arriba de lo que dice el registro federal. Confirmar es gratis.', "One text from the office phone: phone number, accepted plans, and whether you are taking new patients. Published with today's date, above what the federal registry says. Confirming is free.")}</p>
   <a href="https://wa.me/17874177711?text=CONFIRMA" class="inline-flex items-center gap-2 mt-3 bg-teal-700 hover:bg-teal-800 text-white font-bold px-5 py-2.5 rounded-full text-sm">🩺 ${t('Textea CONFIRMA al 787-417-7711', 'Text CONFIRMA to 787-417-7711')}</a>
 </div>
+${anuncioLista(2, x.s, en)}
 ${regDisclaimer(en)}`
     const canonicalPathT = `registro/${specUrl}/${muniSlug}`
     const allT = [...inTown, ...nearby]
@@ -21591,7 +21622,7 @@ ${regDisclaimer(en)}`
     ]
     res.setHeader('Content-Type', 'text/html; charset=utf-8')
     res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800')
-    res.status(200).send(layout({ bareTitle: true, title: titleT, description: descT, slug: canonicalPathT, bodyHtml: bodyT + (en ? '' : libroBloqueRegistro(`registro-${specUrl}${regionUrl ? '-' + regionUrl : ''}`)) + pieMd(`https://registromedicopr.com/${canonicalPathT}`), jsonLd: jsonLdT, md: true, ogImage: REGISTRO_OG, host: req.headers?.host, canonicalHost: 'https://registromedicopr.com', lang: en ? 'en' : 'es' }))
+    res.status(200).send(layout({ anuncios: anunciosEnLista(x.s, en), bareTitle: true, title: titleT, description: descT, slug: canonicalPathT, bodyHtml: bodyT + (en ? '' : libroBloqueRegistro(`registro-${specUrl}${regionUrl ? '-' + regionUrl : ''}`)) + pieMd(`https://registromedicopr.com/${canonicalPathT}`), jsonLd: jsonLdT, md: true, ogImage: REGISTRO_OG, host: req.headers?.host, canonicalHost: 'https://registromedicopr.com', lang: en ? 'en' : 'es' }))
     return
   }
 
@@ -21706,6 +21737,7 @@ ${info.treats ? `<p class="text-slate-600 mt-1">${escapeHtml(info.treats)} ${esc
 ${noteHtml}
 ${providers.length ? `<div class="not-prose mt-5 overflow-auto border border-slate-200 rounded-xl"><table class="w-full text-sm">${thead}<tbody>${provRows}</tbody></table></div>` : `<div class="not-prose mt-5 bg-amber-50 border border-amber-200 rounded-xl p-5"><p class="text-amber-900 font-semibold">${t(`No hay ${escapeHtml(x.l.toLowerCase())} verificados en ${escapeHtml(region)}.`, `No verified ${escapeHtml(labelLow)} in ${escapeHtml(region)}.`)}</p><p class="text-sm text-amber-800 mt-1">${t('Te va a tocar viajar. Mira los de', 'You will have to travel. See those in')} <a href="/registro/${specUrl}/metro${lp}" class="font-semibold underline">${t('el área metro', 'the metro area')} (${metroCount}) →</a></p></div>`}
 ${providers.length ? planNotaHub(en) : ''}
+${providers.length ? anuncioLista(1, x.s, en) : ''}
 ${REGION_TOWNS[region] ? `<div class="not-prose mt-5"><div class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">${t('Por pueblo', 'By town')}</div><div class="flex flex-wrap gap-2">${REGION_TOWNS[region].map(([ts, tn]) => `<a href="/registro/${specUrl}/${ts}${lp}" class="inline-flex items-center min-h-[44px] bg-white border border-slate-200 text-slate-700 font-semibold px-3.5 py-1.5 rounded-full text-sm hover:border-teal-400 hover:text-teal-700">${escapeHtml(x.l)} ${t('en', 'in')} ${escapeHtml(tn)}</a>`).join('')}</div></div>` : ''}
 <p class="not-prose mt-4 text-sm"><a href="/registro/${specUrl}${lp}" class="text-teal-700 font-semibold">${t(`Ver los ${total} ${escapeHtml(x.l.toLowerCase())} de toda la isla →`, `See all ${total} ${escapeHtml(labelLow)} across the island →`)}</a></p>`
   } else {
@@ -21753,6 +21785,7 @@ ${townChips}
 <h2>${t(`Los ${total} ${escapeHtml(specPluralEs(total, x.l))} de Puerto Rico`, `All ${total} ${escapeHtml(labelLow)} in Puerto Rico`)}</h2>
 <div class="not-prose mt-2 overflow-auto border border-slate-200 rounded-xl"><table class="w-full text-sm">${thead}<tbody>${provRows}</tbody></table></div>
 ${providers.length ? planNotaHub(en) : ''}
+${providers.length ? anuncioLista(1, x.s, en) : ''}
 ${providers.length >= 200 ? `<p class="text-xs text-slate-500 mt-2">${t('Mostrando los primeros 200. Usa las regiones de arriba para ver la lista completa de tu zona.', 'Showing the first 200. Use the regions above to see the full list for your area.')}</p>` : ''}`
   }
 
@@ -21764,6 +21797,7 @@ ${antesDeLlamar({ specLabel: x.l, en })}
   <p class="text-sm text-teal-100 mb-4">${t('El Veci les pregunta por ti cuáles están cogiendo pacientes y te dice quién contesta. Escríbele al', 'El Veci asks the offices for you which ones are taking new patients and tells you who replies. Text him at')} <strong>${PHONE_CTA}</strong>:</p>
   <a href="https://wa.me/17874177711?text=${x.kw}" class="inline-flex items-center gap-2 bg-white text-teal-800 font-bold px-5 py-2.5 rounded-full text-sm hover:bg-teal-50"><i class="fa-brands fa-whatsapp text-lg"></i> ${x.kw}</a>
 </div>
+${anuncioLista(2, x.s, en)}
 ${regDisclaimer(en)}
 <p class="text-xs text-slate-500 mt-6">${t('Datos del <strong>NPPES</strong>, el registro federal de proveedores de EE.UU. (el que usan Medicare y los planes). Cada NPI es público y verificable.', 'Data from the <strong>NPPES</strong>, the US federal provider registry (the same one Medicare and health plans use). Every NPI is public and verifiable.')} <a href="/registro/desiertos${lp}" class="text-teal-700">${t('Mira el acceso por región en toda la isla →', 'See access by region across the island →')}</a></p>`
 
@@ -21799,6 +21833,7 @@ ${regDisclaimer(en)}
   // Región sin ninguno = soft 404 para Google. Se sirve (dice a dónde ir) pero no se indexa.
   if (!providers.length) res.setHeader('X-Robots-Tag', 'noindex, follow')
   res.status(200).send(layout({
+    anuncios: anunciosEnLista(x.s, en),
     bareTitle: true, title, description, slug: canonicalPath, bodyHtml: body + (en ? '' : libroBloqueRegistro(`registro-${specUrl}${regionUrl ? '-' + regionUrl : ''}`)), jsonLd,
     ogImage: REGISTRO_OG, host: req.headers?.host, canonicalHost: 'https://registromedicopr.com',
     lang: en ? 'en' : 'es',
@@ -24983,6 +25018,13 @@ export default async function handler(req: any, res: any) {
     // apuntando al home de mapadecaborojo.com. O sea, /esto-no-existe daba 200 y le regalaba
     // la senal a otro dominio. Con 31,543 URLs reales en el sitemap, gastar rastreo en
     // infinitas URLs falsas tiene costo. Ahora responde 404 de verdad, con noindex.
+    case 'ads-txt': {
+      // Google exige /ads.txt con el editor autorizado. Sin ADSENSE_PUB no existe (404), no se sirve uno vacío.
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+      if (!ADS_PUB) { res.status(404).send('sin anuncios'); return }
+      res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400')
+      res.status(200).send(`google.com, ${ADS_PUB.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`); return
+    }
     case 'notfound': return handleNotFound(req, res)
     default:
       res.status(404).send('Page not found')

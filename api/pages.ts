@@ -6417,6 +6417,8 @@ a{color:#0d9488}
   ${h2('5. Con quién compartimos (proveedores de servicio)')}
   ${p('Para operar usamos: <strong>Twilio</strong> (mensajería SMS/WhatsApp), <strong>Supabase</strong> (base de datos), <strong>Vercel</strong> y hosting web, <strong>Google Analytics</strong> (estadísticas), <strong>Resend</strong> (correo) y <strong>Stripe</strong> (pagos). Cada uno recibe solo lo mínimo para funcionar, bajo sus propias políticas de privacidad. También podríamos divulgar información si una ley u orden judicial lo exige.')}
 
+  ${isReg && /^ca-pub-\d{10,20}$/.test(process.env.ADSENSE_PUB || '') ? p('<strong>Anuncios (16 nov 2026).</strong> Esta página enseña anuncios de Google en las listas. Google usa cookies para escoger qué anuncio enseñar. Puedes apagar los anuncios personalizados en <a href="https://adssettings.google.com" style="color:#0f766e;">adssettings.google.com</a>. Nosotros no le damos a Google tu nombre ni tu teléfono.') : ''}
+
   ${h2('6. Mensajería · El Veci (787-417-7711)')}
   ${ul([
     li('Solo te escribimos si tú escribiste primero o pediste un aviso.'),
