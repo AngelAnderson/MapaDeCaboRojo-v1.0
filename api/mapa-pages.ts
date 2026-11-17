@@ -7428,13 +7428,13 @@ async function handleEspecialista(req: any, res: any) {
     }
   }
 
-  // VISTA PREVIA (?previa=1, 17 nov 2026). Ambas lecturas fallan cerradas: si la consulta falla,
-  // no se pinta nada. Sin la bandera no se hace ninguna de las 2 consultas.
+  // Públicas desde el 17 nov 2026 (plan aprobado por Angel; nacieron detrás de ?previa=1).
+  // Ambas lecturas fallan cerradas: si la consulta falla, no se pinta nada.
   // 1) Lo que la oficina dijo por el formulario de esta página (reclamo aplicado, últimos 90 días).
   let ofiClaim: { creado: string; horario: string | null; acepta: boolean; tele: boolean } | null = null
   // 2) First Medical, Directorio de Proveedores 2026 (edición 2026-07-01), solo hallazgo positivo.
   let fm2Hit = false
-  if (previa) {
+  {
     try {
       const desde90c = new Date(Date.now() - 90 * 86400000).toISOString()
       const { data, error } = await supabase.from('provider_claims')
@@ -7519,7 +7519,7 @@ async function handleEspecialista(req: any, res: any) {
   const mcsHtml = !mcsAdv ? '' : `<li class="py-2 flex flex-wrap items-baseline gap-x-2"><strong class="text-teal-900">MCS Advantage</strong> <span class="text-slate-700">${t('actualizado 10 ago 2026', 'updated Aug 10, 2026')}${mcsAdv.seccion ? ` · ${escapeHtml(tituloPueblo(String(mcsAdv.seccion).replace(/_/g, ' ')))}` : ''}${mcsAdv.pueblo ? ` · ${t('bajo', 'under')} ${escapeHtml(tituloPueblo(mcsAdv.pueblo))}` : ''}</span>${mcsAdv.otroTel ? ` <span class="text-slate-700">· ${t('otro número:', 'other number:')} <a href="tel:${escapeHtml(mcsAdv.otroTel)}" class="font-bold underline text-teal-800">${escapeHtml(mcsAdv.otroTel.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3'))}</a></span>` : ''}</li>`
 
   const fechaLarga = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString(lang === 'en' ? 'en-US' : 'es-PR', { day: 'numeric', month: 'long', year: 'numeric' })
-  const ofiHtml = !(previa && ofiClaim) ? '' : `<div class="not-prose mt-3 bg-slate-50 border border-slate-200 rounded-xl p-4">
+  const ofiHtml = !ofiClaim ? '' : `<div class="not-prose mt-3 bg-slate-50 border border-slate-200 rounded-xl p-4">
     <p class="m-0 text-xs uppercase tracking-wide text-slate-500 font-bold">Lo que dijo la oficina</p>
     <p class="m-0 mt-1 text-base text-slate-900">Confirmado por la oficina el ${new Date(ofiClaim.creado).toLocaleDateString('es-PR', { timeZone: 'America/Puerto_Rico', day: 'numeric', month: 'long', year: 'numeric' })}</p>
     <ul class="m-0 mt-2 p-0 list-none text-base text-slate-900">${ofiClaim.horario ? `<li class="py-1">Horario: ${escapeHtml(ofiClaim.horario)}</li>` : ''}${ofiClaim.acepta ? '<li class="py-1">Coge pacientes nuevos</li>' : ''}${ofiClaim.tele ? '<li class="py-1">Atiende por telemedicina</li>' : ''}</ul>
