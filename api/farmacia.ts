@@ -331,15 +331,20 @@ ${veciSmsScript()}
   const localizedLabel       = (lang === 'en' && T.labelEn?.[type]) ? T.labelEn[type] : config.label;
   const localizedLabelPlural = (lang === 'en' && T.labelPluralEn?.[type]) ? T.labelPluralEn[type] : config.labelPlural;
   const nameAlreadyHasLabel = place.name.toLowerCase().includes(localizedLabel.toLowerCase());
+  // 2026-11-16: si el nombre ya trae el pueblo, no se repite en el titulo ni en la descripcion.
+  const sinAcento = (x: string) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const nameHasMuni = !!sinAcento(muniRaw).trim() && sinAcento(place.name).includes(sinAcento(muniRaw));
   // seo_title/seo_description: overrides written by the fabrica-seo nightly engine (ES only)
   const title       = (lang !== 'en' && place.seo_title)
     ? esc(place.seo_title)
-    : nameAlreadyHasLabel ? `${placeName} — ${muni} | ${brandName}` : `${placeName} — ${T.titleSuffix(localizedLabel, muni)}`;
+    : nameAlreadyHasLabel ? (nameHasMuni ? `${placeName} | ${brandName}` : `${placeName} — ${muni} | ${brandName}`)
+    : nameHasMuni ? `${placeName} — ${localizedLabel} | ${brandName}`
+    : `${placeName} — ${T.titleSuffix(localizedLabel, muni)}`;
   const description = (lang !== 'en' && place.seo_description)
     ? esc(place.seo_description).slice(0, 160)
     : place.description
       ? esc(place.description).slice(0, 160)
-      : T.descFallback(placeName, localizedLabel, muni);
+      : nameHasMuni ? T.descFallback(placeName, localizedLabel, muni).replace(` ${lang === 'en' ? 'in' : 'en'} ${muni}`, '') : T.descFallback(placeName, localizedLabel, muni);
   const image       = place.image_url || `${siteOrigin}/api/og?t=${encodeURIComponent(place.name)}&k=Farmacia&badge=Verificado`;
   const hoursText   = formatHours(place.opening_hours) !== 'No disponible' ? formatHours(place.opening_hours) : horasTexto(place.hours);
   const openNow     = isCurrentlyOpen(place.opening_hours);
@@ -433,7 +438,11 @@ ${veciSmsScript()}
   const waLink = waPhone.length >= 10 ? `https://wa.me/1${waPhone.slice(-10)}?text=${waPreText}` : null;
   const telLink = displayPhone ? `tel:${esc(displayPhone)}` : null;
   // gtag tracking — fires events when vecino clicks call/WA. Pitch ammo for Vitrina.
-  const trackCall = `onclick="try{gtag('event','click_call_practice',{place:'${esc(place.slug || place.id)}',type:'${type}'})}catch(e){}"`;
+  // 2026-11-16: ademas de click_call_practice, el mismo click_to_call que la ficha del Registro
+  // (specialty y region), para que las llamadas de esta ficha se midan igual.
+  const evtLimpio = (x: any) => String(x || '').replace(/[^0-9A-Za-zÀ-ÿ .-]/g, '').slice(0, 60);
+  const evtTel = `gtag('event','click_to_call',{specialty:'${evtLimpio(type)}',region:'${evtLimpio(muniRaw)}'})`;
+  const trackCall = `onclick="try{gtag('event','click_call_practice',{place:'${esc(place.slug || place.id)}',type:'${type}'});${evtTel}}catch(e){}"`;
   const trackWa   = `onclick="try{gtag('event','click_whatsapp_practice',{place:'${esc(place.slug || place.id)}',type:'${type}'})}catch(e){}"`;
 
   // Street View fallback when no image
@@ -611,7 +620,7 @@ ${veciSmsScript()}
     <div class="info-card">
       <h2>${T.info}</h2>
       ${place.address ? `<div class="info-row"><span class="info-label">&#128205; ${T.address}</span><span class="info-value">${esc(fullAddress)}</span></div>` : ''}
-      ${displayPhone ? `<div class="info-row"><span class="info-label">&#128222; ${T.phone}</span><span class="info-value"><a href="tel:${esc(displayPhone)}">${esc(displayPhone)}</a>${phoneCorrected ? ` <small style="color:#92400e;">(corregido vs NPPES: ${esc(place.phone)})</small>` : ''}</span></div>` : ''}
+      ${displayPhone ? `<div class="info-row"><span class="info-label">&#128222; ${T.phone}</span><span class="info-value"><a ${trackCall} href="tel:${esc(displayPhone)}">${esc(displayPhone)}</a>${phoneCorrected ? ` <small style="color:#92400e;">(corregido vs NPPES: ${esc(place.phone)})</small>` : ''}</span></div>` : ''}
       <div class="info-row"><span class="info-label">&#128336; ${T.hours}</span><span class="info-value">${hoursText}</span></div>
       ${place.website ? `<div class="info-row"><span class="info-label">&#127758; ${T.website}</span><span class="info-value"><a href="${esc(place.website)}" target="_blank" rel="noopener">${esc(place.website)}</a></span></div>` : ''}
       ${place.gmaps_url ? `<div class="info-row"><span class="info-label">&#128507; Google Maps</span><span class="info-value"><a href="${esc(place.gmaps_url)}" target="_blank" rel="noopener">Ver en Maps</a></span></div>` : ''}
@@ -749,7 +758,7 @@ ${veciSmsScript()}
         ${waLink ? `<a class="wa-btn" href="${waLink}" target="_blank" rel="noopener">WhatsApp directo</a>` : ''}
         <a href="https://wa.me/17874177711?text=${smsBody}" style="display:inline-flex;align-items:center;gap:0.5rem;background:#9a3412;color:white;text-decoration:none;padding:0.65rem 1.5rem;border-radius:8px;font-weight:600;font-size:1rem;">Textea a El Veci</a>
       </div>
-      ${displayPhone ? `<p style="margin-top:0.5rem;font-size:1rem;"><a href="tel:${esc(displayPhone)}" style="color:rgba(255,255,255,0.9);">&#128222; Llamar al ${esc(displayPhone)}</a></p>` : ''}
+      ${displayPhone ? `<p style="margin-top:0.5rem;font-size:1rem;"><a ${trackCall} href="tel:${esc(displayPhone)}" style="color:rgba(255,255,255,0.9);">&#128222; Llamar al ${esc(displayPhone)}</a></p>` : ''}
     </div>
 
     <div class="faq">
@@ -772,7 +781,7 @@ ${veciSmsScript()}
       <div class="faq-item">
         <h3>¿Cuál es el teléfono de ${placeName}?</h3>
         <p>${place.phone
-          ? `El teléfono de ${placeName} es <a href="tel:${esc(place.phone)}">${esc(place.phone)}</a>. También puedes textear el nombre al 787-417-7711 para más info.`
+          ? `El teléfono de ${placeName} es <a ${trackCall} href="tel:${esc(place.phone)}">${esc(place.phone)}</a>. También puedes textear el nombre al 787-417-7711 para más info.`
           : `Textea "${esc(place.name)}" al 787-417-7711 y El Veci te ayuda.`}</p>
       </div>
     </div>

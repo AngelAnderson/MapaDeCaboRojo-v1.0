@@ -273,12 +273,20 @@ function joinEs(items: string[]): string {
 
 // Builds the strongest title the data can back, shrinking the promise (never
 // the business name) until it fits the ~60 chars Google renders.
+// 2026-11-16: si el nombre ya trae el pueblo ("Farmacia Caridad Cabo Rojo"), no se
+// le pega "en <pueblo>" otra vez. Comparacion sin acentos ni mayusculas.
+function nombreYaTienePueblo(name: string, muni: string): boolean {
+  const norm = (x: string) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const m = norm(muni).trim();
+  return !!m && norm(name).includes(m);
+}
+
 function honestTitle(place: any, name: string, muni: string): string {
   const facts: string[] = [];
   if (place.phone) facts.push('Teléfono');
   if (hasRealHours(place)) facts.push('Horario');
   if (place.address) facts.push('Dirección');
-  const base = `${name} en ${muni}`;
+  const base = nombreYaTienePueblo(name, muni) ? name : `${name} en ${muni}`;
   if (!facts.length) return cutAtWord(`${base} · ${categoryLabel(place)}`, 60);
   for (let n = facts.length; n >= 1; n--) {
     const candidate = `${base} · ${joinEs(facts.slice(0, n))}`;
@@ -359,7 +367,21 @@ export default async function handler(req: any, res: any) {
       .select('*')
       .eq('id', slug)
       .single();
-    if (byId) place = byId;
+    if (byId) {
+      place = byId;
+      // 2026-11-16: ficha encontrada por id (UUID) que ya tiene slug -> 301 a la URL
+      // buena, con el query string intacto. Sin slug, sigue como antes.
+      if (byId.slug && String(byId.slug) !== slug) {
+        const qs = new URLSearchParams();
+        for (const [k, v] of Object.entries(req.query || {})) {
+          if (k === 'slug') continue;
+          for (const x of Array.isArray(v) ? v : [v]) qs.append(k, String(x));
+        }
+        const q = qs.toString();
+        res.writeHead(301, { Location: `https://www.mapadecaborojo.com/negocio/${encodeURIComponent(String(byId.slug))}${q ? `?${q}` : ''}` });
+        return res.end();
+      }
+    }
   }
 
   if (!place) {
@@ -409,6 +431,10 @@ export default async function handler(req: any, res: any) {
     && !place.phone
     && (!place.description || String(place.description).trim().length < 40);
   const muni = esc(muniRaw);
+  // 2026-11-16: los enlaces tel: ahora miden. Mismo evento y parametros que la ficha del Registro
+  // (api/mapa-pages.ts, click_to_call con specialty y region). Si gtag no existe, no rompe.
+  const evtLimpio = (x: any) => String(x || '').replace(/[^0-9A-Za-zÀ-ÿ .-]/g, '').slice(0, 60);
+  const telClick = `onclick="try{gtag('event','click_to_call',{specialty:'${evtLimpio(place.subcategory || place.category)}',region:'${evtLimpio(muniRaw)}'})}catch(e){}"`;
   // CTR formula: name + pueblo + what the searcher actually wants (phone/hours/address).
   // seo_title/seo_description are overrides written by the fabrica-seo nightly engine.
   const title = place.seo_title
@@ -418,7 +444,7 @@ export default async function handler(req: any, res: any) {
   // It was printing the raw E.164 ("Tel. +17874761253") on every listing without a
   // seo_description override — 32k pages showing a database dump where the searcher
   // was looking for a phone number. That is the 1% CTR at position 3.
-  const descParts = [`${place.name} en ${muniRaw}, Puerto Rico`];
+  const descParts = [nombreYaTienePueblo(String(place.name || ''), muniRaw) ? `${place.name}, Puerto Rico` : `${place.name} en ${muniRaw}, Puerto Rico`];
   if (place.phone) descParts.push(`Tel. ${formatPhone(place.phone)}`);
   if (place.address) descParts.push(String(place.address));
   // The trust line is appended only when it fits whole. Pushing it into the array and
@@ -670,14 +696,14 @@ export default async function handler(req: any, res: any) {
         <h1>${esc(place.name)}</h1>
         ${place.google_rating ? `<div class="rating">⭐ ${place.google_rating}/5</div>` : ''}
         ${place.description ? `<p class="description">${esc(place.description)}</p>` : ''}
-        ${place.phone ? `<a class="llamar" href="tel:${esc(place.phone)}">📞 Llamar al ${esc(formatPhone(place.phone))}</a>` : ''}
+        ${place.phone ? `<a class="llamar" href="tel:${esc(place.phone)}" ${telClick}>📞 Llamar al ${esc(formatPhone(place.phone))}</a>` : ''}
       </div>
     </div>
 
     <div class="info-card">
       <h2>Información</h2>
       ${place.address ? `<div class="info-row"><span class="info-label">📍 Dirección</span><span class="info-value">${esc(place.address)}</span></div>` : ''}
-      ${place.phone ? `<div class="info-row"><span class="info-label">📞 Teléfono</span><span class="info-value"><a href="tel:${esc(place.phone)}">${esc(formatPhone(place.phone))}</a>${avisoTel ? `<div style="margin-top:6px;font-size:1rem;line-height:1.45;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px"><strong>⚠️ Dato reportado.</strong> ${esc(avisoTel.texto)} Si es tu negocio y el número está bien, escríbenos al <strong>787-417-7711</strong> y lo corregimos.</div>` : ''}</span></div>` : ''}
+      ${place.phone ? `<div class="info-row"><span class="info-label">📞 Teléfono</span><span class="info-value"><a href="tel:${esc(place.phone)}" ${telClick}>${esc(formatPhone(place.phone))}</a>${avisoTel ? `<div style="margin-top:6px;font-size:1rem;line-height:1.45;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px"><strong>⚠️ Dato reportado.</strong> ${esc(avisoTel.texto)} Si es tu negocio y el número está bien, escríbenos al <strong>787-417-7711</strong> y lo corregimos.</div>` : ''}</span></div>` : ''}
       ${hoursKnown ? `<div class="info-row"><span class="info-label">🕐 Horario</span><span class="info-value">${hoursText}</span></div>` : ''}
       ${place.website ? `<div class="info-row"><span class="info-label">🌐 Web</span><span class="info-value"><a href="${esc(place.website)}" target="_blank" rel="noopener">${esc(place.website)}</a></span></div>` : ''}
       ${place.gmaps_url ? `<div class="info-row"><span class="info-label">🗺️ Google Maps</span><span class="info-value"><a href="${esc(place.gmaps_url)}" target="_blank" rel="noopener">Ver en Maps</a></span></div>` : ''}
@@ -713,7 +739,7 @@ export default async function handler(req: any, res: any) {
       <div class="faq-item">
         <h3>¿Cuál es el teléfono de ${esc(place.name)}?</h3>
         <p>${place.phone
-          ? `El teléfono de ${esc(place.name)} es <a href="tel:${esc(place.phone)}">${esc(formatPhone(place.phone))}</a>.${avisoTel ? ` ${esc(avisoTel.texto)}` : ''}`
+          ? `El teléfono de ${esc(place.name)} es <a href="tel:${esc(place.phone)}" ${telClick}>${esc(formatPhone(place.phone))}</a>.${avisoTel ? ` ${esc(avisoTel.texto)}` : ''}`
           : `Todavía no tenemos su teléfono. Pregúntale al Veci al <strong>787-417-7711</strong> y te buscamos el contacto.`}</p>
       </div>
       ${parking !== 'No especificado' ? `<div class="faq-item">

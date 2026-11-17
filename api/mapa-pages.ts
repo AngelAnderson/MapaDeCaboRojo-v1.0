@@ -7219,7 +7219,7 @@ async function handleEspecialista(req: any, res: any) {
   const cierra = hm ? aHora(hm[4], hm[5], hm[6]) : 16.5
   const webUrl = /^https?:\/\/[^\s"'<>]+$/i.test(place.website || '') ? place.website as string : null
   const verifiedDate = place.last_verified_at
-    ? new Date(place.last_verified_at).toLocaleDateString('es-PR', { year: 'numeric', month: 'long' })
+    ? new Date(place.last_verified_at).toLocaleDateString(lang === 'en' ? 'en-US' : 'es-PR', { year: 'numeric', month: 'long' })
     : null
   const pageUrl = `https://registromedicopr.com/especialista/${encodeURIComponent(place.slug)}`
 
@@ -8128,6 +8128,22 @@ ${SHARE_COPY_SCRIPT}
     // El dato con fecha del Censo Médico Real (registro_provider_status, regla 90 días)
     isAcceptingNewPatients: stFresh && stFresh.accepting_patients != null ? !!stFresh.accepting_patients : undefined,
   }
+  // 16 nov 2026: BreadcrumbList en la ficha, mismo formato que el hub de pueblo.
+  // Registro > /registro/{especialidad} > /registro/{especialidad}/{pueblo} > la ficha.
+  // Solo se emiten los niveles que existen como ruta: sin especialidad del catalogo no hay
+  // niveles 2 ni 3; sin pueblo no hay nivel 3. No se inventan URLs ni se usa la region,
+  // que no tiene ruta propia de lista.
+  const migas: any[] = [{ name: 'Registro Médico PR', item: 'https://registromedicopr.com' }]
+  if (spec) {
+    const specUrlBc = specToUrl(place.subcategory)
+    migas.push({ name: spec.l, item: `https://registromedicopr.com/registro/${specUrlBc}` })
+    if (muni) migas.push({ name: muni, item: `https://registromedicopr.com/registro/${specUrlBc}/${specToUrl(muni)}` })
+  }
+  migas.push({ name, item: pageUrl })
+  const breadcrumbLd = {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: migas.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.name, item: m.item })),
+  }
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8')
   res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800')
@@ -8188,7 +8204,7 @@ ${SHARE_COPY_SCRIPT}
     // ganó la hoja "¿Cómo te fue con la llamada?" (Antes de añadir, quita). Sigue en angelanderson.com/loqueviene y el Veci.
     md: true,  // 12 nov 2026: gemela en ?md=1 (solo por URL; ver el bloque después de `filas`)
     bodyHtml: body + pieMd(pageUrl) + (lang !== 'en' && /registromedicopr\.com/i.test(String(req.headers?.host || '')) ? libroBloqueRegistro(`especialista-${place.slug}`, 'especialista') : '') + `<p class="text-xs text-slate-500 mt-8 border-t border-slate-200 pt-3">${t('¿Eres tú y no quieres salir aquí?', 'Is this you and you don\'t want to be listed?')} <a href="/especialista/${escapeHtml(place.slug)}/remover" rel="nofollow" class="text-teal-700 font-semibold underline">${t('Quita tu ficha en 1 clic', 'Remove your listing in 1 click')}</a>.</p>`,
-    jsonLd,
+    jsonLd: [jsonLd, breadcrumbLd] as any,
     // Tarjeta OG personalizada por proveedor (motor /api/og, theme medico) — cubre todo el registro
     ogImage: `https://registromedicopr.com/api/og?theme=medico&t=${encodeURIComponent(name)}&k=${encodeURIComponent(specLabelShown)}&sub=${encodeURIComponent(`${muni}, Puerto Rico · NPI ${npi}`)}&badge=${encodeURIComponent(npiVivo ? 'NPI activo' : 'NPI no vigente')}&site=registromedicopr.com`,
     host: req.headers?.host,

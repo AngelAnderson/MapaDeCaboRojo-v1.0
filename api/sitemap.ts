@@ -161,37 +161,8 @@ export default async function handler(req: any, res: any) {
       </url>
     `);
 
-    // LLM discovery files
-    // Feed URLs
-    urls.push(`
-      <url>
-        <loc>${baseUrl}/api/feed</loc>
-        <changefreq>daily</changefreq>
-        <priority>0.4</priority>
-      </url>
-    `);
-    urls.push(`
-      <url>
-        <loc>${baseUrl}/api/feed.json</loc>
-        <changefreq>daily</changefreq>
-        <priority>0.4</priority>
-      </url>
-    `);
-
-    urls.push(`
-      <url>
-        <loc>${baseUrl}/llms.txt</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.5</priority>
-      </url>
-    `);
-    urls.push(`
-      <url>
-        <loc>${baseUrl}/llms-full.txt</loc>
-        <changefreq>daily</changefreq>
-        <priority>0.5</priority>
-      </url>
-    `);
+    // 2026-11-16: /api/feed, /api/feed.json, /llms.txt y /llms-full.txt ya no se anuncian aqui:
+    // no son paginas para el indice (el smoke lo vigila).
     // Narrative public pages (SSR · positioning + sales + transparency)
     // Priority order matches conversion path: entry → sales → trust → data
     // ⚠️ Solo rutas que devuelven 200. Un slug con redirect 301 en vercel.json NO va
@@ -504,7 +475,8 @@ export default async function handler(req: any, res: any) {
     // URL de salud. Ahora la ruta se calcula igual que en api/negocio.ts y se anuncia el destino.
     if (places) {
       places.forEach((p: any) => {
-        const lastMod = p.verified_at ? p.verified_at.split('T')[0] : new Date().toISOString().split('T')[0];
+        // Sin fecha real, la URL sale SIN <lastmod>: un lastmod falso es peor que ninguno.
+        const lastMod = p.verified_at ? p.verified_at.split('T')[0] : '';
         const slug = p.slug || p.id;
         const ruta = rutaDeRecord(p.category, p.subcategory);
         const healthRoute = ruta === 'negocio' ? null : ruta;
@@ -519,8 +491,8 @@ export default async function handler(req: any, res: any) {
 
         urls.push(`
           <url>
-            <loc>${baseUrl}/${healthRoute ? `${healthRoute}/${slug}` : `negocio/${slug}`}</loc>
-            <lastmod>${lastMod}</lastmod>
+            <loc>${baseUrl}/${healthRoute ? `${healthRoute}/${slug}` : `negocio/${slug}`}</loc>${lastMod ? `
+            <lastmod>${lastMod}</lastmod>` : ''}
             <changefreq>weekly</changefreq>
             <priority>${healthRoute ? '0.9' : '0.8'}</priority>
           </url>

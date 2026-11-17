@@ -727,18 +727,9 @@ export default async function handler(req: any, res: any) {
     const url = detailRoute ? `${baseUrl}/${detailRoute}/${p.slug || p.id}` : `${baseUrl}/negocio/${p.slug || p.id}`;
     const rc = Number(p.google_review_count) || 0;
     const hours = openingSpec(p);
-    // aggregateRating solo con >=3 resenas: es la misma valla que ya aplican las fichas de
-    // salud en pantalla. Un 5/5 de una resena es un numero sin fuente, y marcarlo es peor
-    // que no marcarlo porque Google exige que lo marcado sea lo que el humano ve.
-    const rating = (p.google_rating && rc >= 3)
-      ? {
-          '@type': 'AggregateRating',
-          ratingValue: Number(p.google_rating),
-          reviewCount: rc,
-          bestRating: 5,
-          worstRating: 1,
-        }
-      : null;
+    // 2026-11-16: sin aggregateRating en el JSON-LD. Misma regla del 8 sep 2026 (commit 9abfc47,
+    // ver api/negocio.ts): el rating viene copiado de Google, y Google solo permite ratings de
+    // resenas recogidas en el propio sitio. Lo visible en pantalla no se toca.
     return {
       '@type': 'ListItem',
       position: i + 1,
@@ -763,7 +754,6 @@ export default async function handler(req: any, res: any) {
         ...(p.lat && p.lon
           ? { geo: { '@type': 'GeoCoordinates', latitude: Number(p.lat), longitude: Number(p.lon) } }
           : {}),
-        ...(rating ? { aggregateRating: rating } : {}),
         ...(hours ? { openingHoursSpecification: hours } : {}),
       },
     };

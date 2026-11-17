@@ -210,6 +210,34 @@ async function capaHttp() {
           sm.includes('/quiropractico/centro-quiropractico-de-cabo-rojo<'),
           'se cayeron del sitemap en vez de moverse');
   }
+
+  // Protección del 8 oct 2026: los rastreadores tumbaron la base. El Crawl-delay: 10
+  // de robots.txt (api/sitemap.ts, robotsFor) es lo que los frena. Si alguien lo
+  // quita en una "limpieza" de robots, este cotejo falla.
+  for (const host of ['https://www.mapadecaborojo.com', 'https://registromedicopr.com']) {
+    const rr = await fetch(sinCache(host + '/robots.txt'));
+    const txt = rr.status === 200 ? await rr.text() : '';
+    check(`robots.txt de ${host.replace('https://', '')} sigue trayendo Crawl-delay: 10`,
+          rr.status === 200 && /^Crawl-delay:\s*10\s*$/mi.test(txt),
+          `dio ${rr.status}${rr.status === 200 ? ' pero sin la línea Crawl-delay: 10' : ''}`);
+  }
+  // 16 nov 2026: sin AggregateRating en el JSON-LD (el rating viene copiado de Google;
+  // misma regla del 8 sep 2026 de api/negocio.ts). Lo visible en pantalla no se mide aquí.
+  {
+    const rr = await fetch(sinCache(BASE + '/categoria/salud'));
+    const html = rr.status === 200 ? await rr.text() : '';
+    const n = (html.match(/AggregateRating/g) || []).length;
+    check('/categoria/salud trae 0 apariciones de AggregateRating',
+          rr.status === 200 && n === 0, `dio ${rr.status}, ${n} apariciones`);
+  }
+  // 16 nov 2026: el sitemap no anuncia feeds ni llms*.txt (no son páginas para el índice).
+  {
+    const sm = await fetch(sinCache(BASE + '/sitemap.xml')).then(r => r.text());
+    const malos = ['/api/feed<', '/api/feed.json<', '/llms.txt<', '/llms-full.txt<']
+      .filter(u => sm.includes(u));
+    check('el sitemap no trae /api/feed, /api/feed.json, /llms.txt ni /llms-full.txt',
+          malos.length === 0, `trae: ${malos.join(', ')}`);
+  }
 }
 
 // ── Capa 2: el mapa, en un navegador de verdad. ──────────────────────────────
