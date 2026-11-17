@@ -7065,6 +7065,9 @@ async function handleEspecialista(req: any, res: any) {
   const slug = String(req.query.slug || '').trim()
   const lang: 'es' | 'en' = String(req.query.lang || '') === 'en' ? 'en' : 'es'
   if (!slug) { res.status(400).send('Slug requerido'); return }
+  // 17 nov 2026: vista previa. Solo con ?previa=1 se pintan "Lo que dijo la oficina" y la fila de
+  // First Medical (directorio 2026). Sin la bandera el HTML no cambia.
+  const previa = String(req.query?.previa || '') === '1'
 
   // INTERRUPTOR DE EMERGENCIA (8 oct 2026, 02:15 UTC): los rastreadores leyeron ~60,000
   // fichas en 24 h (10 consultas cada una) y la base Micro de Supabase se cayó (522 en
@@ -7425,6 +7428,34 @@ async function handleEspecialista(req: any, res: any) {
     }
   }
 
+  // VISTA PREVIA (?previa=1, 17 nov 2026). Ambas lecturas fallan cerradas: si la consulta falla,
+  // no se pinta nada. Sin la bandera no se hace ninguna de las 2 consultas.
+  // 1) Lo que la oficina dijo por el formulario de esta página (reclamo aplicado, últimos 90 días).
+  let ofiClaim: { creado: string; horario: string | null; acepta: boolean; tele: boolean } | null = null
+  // 2) First Medical, Directorio de Proveedores 2026 (edición 2026-07-01), solo hallazgo positivo.
+  let fm2Hit = false
+  if (previa) {
+    try {
+      const desde90c = new Date(Date.now() - 90 * 86400000).toISOString()
+      const { data, error } = await supabase.from('provider_claims')
+        .select('created_at,horario,acepta_pacientes,telemedicina')
+        .eq('npi', npi).eq('status', 'applied').eq('source', 'especialista_page').gte('created_at', desde90c)
+        .order('created_at', { ascending: false }).limit(1)
+      const r = error ? null : (data || [])[0]
+      if (r) {
+        const horario = String(r.horario || '').trim() || null
+        const acepta = r.acepta_pacientes === true
+        const tele = r.telemedicina === true
+        if (horario || acepta || tele) ofiClaim = { creado: String(r.created_at), horario, acepta, tele }
+      }
+    } catch { ofiClaim = null }
+    try {
+      const { data, error } = await supabase.from('plan_directory_snapshot')
+        .select('npi').eq('plan', 'First Medical Health Plan').eq('edition_date', '2026-07-01').eq('npi', npi).gte('npi_score', 1).limit(1)
+      fm2Hit = !error && !!(data || [])[0]
+    } catch { fm2Hit = false }
+  }
+
   // ═══ Testigos federales y de PR (2 sep 2026) ═══
   // Dos fuentes independientes que dicen algo sobre el mismo NPI sin que nadie llame:
   //  · testigo_orcps: la licencia de PR según el Departamento de Salud (ORCPS), consultada
@@ -7478,6 +7509,8 @@ async function handleEspecialista(req: any, res: any) {
 
   const tsHtml = !tsAdv ? '' : `<li class="py-2 flex flex-wrap items-baseline gap-x-2"><strong class="text-teal-900">Triple-S Advantage</strong> <span class="text-slate-700">${tsAdv.edicion === PLAN_ED_TSS ? t('edición 2027 (PDF del 1 oct 2026)', '2027 edition (PDF of Oct 1, 2026)') : t('actualizado 9 sep 2025', 'updated Sep 9, 2025')}${tsAdv.seccion ? ` · ${escapeHtml(tituloPueblo(tsAdv.seccion))}` : ''}${tsAdv.pueblo ? ` · ${t('bajo', 'under')} ${escapeHtml(tsAdv.pueblo)}` : ''}</span>${tsAdv.otroTel ? ` <span class="text-slate-700">· ${t('otro número:', 'other number:')} <a href="tel:${escapeHtml(tsAdv.otroTel)}" class="font-bold underline text-teal-800">${escapeHtml(tsAdv.otroTel.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3'))}</a></span>` : ''}</li>`
 
+  const fm2Html = !fm2Hit ? '' : `<li class="py-2 flex flex-wrap items-baseline gap-x-2"><strong class="text-teal-900">First Medical · Directorio de Proveedores 2026</strong> <span class="text-slate-700">edición de julio de 2026</span></li>`
+
   const vitalLi = (v: VitalHit, nombre: string, es: string, en: string) => !v ? '' : `<li class="py-2 flex flex-wrap items-baseline gap-x-2"><strong class="text-teal-900">${nombre}</strong> <span class="text-slate-700">${t(es, en)}${v.seccion ? ` · ${escapeHtml(tituloPueblo(String(v.seccion).replace(/_/g, ' ')))}` : ''}${v.pueblo ? ` · ${t('bajo', 'under')} ${escapeHtml(tituloPueblo(v.pueblo))}` : ''}</span>${v.otroTel ? ` <span class="text-slate-700">· ${t('otro número:', 'other number:')} <a href="tel:${escapeHtml(v.otroTel)}" class="font-bold underline text-teal-800">${escapeHtml(v.otroTel.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3'))}</a></span>` : ''}</li>`
   const vTsHtml = vitalLi(vTs, 'Plan Vital · Triple-S', 'actualizado 27 oct 2026', 'updated Oct 27, 2026')
   const vMmmHtml = vitalLi(vMmm, 'Plan Vital · MMM', 'actualizado sep 2026', 'updated Sep 2026')
@@ -7486,6 +7519,11 @@ async function handleEspecialista(req: any, res: any) {
   const mcsHtml = !mcsAdv ? '' : `<li class="py-2 flex flex-wrap items-baseline gap-x-2"><strong class="text-teal-900">MCS Advantage</strong> <span class="text-slate-700">${t('actualizado 10 ago 2026', 'updated Aug 10, 2026')}${mcsAdv.seccion ? ` · ${escapeHtml(tituloPueblo(String(mcsAdv.seccion).replace(/_/g, ' ')))}` : ''}${mcsAdv.pueblo ? ` · ${t('bajo', 'under')} ${escapeHtml(tituloPueblo(mcsAdv.pueblo))}` : ''}</span>${mcsAdv.otroTel ? ` <span class="text-slate-700">· ${t('otro número:', 'other number:')} <a href="tel:${escapeHtml(mcsAdv.otroTel)}" class="font-bold underline text-teal-800">${escapeHtml(mcsAdv.otroTel.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3'))}</a></span>` : ''}</li>`
 
   const fechaLarga = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString(lang === 'en' ? 'en-US' : 'es-PR', { day: 'numeric', month: 'long', year: 'numeric' })
+  const ofiHtml = !(previa && ofiClaim) ? '' : `<div class="not-prose mt-3 bg-slate-50 border border-slate-200 rounded-xl p-4">
+    <p class="m-0 text-xs uppercase tracking-wide text-slate-500 font-bold">Lo que dijo la oficina</p>
+    <p class="m-0 mt-1 text-base text-slate-900">Confirmado por la oficina el ${new Date(ofiClaim.creado).toLocaleDateString('es-PR', { timeZone: 'America/Puerto_Rico', day: 'numeric', month: 'long', year: 'numeric' })}</p>
+    <ul class="m-0 mt-2 p-0 list-none text-base text-slate-900">${ofiClaim.horario ? `<li class="py-1">Horario: ${escapeHtml(ofiClaim.horario)}</li>` : ''}${ofiClaim.acepta ? '<li class="py-1">Coge pacientes nuevos</li>' : ''}${ofiClaim.tele ? '<li class="py-1">Atiende por telemedicina</li>' : ''}</ul>
+  </div>`
   const testigosHtml = (!licAct && !licNoVig && !partdAct) ? '' : `<div class="not-prose mt-3 bg-slate-50 border border-slate-200 rounded-xl p-4">
     <p class="m-0 text-xs uppercase tracking-wide text-slate-500 font-bold">${t('Lo que dicen 2 fuentes que no dependen del plan', 'What 2 sources independent of the plan say')}</p>
     ${licAct ? `<p class="m-0 mt-2 text-base text-slate-900"><strong>${t('Licencia de Puerto Rico activa', 'Puerto Rico license active')}</strong>${licAct.expira ? ` · ${t('vence el', 'expires')} ${fechaLarga(licAct.expira)}` : ''}. <span class="text-sm text-slate-600">${t('Consultada en el registro del Departamento de Salud (ORCPS) el', 'Checked against the Department of Health registry (ORCPS) on')} ${fechaLarga(licAct.fecha)}.</span></p>` : ''}
@@ -7586,14 +7624,14 @@ async function handleEspecialista(req: any, res: any) {
   </div>`
     }
   } catch { /* la ficha vive sin testigos */ }
-  const planRows = [planDirHtml, mcsHtml, tsHtml, fmvHtml, vTsHtml, vMmmHtml, vMenHtml].filter(h => h.startsWith('<li'))
+  const planRows = [planDirHtml, mcsHtml, tsHtml, fmvHtml, vTsHtml, vMmmHtml, vMenHtml, fm2Html].filter(h => h.startsWith('<li'))
   const planWarn = [planDirHtml].filter(h => h.startsWith('<div')).join('')
   const planesDirCard = (planRows.length ? `<div class="not-prose mt-5 bg-teal-50 border border-teal-200 rounded-xl p-4">
     <p class="m-0 text-xs uppercase tracking-wide text-teal-700 font-bold">${t('Aparece en el directorio de estos planes', 'Listed in these plans\' directories')}</p>
     <ul class="m-0 mt-1 p-0 list-none divide-y divide-teal-100 text-base">${planRows.join('')}</ul>
     <p class="m-0 mt-2 text-sm text-teal-800">${t('Es lo que cada plan publicó, no una confirmación de que te van a coger. Antes de ir, llama y pregunta si aceptan tu plan y si están cogiendo pacientes nuevos.', 'That is what each plan published, not a confirmation that they will take you. Before you go, call and ask whether they take your plan and whether they are accepting new patients.')}</p>
   </div>` : '') + planWarn
-  const planesNota = (planDirHtml || fmvHtml || tsHtml || mcsHtml || vTsHtml || vMmmHtml || vMenHtml || planesOficina.length > 0)
+  const planesNota = (planDirHtml || fmvHtml || tsHtml || mcsHtml || vTsHtml || vMmmHtml || vMenHtml || fm2Html || planesOficina.length > 0)
     ? `<details class="not-prose mt-3 text-xs text-slate-500"><summary class="cursor-pointer text-teal-700 font-semibold">${t('¿Por qué "aparece en el directorio" no es "aceptan tu plan"?', 'Why "listed in the directory" is not "they take your plan"?')}</summary><p class="mt-2">${t('Ojo con la diferencia: el bloque verde es lo que dijo la oficina, y ese manda. Los demás dicen lo que cada plan imprimió en su directorio, no si te van a coger. Y si un plan no aparece aquí, eso NO quiere decir que el médico esté fuera de esa red: el cruce por número federal identifica entre el 28% y el 56% de las filas del Plan Vital según la aseguradora, el 51% de las de Triple-S Advantage y el 52% de las de MMM, así que casi siempre significa que esa fila no se pudo cruzar. Ojo también con las fechas: los directorios no salen el mismo día, así que uno puede estar más al día que otro. Antes de cambiarte de plan, confirma con la oficina.', 'These blocks say what each plan printed in its directory, not whether they will take you. And a plan missing here does NOT mean the provider is out of that network: the federal-number cross-check identifies between 28% and 56% of Plan Vital directory rows depending on the insurer, 51% of Triple-S Advantage\'s and 52% of MMM\'s, so it almost always means that row could not be matched. Note the dates too: these directories are not published on the same day, so one may be more current than another. Before switching plans, confirm with the office.')}</p></details>`
     : ''
 
@@ -8076,7 +8114,7 @@ ${puertaHub}
       ${isMD ? '' : `<span class="inline-flex items-center gap-2 bg-stone-100 border border-stone-200 text-stone-600 font-semibold px-3 py-1 rounded-full text-sm">${t('Proveedor licenciado (no es médico MD)', 'Licensed provider (not an MD)')}</span>`}
     </div>` : ''}
   </div>
-</div>
+</div>${ofiHtml}
 
 ${place.cms_rating != null ? `<div class="not-prose mt-4 bg-amber-50 border border-amber-200 rounded-2xl p-4">
   <p class="text-sm text-amber-900"><span class="text-amber-500 text-base">${starRating(Number(place.cms_rating))}</span> <strong>${Number(place.cms_rating)} de 5 estrellas</strong> ${lang === 'en' ? 'in the federal CMS quality rating' : 'en la calificación federal de calidad de CMS'} (${place.cms_rating_type === 'overall' ? (lang === 'en' ? 'overall rating' : 'calificación general') : (lang === 'en' ? 'quality of patient care' : 'calidad del cuidado al paciente')}). ${lang === 'en' ? 'This is the U.S. government\'s own rating, updated 2026. Compare on Medicare Care Compare.' : 'Es la calificación del propio gobierno federal, actualizada en 2026. Compara en Medicare Care Compare.'} <a href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener" class="text-teal-700 font-semibold hover:underline">medicare.gov/care-compare →</a></p>
@@ -8164,7 +8202,9 @@ ${SHARE_COPY_SCRIPT}
   }
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8')
-  res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800')
+  // La vista previa nunca se cachea en público (17 nov 2026).
+  res.setHeader('Cache-Control', previa ? 'no-store' : 'public, s-maxage=86400, stale-while-revalidate=604800')
+  if (previa) res.setHeader('X-Robots-Tag', 'noindex, nofollow')
   res.status(200).send(layout({
     bareTitle: true,
     // El titulo empieza por lo que la gente escribio, no por el nombre del medico.
@@ -8221,7 +8261,7 @@ ${SHARE_COPY_SCRIPT}
     // Lo Que Viene (27 sep 2026) quitado de la ficha el 28 sep: 0 suscriptores en su primer día y la ficha
     // ganó la hoja "¿Cómo te fue con la llamada?" (Antes de añadir, quita). Sigue en angelanderson.com/loqueviene y el Veci.
     md: true,  // 12 nov 2026: gemela en ?md=1 (solo por URL; ver el bloque después de `filas`)
-    bodyHtml: body + pieMd(pageUrl) + (lang !== 'en' && /registromedicopr\.com/i.test(String(req.headers?.host || '')) ? libroBloqueRegistro(`especialista-${place.slug}`, 'especialista') : '') + `<p class="text-xs text-slate-500 mt-8 border-t border-slate-200 pt-3">${t('¿Eres tú y no quieres salir aquí?', 'Is this you and you don\'t want to be listed?')} <a href="/especialista/${escapeHtml(place.slug)}/remover" rel="nofollow" class="text-teal-700 font-semibold underline">${t('Quita tu ficha en 1 clic', 'Remove your listing in 1 click')}</a>.</p>`,
+    bodyHtml: (previa ? '<meta name="robots" content="noindex">' : '') + body + pieMd(pageUrl) + (lang !== 'en' && /registromedicopr\.com/i.test(String(req.headers?.host || '')) ? libroBloqueRegistro(`especialista-${place.slug}`, 'especialista') : '') + `<p class="text-xs text-slate-500 mt-8 border-t border-slate-200 pt-3">${t('¿Eres tú y no quieres salir aquí?', 'Is this you and you don\'t want to be listed?')} <a href="/especialista/${escapeHtml(place.slug)}/remover" rel="nofollow" class="text-teal-700 font-semibold underline">${t('Quita tu ficha en 1 clic', 'Remove your listing in 1 click')}</a>.</p>`,
     jsonLd: [jsonLd, breadcrumbLd] as any,
     // Tarjeta OG personalizada por proveedor (motor /api/og, theme medico) — cubre todo el registro
     ogImage: `https://registromedicopr.com/api/og?theme=medico&t=${encodeURIComponent(name)}&k=${encodeURIComponent(specLabelShown)}&sub=${encodeURIComponent(`${muni}, Puerto Rico · NPI ${npi}`)}&badge=${encodeURIComponent(npiVivo ? 'NPI activo' : 'NPI no vigente')}&site=registromedicopr.com`,
