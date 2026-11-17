@@ -7431,14 +7431,14 @@ async function handleEspecialista(req: any, res: any) {
   // Públicas desde el 17 nov 2026 (plan aprobado por Angel; nacieron detrás de ?previa=1).
   // Ambas lecturas fallan cerradas: si la consulta falla, no se pinta nada.
   // 1) Lo que la oficina dijo por el formulario de esta página (reclamo aplicado, últimos 90 días).
-  let ofiClaim: { creado: string; horario: string | null; acepta: boolean; tele: boolean } | null = null
+  let ofiClaim: { creado: string; horario: string | null; acepta: boolean; tele: boolean; citaVia: string; citaNum: string } | null = null
   // 2) First Medical, Directorio de Proveedores 2026 (edición 2026-07-01), solo hallazgo positivo.
   let fm2Hit = false
   {
     try {
       const desde90c = new Date(Date.now() - 90 * 86400000).toISOString()
       const { data, error } = await supabase.from('provider_claims')
-        .select('created_at,horario,acepta_pacientes,telemedicina')
+        .select('created_at,horario,acepta_pacientes,telemedicina,notes')
         .eq('npi', npi).eq('status', 'applied').eq('source', 'especialista_page').gte('created_at', desde90c)
         .order('created_at', { ascending: false }).limit(1)
       const r = error ? null : (data || [])[0]
@@ -7446,7 +7446,16 @@ async function handleEspecialista(req: any, res: any) {
         const horario = String(r.horario || '').trim() || null
         const acepta = r.acepta_pacientes === true
         const tele = r.telemedicina === true
-        if (horario || acepta || tele) ofiClaim = { creado: String(r.created_at), horario, acepta, tele }
+        // Cómo pedir cita (17 nov 2026): notes es JSON solo si vino del formulario de especialista; si no parsea, se ignora.
+        let citaVia = '', citaNum = ''
+        try {
+          const nj = JSON.parse(String(r.notes || ''))
+          if (nj && typeof nj === 'object' && !Array.isArray(nj)) {
+            const v = String(nj.cita_via || ''), n = String(nj.cita_numero || '')
+            if ((v === 'texto' || v === 'whatsapp') && /^\d{10,11}$/.test(n)) { citaVia = v; citaNum = n }
+          }
+        } catch { /* notes no es JSON: nada */ }
+        if (horario || acepta || tele || citaVia) ofiClaim = { creado: String(r.created_at), horario, acepta, tele, citaVia, citaNum }
       }
     } catch { ofiClaim = null }
     try {
@@ -7455,6 +7464,19 @@ async function handleEspecialista(req: any, res: any) {
       fm2Hit = !error && !!(data || [])[0]
     } catch { fm2Hit = false }
   }
+
+  // Medicare, hallazgo positivo (17 nov 2026): el NPI aparece inscrito en PECOS (testigo_pecos).
+  // Falla cerrada: sin fila o con error no se pinta nada. La fecha es la edición de la tabla.
+  let pecosIns: { fecha: string | null } | null = null
+  try {
+    const { data, error } = await supabase.from('testigo_pecos')
+      .select('inscrito,edicion,fetched_at').eq('npi', String(npi)).eq('inscrito', true).limit(1)
+    const r = error ? null : (data || [])[0]
+    if (r) {
+      const ed = /^\d{4}-\d{2}-\d{2}$/.test(String(r.edicion || '')) ? String(r.edicion) : String(r.fetched_at || '').slice(0, 10)
+      pecosIns = { fecha: /^\d{4}-\d{2}-\d{2}$/.test(ed) ? ed : null }
+    }
+  } catch { pecosIns = null }
 
   // Página de la oficina (17 nov 2026): si este NPI tiene página en pagina.registromedicopr.com
   // (professionals.chat_config.ficha.npi, activa), se enlaza desde aquí. Lectura de solo lectura,
@@ -7535,7 +7557,7 @@ async function handleEspecialista(req: any, res: any) {
   const ofiHtml = !ofiClaim ? '' : `<div class="not-prose mt-3 bg-slate-50 border border-slate-200 rounded-xl p-4">
     <p class="m-0 text-xs uppercase tracking-wide text-slate-500 font-bold">Lo que dijo la oficina</p>
     <p class="m-0 mt-1 text-base text-slate-900">Confirmado por la oficina el ${new Date(ofiClaim.creado).toLocaleDateString('es-PR', { timeZone: 'America/Puerto_Rico', day: 'numeric', month: 'long', year: 'numeric' })}</p>
-    <ul class="m-0 mt-2 p-0 list-none text-base text-slate-900">${ofiClaim.horario ? `<li class="py-1">Horario: ${escapeHtml(ofiClaim.horario)}</li>` : ''}${ofiClaim.acepta ? '<li class="py-1">Coge pacientes nuevos</li>' : ''}${ofiClaim.tele ? '<li class="py-1">Atiende por telemedicina</li>' : ''}</ul>
+    <ul class="m-0 mt-2 p-0 list-none text-base text-slate-900">${ofiClaim.horario ? `<li class="py-1">Horario: ${escapeHtml(ofiClaim.horario)}</li>` : ''}${ofiClaim.acepta ? '<li class="py-1">Coge pacientes nuevos</li>' : ''}${ofiClaim.tele ? '<li class="py-1">Atiende por telemedicina</li>' : ''}${ofiClaim.citaVia === 'texto' ? '<li class="py-1">Prefiere que le pidan cita por texto</li>' : ofiClaim.citaVia === 'whatsapp' ? '<li class="py-1">Prefiere que le pidan cita por WhatsApp</li>' : ''}</ul>${ofiClaim.citaVia ? `<a href="${ofiClaim.citaVia === 'texto' ? 'sms:+' + (ofiClaim.citaNum.length === 10 ? '1' : '') + ofiClaim.citaNum : 'https://wa.me/' + (ofiClaim.citaNum.length === 10 ? '1' : '') + ofiClaim.citaNum}" class="mt-3 inline-flex items-center justify-center min-h-[48px] px-5 rounded-lg bg-teal-700 text-white text-base font-bold no-underline">${ofiClaim.citaVia === 'texto' ? 'Pedir cita por texto' : 'Pedir cita por WhatsApp'}</a>` : ''}
   </div>`
   const testigosHtml = (!licAct && !licNoVig && !partdAct) ? '' : `<div class="not-prose mt-3 bg-slate-50 border border-slate-200 rounded-xl p-4">
     <p class="m-0 text-xs uppercase tracking-wide text-slate-500 font-bold">${t('Lo que dicen 2 fuentes que no dependen del plan', 'What 2 sources independent of the plan say')}</p>
@@ -7881,6 +7903,12 @@ async function handleEspecialista(req: any, res: any) {
   {
     const ex = LF_OIG_POR_NPI.get(String(npi))
     const oo = LF_OPTOUT_POR_NPI.get(String(npi))
+    if (!ex && !oo && pecosIns) {
+      const fp = pecosIns.fecha ? fechaLarga(pecosIns.fecha) : ''
+      filas.push({ q: t('¿Medicare le paga a este proveedor?', 'Does Medicare pay this provider?'), nivel: 'dice',
+        a: t(`Aparece inscrito en Medicare (registro PECOS${fp ? ', ' + fp : ''})`, `Appears enrolled in Medicare (PECOS registry${fp ? ', ' + fp : ''})`),
+        src: `${t('CMS, registro PECOS', 'CMS PECOS registry')} · NPI ${escapeHtml(npi)}` })
+    }
     if (ex || oo) {
       const q = t('¿Medicare le paga a este proveedor?', 'Does Medicare pay this provider?')
       if (ex) {
@@ -8084,6 +8112,18 @@ ${puertaHub}
         <label class="flex items-center gap-1.5"><input type="radio" name="telemedicina" value="si"> Sí</label>
         <label class="flex items-center gap-1.5"><input type="radio" name="telemedicina" value="no"> No</label>
         <label class="flex items-center gap-1.5"><input type="radio" name="telemedicina" value=""> A veces</label>
+      </div>
+      <!-- 2026-11-17: cómo prefiere la oficina que le pidan cita. Solo texto y WhatsApp se enseñan en la ficha. -->
+      <div class="grid sm:grid-cols-2 gap-3 text-amber-900">
+        <label class="block text-base"><span class="font-semibold">¿Cómo prefieres que tus pacientes te pidan cita?</span>
+          <select name="cita_via" class="mt-1 w-full min-h-[48px] rounded-lg border border-amber-300 p-2.5 text-base bg-white">
+            <option value="">No lo indico</option>
+            <option value="llamada">Llamada</option>
+            <option value="texto">Texto</option>
+            <option value="whatsapp">WhatsApp</option>
+          </select></label>
+        <label class="block text-base"><span class="font-semibold">¿A qué número?</span>
+          <input name="cita_numero" type="tel" inputmode="tel" placeholder="787-555-1234" class="mt-1 w-full min-h-[48px] rounded-lg border border-amber-300 p-2.5 text-base"></label>
       </div>
       <!-- 2026-11-16: 11 de 50 reclamos pegaron un enlace; con el enlace se puede tomar su foto
            y sus servicios tal como la oficina los publica. Se pide el enlace, no el nombre. -->
@@ -8324,10 +8364,16 @@ async function handleEspecialistaClaim(req: any, res: any) {
     const esCuido = b.origen === 'cuido'
     if (esCuido && !/^[0-9a-f-]{36}$/i.test(String(b.place_id || ''))) { res.status(400).send(JSON.stringify({ ok: false })); return }
     const notasCuido = esCuido ? notasReclamoHogar(b) : null
+    // 17 nov 2026: cómo pedir cita. Solo fuera del camino de cuido (que ya usa notes). Se valida
+    // y, si algo no cuadra, se descarta; nunca se guarda texto libre.
+    const citaVia = ['llamada', 'texto', 'whatsapp'].includes(String(b.cita_via || '')) ? String(b.cita_via) : ''
+    const citaDig = String(b.cita_numero || '').replace(/\D/g, '')
+    const citaNumero = String(b.cita_numero || '').replace(/[\s().+-]/g, '').match(/^\d+$/) && (citaDig.length === 10 || citaDig.length === 11) ? citaDig : ''
+    const notasCita = !esCuido && (citaVia || citaNumero) ? JSON.stringify({ cita_via: citaVia, cita_numero: citaNumero }) : null
     const rutaCuido = esCuido ? rutaFichaHogar(b.ficha_path) : null
     // dry_run: valida y devuelve lo que guardaría, sin fila y sin correos (para probar en producción).
     if (b.dry_run === true || String(req.query?.dry_run || '') === '1') {
-      res.status(200).send(JSON.stringify({ ok: true, dry_run: true, source: esCuido ? 'cuido_page' : 'especialista_page', notes: notasCuido, ficha: rutaCuido })); return
+      res.status(200).send(JSON.stringify({ ok: true, dry_run: true, source: esCuido ? 'cuido_page' : 'especialista_page', notes: esCuido ? notasCuido : notasCita, ficha: rutaCuido })); return
     }
     const { error: errReclamo } = await supabase.from('provider_claims').insert({
       place_id: b.place_id || null,
@@ -8350,7 +8396,7 @@ async function handleEspecialistaClaim(req: any, res: any) {
       // de gastar 3 intentos contra un fijo.
       recibe_sms: b.recibe_sms === 'no' ? false : true,
       wants_vitrina: !!b.wants_vitrina,
-      notes: notasCuido,
+      notes: esCuido ? notasCuido : notasCita,
       source: esCuido ? 'cuido_page' : 'especialista_page',
     })
     // 2026-08-02: cerrar el loop con quien ayuda — el que reclama recibe su página de
@@ -11741,6 +11787,13 @@ const SALIDAS_2027: [string, string, string, string][] = [
 
 async function handleSeFueTuMedico(req: any, res: any) {
   const nf = (n: number) => n.toLocaleString('en-US')
+  // 17 nov 2026: Vercel mataba esta página a los 25 s (~8 veces al día). Causa: ~30 lecturas en serie
+  // (vista de MMM, 2 vistas de Plan Vital paginadas, y bucles de 3 + 3 + hasta 10 trozos de 200 NPIs con
+  // 1 o 2 consultas cada uno). DB_TIMEOUT_MS corta cada llamada a los 8 s pero supabase-js no lanza: devuelve
+  // error y el código seguía a la próxima llamada, así que 4 llamadas lentas sumaban 32 s. Ahora: trozos en
+  // paralelo y un presupuesto total; si se acaba antes de tener los datos de los que depende un número, 503 limpio.
+  const t0 = Date.now()
+  const enTiempo = () => Date.now() - t0 < 12000
 
   try {
     supabase.from('api_logs').insert({
@@ -11754,9 +11807,10 @@ async function handleSeFueTuMedico(req: any, res: any) {
 
   // Los que salieron en la ventana más reciente medida (dic 2025 -> jun 2026). Es la que
   // le sirve a alguien que va a escoger en octubre: lo que pasó hace 18 meses ya se sabe.
-  const { data: raw } = await supabase.from('v_red_mmm_movimiento')
+  const { data: raw, error: errRaw } = await supabase.from('v_red_mmm_movimiento')
     .select('npi,name,town,specialty,page,ultima_edicion,ventana_salida')
     .eq('estado', 'salio').limit(600)
+  if (errRaw) { responderBaseCaida(res); return }
   const salieron = (raw || []).filter((r: any) => r.name)
   const recientes = salieron.filter((r: any) => r.ventana_salida === 'ultimos_6_meses')
     .sort((a: any, b: any) => (a.town || '').localeCompare(b.town || '', 'es') || (a.name || '').localeCompare(b.name || '', 'es'))
@@ -11770,20 +11824,23 @@ async function handleSeFueTuMedico(req: any, res: any) {
   const slugs: Record<string, string> = {}
   const npisTodos = recientes.map((r: any) => r.npi).filter(Boolean)
   const exactos = new Set<string>()
-  for (let i = 0; i < npisTodos.length; i += 200) {
+  const trozos = (arr: any[]) => { const o: any[][] = []; for (let i = 0; i < arr.length; i += 200) o.push(arr.slice(i, i + 200)); return o }
+  await Promise.all(trozos(npisTodos).map(async (ch) => {
+    if (!enTiempo()) return
     try {
       const { data } = await supabase.from('plan_directory_snapshot').select('npi')
-        .eq('plan', 'MMM').eq('edition_date', '2025-12-01').gte('npi_score', 1).in('npi', npisTodos.slice(i, i + 200))
+        .eq('plan', 'MMM').eq('edition_date', '2025-12-01').gte('npi_score', 1).in('npi', ch)
       for (const r of (data || [])) exactos.add(String(r.npi))
     } catch { /* falla cerrado */ }
-  }
+  }))
   const npis = npisTodos.filter((n: string) => exactos.has(String(n)))
-  for (let i = 0; i < npis.length; i += 200) {
+  await Promise.all(trozos(npis).map(async (ch) => {
+    if (!enTiempo()) return
     try {
-      const { data } = await supabase.from('places').select('npi,slug').in('npi', npis.slice(i, i + 200))
+      const { data } = await supabase.from('places').select('npi,slug').in('npi', ch)
       for (const p of (data || [])) if (p.slug) slugs[p.npi] = p.slug
     } catch { /* aditivo: sin slug la fila sale sin enlace */ }
-  }
+  }))
 
   const porPueblo: Record<string, any[]> = {}
   for (const r of recientes) (porPueblo[r.town || 'Sin pueblo'] ||= []).push(r)
@@ -11819,8 +11876,11 @@ async function handleSeFueTuMedico(req: any, res: any) {
     // conto "red hoy: 735" sobre una muestra de 1,000 y publico "263 de los 91". Se pagina.
     const pvAll: any[] = []
     for (let from = 0; ; from += 1000) {
-      const { data } = await supabase.from('v_red_planvital_movimiento_v2')
+      // Sin tiempo o con error, los conteos saldrían a medias: mejor 503 que un número falso.
+      if (!enTiempo()) { responderBaseCaida(res); return }
+      const { data, error } = await supabase.from('v_red_planvital_movimiento_v2')
         .select('npi,estado,ventana_salida,en_feb24,en_feb26,en_jul26,en_ago26,seccion').range(from, from + 999)
+      if (error) { responderBaseCaida(res); return }
       pvAll.push(...(data || []))
       if (!data || data.length < 1000) break
     }
@@ -11843,14 +11903,19 @@ async function handleSeFueTuMedico(req: any, res: any) {
     // El cruce que ningun plan publica de si mismo: cuantos de los que salieron de la reforma
     // siguen listados por MMM. No se fueron de la medicina; se fueron del plan.
     const pvNpis = pvRecientes.map((r: any) => r.npi).filter(Boolean)
-    for (let i = 0; i < pvNpis.length; i += 200) {
+    let pvSaltado = false
+    await Promise.all(trozos(pvNpis).map(async (ch) => {
+      if (!enTiempo()) { pvSaltado = true; return }
       // 10 oct 2026: "sigue en MMM" solo con cruce exacto (npi_score >= 1) en jun 2026.
-      const { data } = await supabase.from('plan_directory_snapshot').select('npi').eq('plan', 'MMM').eq('plan_line', 'Individuales')
-        .eq('edition_date', '2026-06-01').gte('npi_score', 1).in('npi', pvNpis.slice(i, i + 200))
+      const [{ data }, { data: sl }] = await Promise.all([
+        supabase.from('plan_directory_snapshot').select('npi').eq('plan', 'MMM').eq('plan_line', 'Individuales')
+          .eq('edition_date', '2026-06-01').gte('npi_score', 1).in('npi', ch),
+        supabase.from('places').select('npi,slug').in('npi', ch),
+      ])
       pvEnMmm += new Set((data || []).map((r: any) => String(r.npi))).size
-      const { data: sl } = await supabase.from('places').select('npi,slug').in('npi', pvNpis.slice(i, i + 200))
       for (const p of (sl || [])) if (p.slug) slugs[p.npi] = p.slug
-    }
+    }))
+    if (pvSaltado) { responderBaseCaida(res); return } // pvEnMmm saldría a medias
   } catch { /* aditivo: si la vista falla, la seccion de Plan Vital sale vacia y MMM sigue intacto */ }
   const pvPct5m = pvT.cohorte26 ? Math.round(1000 * pvT.salieron5m / pvT.cohorte26) / 10 : 0
   const pvPorPueblo: Record<string, any[]> = {}
@@ -21317,6 +21382,25 @@ const planNotaHub = (en: boolean) => `<p class="not-prose mt-3 text-xs text-slat
 // SEGUNDA especialidad en NPPES (207RG0300X medicina interna-geriatría, 207QG0300X familia-geriatría),
 // ej. una endocrinóloga en Mayagüez. No son "geriatras" en el conteo, pero sí atienden geriatría: van
 // en su propia lista, debajo, sin sumarse al número. Se buscan en vivo por código, sin cifra fija.
+// 17 nov 2026: páginas de oficina con permiso (professionals.chat_config.ficha.indexable = true).
+// 1 consulta por lista, mapa npi -> slug, falla cerrada (error = mapa vacío). Hoy hay 0; serán decenas.
+async function paginasOficinaPorNpi(): Promise<Map<string, string>> {
+  const m = new Map<string, string>()
+  try {
+    const { data, error } = await supabase.from('professionals')
+      .select('slug,chat_config').eq('is_active', true).eq('chat_config->ficha->>indexable', 'true').limit(1000)
+    if (error) return m
+    for (const r of (data || []) as any[]) {
+      const sl = String(r?.slug || ''), n = String(r?.chat_config?.ficha?.npi || '')
+      if (/^[a-z0-9][a-z0-9-]*$/.test(sl) && /^\d{10}$/.test(n) && !m.has(n)) m.set(n, sl)
+    }
+  } catch { /* falla cerrada */ }
+  return m
+}
+function verSuPaginaLink(m: Map<string, string>, npi: any, en: boolean): string {
+  const sl = m.get(String(npi || ''))
+  return sl ? `<br><a href="https://pagina.registromedicopr.com/${sl}" class="inline-flex items-center min-h-[48px] text-base text-teal-700 font-semibold underline">${en ? 'See their page' : 'Ver su página'}</a>` : ''
+}
 async function geriatriaSegunda(filtro: { region?: string } = {}): Promise<any[]> {
   try {
     let q = supabase.from('places').select('name,municipality,slug,phone,npi,subcategory')
@@ -21462,10 +21546,11 @@ async function handleRegistroHub(req: any, res: any) {
           `The closest one is in <strong>${escapeHtml(cerca.nearest)}</strong>, about <strong>${Math.round(cerca.km)} km</strong> away as the crow flies (farther by road).`))
     // El cruce contra los 2 directorios de plan, en una sola llamada por tabla.
     const planMap = await planHitsByNpi([...inTown, ...nearby].map((p: any) => p.npi))
+    const paginasOf = await paginasOficinaPorNpi()
     const conMMM = inTown.filter((p: any) => planMap.get(String(p.npi))?.mmm).length
     const conVital = inTown.filter((p: any) => planMap.get(String(p.npi))?.vital).length
     const conMCS = inTown.filter((p: any) => planMap.get(String(p.npi))?.mcs).length
-    const rowsOf = (list: any[], showTown: boolean) => list.map((p: any) => `<tr class="border-t border-slate-100"><td class="py-2 px-3"><a href="/especialista/${encodeURIComponent(p.slug)}${lp}" class="font-semibold text-slate-800 hover:text-teal-700 hover:underline">${escapeHtml(cleanProviderName(p.name))}</a></td>${showTown ? `<td class="py-2 px-3 text-slate-600">${escapeHtml(p.municipality || '—')}</td>` : ''}<td class="py-2 px-3">${planBadges(planMap.get(String(p.npi)), en)}</td><td class="py-2 px-3 text-right">${p.phone ? `<a href="tel:${escapeHtml((p.phone || '').replace(/\D/g, ''))}" data-rg-n="${escapeHtml(cleanProviderName(p.name))}" data-rg-m="${escapeHtml(p.municipality || '')}" data-rg-g="${showTown ? 2 : 1}" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-3 border border-teal-600 text-teal-700 hover:bg-teal-600 hover:text-white font-bold text-xs rounded-full whitespace-nowrap reg-call"><i class="fa-solid fa-phone"></i> ${t('Llamar', 'Call')}</a>` : `<span class="text-slate-400">${t('sin teléfono', 'no phone')}</span>`}</td></tr>`).join('')
+    const rowsOf = (list: any[], showTown: boolean) => list.map((p: any) => `<tr class="border-t border-slate-100"><td class="py-2 px-3"><a href="/especialista/${encodeURIComponent(p.slug)}${lp}" class="font-semibold text-slate-800 hover:text-teal-700 hover:underline">${escapeHtml(cleanProviderName(p.name))}</a>${verSuPaginaLink(paginasOf, p.npi, en)}</td>${showTown ? `<td class="py-2 px-3 text-slate-600">${escapeHtml(p.municipality || '—')}</td>` : ''}<td class="py-2 px-3">${planBadges(planMap.get(String(p.npi)), en)}</td><td class="py-2 px-3 text-right">${p.phone ? `<a href="tel:${escapeHtml((p.phone || '').replace(/\D/g, ''))}" data-rg-n="${escapeHtml(cleanProviderName(p.name))}" data-rg-m="${escapeHtml(p.municipality || '')}" data-rg-g="${showTown ? 2 : 1}" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-3 border border-teal-600 text-teal-700 hover:bg-teal-600 hover:text-white font-bold text-xs rounded-full whitespace-nowrap reg-call"><i class="fa-solid fa-phone"></i> ${t('Llamar', 'Call')}</a>` : `<span class="text-slate-400">${t('sin teléfono', 'no phone')}</span>`}</td></tr>`).join('')
     const theadOf = (showTown: boolean) => `<thead><tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500"><th class="py-2 px-3">${escapeHtml(label)}</th>${showTown ? `<th class="py-2 px-3">${t('Pueblo', 'Town')}</th>` : ''}<th class="py-2 px-3">${t('Plan', 'Plan')}</th><th class="py-2 px-3 text-right">${t('Teléfono', 'Phone')}</th></tr></thead>`
     // El título compite en posición 8-11 contra "Best/Top 10". Gana el que dice el resultado:
     // cuántos hay y que traen teléfono. Y cuando no hay, decirlo es lo único que nadie más hace.
@@ -21731,9 +21816,9 @@ ${regDisclaimer(en)}`
   if (provErr) { responderBaseCaida(res); return }
   const providers = provData || []
 
-  const planMapH = await planHitsByNpi(providers.map((p: any) => p.npi))
+  const [planMapH, paginasH] = await Promise.all([planHitsByNpi(providers.map((p: any) => p.npi)), paginasOficinaPorNpi()])
   const provRows = providers.map(p => `<tr class="border-t border-slate-100">
-    <td class="py-2 px-3"><a href="/especialista/${encodeURIComponent(p.slug)}${lp}" class="font-semibold text-slate-800 hover:text-teal-700 hover:underline">${escapeHtml(cleanProviderName(p.name))}</a></td>
+    <td class="py-2 px-3"><a href="/especialista/${encodeURIComponent(p.slug)}${lp}" class="font-semibold text-slate-800 hover:text-teal-700 hover:underline">${escapeHtml(cleanProviderName(p.name))}</a>${verSuPaginaLink(paginasH, (p as any).npi, en)}</td>
     <td class="py-2 px-3 text-slate-600">${escapeHtml(p.municipality || '—')}</td>
     <td class="py-2 px-3">${planBadges(planMapH.get(String((p as any).npi)), en)}</td>
     <td class="py-2 px-3 text-right">${p.phone ? `<a href="tel:${escapeHtml((p.phone || '').replace(/\D/g, ''))}" data-rg-n="${escapeHtml(cleanProviderName(p.name))}" data-rg-m="${escapeHtml(p.municipality || '')}" data-rg-g="1" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-3 border border-teal-600 text-teal-700 hover:bg-teal-600 hover:text-white font-bold text-xs rounded-full whitespace-nowrap reg-call"><i class="fa-solid fa-phone"></i> ${t('Llamar', 'Call')}</a>` : `<span class="text-slate-400">${t('sin teléfono', 'no phone')}</span>`}</td>
