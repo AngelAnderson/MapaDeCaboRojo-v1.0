@@ -7362,17 +7362,25 @@ async function handleEspecialista(req: any, res: any) {
   //
   // Tampoco hay bloque de "se fue": Triple-S publica una sola edición, así que no hay 2
   // fotos que comparar. El reloj de la red es de MMM hasta que exista una segunda.
-  let tsAdv: { pueblo: string | null; seccion: string | null; otroTel: string | null } | null = null
+  let tsAdv: { pueblo: string | null; seccion: string | null; otroTel: string | null; edicion: string } | null = null
   {
     // 10 oct 2026: solo npi_score >= 1 (tabla base, llave de servidor; falla cerrado).
     // 15 oct 2026: fijada a PLAN_ED_TSS. Se cargó la edición 2027 y sin este filtro la ficha podía
     // enseñar una fila de 2027 bajo el rótulo "actualizado 9 sep 2025". Se mueven juntos (rótulo + constante).
+    // 17 nov 2026: la ficha pasa a la edición 2027 (churn medido el 15 oct, recibo
+    // Outbox/Registro/directorios-planes-2027/churn-triples-2025-09-a-2027-01.json). Se piden las 2
+    // ediciones a propósito y gana la más nueva; el rótulo sale de la fila que se leyó, nunca fijo.
+    // Por qué las 2: 475 fichas cruzan exacto en 2025 y no en 2027, y de esas solo entre 134 y 476
+    // salieron de verdad (el resto es cruce que no pegó). Callarlas borraría un dato cierto; se dejan
+    // con SU fecha de 2025. Lo que nunca se escribe es "no aparece en 2027".
     const { data } = await supabase.from('plan_directory_snapshot')
-      .select('town,section,phones').eq('plan', 'Triple-S Advantage').eq('edition_date', PLAN_ED_TSS).eq('npi', npi).gte('npi_score', 1).limit(1)
+      .select('town,section,phones,edition_date').eq('plan', 'Triple-S Advantage')
+      .in('edition_date', [PLAN_ED_TSS, PLAN_ED_TSS_PREV]).eq('npi', npi).gte('npi_score', 1)
+      .order('edition_date', { ascending: false }).limit(1)
     const r = (data || [])[0]
     if (r) {
       const del: string[] = (r.phones || []).filter((x: string) => telMarcable(x) && x !== phoneDigits.slice(-10))
-      tsAdv = { pueblo: r.town || null, seccion: r.section || null, otroTel: del.length ? del[0] : null }
+      tsAdv = { pueblo: r.town || null, seccion: r.section || null, otroTel: del.length ? del[0] : null, edicion: String(r.edition_date) }
     }
   }
 
@@ -7463,7 +7471,7 @@ async function handleEspecialista(req: any, res: any) {
 
   const fmvHtml = !fmv ? '' : `<li class="py-2 flex flex-wrap items-baseline gap-x-2"><strong class="text-teal-900">Plan Vital · First Medical</strong> <span class="text-slate-700">${t('julio de 2026', 'July 2026')}${fmv.seccion ? ` · ${escapeHtml(fmv.seccion)}` : ''}${fmv.pueblo ? ` · ${t('bajo', 'under')} ${escapeHtml(tituloPueblo(fmv.pueblo))}` : ''}${fmv.pagina ? ` · ${t('pág.', 'p.')} ${fmv.pagina}` : ''}</span>${fmv.otroTel ? ` <span class="text-slate-700">· ${t('otro número:', 'other number:')} <a href="tel:${escapeHtml(fmv.otroTel)}" class="font-bold underline text-teal-800">${escapeHtml(fmv.otroTel.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3'))}</a></span>` : ''} <a href="/expediente-planvital" class="text-xs text-teal-700 underline">${t('el cruce', 'the audit')}</a></li>`
 
-  const tsHtml = !tsAdv ? '' : `<li class="py-2 flex flex-wrap items-baseline gap-x-2"><strong class="text-teal-900">Triple-S Advantage</strong> <span class="text-slate-700">${t('actualizado 9 sep 2025', 'updated Sep 9, 2025')}${tsAdv.seccion ? ` · ${escapeHtml(tituloPueblo(tsAdv.seccion))}` : ''}${tsAdv.pueblo ? ` · ${t('bajo', 'under')} ${escapeHtml(tsAdv.pueblo)}` : ''}</span>${tsAdv.otroTel ? ` <span class="text-slate-700">· ${t('otro número:', 'other number:')} <a href="tel:${escapeHtml(tsAdv.otroTel)}" class="font-bold underline text-teal-800">${escapeHtml(tsAdv.otroTel.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3'))}</a></span>` : ''}</li>`
+  const tsHtml = !tsAdv ? '' : `<li class="py-2 flex flex-wrap items-baseline gap-x-2"><strong class="text-teal-900">Triple-S Advantage</strong> <span class="text-slate-700">${tsAdv.edicion === PLAN_ED_TSS ? t('edición 2027 (PDF del 1 oct 2026)', '2027 edition (PDF of Oct 1, 2026)') : t('actualizado 9 sep 2025', 'updated Sep 9, 2025')}${tsAdv.seccion ? ` · ${escapeHtml(tituloPueblo(tsAdv.seccion))}` : ''}${tsAdv.pueblo ? ` · ${t('bajo', 'under')} ${escapeHtml(tsAdv.pueblo)}` : ''}</span>${tsAdv.otroTel ? ` <span class="text-slate-700">· ${t('otro número:', 'other number:')} <a href="tel:${escapeHtml(tsAdv.otroTel)}" class="font-bold underline text-teal-800">${escapeHtml(tsAdv.otroTel.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3'))}</a></span>` : ''}</li>`
 
   const vitalLi = (v: VitalHit, nombre: string, es: string, en: string) => !v ? '' : `<li class="py-2 flex flex-wrap items-baseline gap-x-2"><strong class="text-teal-900">${nombre}</strong> <span class="text-slate-700">${t(es, en)}${v.seccion ? ` · ${escapeHtml(tituloPueblo(String(v.seccion).replace(/_/g, ' ')))}` : ''}${v.pueblo ? ` · ${t('bajo', 'under')} ${escapeHtml(tituloPueblo(v.pueblo))}` : ''}</span>${v.otroTel ? ` <span class="text-slate-700">· ${t('otro número:', 'other number:')} <a href="tel:${escapeHtml(v.otroTel)}" class="font-bold underline text-teal-800">${escapeHtml(v.otroTel.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3'))}</a></span>` : ''}</li>`
   const vTsHtml = vitalLi(vTs, 'Plan Vital · Triple-S', 'actualizado 27 oct 2026', 'updated Oct 27, 2026')
@@ -21145,12 +21153,15 @@ async function resolveMuni(slug: string): Promise<{ name: string; region: string
 // dicen "No". El expediente ya probó que ese campo no distingue nada.
 const PLAN_ED_MMM = '2027-01-01' // 9 oct 2026: edición 2027 (antes 2026-06-01)
 const PLAN_ED_VITAL = 'jul-2026' // v2 (fmvital_directorio_v2, un solo lector para las 4 ediciones)
-// Triple-S Advantage: una sola edición cargada (el PDF dice "actualizado a 9/9/2025", año de plan 2026).
-// Estaba en Supabase desde el 28 ago y la ficha ya lo mostraba; el hub no. Misma regla: solo el positivo.
-const PLAN_ED_TSS = '2025-09-09'
+// Triple-S Advantage: 2 ediciones cargadas. La de 2025 (el PDF dice "actualizado a 9/9/2025", año de
+// plan 2026) y la 2027 (PDF del 1 oct 2026, cargada el 15 oct como 2027-01-01, igual criterio que MMM).
+// 17 nov 2026: las listas y la ficha pasan a la 2027 (4,492 NPIs con cruce exacto contra 4,391).
+// Misma regla: solo el positivo. La ficha cae a PLAN_ED_TSS_PREV con su propia fecha si no cruza en 2027.
+const PLAN_ED_TSS = '2027-01-01'
+const PLAN_ED_TSS_PREV = '2025-09-09'
 const PLAN_ED_MMM_ES = 'enero de 2027', PLAN_ED_MMM_EN = 'January 2027'
 const PLAN_ED_VITAL_ES = 'julio de 2026', PLAN_ED_VITAL_EN = 'July 2026'
-const PLAN_ED_TSS_ES = 'septiembre de 2025', PLAN_ED_TSS_EN = 'September 2025'
+const PLAN_ED_TSS_ES = 'edición 2027', PLAN_ED_TSS_EN = '2027 edition'
 // MCS Advantage (MCS Classicare): PDF "actualizado al 10 de agosto de 2026", cargado el 2 sep 2026
 // (18,283 filas, 44.9% cruzadas por NPI). Es el plan #1 de Cabo Rojo (5,066 afiliados MA, mayo
 // 2026 según CMS) y el hub no lo miraba. Misma regla que los otros 3: solo el positivo.
