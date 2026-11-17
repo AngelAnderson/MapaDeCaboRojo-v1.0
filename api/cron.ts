@@ -4,6 +4,9 @@ import { BUSCAR_INDEX } from './_lib/buscar-index.js';
 import { cargarSenal, type SenalCategoria } from './_lib/la-senal.js';
 import { GoogleGenAI } from "@google/genai";
 
+// 17 nov 2026: los correos pasan por `correo-relay` de Supabase (la RESEND_API_KEY de Vercel no servía).
+const RESEND_URL = `${(process.env.VITE_SUPABASE_URL || 'https://vprjteqgmanntvisjrvp.supabase.co').trim()}/functions/v1/correo-relay`
+
 const supabase = createClient(
   process.env.VITE_SUPABASE_URL || '',
   process.env.VITE_SUPABASE_ANON_KEY || '',
@@ -151,7 +154,7 @@ async function runAlertas(res: any) {
     process.env.VITE_SUPABASE_URL || 'https://vprjteqgmanntvisjrvp.supabase.co',
     process.env.SUPABASE_SERVICE_ROLE_KEY || ''
   );
-  const RESEND = process.env.RESEND_API_KEY || '';
+  const RESEND = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
   if (!RESEND) return res.status(200).json({ success: false, error: 'RESEND_API_KEY missing' });
 
   const { data: alerts } = await svc
@@ -187,7 +190,7 @@ async function runAlertas(res: any) {
       `<li style="margin:6px 0"><strong>${escH(String(m.name).replace(/^Dr\(a\)\.\s*/, ''))}</strong> · ${escH(m.subcategory)}${m.phone ? ` · ${escH(m.phone)}` : ''}<br><a href="https://registromedicopr.com/especialista/${encodeURIComponent(m.slug)}" style="color:#0f766e">Ver el perfil verificado →</a></li>`
     ).join('');
     try {
-      const r = await fetch('https://api.resend.com/emails', {
+      const r = await fetch(RESEND_URL, {
         method: 'POST',
         headers: { Authorization: `Bearer ${RESEND}`, 'Content-Type': 'application/json', 'Idempotency-Key': `alerta-pueblo-${a.id}` },
         body: JSON.stringify({
@@ -216,7 +219,7 @@ async function runAlertas(res: any) {
   // Resumen a Angel (solo si pasó algo)
   if (report.length) {
     try {
-      await fetch('https://api.resend.com/emails', {
+      await fetch(RESEND_URL, {
         method: 'POST',
         headers: { Authorization: `Bearer ${RESEND}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -315,7 +318,7 @@ async function runSaludAtencion(res: any) {
     process.env.VITE_SUPABASE_URL || 'https://vprjteqgmanntvisjrvp.supabase.co',
     process.env.SUPABASE_SERVICE_ROLE_KEY || ''
   );
-  const RESEND = process.env.RESEND_API_KEY || '';
+  const RESEND = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
   const yearOf = (s: string) => parseInt(String(s || '').slice(0, 4), 10) || 0;
   const norm = (s: string) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
 
@@ -359,7 +362,7 @@ async function runSaludAtencion(res: any) {
 
   if (RESEND) {
     try {
-      await fetch('https://api.resend.com/emails', {
+      await fetch(RESEND_URL, {
         method: 'POST',
         headers: { Authorization: `Bearer ${RESEND}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -646,7 +649,7 @@ const RUTAS_RESPALDO = ['/agua','/basura','/costo-de-vida','/cuatro-economias','
 // Los eventos 'search'/'search_no_result' se empezaron a guardar el 29 jul 2026
 // (antes el whitelist de sinfiltros-log los botaba en silencio).
 async function runBusquedas(res: any) {
-  const RESEND = process.env.RESEND_API_KEY || '';
+  const RESEND = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
   const desde = new Date(Date.now() - 7 * 864e5).toISOString();
   const { data, error } = await supabase
     .from('prsf_events').select('event,target,created_at')
@@ -688,7 +691,7 @@ ${tabla('Lo buscaron y sí estaba', conRes, 'Confirma qué está sirviendo.')}
 </div>`;
 
   if (!RESEND) return res.status(200).json({ ok: true, dry: true, sinResultado: sinRes.length, total: filas.length });
-  const r = await fetch('https://api.resend.com/emails', {
+  const r = await fetch(RESEND_URL, {
     method: 'POST',
     headers: { Authorization: `Bearer ${RESEND}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -751,11 +754,11 @@ async function runRutas(req: any, res: any) {
 
   // Silencio cuando todo está bien. Solo escribe si algo se rompió de verdad.
   if (rotas.length && !dryRun) {
-    const RESEND = process.env.RESEND_API_KEY || '';
+    const RESEND = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
     if (RESEND) {
       const fila = (c: Chk) => `<li style="margin:6px 0"><code>${escH(c.u)}</code> — ${c.soft ? '<strong>200 pero sirve el sitio equivocado</strong> (soft-404)' : `<strong>HTTP ${c.status}</strong>${c.to ? ` → ${escH(c.to)}` : ''}`}</li>`;
       try {
-        await fetch('https://api.resend.com/emails', {
+        await fetch(RESEND_URL, {
           method: 'POST',
           headers: { Authorization: `Bearer ${RESEND}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({

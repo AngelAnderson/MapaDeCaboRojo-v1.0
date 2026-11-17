@@ -55,8 +55,13 @@ const supabase = createClient(
 
 const SITE_URL = 'https://www.mapadecaborojo.com'
 const PHONE_CTA = '787-417-7711'
-// .trim(): la variable de producción traía un salto de línea al final (10 nov 2026).
-const RESEND_API_KEY = (process.env.RESEND_API_KEY || '').trim()
+// 17 nov 2026: los correos ya no salen directo a Resend. La RESEND_API_KEY de este proyecto de
+// Vercel no era una llave de la cuenta (401 desde el 10 nov; el formulario "¿Es tu perfil?" llevaba
+// 7 días sin avisar a nadie). Pasan por la función `correo-relay` de Supabase, que tiene la llave
+// buena y acepta el mismo cuerpo. `RESEND_API_KEY` conserva el nombre para no tocar cada sitio,
+// pero ahora es la llave de servidor de Supabase que el relay exige.
+const RESEND_API_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim()
+const RESEND_URL = `${(process.env.VITE_SUPABASE_URL || 'https://vprjteqgmanntvisjrvp.supabase.co').trim()}/functions/v1/correo-relay`
 const FROM_EMAIL = 'MapaDeCaboRojo <newsletter@mapadecaborojo.com>'
 const REPLY_TO = 'angel@angelanderson.com'
 
@@ -3541,7 +3546,7 @@ ${audienceLine}
 </div>
 </div></body></html>`
   try {
-    const r = await fetch('https://api.resend.com/emails', {
+    const r = await fetch(RESEND_URL, {
       method: 'POST',
       headers: { 'Authorization': `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -5397,7 +5402,7 @@ async function handleRegistroAlert(req: any, res: any) {
     } catch { /* señal best-effort, la alerta ya quedó */ }
     if (RESEND_API_KEY) {
       try {
-        await fetch('https://api.resend.com/emails', {
+        await fetch(RESEND_URL, {
           method: 'POST',
           headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -8028,7 +8033,12 @@ ${puertaHub}
         <label class="flex items-center gap-1.5"><input type="radio" name="telemedicina" value="no"> No</label>
         <label class="flex items-center gap-1.5"><input type="radio" name="telemedicina" value=""> A veces</label>
       </div>
-      <input name="website" placeholder="Página web o Facebook (opcional)" class="w-full rounded-lg border border-amber-300 p-2.5 text-sm">
+      <!-- 2026-11-16: 11 de 50 reclamos pegaron un enlace; con el enlace se puede tomar su foto
+           y sus servicios tal como la oficina los publica. Se pide el enlace, no el nombre. -->
+      <label class="block text-sm text-amber-900"><span class="font-semibold">Tu página de Facebook, Instagram o web (opcional)</span>
+        <input name="website" inputmode="url" placeholder="Pega el enlace aquí" class="mt-1 w-full rounded-lg border border-amber-300 p-2.5 text-sm">
+        <span class="block mt-1">De ahí tomamos tu foto y tus servicios como tú los anuncias.</span>
+      </label>
       <label class="flex items-center gap-2 text-sm text-amber-900"><input type="checkbox" name="wants_vitrina" class="rounded"> Me interesa que me contacten para mantener mi perfil al día</label>
       <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-5 py-2.5 rounded-lg text-sm">Enviar confirmación</button>
       <div id="claim-status" class="text-sm hidden"></div>
@@ -8227,7 +8237,7 @@ ${SHARE_COPY_SCRIPT}
 const FROM_REGISTRO = 'Registro Médico PR <registro@avisos.caborojo.com>'
 async function enviarCorreoResend(etiqueta: string, cuerpo: Record<string, unknown>): Promise<boolean> {
   try {
-    const r = await fetch('https://api.resend.com/emails', {
+    const r = await fetch(RESEND_URL, {
       method: 'POST',
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(cuerpo),
@@ -8485,7 +8495,7 @@ async function handleConserjeIntent(req: any, res: any) {
     })
     if (RESEND_API_KEY) {
       try {
-        await fetch('https://api.resend.com/emails', {
+        await fetch(RESEND_URL, {
           method: 'POST',
           headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -8544,7 +8554,7 @@ async function handleRegistroLead(req: any, res: any) {
     // Only email a genuinely new, non-throttled lead that actually saved (no silent send-without-save).
     if (RESEND_API_KEY && isNewLead && !ipThrottled) {
       try {
-        await fetch('https://api.resend.com/emails', {
+        await fetch(RESEND_URL, {
           method: 'POST',
           headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -8558,7 +8568,7 @@ async function handleRegistroLead(req: any, res: any) {
       } catch { /* email best-effort */ }
       // Welcome email to the lead — deliver the report to their inbox (closes the loop).
       try {
-        await fetch('https://api.resend.com/emails', {
+        await fetch(RESEND_URL, {
           method: 'POST',
           headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -20341,7 +20351,7 @@ function handleTuFicha(req: any, res: any) {
 
   <h2 class="text-2xl font-bold text-slate-900 mt-10">¿Qué cuesta?</h2>
   <p class="text-slate-700 mt-3">Nada. Aparecer en el registro es gratis y va a seguir siendo gratis. No hay una versión de paga que le quite el nombre si no paga. No hay letra chica.</p>
-  <p class="text-slate-700 mt-3">Sí existe la opción de que su ficha salga <strong>destacada</strong> cuando alguien busca su especialidad, y eso sí se paga. Pero antes de hablar de eso preferimos preguntarle algo: <strong>cuando un paciente la busca, ¿qué le gustaría que vea primero de su práctica?</strong> Esa pregunta va primero, y muchas veces la respuesta no cuesta dinero.</p>
+  <p class="text-slate-700 mt-3">Nadie paga por aparecer ni por salir primero en una lista. Lo que sí puede hacer, gratis, es decirnos algo: <strong>cuando un paciente la busca, ¿qué le gustaría que vea primero de su práctica?</strong></p>
 
   <h2 class="text-2xl font-bold text-slate-900 mt-10">Cómo corregir o quitar su ficha</h2>
   <p class="text-slate-700 mt-3">Un solo canal, y contesta una persona:</p>
@@ -22033,7 +22043,7 @@ async function notifyCivicSubmission(row: any, id: string): Promise<void> {
     <p style="font-size:12px;color:#94a3b8;margin-top:18px">Nada se publica hasta que aprietes Aprobar. Observatorio Cívico · mapadecaborojo.com/observatorio</p>
   </div>`
   try {
-    await fetch('https://api.resend.com/emails', {
+    await fetch(RESEND_URL, {
       method: 'POST',
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ from: FROM_EMAIL, to: REPLY_TO, reply_to: REPLY_TO, subject: `Observatorio: ${kindLabel[row.kind] || 'nueva entrada'}`, html }),
