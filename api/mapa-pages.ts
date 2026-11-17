@@ -7456,6 +7456,19 @@ async function handleEspecialista(req: any, res: any) {
     } catch { fm2Hit = false }
   }
 
+  // Página de la oficina (17 nov 2026): si este NPI tiene página en pagina.registromedicopr.com
+  // (professionals.chat_config.ficha.npi, activa), se enlaza desde aquí. Lectura de solo lectura,
+  // falla cerrada: si la consulta falla o no hay fila, no se pinta nada.
+  let paginaOficinaUrl = ''
+  try {
+    const { data, error } = await supabase.from('professionals')
+      // Solo cuando su dueño dijo SÍ (ficha.indexable=true): una página en vista previa dice
+      // "solo la ve quien tiene este enlace" y el Registro no la puede enseñar a todo el mundo.
+      .select('slug').eq('chat_config->ficha->>npi', String(npi)).eq('chat_config->ficha->>indexable', 'true').eq('is_active', true).limit(1)
+    const sl = error ? '' : String((data || [])[0]?.slug || '')
+    if (/^[a-z0-9][a-z0-9-]*$/.test(sl)) paginaOficinaUrl = `https://pagina.registromedicopr.com/${sl}`
+  } catch { paginaOficinaUrl = '' }
+
   // ═══ Testigos federales y de PR (2 sep 2026) ═══
   // Dos fuentes independientes que dicen algo sobre el mismo NPI sin que nadie llame:
   //  · testigo_orcps: la licencia de PR según el Departamento de Salud (ORCPS), consultada
@@ -7705,6 +7718,7 @@ async function handleEspecialista(req: any, res: any) {
     ${waLink ? `<a href="${waLink}" onclick="try{gtag('event','click_whatsapp',{${evtAttr}})}catch(e){}" class="flex items-center justify-center gap-2 bg-white border border-stone-300 text-stone-800 font-bold px-3 min-h-[48px] rounded-xl text-base no-underline hover:bg-teal-50"><i class="fa-brands fa-whatsapp text-lg"></i> ${T.wa}</a>` : ''}
     <a href="https://wa.me/17874177711?text=${spec ? spec.kw : 'ESPECIALISTA'}" class="${waLink ? '' : 'col-span-2 '}flex items-center justify-center gap-2 bg-white border border-stone-300 text-stone-800 font-bold px-3 min-h-[48px] rounded-xl text-base no-underline hover:bg-teal-50"><i class="fa-brands fa-whatsapp"></i> ${T.veci}</a>
     ${webUrl ? `<a href="${escapeHtml(webUrl)}" target="_blank" rel="noopener nofollow" class="col-span-2 flex items-center justify-center gap-2 bg-white border border-stone-300 text-stone-800 font-bold px-3 min-h-[48px] rounded-xl text-base no-underline hover:bg-teal-50"><i class="fa-solid fa-globe"></i> ${t('Página web de la oficina', 'Office website')}</a>` : ''}
+    ${paginaOficinaUrl ? `<a href="${escapeHtml(paginaOficinaUrl)}" target="_blank" rel="noopener" class="col-span-2 flex items-center justify-center gap-2 bg-white border border-stone-300 text-stone-800 font-bold px-3 min-h-[48px] rounded-xl text-base no-underline hover:bg-teal-50"><i class="fa-solid fa-house-medical"></i> ${t('Página de la oficina', 'Office page')}</a>` : ''}
   </div>${telLink ? `<div id="rg-mia-f" class="not-prose" data-rg-d="${escapeHtml(String(place.phone || '').replace(/\D/g, '').slice(-10))}"></div>` : ''}
   <p class="not-prose mt-3 text-base font-semibold text-stone-800" style="font-size:16px">${t('Antes de ir, pregunta: ¿aceptan mi plan 2027?', 'Before you go, ask: do you take my 2027 plan?')}</p>${place.hours ? `<p class="not-prose mt-3 text-base text-stone-700"><b>${t('Horario', 'Hours')}:</b> ${horasLegibles(place.hours, t)}</p>` : ''}`
 
@@ -8179,7 +8193,10 @@ ${SHARE_COPY_SCRIPT}
     areaServed: { '@type': 'AdministrativeArea', name: region ? `${region}, Puerto Rico` : 'Puerto Rico' },
     identifier: { '@type': 'PropertyValue', name: 'NPI', value: npi },
     // La ficha federal es la prueba pública de que existe; si el NPI ya no está vivo, no se declara.
-    sameAs: npiVivo ? `https://npiregistry.cms.hhs.gov/provider-view/${npi}` : undefined,
+    sameAs: (() => {
+      const ls = [npiVivo ? `https://npiregistry.cms.hhs.gov/provider-view/${npi}` : '', paginaOficinaUrl].filter(Boolean)
+      return ls.length === 0 ? undefined : ls.length === 1 ? ls[0] : ls
+    })(),
     isBasedOn: NPPES_DATASET,
     // El dato con fecha del Censo Médico Real (registro_provider_status, regla 90 días)
     isAcceptingNewPatients: stFresh && stFresh.accepting_patients != null ? !!stFresh.accepting_patients : undefined,
