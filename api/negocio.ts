@@ -592,6 +592,46 @@ export default async function handler(req: any, res: any) {
     const m = (cands || []).find((c: any) => [...palabrasNom(c.name)].some(w => mias.has(w)));
     if (m) fichaRegistro = { slug: m.slug, name: m.name, sub: m.subcategory };
   }
+  // 21 nov 2026: la ficha enseña el video del negocio. `places.video_url` existía (9 fichas con YouTube,
+  // p. ej. Taller Richie) y la página no lo usaba: ni reproductor ni VideoObject. Solo YouTube. Si el
+  // video está en clips_publicados y todavía no sale (programado), no se enseña: daría "Video no disponible".
+  // VideoObject solo cuando se sabe la fecha de salida (Google la exige); si no, solo el reproductor.
+  let videoHtml = '';
+  const ytId = (String(place.video_url || '').match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([A-Za-z0-9_-]{11})/) || [])[1] || null;
+  if (ytId) {
+    let sale: string | null = null, titulo: string | null = null, durS: number | null = null;
+    try {
+      const svcKeyV = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+      if (svcKeyV) {
+        const svcV = createClient(process.env.VITE_SUPABASE_URL || 'https://vprjteqgmanntvisjrvp.supabase.co', svcKeyV);
+        const { data: cpv } = await svcV.from('clips_publicados').select('yt_publish_at,titulo,duracion_s').eq('yt_id', ytId).limit(1);
+        if (cpv && cpv[0]) { sale = cpv[0].yt_publish_at || null; titulo = cpv[0].titulo || null; durS = cpv[0].duracion_s || null; }
+      }
+    } catch { /* sin fecha: reproductor sin VideoObject */ }
+    const programado = !!sale && new Date(sale).getTime() > Date.now();
+    if (!programado) {
+      const nombreV = titulo || `${place.name} en video`;
+      videoHtml = `<div class="info-card">
+      <h2>En video</h2>
+      <div style="position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px">
+        <iframe src="https://www.youtube-nocookie.com/embed/${ytId}" title="${esc(nombreV)}" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p style="margin:.6rem 0 0;font-size:1rem"><a href="https://youtu.be/${ytId}" target="_blank" rel="noopener" style="color:#0f766e;font-weight:600">Míralo en YouTube →</a></p>
+    </div>`;
+      if (sale) {
+        cleanJsonLd.subjectOf = {
+          '@type': 'VideoObject',
+          name: nombreV,
+          description: place.description ? cutAtWord(String(place.description), 200) : nombreV,
+          thumbnailUrl: [`https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`],
+          uploadDate: new Date(sale).toISOString(),
+          ...(durS ? { duration: `PT${Math.floor(durS / 60)}M${Math.round(durS % 60)}S` } : {}),
+          embedUrl: `https://www.youtube.com/embed/${ytId}`,
+          contentUrl: `https://www.youtube.com/watch?v=${ytId}`,
+        };
+      }
+    }
+  }
   const registroHtml = !fichaRegistro ? '' : `<div class="info-card">
       <h2>En el Registro Médico</h2>
       <p style="font-size:1rem;color:#475569;margin:0 0 .5rem">Esta oficina también tiene ficha de proveedor de salud, con su número federal NPI, los planes que aceptan y la fecha en que se confirmó.</p>
@@ -708,6 +748,8 @@ export default async function handler(req: any, res: any) {
       ${place.website ? `<div class="info-row"><span class="info-label">🌐 Web</span><span class="info-value"><a href="${esc(place.website)}" target="_blank" rel="noopener">${esc(place.website)}</a></span></div>` : ''}
       ${place.gmaps_url ? `<div class="info-row"><span class="info-label">🗺️ Google Maps</span><span class="info-value"><a href="${esc(place.gmaps_url)}" target="_blank" rel="noopener">Ver en Maps</a></span></div>` : ''}
     </div>
+
+    ${videoHtml}
 
     ${registroHtml}
 
