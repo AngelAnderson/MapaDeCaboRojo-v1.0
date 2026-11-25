@@ -901,6 +901,42 @@
       "permanent": true
     },
     {
+      "source": "/urgencias",
+      "has": [{ "type": "host", "value": "registromedicopr.com" }],
+      "destination": "/registro/urgent-care",
+      "permanent": true
+    },
+    {
+      "source": "/urgencias",
+      "has": [{ "type": "host", "value": "www.registromedicopr.com" }],
+      "destination": "/registro/urgent-care",
+      "permanent": true
+    },
+    {
+      "source": "/laboratorios",
+      "has": [{ "type": "host", "value": "registromedicopr.com" }],
+      "destination": "/registro/laboratorio-clinico",
+      "permanent": true
+    },
+    {
+      "source": "/laboratorios",
+      "has": [{ "type": "host", "value": "www.registromedicopr.com" }],
+      "destination": "/registro/laboratorio-clinico",
+      "permanent": true
+    },
+    {
+      "source": "/imagenes",
+      "has": [{ "type": "host", "value": "registromedicopr.com" }],
+      "destination": "/registro/radiologia",
+      "permanent": true
+    },
+    {
+      "source": "/imagenes",
+      "has": [{ "type": "host", "value": "www.registromedicopr.com" }],
+      "destination": "/registro/radiologia",
+      "permanent": true
+    },
+    {
       "source": "/telemedicina",
       "destination": "/registro",
       "permanent": true

@@ -21471,6 +21471,24 @@ async function handleRegistroHub(req: any, res: any) {
   const specUrl = specToUrl(String(req.query.spec || ''))
   const regionUrl = specToUrl(String(req.query.region || ''))
   const x = SPEC_BY_URL[specUrl]
+  // 25 nov 2026: la gente y los enlaces dicen /registro/urgencias, /laboratorios, /imagenes.
+  // Esos slugs no existen en SPEC_BY_URL (los reales son urgent-care, laboratorio-clinico,
+  // radiologia): 301 a la ruta real, conservando el segmento de región o pueblo, antes del
+  // 301 a la portada.
+  const SPEC_REDIRECT_REAL: Record<string, string> = {
+    'urgencias': 'urgent-care',
+    'laboratorios': 'laboratorio-clinico',
+    'laboratorio': 'laboratorio-clinico',
+    'imagenes': 'radiologia',
+  }
+  if (!x && SPEC_REDIRECT_REAL[specUrl] && SPEC_BY_URL[SPEC_REDIRECT_REAL[specUrl]]) {
+    const langQ = String(req.query.lang || '') === 'en' ? '?lang=en' : ''
+    res.statusCode = 301
+    res.setHeader('Location', `/registro/${SPEC_REDIRECT_REAL[specUrl]}${regionUrl ? '/' + regionUrl : ''}${langQ}`)
+    res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=604800')
+    res.end()
+    return
+  }
   // SPEC_BY_URL es una tabla estática: si el slug no existe hoy, no existe mañana.
   // Se cachea el 301 para que los bots que prueban URLs muertas no despierten la función.
   if (!x) { res.statusCode = 301; res.setHeader('Location', '/registro'); res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=604800'); res.end(); return }

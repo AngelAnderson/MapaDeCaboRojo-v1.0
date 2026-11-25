@@ -104,6 +104,18 @@ async function capaHttp() {
           `dio ${rr.status} -> ${loc}`);
     const rr2 = await fetch('https://registromedicopr.com/', { redirect: 'manual' });
     check('registromedicopr.com responde 200', rr2.status === 200, `dio ${rr2.status}`);
+    // 25 nov 2026: rutas reales de especialidad dan 200 y los alias comunes dan 301 a la real.
+    for (const real of ['urgent-care', 'laboratorio-clinico', 'radiologia']) {
+      const r = await fetch('https://registromedicopr.com/registro/' + real, { redirect: 'manual' });
+      check(`registromedicopr.com/registro/${real} responde 200`, r.status === 200, `dio ${r.status}`);
+    }
+    for (const [alias, real] of [['/urgencias', '/registro/urgent-care'], ['/laboratorios', '/registro/laboratorio-clinico'], ['/imagenes', '/registro/radiologia'],
+                                 ['/registro/urgencias', '/registro/urgent-care'], ['/registro/laboratorios', '/registro/laboratorio-clinico'], ['/registro/laboratorio', '/registro/laboratorio-clinico'], ['/registro/imagenes', '/registro/radiologia'],
+                                 ['/registro/urgencias/cabo-rojo', '/registro/urgent-care/cabo-rojo']]) {
+      const r = await fetch('https://registromedicopr.com' + alias + '?v=smoke', { redirect: 'manual' });
+      const l = (r.headers.get('location') || '').replace(/^https:\/\/registromedicopr\.com/, '').split('?')[0];
+      check(`registromedicopr.com${alias} da 301/308 a ${real}`, (r.status === 301 || r.status === 308) && l === real, `dio ${r.status} -> ${l}`);
+    }
   }
   // Las podadas tienen que redirigir, no caer al catch-all del SPA.
   // /pueblo-en-numeros salió de esta lista el 3 sep 2026: se podó el 27 jul y se
