@@ -5052,7 +5052,7 @@ ${SHARE_COPY_SCRIPT}`
     const list = byCat[sub]
     const shown = list.slice(0, CAP_PER_CAT)
     const rows = shown.map(pr => {
-      const tel = pr.phone ? `<a href="tel:${escapeHtml(pr.phone.replace(/[^0-9+]/g, ''))}" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-3 border border-teal-600 text-teal-700 hover:bg-teal-600 hover:text-white font-bold text-xs rounded-full whitespace-nowrap reg-call"><i class="fa-solid fa-phone"></i> ${te('Llamar', 'Call')}</a>` : ''
+      const tel = pr.phone ? `<a href="tel:${escapeHtml(pr.phone.replace(/[^0-9+]/g, ''))}" data-rg-p="${escapeHtml(String(pr.slug || ''))}" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-3 border border-teal-600 text-teal-700 hover:bg-teal-600 hover:text-white font-bold text-xs rounded-full whitespace-nowrap reg-call"><i class="fa-solid fa-phone"></i> ${te('Llamar', 'Call')}</a>` : ''
       const stars = pr.rating != null ? `<span class="text-amber-500 text-xs whitespace-nowrap" title="${te('Calificación federal CMS', 'Federal CMS rating')}: ${pr.rating}/5">${starRating(pr.rating)} <span class="text-slate-400">${pr.rating}</span></span>` : ''
       return `<li class="flex items-baseline justify-between gap-3 py-1 border-b border-slate-50">
         <a href="/especialista/${encodeURIComponent(pr.slug)}${lp}" class="text-teal-700 hover:underline text-sm">${escapeHtml(cleanName(pr.name))}</a><span class="flex items-center gap-2">${acceptBadge(pr)}${stars}${tel}</span></li>`
@@ -7731,11 +7731,11 @@ async function handleEspecialista(req: any, res: any) {
   // otro número para este NPI, va debajo del principal con el rótulo exacto. Sin "verificado".
   const altMedicare = contactoOculto ? null : telefonoAlternoMedicare((place as any).verification_issues, place.phone, place.last_verified_at)
   const altMedicareOk = altMedicare && telMarcable(altMedicare.digitos) ? altMedicare : null
-  const altMedicareBtn = altMedicareOk ? `<a href="tel:${altMedicareOk.digitos}" onclick="try{gtag('event','click_to_call',{${evtAttr},alterno:'medicare'})}catch(e){}" class="col-span-2 flex flex-col items-center justify-center bg-white border-2 border-teal-700 text-teal-900 font-bold px-4 py-2 min-h-[56px] rounded-xl text-lg no-underline hover:bg-teal-50"><span style="font-size:16px;font-weight:600">${t('Otro número según Medicare', 'Another number according to Medicare')}</span><span><i class="fa-solid fa-phone"></i> ${escapeHtml(fmtTelAlt(altMedicareOk.digitos))}</span></a>` : ''
+  const altMedicareBtn = altMedicareOk ? `<a href="tel:${altMedicareOk.digitos}" data-rg-p="${escapeHtml(String((place as any).npi || place.slug || ''))}" onclick="try{gtag('event','click_to_call',{${evtAttr},alterno:'medicare'})}catch(e){}" class="col-span-2 flex flex-col items-center justify-center bg-white border-2 border-teal-700 text-teal-900 font-bold px-4 py-2 min-h-[56px] rounded-xl text-lg no-underline hover:bg-teal-50"><span style="font-size:16px;font-weight:600">${t('Otro número según Medicare', 'Another number according to Medicare')}</span><span><i class="fa-solid fa-phone"></i> ${escapeHtml(fmtTelAlt(altMedicareOk.digitos))}</span></a>` : ''
   // 18 sep 2026: la alerta de teléfono reportado se mudó a la fila 1 de la Hoja de evidencia.
   // "Llamar" va primero y a lo ancho: es lo que vino a hacer la persona.
   const actionBtns = `${centralHtml}<div class="not-prose grid grid-cols-2 gap-2 ${centralHtml ? 'mt-3' : 'mt-5'}">
-    ${telLink ? `<a href="${telLink}" onclick="try{gtag('event','click_to_call',{${evtAttr}})}catch(e){}" class="col-span-2 flex items-center justify-center gap-2 bg-teal-700 hover:bg-teal-800 text-white font-bold px-5 min-h-[56px] rounded-xl text-lg no-underline"><i class="fa-solid fa-phone"></i> ${T.call} ${escapeHtml(place.phone)}</a>` : ''}
+    ${telLink ? `<a href="${telLink}" data-rg-p="${escapeHtml(String((place as any).npi || place.slug || ''))}" onclick="try{gtag('event','click_to_call',{${evtAttr}})}catch(e){}" class="col-span-2 flex items-center justify-center gap-2 bg-teal-700 hover:bg-teal-800 text-white font-bold px-5 min-h-[56px] rounded-xl text-lg no-underline"><i class="fa-solid fa-phone"></i> ${T.call} ${escapeHtml(place.phone)}</a>` : ''}
     ${telLink ? altMedicareBtn : ''}
     ${waLink ? `<a href="${waLink}" onclick="try{gtag('event','click_whatsapp',{${evtAttr}})}catch(e){}" class="flex items-center justify-center gap-2 bg-white border border-stone-300 text-stone-800 font-bold px-3 min-h-[48px] rounded-xl text-base no-underline hover:bg-teal-50"><i class="fa-brands fa-whatsapp text-lg"></i> ${T.wa}</a>` : ''}
     <a href="https://wa.me/17874177711?text=${spec ? spec.kw : 'ESPECIALISTA'}" class="${waLink ? '' : 'col-span-2 '}flex items-center justify-center gap-2 bg-white border border-stone-300 text-stone-800 font-bold px-3 min-h-[48px] rounded-xl text-base no-underline hover:bg-teal-50"><i class="fa-brands fa-whatsapp"></i> ${T.veci}</a>
@@ -13638,6 +13638,8 @@ async function handleRegistroLog(req: any, res: any) {
     const event = String(body.event || '').slice(0, 40)
     const cid = /^[a-z0-9]{6,40}$/.test(String(body.cid || '')) ? String(body.cid) : null
     const vid = /^[a-z0-9]{6,40}$/.test(String(body.vid || '')) ? String(body.vid) : null
+    // 25 nov 2026: qué consultorio fue (NPI de 10 dígitos o slug de la ficha). Opcional: clientes viejos no lo mandan.
+    const prov = /^[a-z0-9][a-z0-9._-]{0,119}$/i.test(String(body.prov || '')) ? String(body.prov) : null
     if (event === 'call_outcome' && !CALL_OUTCOMES.has(String(body.target || ''))) { res.status(204).end(); return }
     if (event === 'numero_reportado' && !/^[0-9]{10}$/.test(String(body.target || ''))) { res.status(204).end(); return }
     if (event === 'salida' && !SALIDA_TRAMOS.has(String(body.target || ''))) { res.status(204).end(); return }
@@ -13647,7 +13649,7 @@ async function handleRegistroLog(req: any, res: any) {
       const desde = String(req.headers.origin || req.headers.referer || '')
       const sitio = /registromedicopr\.com/i.test(String(req.headers['x-forwarded-host'] || req.headers.host || '')) ? 'registro'
         : /^https:\/\/(www\.)?caborojo\.com(\/|$)/i.test(desde) ? 'caborojo' : 'directorio'
-      await supabase.from('registro_events').insert({
+      const fila: Record<string, any> = {
         sitio,
         vid,
         cid,
@@ -13656,7 +13658,10 @@ async function handleRegistroLog(req: any, res: any) {
         target: body.target ? String(body.target).slice(0, 200) : null,
         referrer: body.referrer ? String(body.referrer).slice(0, 200) : null,
         ua: String(req.headers['user-agent'] || '').slice(0, 300),
-      })
+      }
+      // Si la columna prov todavia no existe (deploy antes de la migracion), reintenta sin ella: nunca se pierde el toque.
+      const { error: eIns } = await supabase.from('registro_events').insert(prov ? { ...fila, prov } : fila)
+      if (eIns && prov) await supabase.from('registro_events').insert(fila)
     }
   } catch { /* analytics must never break the page */ }
   res.status(204).end()
@@ -21420,7 +21425,7 @@ function geriatriaSegundaHtml(list: any[], en: boolean, lp: string): string {
   const filas = list.map((p: any) => `<tr class="border-t border-slate-100">
     <td class="py-2 px-3"><a href="/especialista/${encodeURIComponent(p.slug)}${lp}" class="font-semibold text-slate-800 hover:text-teal-700 hover:underline">${escapeHtml(cleanProviderName(p.name))}</a><br><span class="text-slate-600">${escapeHtml(cleanSpecLabel((REGISTRY_SPECS as any[]).find((r: any) => r.s === p.subcategory)?.l || String(p.subcategory || '')))}</span></td>
     <td class="py-2 px-3 text-slate-600">${escapeHtml(p.municipality || '')}</td>
-    <td class="py-2 px-3 text-right">${p.phone ? `<a href="tel:${escapeHtml((p.phone || '').replace(/\D/g, ''))}" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-3 border border-teal-600 text-teal-700 hover:bg-teal-600 hover:text-white font-bold text-xs rounded-full whitespace-nowrap reg-call"><i class="fa-solid fa-phone"></i> ${t('Llamar', 'Call')}</a>` : `<span class="text-slate-400">${t('sin teléfono', 'no phone')}</span>`}</td>
+    <td class="py-2 px-3 text-right">${p.phone ? `<a href="tel:${escapeHtml((p.phone || '').replace(/\D/g, ''))}" data-rg-p="${escapeHtml(String(p.npi || p.slug || ''))}" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-3 border border-teal-600 text-teal-700 hover:bg-teal-600 hover:text-white font-bold text-xs rounded-full whitespace-nowrap reg-call"><i class="fa-solid fa-phone"></i> ${t('Llamar', 'Call')}</a>` : `<span class="text-slate-400">${t('sin teléfono', 'no phone')}</span>`}</td>
   </tr>`).join('')
   return `<h2 class="mt-6">${t('También atienden geriatría', 'They also practice geriatrics')}</h2>
 <p class="text-slate-600 -mt-2">${t(`${list.length === 1 ? 'Este médico tiene' : `Estos ${list.length} médicos tienen`} la geriatría como segunda especialidad en el registro federal. No se cuentan arriba como geriatras.`, `${list.length === 1 ? 'This doctor lists' : `These ${list.length} doctors list`} geriatrics as a second specialty in the federal registry. They are not counted above as geriatricians.`)}</p>
@@ -21568,7 +21573,7 @@ async function handleRegistroHub(req: any, res: any) {
     const conMMM = inTown.filter((p: any) => planMap.get(String(p.npi))?.mmm).length
     const conVital = inTown.filter((p: any) => planMap.get(String(p.npi))?.vital).length
     const conMCS = inTown.filter((p: any) => planMap.get(String(p.npi))?.mcs).length
-    const rowsOf = (list: any[], showTown: boolean) => list.map((p: any) => `<tr class="border-t border-slate-100"><td class="py-2 px-3"><a href="/especialista/${encodeURIComponent(p.slug)}${lp}" class="font-semibold text-slate-800 hover:text-teal-700 hover:underline">${escapeHtml(cleanProviderName(p.name))}</a>${verSuPaginaLink(paginasOf, p.npi, en)}</td>${showTown ? `<td class="py-2 px-3 text-slate-600">${escapeHtml(p.municipality || '—')}</td>` : ''}<td class="py-2 px-3">${planBadges(planMap.get(String(p.npi)), en)}</td><td class="py-2 px-3 text-right">${p.phone ? `<a href="tel:${escapeHtml((p.phone || '').replace(/\D/g, ''))}" data-rg-n="${escapeHtml(cleanProviderName(p.name))}" data-rg-m="${escapeHtml(p.municipality || '')}" data-rg-g="${showTown ? 2 : 1}" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-3 border border-teal-600 text-teal-700 hover:bg-teal-600 hover:text-white font-bold text-xs rounded-full whitespace-nowrap reg-call"><i class="fa-solid fa-phone"></i> ${t('Llamar', 'Call')}</a>` : `<span class="text-slate-400">${t('sin teléfono', 'no phone')}</span>`}</td></tr>`).join('')
+    const rowsOf = (list: any[], showTown: boolean) => list.map((p: any) => `<tr class="border-t border-slate-100"><td class="py-2 px-3"><a href="/especialista/${encodeURIComponent(p.slug)}${lp}" class="font-semibold text-slate-800 hover:text-teal-700 hover:underline">${escapeHtml(cleanProviderName(p.name))}</a>${verSuPaginaLink(paginasOf, p.npi, en)}</td>${showTown ? `<td class="py-2 px-3 text-slate-600">${escapeHtml(p.municipality || '—')}</td>` : ''}<td class="py-2 px-3">${planBadges(planMap.get(String(p.npi)), en)}</td><td class="py-2 px-3 text-right">${p.phone ? `<a href="tel:${escapeHtml((p.phone || '').replace(/\D/g, ''))}" data-rg-p="${escapeHtml(String(p.npi || p.slug || ''))}" data-rg-n="${escapeHtml(cleanProviderName(p.name))}" data-rg-m="${escapeHtml(p.municipality || '')}" data-rg-g="${showTown ? 2 : 1}" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-3 border border-teal-600 text-teal-700 hover:bg-teal-600 hover:text-white font-bold text-xs rounded-full whitespace-nowrap reg-call"><i class="fa-solid fa-phone"></i> ${t('Llamar', 'Call')}</a>` : `<span class="text-slate-400">${t('sin teléfono', 'no phone')}</span>`}</td></tr>`).join('')
     const theadOf = (showTown: boolean) => `<thead><tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500"><th class="py-2 px-3">${escapeHtml(label)}</th>${showTown ? `<th class="py-2 px-3">${t('Pueblo', 'Town')}</th>` : ''}<th class="py-2 px-3">${t('Plan', 'Plan')}</th><th class="py-2 px-3 text-right">${t('Teléfono', 'Phone')}</th></tr></thead>`
     // El título compite en posición 8-11 contra "Best/Top 10". Gana el que dice el resultado:
     // cuántos hay y que traen teléfono. Y cuando no hay, decirlo es lo único que nadie más hace.
@@ -21839,7 +21844,7 @@ ${regDisclaimer(en)}`
     <td class="py-2 px-3"><a href="/especialista/${encodeURIComponent(p.slug)}${lp}" class="font-semibold text-slate-800 hover:text-teal-700 hover:underline">${escapeHtml(cleanProviderName(p.name))}</a>${verSuPaginaLink(paginasH, (p as any).npi, en)}</td>
     <td class="py-2 px-3 text-slate-600">${escapeHtml(p.municipality || '—')}</td>
     <td class="py-2 px-3">${planBadges(planMapH.get(String((p as any).npi)), en)}</td>
-    <td class="py-2 px-3 text-right">${p.phone ? `<a href="tel:${escapeHtml((p.phone || '').replace(/\D/g, ''))}" data-rg-n="${escapeHtml(cleanProviderName(p.name))}" data-rg-m="${escapeHtml(p.municipality || '')}" data-rg-g="1" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-3 border border-teal-600 text-teal-700 hover:bg-teal-600 hover:text-white font-bold text-xs rounded-full whitespace-nowrap reg-call"><i class="fa-solid fa-phone"></i> ${t('Llamar', 'Call')}</a>` : `<span class="text-slate-400">${t('sin teléfono', 'no phone')}</span>`}</td>
+    <td class="py-2 px-3 text-right">${p.phone ? `<a href="tel:${escapeHtml((p.phone || '').replace(/\D/g, ''))}" data-rg-p="${escapeHtml(String(p.npi || p.slug || ''))}" data-rg-n="${escapeHtml(cleanProviderName(p.name))}" data-rg-m="${escapeHtml(p.municipality || '')}" data-rg-g="1" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-3 border border-teal-600 text-teal-700 hover:bg-teal-600 hover:text-white font-bold text-xs rounded-full whitespace-nowrap reg-call"><i class="fa-solid fa-phone"></i> ${t('Llamar', 'Call')}</a>` : `<span class="text-slate-400">${t('sin teléfono', 'no phone')}</span>`}</td>
   </tr>`).join('')
   const thead = `<thead><tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500"><th class="py-2 px-3">${escapeHtml(label)}</th><th class="py-2 px-3">${t('Pueblo', 'Town')}</th><th class="py-2 px-3">${t('Plan', 'Plan')}</th><th class="py-2 px-3 text-right">${t('Teléfono', 'Phone')}</th></tr></thead>`
 
@@ -23407,7 +23412,7 @@ async function handleRaras(req: any, res: any) {
     <tr class="border-b border-slate-100">
       <td class="py-3 pr-3"><span class="font-semibold text-slate-800">${g.n}</span><br><span class="text-xs text-slate-500">${gTax(g.tax)}</span></td>
       <td class="py-3 pr-3 text-slate-600 whitespace-nowrap">${g.mun}</td>
-      <td class="py-3 pr-3 whitespace-nowrap"><a href="tel:${g.tel.replace(/\D/g, '')}" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-3 border border-teal-600 text-teal-700 hover:bg-teal-600 hover:text-white font-bold text-xs rounded-full whitespace-nowrap reg-call"><i class="fa-solid fa-phone"></i> ${te('Llamar', 'Call')}</a></td>
+      <td class="py-3 pr-3 whitespace-nowrap"><a href="tel:${g.tel.replace(/\D/g, '')}" data-rg-p="${escapeHtml(String(g.npi || ''))}" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-3 border border-teal-600 text-teal-700 hover:bg-teal-600 hover:text-white font-bold text-xs rounded-full whitespace-nowrap reg-call"><i class="fa-solid fa-phone"></i> ${te('Llamar', 'Call')}</a></td>
       <td class="py-3 text-right"><a href="https://npiregistry.cms.hhs.gov/provider-view/${g.npi}" target="_blank" rel="noopener" class="text-xs text-slate-400 hover:text-teal-700">NPI ${g.npi} ↗</a></td>
     </tr>`).join('')
 
