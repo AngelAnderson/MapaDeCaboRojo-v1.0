@@ -10162,7 +10162,7 @@ async function handleRegistroOpciones(req: any, res: any) {
     ['Pago de la deuda de estudios (NHSC)', 'El gobierno federal le paga hasta $75,000 de su préstamo estudiantil a un clínico que se comprometa a trabajar dos años en una zona de escasez.'],
     ['El repago estatal (SLRP)', 'Lo mismo, pero es el gobierno de Puerto Rico el que lo administra con dinero federal. A PR le adjudicaron $2,414,970. Nadie ha publicado a quién se lo dieron.'],
     ['Benchmark de Medicare Advantage', 'Lo que el gobierno federal le paga al plan por cada persona mayor que le atiende. Aquí es como 41% menos que en un estado.'],
-    ['Medicaid o Plan Vital', 'El seguro para familias de bajos ingresos. A un estado le pagan según su pobreza; a Puerto Rico se lo congelaron por ley.'],
+    ['Medicaid o Plan Vital', 'El seguro para familias de bajos ingresos. A un estado le pagan según su pobreza; a Puerto Rico se lo fija la ley: 76% hasta el 30 de septiembre de 2027 y 55% después.'],
     ['Plaza de residencia', 'El puesto donde un médico recién graduado termina de formarse, entre 3 y 7 años. Sin plaza aquí, se va a formar afuera, y casi nunca vuelve.'],
   ]
 
@@ -10183,7 +10183,7 @@ async function handleRegistroOpciones(req: any, res: any) {
   // ── FAQ para buscadores y asistentes ──────────────────────────────────────
   const FAQ: [string, string][] = [
     ['¿Por qué no hay médicos en Puerto Rico?',
-     'Porque el gobierno federal le paga a Puerto Rico menos que a cualquier estado por atender al mismo enfermo: alrededor de 41% menos por cada persona en Medicare Advantage, y un Medicaid congelado en 55% por estatuto. El plan médico es el cajero que entrega ese descuento, no el que lo fija. Pero eso no lo explica todo: Puerto Rico le da al médico una contribución de 4%, la tasa más baja bajo bandera americana, y aun así no llegan médicos nuevos.'],
+     'Porque el gobierno federal le paga a Puerto Rico menos que a cualquier estado por atender al mismo enfermo: alrededor de 41% menos por cada persona en Medicare Advantage, y un Medicaid que la ley deja en 55% a partir del 30 de septiembre de 2027 (hoy, 76%). El plan médico es el cajero que entrega ese descuento, no el que lo fija. Pero eso no lo explica todo: Puerto Rico le da al médico una contribución de 4%, la tasa más baja bajo bandera americana, y aun así no llegan médicos nuevos.'],
     ['¿Es culpa de los planes médicos?',
      'En parte. El plan es el único eslabón que decide cuánto del descuento federal pasa hacia el médico y cuánto se queda, y es el que publica directorios donde 43.6% de los proveedores comparte teléfono con otro. Pero el precio lo fija el gobierno federal por fórmula y por estatuto. Si el plan es el único culpable, nadie más tiene tarea.'],
     ['¿Cuánto paga de contribución un médico en Puerto Rico?',
@@ -10250,7 +10250,7 @@ ${bloqueContadorMilla(contadorMilla)}
   <p class="text-sm text-slate-700 mt-2 mb-0 leading-relaxed">Es como echarle la culpa a la cajera por el precio de la leche. Ella te lo cobra, sí. Pero ella no lo puso.</p>
 </div>
 
-<p><b>El plan es el cajero, no el que pone el precio.</b> Quien decide cuánto entra a Puerto Rico por atender a un enfermo es el gobierno federal, por fórmula y por ley: como 41% menos por cada persona mayor en un plan, y un Medicaid congelado en 55 centavos cuando por pobreza nos tocarían hasta 83. El plan recibe ese descuento y lo pasa hacia abajo.</p>
+<p><b>El plan es el cajero, no el que pone el precio.</b> Quien decide cuánto entra a Puerto Rico por atender a un enfermo es el gobierno federal, por fórmula y por ley: como 41% menos por cada persona mayor en un plan, y un Medicaid de 76 centavos que vence el 30 de septiembre de 2027 y baja a 55, cuando por pobreza nos tocarían hasta 83. El plan recibe ese descuento y lo pasa hacia abajo.</p>
 
 <h3>La cuenta, sin adornos</h3>
 <p class="text-slate-600">Lo que entra hoy, lo que entraría si nos trataran igual que a un estado, y qué falta para que pase.</p>
