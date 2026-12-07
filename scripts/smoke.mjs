@@ -132,6 +132,17 @@ async function capaHttp() {
     const tp = await rp.text().catch(() => '');
     check('/pueblo-en-numeros responde 200 (revivida 23 ago)', rp.status === 200 && /Cabo Rojo en N/.test(tp), `dio ${rp.status}`);
   }
+  // 7 dic 2026: "¿Cuántos médicos tienes cerca?" vive SOLO detrás de ?previa=1 hasta el ok de Angel
+  // (decision-registro-cuantos-cerca). La pública no lo enseña; la previa sí, sin caché y noindex.
+  {
+    const pub = await fetch(sinCache('https://registromedicopr.com/pueblo/cabo-rojo')).then(r => r.text()).catch(() => '');
+    check('/pueblo/cabo-rojo pública sin el bloque nuevo', pub.includes('El acceso médico en Cabo Rojo') && !pub.includes('id="h-cuantos"'), 'la pública cambió');
+    const rv = await fetch('https://registromedicopr.com/pueblo/cabo-rojo?previa=1');
+    const tv = await rv.text().catch(() => '');
+    check('/pueblo/cabo-rojo?previa=1 trae el bloque, no-store y noindex',
+      rv.status === 200 && tv.includes('id="h-cuantos"') && /no-store/.test(rv.headers.get('cache-control') || '') && /noindex/.test(rv.headers.get('x-robots-tag') || ''),
+      `dio ${rv.status}, cache ${rv.headers.get('cache-control')}`);
+  }
 
   // Un récord, una ruta (2026-09-01). api/farmacia.ts sacaba el @type de schema.org
   // del PREFIJO del URL, no del récord, y cada prefijo se auto-canonicalizaba. O sea
@@ -193,14 +204,34 @@ async function capaHttp() {
   }
   // A/B del título de la ficha (12 oct 2026): NPI par = nombre primero, impar = control.
   // Si alguien "arregla" el título para todas antes del cobro (26 oct), el experimento muere.
-  for (const [slug, empieza] of [
+  // CERRADO el 7 dic 2026: nombre primero perdió (3.54% contra 4.31% de CTR, 9 nov a 6 dic). Todas
+  // las fichas llevan la especialidad primero. Si el nombre vuelve al frente en una mitad, se
+  // mezcla con la prueba del historial, que usa la misma mitad par/impar hasta el 18 ene 2027.
+  for (const [slug, nombre] of [
     ['mediko-imaging-inc-humacao-8514',  'Mediko Imaging'],    // NPI ...8514, par
-    ['clinica-yaguez-inc-mayaguez-6651', 'Laboratorio Clínico'], // NPI ...6651, impar
+    ['clinica-yaguez-inc-mayaguez-6651', 'Clinica Yaguez'],    // NPI ...6651, impar
   ]) {
-    const rr = await fetch(`https://registromedicopr.com/especialista/${slug}`);
+    const rr = await fetch(sinCache(`https://registromedicopr.com/especialista/${slug}`));
     const t = ((await rr.text()).match(/<title>([^<]*)<\/title>/) || [])[1] || '';
-    check(`título A/B de ${slug.slice(0, 20)}… empieza con "${empieza}"`,
-          rr.status === 200 && t.startsWith(empieza), `dio ${rr.status}: ${t}`);
+    check(`título de ${slug.slice(0, 20)}… lleva la especialidad primero, no el nombre`,
+          rr.status === 200 && !!t && !t.toLowerCase().startsWith(nombre.toLowerCase()) && t.includes(' · '), `dio ${rr.status}: ${t}`);
+  }
+  // "Lo que ha cambiado en esta ficha" (7 dic 2026): sale en NPI par con dato y NO en impar
+  // (se mide par contra impar; cobro 18 ene 2027). Mediko Imaging lleva en el Plan Vital de
+  // First Medical desde la edición de feb 2024 (fmvital_directorio_v2, visto el 7 dic 2026).
+  {
+    const par = await fetch(sinCache('https://registromedicopr.com/especialista/mediko-imaging-inc-humacao-8514')).then(r => r.text());
+    check('ficha par enseña su historial, con el Plan Vital desde febrero de 2024',
+          par.includes('id="historial"') && par.includes('Lo que ha cambiado en esta ficha') && par.includes('desde la edición de febrero de 2024'),
+          'no salió el bloque o le falta el renglón');
+    const bloque = (par.split('id="historial"')[1] || '').split('</section>')[0];
+    check('el historial no dice "verificado", "acepta" ni enseña un teléfono',
+          !!bloque && !/verificad|acepta|\d{3}[-\s.)]*\d{3}[-\s.]*\d{4}/i.test(bloque.replace(/<[^>]+>/g, ' ')),
+          'el bloque rompe una regla del Registro');
+    const md = await fetch(sinCache('https://registromedicopr.com/especialista/mediko-imaging-inc-humacao-8514?md=1')).then(r => r.text());
+    check('la versión ?md=1 trae el mismo historial', md.includes('Lo que ha cambiado en esta ficha'), 'la gemela de agentes no lo trae');
+    const impar = await fetch(sinCache('https://registromedicopr.com/especialista/clinica-yaguez-inc-mayaguez-6651')).then(r => r.text());
+    check('ficha impar NO enseña el historial (control del experimento)', !impar.includes('id="historial"'), 'salió en el control');
   }
   // Y el sitemap no puede anunciar bajo /negocio/ lo que tiene ruta de salud: esa
   // URL redirige, y un sitemap que anuncia redirecciones se gasta el presupuesto de

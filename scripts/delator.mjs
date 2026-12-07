@@ -282,8 +282,42 @@ async function frescura() {
       'kill criteria del Substrato Cívico, cruzado desde antes del 5 ago');
 }
 
+// 9 · El Veci y la ficha leen la MISMA edición de cada directorio. El 7 dic 2026 la ficha leía
+//     MMM 2027-01-01 (cruce exacto) y Plan Vital v2, y el Veci seguía en MMM 2026-06-01 sin filtro
+//     y Plan Vital v1: el mismo médico salía "en directorio" en un lado y no en el otro, y el MCP
+//     público decía "salió de la red" de gente que estaba en la edición 2027. Nadie gritó en 2 meses.
+//     Las constantes viven en 2 repos; esto las compara cada vez que corre.
+function edicionesIguales() {
+  const leer = (p) => { try { return fs.readFileSync(p, 'utf8'); } catch { return null; } };
+  const pagina = leer(path.join(RAIZ, 'api', 'mapa-pages.ts'));
+  const rutaVeci = path.resolve(RAIZ, '..', 'Vecinoai', 'supabase', 'functions', '_shared', 'plan-ediciones.ts');
+  const veci = leer(rutaVeci);
+  if (!pagina) return delatar('ROTO', 'ediciones de planes', 'no pude leer api/mapa-pages.ts', '7 dic 2026');
+  const de = (txt, nombre) => (new RegExp(`const ${nombre} = '([^']+)'`).exec(txt) || [])[1] || null;
+  const p = { mmm: de(pagina, 'PLAN_ED_MMM'), ficha: de(pagina, 'EDICION_VIGENTE'), vital: de(pagina, 'PLAN_ED_VITAL') };
+  medir('edición MMM (listas · ficha)', `${p.mmm} · ${p.ficha}`);
+  if (!p.mmm || !p.ficha || !p.vital)
+    return delatar('ROTO', 'ediciones de planes', 'no encuentro PLAN_ED_MMM, EDICION_VIGENTE o PLAN_ED_VITAL en mapa-pages.ts: el chequeo quedó ciego', '7 dic 2026');
+  if (p.mmm !== p.ficha)
+    delatar('ROTO', 'ediciones de planes', `la ficha lee MMM ${p.ficha} y las listas ${p.mmm}`, '9 oct 2026: ~5,600 fichas dijeron "ya no aparece" por unas horas');
+  if (!veci) {
+    // El repo del Veci no está al lado (empleado en escritorio limpio): se dice, no se calla.
+    medir('edición MMM del Veci', 'sin leer (no está ../Vecinoai)');
+    return delatar('AVISO', 'ediciones de planes', `no pude leer ${rutaVeci}: no comparé contra el Veci`, '7 dic 2026');
+  }
+  const v = { mmm: de(veci, 'PLAN_ED_MMM'), vital: de(veci, 'PLAN_ED_VITAL'), tabla: de(veci, 'TABLA_VITAL') };
+  medir('edición MMM del Veci', v.mmm);
+  if (v.mmm !== p.mmm)
+    delatar('ROTO', 'ediciones de planes', `MMM: la página lee ${p.mmm} y el Veci ${v.mmm}`, '7 dic 2026: 2 meses contestando distinto');
+  if (v.vital !== p.vital)
+    delatar('ROTO', 'ediciones de planes', `Plan Vital: la página lee ${p.vital} y el Veci ${v.vital}`, '7 dic 2026');
+  if (v.tabla !== 'fmvital_directorio_v2')
+    delatar('ROTO', 'ediciones de planes', `el Veci lee Plan Vital de ${v.tabla}; la página de fmvital_directorio_v2`, '7 dic 2026');
+}
+
 // ── correr ────────────────────────────────────────────────────────────────────
 const chequeos = [
+  ['ediciones de planes', edicionesIguales],
   ['sitemap del registro', sitemapDelRegistro],
   ['mapa 3D', snapshot3d],
   ['llms-full.txt', llmsFull],

@@ -15,6 +15,7 @@
  */
 
 import { hojaLlamadaScript } from './_lib/hoja-llamada.js'
+import { leerHistorial, renglonesHistorial, historialHtml, historialFilasMd, TITULO_HISTORIAL, type Renglon } from './_lib/historial-ficha.js'
 import { isCuidoHost, CUIDO_BASE, slugTexto, slugHogar } from './_lib/cuido-hosts.js'
 import { reclamoHogarHtml, RECLAMO_HOGAR_SCRIPT, notasReclamoHogar, rutaFichaHogar } from './_lib/cuido-reclamo.js'
 import { telefonoAlternoMedicare } from './_lib/telefono-alterno.js'
@@ -5286,6 +5287,16 @@ fetch('/api/mapa-pages?page=registro-alert',{method:'POST',headers:{'Content-Typ
 .catch(function(){btn.disabled=false;btn.textContent='${te('Avísame', 'Notify me')}';alert('${te('No se pudo enviar. Intenta de nuevo.', 'Could not send. Try again.')}');});});})();
 </script>`
 
+  // 7 dic 2026 (plan aprobado por Angel: "¿Cuántos médicos tienes cerca de tu casa?"). Solo con ?previa=1
+  // hasta su ok (decision-registro-cuantos-cerca). Ver embudoPuebloHtml() abajo.
+  const previa = String(req.query?.previa || '') === '1'
+  let embudo: { html: string; estan: number; cogen: number } | null = null
+  if (previa) {
+    try { embudo = await embudoPuebloHtml(town.municipio, (provRows || []) as any[], en, lp) } catch { embudo = null }
+    res.setHeader('Cache-Control', 'no-store')
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow')
+  }
+
   const psiqNote = town.psiquiatras === 0
     ? `<p class="text-sm text-slate-600 mt-2">🧠 <strong>${te(`${escapeHtml(town.municipio)} es uno de los municipios sin un solo psiquiatra.`, `${escapeHtml(town.municipio)} is one of the municipalities without a single psychiatrist.`)}</strong> ${te('No es un caso aislado: son 36 en toda la isla.', 'It is not an isolated case: there are 36 across the island.')} <a href="/registro/desiertos${lp}" class="text-teal-700 font-semibold hover:underline">${te('El mapa completo →', 'The full map →')}</a></p>` : ''
 
@@ -5303,6 +5314,7 @@ fetch('/api/mapa-pages?page=registro-alert',{method:'POST',headers:{'Content-Typ
   </div>
   ${psiqNote}
 </div>
+${embudo ? '<meta name="robots" content="noindex">' + embudo.html : ''}
 ${notaBlock}
 ${deudaBlock}
 ${espejoBlock}
@@ -5356,14 +5368,144 @@ ${SHARE_COPY_SCRIPT}`
       { '@type': 'ListItem', position: 3, name: town.municipio, item: pageUrl },
     ] },
   ]
+  if (embudo) (jsonLd[1] as any).mainEntity.unshift({ '@type': 'Question', name: `¿Cuántos médicos hay cerca de mi casa en ${town.municipio}?`,
+    acceptedAnswer: { '@type': 'Answer', text: `${town.municipio} tiene ${embudo.estan} proveedores de salud con número federal (NPI) en el directorio. De ${embudo.cogen} alguien confirmó en los últimos 90 días que están cogiendo pacientes nuevos; de los demás no se sabe todavía. Detalle por plan y quién contestó: ${pageUrl}` } })
   res.status(200).send(layout({
-    title: te(`El acceso médico en ${town.municipio}: ${town.especialistas} especialistas verificados (${sem.label})`, `Medical access in ${town.municipio}: ${town.especialistas} verified specialists (${semLabelEn})`),
+    title: embudo
+      ? te(`¿Cuántos médicos hay en ${town.municipio}? ${embudo.estan} en el directorio, ${embudo.cogen} ${embudo.cogen === 1 ? 'confirmado' : 'confirmados'} cogiendo pacientes`, `How many doctors are in ${town.municipio}? ${embudo.estan} listed, ${embudo.cogen} confirmed taking patients`)
+      : te(`El acceso médico en ${town.municipio}: ${town.especialistas} especialistas verificados (${sem.label})`, `Medical access in ${town.municipio}: ${town.especialistas} verified specialists (${semLabelEn})`),
     description: te(`${town.municipio}, PR: ${town.especialistas} especialistas verificados pa' ${town.poblacion.toLocaleString('en-US')} habitantes (${town.por.toFixed(1)} por 10,000, puesto ${rank}/78). Qué hay, qué falta y dónde queda lo más cerca.`, `${town.municipio}, PR: ${town.especialistas} verified specialists for ${town.poblacion.toLocaleString('en-US')} residents (${town.por.toFixed(1)} per 10,000, rank ${rank}/78). What it has, what is missing, and where the nearest one is.`),
     slug: `pueblo/${slug}`, bodyHtml: body, jsonLd, ogImage: '/og/desiertos.png',
     host: req.headers?.host, canonicalHost: 'https://registromedicopr.com',
     canonicalUrl: pageUrl,
     lang: en ? 'en' : 'es',
   }))
+}
+
+// =============== "¿Cuántos médicos tienes cerca?" (7 dic 2026, solo /pueblo/:m?previa=1) ===============
+// Angel: "algo que ayude a cualquiera en Puerto Rico a saber quién, quién coge pacientes y su plan, y
+// quizás algo diferente". Ese mismo día: "el dolor no está ahí" (el Registro vive como búsqueda, sin
+// campañas). Esto no inventa data: junta en 1 pantalla lo que ya estaba en 5 páginas, con las MISMAS reglas:
+//   1. Están       = la lista de este pueblo (registro_providers_by_muni), la misma que el directorio de abajo.
+//   2. En un plan  = planHitsByNpi(), igual que el hub y la ficha: solo el positivo, nunca "acepta tu plan".
+//   3. Cogen       = registro_provider_status con accepting_patients=true confirmado en 90 días (igual que la ficha).
+//   4. Contestaron = registro_resultados_llamada, 90 días, contesto/cita/contesto_no_resolvio vs no_contestaron,
+//                    solo fichas /especialista/<slug> (la misma regla que /los-que-si).
+// Lo diferente: dice en grande de cuántos NO se sabe. Falla cerrado: si un cruce falla, el escalón dice
+// "sin dato", nunca 0. Cobro lun 4 ene 2027 (sesiones de /pueblo/* en ga4_humano y resultados de llamada).
+async function embudoPuebloHtml(municipio: string, provRows: any[], en: boolean, lp: string): Promise<{ html: string; estan: number; cogen: number }> {
+  const te = (es: string, env: string) => en ? env : es
+  const n = (x: number) => x.toLocaleString('en-US')
+  const prov = provRows.filter(r => r && r.slug && REGISTRY_BYSUB[r.subcategory])
+  const estan = prov.length
+  const slugs = Array.from(new Set(prov.map(r => String(r.slug))))
+  const chunks = (arr: string[], k: number) => { const o: string[][] = []; for (let i = 0; i < arr.length; i += k) o.push(arr.slice(i, i + k)); return o }
+
+  // 2. Planes: slug → NPI (la RPC no trae el NPI) y el mismo cruce del hub.
+  let planOk = true
+  const npiBySlug = new Map<string, string>()
+  try {
+    await Promise.all(chunks(slugs, 200).map(async c => {
+      const { data, error } = await supabase.from('places').select('slug,npi').in('slug', c)
+      if (error) throw error
+      for (const r of (data || []) as any[]) if (r.npi) npiBySlug.set(String(r.slug), String(r.npi))
+    }))
+  } catch { planOk = false }
+  const hits = planOk ? await planHitsByNpi(Array.from(npiBySlug.values())) : new Map<string, PlanHit>()
+  if (planOk && npiBySlug.size && !hits.size) planOk = false // el cruce falló entero: sin dato, no cero
+  const grupos: Array<{ k: string; l: string; f: (h: PlanHit) => boolean }> = [
+    { k: 'mmm', l: 'MMM', f: h => h.mmm },
+    { k: 'tss', l: 'Triple-S Advantage', f: h => h.tss },
+    { k: 'mcs', l: 'MCS Advantage', f: h => h.mcs },
+    { k: 'vital', l: te('Plan Vital (el plan del gobierno)', 'Plan Vital (government plan)'), f: h => h.vital || h.vts || h.vmmm || h.vmen },
+  ]
+  const porPlan: Record<string, number> = {}
+  let enPlan = 0
+  for (const s of slugs) {
+    const h = hits.get(npiBySlug.get(s) || '')
+    if (!h) continue
+    let alguno = false
+    for (const g of grupos) if (g.f(h)) { porPlan[g.k] = (porPlan[g.k] || 0) + 1; alguno = true }
+    if (alguno) enPlan++
+  }
+
+  // 3. Cogen pacientes: confirmado en los últimos 90 días (la ficha no enseña nada más viejo).
+  const hace90 = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10)
+  const fresco = (r: any) => r.status_verified_at && String(r.status_verified_at) >= hace90
+  const cogenRows = prov.filter(r => r.accepting_patients === true && fresco(r))
+  const noCogen = prov.filter(r => r.accepting_patients === false && fresco(r)).length
+  const cogen = cogenRows.length
+  const sinSaber = Math.max(0, estan - cogen - noCogen)
+
+  // 4. Contestaron (regla de /los-que-si).
+  let llamOk = true
+  const contesto = new Set<string>(), sinResp = new Set<string>()
+  try {
+    const desde = new Date(Date.now() - 90 * 86400000).toISOString()
+    await Promise.all(chunks(slugs.map(s => `/especialista/${s}`), 150).map(async c => {
+      const { data, error } = await supabase.from('registro_resultados_llamada').select('ficha,resultado')
+        .in('resultado', ['contesto', 'cita', 'contesto_no_resolvio', 'no_contestaron']).gte('llamo_pr', desde).in('ficha', c).limit(1000)
+      if (error) throw error
+      for (const r of (data || []) as any[]) {
+        const s = String(r.ficha).replace('/especialista/', '')
+        if (r.resultado === 'no_contestaron') sinResp.add(s); else contesto.add(s)
+      }
+    }))
+  } catch { llamOk = false }
+  const intentadas = new Set([...contesto, ...sinResp]).size
+
+  const sinDato = `<span class="text-slate-500 text-2xl font-bold">${te('sin dato', 'no data')}</span>`
+  const escalon = (num: string, titulo: string, nota: string, extra = '') => `
+  <div class="grid grid-cols-[96px_1fr] gap-x-4 items-start px-5 py-4 border-t border-stone-200">
+    <div class="text-4xl font-black text-slate-900 leading-none text-right">${num}</div>
+    <div><p class="m-0 text-lg font-bold text-slate-900 leading-snug">${titulo}</p><p class="m-0 mt-1 text-base text-slate-600 leading-relaxed">${nota}</p>${extra}</div>
+  </div>`
+  const opciones = grupos.map(g => `<option value="${g.k}" data-n="${porPlan[g.k] || 0}">${escapeHtml(g.l)}</option>`).join('')
+  const selector = planOk ? `
+    <label class="block mt-3 text-base font-bold text-slate-800" for="em-plan">${te('¿Y tu plan?', 'And your plan?')}</label>
+    <select id="em-plan" class="mt-1 w-full max-w-sm min-h-[48px] rounded-lg border border-slate-300 bg-white px-3 text-base">
+      <option value="">${te('Escoge tu plan', 'Pick your plan')}</option>${opciones}
+    </select>
+    <p id="em-plan-r" class="m-0 mt-2 text-lg font-bold text-teal-800" aria-live="polite"></p>` : ''
+  const m = escapeHtml(municipio)
+
+  // La lista corta: primero los que confirmaron que cogen, después los que contestaron. Máximo 10.
+  const vistos = new Set<string>()
+  const corta = [...cogenRows, ...prov.filter(r => contesto.has(String(r.slug)))]
+    .filter(r => { const s = String(r.slug); if (vistos.has(s) || !r.phone) return false; vistos.add(s); return true })
+    .slice(0, 10)
+  const cortaHtml = corta.length ? `
+  <div class="px-5 py-4 border-t border-stone-200 bg-stone-50">
+    <p class="m-0 text-lg font-bold text-slate-900">${te('Empieza por estos', 'Start with these')}</p>
+    <p class="m-0 mt-1 text-base text-slate-600">${te('Confirmaron que cogen pacientes o contestaron cuando alguien llamó. No es una recomendación.', 'They confirmed they take patients or answered when someone called. Not a recommendation.')}</p>
+    <ul class="mt-2 list-none p-0">${corta.map(r => {
+      const que = cogenRows.includes(r) ? te('cogiendo pacientes', 'taking patients') : te('contestó', 'answered')
+      const x = REGISTRY_BYSUB[r.subcategory]
+      return `<li class="flex items-center justify-between gap-3 py-2 border-b border-stone-200">
+        <span><a href="/especialista/${encodeURIComponent(r.slug)}${lp}" class="text-teal-700 font-semibold underline text-base">${escapeHtml(String(r.name).replace(/^Dr\(a\)\.\s*/, ''))}</a><span class="block text-base text-slate-600">${x ? escapeHtml(en ? (SPEC_LABEL_EN[x.s] || x.l) : x.l) : ''} · ${que}</span></span>
+        <a href="tel:${escapeHtml(String(r.phone).replace(/[^0-9+]/g, ''))}" data-rg-p="${escapeHtml(String(r.slug))}" class="reg-call shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[48px] px-4 bg-teal-700 hover:bg-teal-800 text-white font-bold text-base rounded-full"><i class="fa-solid fa-phone"></i> ${te('Llamar', 'Call')}</a>
+      </li>`
+    }).join('')}</ul>
+  </div>` : ''
+
+  const html = `
+<section id="cuantos" class="not-prose mt-6 bg-white border-2 border-stone-200 rounded-2xl overflow-hidden" aria-labelledby="h-cuantos">
+  <h2 id="h-cuantos" class="m-0 px-5 pt-5 text-2xl font-bold text-slate-900">${te(`¿Cuántos médicos tienes cerca en ${m}?`, `How many doctors are near you in ${m}?`)}</h2>
+  <p class="m-0 px-5 pb-4 pt-1 text-base text-slate-600">${te('Lo que sabemos, escalón por escalón. Y lo que nadie sabe todavía.', 'What we know, step by step. And what nobody knows yet.')}</p>
+  ${escalon(n(estan), te(`están en el directorio de ${m}`, `are listed in ${m}`), te('Tienen número federal (NPI) y oficina en el pueblo. Fuente: el registro federal NPPES.', 'They have a federal number (NPI) and an office in town. Source: the federal NPPES registry.'))}
+  ${escalon(planOk ? n(enPlan) : sinDato, te('aparecen en el directorio de al menos 1 plan', 'appear in at least 1 plan directory'), te('Aparecer en el directorio no es lo mismo que "te cogen": llama y pregunta. Si un nombre no aparece, casi siempre es que no lo pudimos cruzar, no que esté fuera.', 'Being in the directory is not the same as "they will see you": call and ask. If a name is missing, it is almost always a row we could not match, not someone out of network.'), selector)}
+  ${escalon(n(cogen), cogen === 1 ? te('confirmó que está cogiendo pacientes nuevos', 'confirmed they are taking new patients') : te('confirmaron que están cogiendo pacientes nuevos', 'confirmed they are taking new patients'), te(`Alguien lo confirmó en los últimos 90 días.${noCogen === 1 ? ' Otro dijo que no está cogiendo.' : noCogen ? ` Otros ${n(noCogen)} dijeron que no están cogiendo.` : ''}`, `Someone confirmed it in the last 90 days.${noCogen ? ` Another ${n(noCogen)} said they are not.` : ''}`))}
+  ${escalon(llamOk ? n(contesto.size) : sinDato, llamOk && intentadas ? te(`${contesto.size === 1 ? 'contestó' : 'contestaron'} de ${n(intentadas)} que un vecino intentó llamar`, `answered out of ${n(intentadas)} a neighbor tried to call`) : te('contestaron cuando un vecino llamó', 'answered when a neighbor called'), te('Últimos 90 días. Cuenta las llamadas que la gente nos reportó desde la ficha de cada uno.', 'Last 90 days. Counts the calls people reported to us from each profile.'))}
+  ${cortaHtml}
+  <div class="px-5 py-5 bg-slate-900 text-white">
+    <p class="m-0 text-xl font-black leading-snug">${te(`${n(sinSaber)} de los ${n(estan)}: nadie ha confirmado si están cogiendo pacientes. Ni nosotros.`, `${n(sinSaber)} of the ${n(estan)}: nobody has confirmed whether they are taking patients. Not even us.`)}</p>
+    <p class="m-0 mt-2 text-base text-slate-200 leading-relaxed">${te(`Si llamas a uno desde esta página, al volver te preguntamos qué te dijeron. Con eso, el próximo vecino de ${m} ya lo sabe.`, `If you call one from this page, when you come back we ask what they told you. That way the next neighbor in ${m} already knows.`)}</p>
+  </div>
+</section>
+${planOk ? `<script>(function(){var s=document.getElementById('em-plan'),o=document.getElementById('em-plan-r');if(!s||!o)return;
+s.addEventListener('change',function(){var op=s.options[s.selectedIndex];if(!s.value){o.textContent='';return;}
+o.textContent=op.getAttribute('data-n')+' ${en ? 'appear in the directory of' : 'aparecen en el directorio de'} '+op.textContent+'.';});})();</script>` : ''}`
+  return { html, estan, cogen }
 }
 
 // =============== Alerta "avísame cuando llegue uno nuevo a mi pueblo" ===============
@@ -7947,6 +8089,22 @@ async function handleEspecialista(req: any, res: any) {
   // SOLO por URL (?md=1): es otra clave de caché y no parte la del HTML (ver arriba, 8 oct).
   // Cero texto propio: la respuesta es la meta (T.sub), la tabla es la hoja de arriba (`filas`)
   // y el sello sale de procedenciaSello(). Si la hoja cambia, esto cambia con ella.
+  // 7 dic 2026 (plan aprobado por Angel): "Lo que ha cambiado en esta ficha". Reglas y por qué en
+  // _lib/historial-ficha.ts. Sale primero en NPI que termina en PAR para medirlo contra los impares
+  // (clics de Google y lecturas de ?md=1; cobro lun 18 ene 2027). Falla cerrado: sin dato, sin bloque.
+  let historial: Renglon[] = []
+  if (/[02468]$/.test(String(npi || ''))) {
+    try {
+      const h = await leerHistorial(supabase, { placeId: place.id, npi: String(npi), tablaVital: 'fmvital_directorio_v2', tssPrev: PLAN_ED_TSS_PREV, tssVigente: PLAN_ED_TSS })
+      historial = renglonesHistorial({
+        mmm: planDir ? { primera: planDir.primera, ultima: planDir.ultima } : null, mmmVigente: EDICION_VIGENTE,
+        vitalEds: h.vitalEds, vitalVigente: PLAN_ED_VITAL,
+        tssEds: h.tssEds, tssPrev: PLAN_ED_TSS_PREV, tssVigente: PLAN_ED_TSS,
+        telCambios: h.telCambios, oficina: h.oficina, contactoOculto,
+      })
+    } catch { historial = [] }
+  }
+
   if (String(req.query?.md || '') === '1') {
     const plano = (h: string) => String(h || '').replace(/<[^>]+>/g, ' ')
       .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'")
@@ -7969,6 +8127,7 @@ async function handleEspecialista(req: any, res: any) {
         { titulo: t('Lo que sabemos, y quién lo dice', 'What we know, and who says so'),
           encabezados: [t('Pregunta', 'Question'), t('Respuesta', 'Answer'), t('Quién lo dice', 'Who says so'), t('Detalle', 'Detail')],
           filas: filas.map(f => [f.q, plano(f.a), t(SYM[f.nivel].es, SYM[f.nivel].en), plano(f.src || '')]) },
+        ...(historial.length ? [{ titulo: t(TITULO_HISTORIAL.es, TITULO_HISTORIAL.en), encabezados: [t('Qué pasó', 'What happened')], filas: historialFilasMd(historial, lang === 'en') }] : []),
       ],
       verificacion: {
         quien: 'Registro Médico PR (registromedicopr.com), proyecto de Angel Anderson',
@@ -7994,7 +8153,7 @@ async function handleEspecialista(req: any, res: any) {
   // con 12px de aire entre pregunta, respuesta y fuente, y el título con 32px arriba.
   const hojaHtml = `<style>.hoja-ev p,.hoja-ev h2{margin:0!important}.hoja-ev .src{padding-top:2px}</style><section class="hoja-ev not-prose mt-6 bg-white border border-stone-200 rounded-2xl shadow-sm overflow-hidden" aria-labelledby="h-hoja">
     <h2 id="h-hoja" class="font-display text-[21px] font-bold text-stone-900 m-0 px-5 pt-5">${t('Lo que sabemos, y quién lo dice', 'What we know, and who says so')}</h2>
-    <p class="m-0 px-5 pb-3 pt-0.5 text-[14.5px] text-stone-600">${t('Las 5 cosas que la gente quiere saber antes de llamar. Si nadie lo ha confirmado, te lo decimos.', 'The 5 things people want to know before calling. If nobody has confirmed it, we say so.')}</p>
+    <p class="m-0 px-5 pb-3 pt-0.5 text-[14.5px] text-stone-600">${t(`Las ${filas.length} cosas que la gente quiere saber antes de llamar. Si nadie lo ha confirmado, te lo decimos.`, `The ${filas.length} things people want to know before calling. If nobody has confirmed it, we say so.`)}</p>
     ${filas.map(f => `<div class="grid grid-cols-[26px_1fr] gap-x-2 px-5 py-3.5 border-t border-stone-200">
       <span class="${SYM[f.nivel].cls} text-[19px] leading-snug row-span-4" role="img" aria-label="${escapeHtml(t(SYM[f.nivel].es, SYM[f.nivel].en))}">${SYM[f.nivel].s}</span>
       <p class="m-0 text-[13px] font-bold uppercase tracking-wide text-stone-500">${escapeHtml(f.q)}</p>
@@ -8013,6 +8172,7 @@ async function handleEspecialista(req: any, res: any) {
 
   const chip = 'inline-flex items-center gap-1.5 bg-white hover:bg-teal-50 border border-stone-200 text-stone-800 font-semibold px-3.5 min-h-[48px] rounded-full text-base'
   const dataRows = `${hojaHtml}
+${historialHtml(historial, lang === 'en')}
 ${planesNota}${negocioHtml}
 ${puertaHub}
 
@@ -8290,11 +8450,11 @@ ${SHARE_COPY_SCRIPT}
       // aguadilla"); "especialidad + pueblo" entra por los hubs /registro/. NPI que
       // termina en par = nombre primero; impar = se queda igual (control). Cobro 26 oct
       // y 9 nov (fechas registro-titulo-nombre-*): si par gana CTR por 20%+, va a todas.
-      if (/[02468]$/.test(String(npi || ''))) {
-        return lang === 'en'
-          ? `${nameTitle} in ${muni} · ${specLabelClean}${cola}`
-          : `${nameTitle} en ${muni} · ${specLabelClean}${cola}`
-      }
+      // CERRADO el 7 dic 2026: "nombre primero" NO ganó. gsc_snapshots (dimension page, 9 nov a 6 dic,
+      // las 140 fichas que trae el corte): par 635 clics de 17,944 impresiones (3.54%), impar/control
+      // 739 de 17,131 (4.31%). La regla pedía que par ganara por 20%+; perdió por 18%. Todas vuelven
+      // al control. Se cierra además para que par/impar quede libre: desde hoy esa mitad mide el bloque
+      // "Lo que ha cambiado en esta ficha" (cobro 18 ene 2027) y 2 pruebas en la misma mitad no se leen.
       return lang === 'en'
         ? `${specLabelClean} in ${muni} · ${nameTitle}${cola}`
         : `${specLabelClean} en ${muni} · ${nameTitle}${cola}`
@@ -8308,10 +8468,12 @@ ${SHARE_COPY_SCRIPT}
           planDir && planDir.ultima === EDICION_VIGENTE ? 'MMM' : null,
           mcsAdv ? 'MCS Advantage' : null,
           tsAdv ? 'Triple-S Advantage' : null,
-          fmv ? 'Plan Vital · First Medical' : null,
-          vTs ? 'Plan Vital · Triple-S' : null,
-          vMmm ? 'Plan Vital · MMM' : null,
-          vMen ? 'Plan Vital · Menonita' : null,
+          // 28 nov 2026: "Plan Vital · Triple-S · Plan Vital · Menonita" se leía como Plan Vital 2 veces
+          // (el separador de adentro era el mismo de la lista). La aseguradora va entre paréntesis.
+          fmv ? 'Plan Vital (First Medical)' : null,
+          vTs ? 'Plan Vital (Triple-S)' : null,
+          vMmm ? 'Plan Vital (MMM)' : null,
+          vMen ? 'Plan Vital (Menonita)' : null,
         ].filter(Boolean).join(' · ')}.`
       : ''),
     slug: `especialista/${place.slug}`,
