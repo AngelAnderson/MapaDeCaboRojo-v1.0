@@ -116,6 +116,11 @@ function horasTexto(hours: unknown): string {
   return dias.length ? dias.map((i) => `${DAY_NAMES_ES[i]}: ${esc(porDia[i])}`).join(' · ') : 'No disponible';
 }
 
+/** ¿La ficha tiene algún horario que mostrar? Mismo criterio que la línea "Horario" de la página. */
+function tieneHorarioReal(place: any): boolean {
+  return formatHours(place.opening_hours) !== 'No disponible' || horasTexto(place.hours) !== 'No disponible';
+}
+
 /** Check if the business is currently open based on structured hours */
 function isCurrentlyOpen(opening_hours: any): boolean | null {
   if (!opening_hours || !Array.isArray(opening_hours.structured)) return null;
@@ -283,7 +288,7 @@ ${veciSmsScript()}
     ctaSubtitle: (n: string) => `Need something from ${n}?`,
     locale: 'en_US',
     titleSuffix: (l: string, m: string) => `${l} in ${m} | ${brandName}`,
-    descFallback: (n: string, l: string, m: string) => `${n} — ${l} in ${m}, Puerto Rico. Hours, address, phone and more.`,
+    descFallback: (n: string, l: string, m: string, facts: string) => `${n} — ${l} in ${m}, Puerto Rico. ${facts}.`,
   } : {
     inCaboRojo: 'en Cabo Rojo', address: 'Dirección', phone: 'Teléfono', hours: 'Horario', website: 'Web',
     info: 'Información', faq: 'Preguntas frecuentes',
@@ -303,7 +308,7 @@ ${veciSmsScript()}
     ctaSubtitle: (n: string) => `¿Necesitas algo de ${n}?`,
     locale: 'es_PR',
     titleSuffix: (l: string, m: string) => `${l} en ${m} | ${brandName}`,
-    descFallback: (n: string, l: string, m: string) => `${n} — ${l} en ${m}, Puerto Rico. Horarios, dirección, teléfono y más.`,
+    descFallback: (n: string, l: string, m: string, facts: string) => `${n} — ${l} en ${m}, Puerto Rico. ${facts}.`,
     labelEn: undefined as any, labelPluralEn: undefined as any,
   };
   const baseUrl     = siteOrigin;
@@ -340,11 +345,22 @@ ${veciSmsScript()}
     : nameAlreadyHasLabel ? (nameHasMuni ? `${placeName} | ${brandName}` : `${placeName} — ${muni} | ${brandName}`)
     : nameHasMuni ? `${placeName} — ${localizedLabel} | ${brandName}`
     : `${placeName} — ${T.titleSuffix(localizedLabel, muni)}`;
+  // Solo se nombra lo que la ficha tiene (mismo criterio que honestTitle en api/negocio.ts).
+  const descFactList: string[] = [];
+  if (tieneHorarioReal(place)) descFactList.push(lang === 'en' ? 'Hours' : 'Horario');
+  if (place.phone) descFactList.push(lang === 'en' ? 'phone' : 'teléfono');
+  if (place.address) descFactList.push(lang === 'en' ? 'address' : 'dirección');
+  const descFacts = (() => {
+    const l = descFactList.map((x, i) => i === 0 ? x.charAt(0).toUpperCase() + x.slice(1) : x);
+    if (!l.length) return lang === 'en' ? 'Listing' : 'Ficha';
+    if (l.length === 1) return l[0];
+    return l.slice(0, -1).join(', ') + (lang === 'en' ? ' and ' : ' y ') + l[l.length - 1];
+  })();
   const description = (lang !== 'en' && place.seo_description)
     ? esc(place.seo_description).slice(0, 160)
     : place.description
       ? esc(place.description).slice(0, 160)
-      : nameHasMuni ? T.descFallback(placeName, localizedLabel, muni).replace(` ${lang === 'en' ? 'in' : 'en'} ${muni}`, '') : T.descFallback(placeName, localizedLabel, muni);
+      : nameHasMuni ? T.descFallback(placeName, localizedLabel, muni, descFacts).replace(` ${lang === 'en' ? 'in' : 'en'} ${muni}`, '') : T.descFallback(placeName, localizedLabel, muni, descFacts);
   const image       = place.image_url || `${siteOrigin}/api/og?t=${encodeURIComponent(place.name)}&k=Farmacia&badge=Verificado`;
   const hoursText   = formatHours(place.opening_hours) !== 'No disponible' ? formatHours(place.opening_hours) : horasTexto(place.hours);
   const openNow     = isCurrentlyOpen(place.opening_hours);
@@ -586,7 +602,7 @@ ${veciSmsScript()}
 </head>
 <body>
   <div class="container">
-    <a class="back" href="${baseUrl}/categoria/${type}">&larr; ${config.labelPlural} en Cabo Rojo</a>
+    ${isCaboRojo ? `<a class="back" href="${baseUrl}/categoria/${type}">&larr; ${config.labelPlural} en Cabo Rojo</a>` : `<a class="back" href="${baseUrl}/">&larr; MapaDeCaboRojo.com</a>`}
 
     <div class="hero">
       ${place.image_url
@@ -821,7 +837,8 @@ ${veciSmsScript()}
         veterinario:   [{slug:'farmacia',label:'farmacias',emoji:'💊'}],
         gimnasio:      [{slug:'fisiatra',label:'fisiatras',emoji:'🩺'},{slug:'quiropractico',label:'quiroprácticos',emoji:'🦴'}],
       };
-      const links = related[type] || [];
+      // Los destinos /categoria/* solo listan Cabo Rojo: en una ficha de otro pueblo no se ofrecen.
+      const links = isCaboRojo ? (related[type] || []) : [];
       if (!links.length) return '';
       const labelsEn: Record<string,string> = { farmacias:'pharmacies', médicos:'physicians', quiroprácticos:'chiropractors', laboratorios:'labs', hospitales:'hospitals', fisiatras:'physiatrists' };
       return `
