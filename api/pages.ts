@@ -6349,7 +6349,7 @@ function handle_privacidad(req: any, res: any) {
   const isPRSF = /puertoricosinfiltros\.com/i.test(host);
   const brand = isPRSF ? 'Puerto Rico Sin Filtros' : isReg ? 'Registro Médico PR' : 'Mapa de Cabo Rojo';
   const canonicalBase = isPRSF ? 'https://puertoricosinfiltros.com' : isReg ? 'https://registromedicopr.com' : 'https://www.mapadecaborojo.com';
-  const FECHA = '26 de agosto de 2026';
+  const FECHA = '17 de diciembre de 2026';
 
   const h2 = (t: string) => `<h2 style="font-size:20px;font-weight:800;color:#0f172a;margin:34px 0 10px;letter-spacing:-0.3px;">${t}</h2>`;
   const p = (t: string) => `<p style="font-size:15px;color:#334155;line-height:1.65;margin:0 0 12px;">${t}</p>`;
@@ -6421,9 +6421,10 @@ a{color:#0d9488}
 
   ${h2('6. Mensajería · El Veci (787-417-7711)')}
   ${ul([
-    li('Solo te escribimos si tú escribiste primero o pediste un aviso.'),
+    li('Te escribimos cuando tú escribiste primero o pediste un aviso.'),
+    li('A veces le escribimos a una oficina o negocio del directorio para confirmar sus datos o darle las gracias. Ese mensaje dice cómo no recibir más.'),
     li('Responde <strong>STOP</strong> y no recibes más mensajes.'),
-    li('Escríbenos <strong>BORRAR</strong> al 787-417-7711 (o un correo) y borramos tu historial de conversación.'),
+    li('Escríbenos <strong>BORRAR</strong> al 787-417-7711 (o un correo) y borramos tu historial de conversación en un plazo de 7 días.'),
     li('Tu compañía celular puede cobrar tarifas de mensajes y data.'),
   ])}
 
