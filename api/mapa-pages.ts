@@ -18695,6 +18695,7 @@ ${SHARE_COPY_SCRIPT}
           html += '<div class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mt-3 mb-2">' + (j.answer ? 'Las fuentes' : 'Lo que dice el récord (verbatim)') + '</div>' +
             '<div class="space-y-2">' + j.facts.map(factCard).join('') + '</div>';
         }
+        if (!html && j.limite) html = '<div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-slate-600">Hoy ya se hicieron muchas preguntas. Vuelve mañana y con gusto te contestamos.</div>';
         if (!html) html = '<div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-slate-600">El récord todavía no tiene datos pa\\' contestar eso — y la pregunta quedó anotada pa\\' decidir qué récord construir próximo.</div>';
         askOut.innerHTML = html;
       })
@@ -18736,6 +18737,18 @@ async function handleBuscarIa(req: any, res: any) {
   const q = String(req.query?.q || '').slice(0, 200).trim()
   if (q.length < 3) return res.status(400).json({ error: 'query muy corta' })
   const OPENAI_KEY = process.env.OPENAI_API_KEY || ''
+  // Tope diario (19 dic 2026, Angel: "Ponle tope"). Esta búsqueda gasta OpenAI en cada
+  // pregunta y estaba abierta sin límite: un bot podía gastar de la cuenta. Usa el mismo
+  // contador que /ia (ia_usage_daily, día de PR, IA_DAILY_CAP o 200). Fail-closed: si no se
+  // puede verificar el contador, no se gasta.
+  if (!OPENAI_KEY) return res.status(200).json({ answer: null, facts: [] })
+  try {
+    const { data: cupo, error: cupoErr } = await supabase.rpc('ia_usage_bump', { p_cap: parseInt(process.env.IA_DAILY_CAP || '200', 10) })
+    const fila: any = Array.isArray(cupo) ? cupo[0] : cupo
+    if (cupoErr || !fila?.allowed) return res.status(200).json({ answer: null, facts: [], limite: true })
+  } catch (_) {
+    return res.status(200).json({ answer: null, facts: [], limite: true })
+  }
   const fetchJson = async (url: string, body: any, ms: number) => {
     const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), ms)
     try {
