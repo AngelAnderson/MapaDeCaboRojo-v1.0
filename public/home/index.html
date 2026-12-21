@@ -22,167 +22,21 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6KBMV0LKQ4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6KBMV0LKQ4');</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Mapa de Cabo Rojo","url":"https://www.mapadecaborojo.com/","inLanguage":"es-PR","publisher":{"@id":"https://www.mapadecaborojo.com/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://www.mapadecaborojo.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Organization","@id":"https://www.mapadecaborojo.com/#org","name":"Mapa de Cabo Rojo","url":"https://www.mapadecaborojo.com","parentOrganization":{"@id":"https://caborojo.com/#org"},"founder":{"@id":"https://www.angelanderson.com/#angel"}},{"@type":"Organization","@id":"https://caborojo.com/#org","name":"Caborojo.com","url":"https://caborojo.com","founder":{"@id":"https://www.angelanderson.com/#angel"},"sameAs":["https://www.facebook.com/caborojoweb","https://www.youtube.com/c/Caborojo"],"subOrganization":[{"@type":"Organization","@id":"https://www.mapadecaborojo.com/#org"},{"@type":"Organization","@id":"https://registromedicopr.com/#org"},{"@type":"Organization","@id":"https://puertoricosinfiltros.com/#org"},{"@type":"Organization","@id":"https://loquehayhoy.com/#org"}]},{"@type":"Person","@id":"https://www.angelanderson.com/#angel","name":"Angel F. Anderson","url":"https://www.angelanderson.com","sameAs":["https://www.linkedin.com/in/angelfanderson","https://x.com/angelfanderson","https://www.instagram.com/angelfanderson","https://www.facebook.com/angelfanderson","https://www.youtube.com/@AngelAnderson"]},{"@type":"Dataset","license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"name":"Directorio verificado de negocios y lugares de Cabo Rojo, Puerto Rico","description":"Negocios, farmacias, médicos y lugares de Cabo Rojo verificados a mano, con teléfono, horario y coordenadas. Actualizado continuamente.","url":"https://www.mapadecaborojo.com","inLanguage":"es-PR","creator":{"@id":"https://www.mapadecaborojo.com/#org"},"distribution":{"@type":"DataDownload","contentUrl":"https://www.mapadecaborojo.com/api/feed.json","encodingFormat":"application/json"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Mapa de Cabo Rojo","url":"https://www.mapadecaborojo.com/","inLanguage":"es-PR","publisher":{"@id":"https://www.mapadecaborojo.com/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://www.mapadecaborojo.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Organization","@id":"https://www.mapadecaborojo.com/#org","name":"Mapa de Cabo Rojo","url":"https://www.mapadecaborojo.com","parentOrganization":{"@id":"https://caborojo.com/#org"},"founder":{"@id":"https://www.angelanderson.com/#angel"}},{"@type":"Organization","@id":"https://caborojo.com/#org","name":"Caborojo.com","url":"https://caborojo.com","founder":{"@id":"https://www.angelanderson.com/#angel"},"sameAs":["https://www.facebook.com/caborojoweb","https://www.youtube.com/c/Caborojo"],"subOrganization":[{"@type":"Organization","@id":"https://www.mapadecaborojo.com/#org"},{"@type":"Organization","@id":"https://registromedicopr.com/#org"},{"@type":"Organization","@id":"https://puertoricosinfiltros.com/#org"},{"@type":"Organization","@id":"https://loquehayhoy.com/#org"}]},{"@type":"Person","@id":"https://www.angelanderson.com/#angel","name":"Angel F. Anderson","url":"https://www.angelanderson.com","sameAs":["https://www.linkedin.com/in/angelfanderson","https://x.com/angelfanderson","https://www.instagram.com/angelfanderson","https://www.facebook.com/angelfanderson","https://www.youtube.com/@AngelAnderson"]},{"@type":"Dataset","license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"name":"Directorio verificado de negocios y lugares de Cabo Rojo, Puerto Rico","description":"Negocios, farmacias, médicos y lugares de Cabo Rojo con teléfono, horario y coordenadas; los confirmados llevan su fecha. Actualizado continuamente.","url":"https://www.mapadecaborojo.com","inLanguage":"es-PR","creator":{"@id":"https://www.mapadecaborojo.com/#org"},"distribution":{"@type":"DataDownload","contentUrl":"https://www.mapadecaborojo.com/api/feed.json","encodingFormat":"application/json"}}]}
 </script>
-<style>
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  :root{
-    --teal:#0d9488; --teal-dark:#0f766e; --coral:#f97316;
-    --canvas:#faf9f7; --paper:#fff; --ink:#1c1917; --ink-soft:#57534e; --ink-mut:#a8a29e; --ink-cap:#78716c; --coral-ink:#c2410c;
-    --line:#e7e5e4; --shadow:0 1px 2px rgba(28,25,23,.06),0 8px 24px rgba(28,25,23,.06);
-  }
-  html{-webkit-text-size-adjust:100%}
-  body{font-family:"Source Sans 3",-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-       background:var(--canvas);color:var(--ink);line-height:1.5;min-height:100vh}
-  h1,h2,.disp{font-family:'Fraunces',Georgia,serif;letter-spacing:-.02em}
-  a{color:inherit}
-  .wrap{max-width:640px;margin:0 auto;padding:0 20px}
-
-  header{background:linear-gradient(150deg,var(--teal-dark),#115e59);color:#fff;
-         padding:34px 0 30px;text-align:center}
-  header h1{font-size:1.6rem;font-weight:700;margin-bottom:6px}
-  header p{font-size:1.05rem}
-
-  /* ── buscador ── */
-  .searchbox{margin-top:20px;position:relative;text-align:left}
-  #q{width:100%;padding:16px 16px 16px 46px;font-size:17px;font-family:inherit;
-     border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);
-     box-shadow:var(--shadow);outline:none}
-  #q::placeholder{color:var(--ink-mut)}
-  #q:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.16)}
-  .searchbox .ico{position:absolute;left:16px;top:16px;font-size:17px;opacity:.5;pointer-events:none}
-  .searchbox .spin{position:absolute;right:16px;top:17px;width:16px;height:16px;border:2px solid var(--line);
-     border-top-color:var(--teal);border-radius:50%;animation:sp .7s linear infinite;display:none}
-  @keyframes sp{to{transform:rotate(360deg)}}
-  .searchbox.busy .spin{display:block}
-
-  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:center}
-  .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;
-        border-radius:999px;padding:10px 16px;font-size:1rem;font-weight:600;cursor:pointer;
-        font-family:inherit;transition:background .15s;min-height:44px}
-  /* 44px es el minimo comodo para un dedo. Estaban en 33 y habia que apuntar. */
-  .ev a{min-height:52px}
-  .chip:hover,.chip:focus-visible{background:rgba(255,255,255,.3)}
-
-  /* ── resultados ── */
-  main{padding:22px 0 60px}
-  #res{list-style:none;display:grid;gap:10px}
-  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;
-        box-shadow:var(--shadow);overflow:hidden}
-  .card a.hit{display:block;padding:14px 16px;text-decoration:none}
-  .card a.hit:hover{background:#f5f5f4}
-  .nm{font-weight:700;font-size:1.02rem;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-  .meta{font-size:1rem;color:var(--ink-soft);margin-top:3px}
-  .tag{font-size:1rem;font-weight:700;letter-spacing:.04em;
-       padding:2px 8px;border-radius:999px;white-space:nowrap}
-  .tag.rec{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
-  .tag.fuera{background:#f5f5f4;color:var(--ink-soft);border:1px solid var(--line)}
-  .acts{display:flex;gap:8px;padding:0 16px 13px;flex-wrap:wrap}
-  .act{font-size:1rem;font-weight:600;text-decoration:none;padding:7px 13px;border-radius:9px;
-       border:1px solid var(--line);color:var(--teal-dark);background:#fff}
-  .act.tel{background:var(--teal);color:#fff;border-color:var(--teal)}
-
-  .note{font-size:1rem;color:var(--ink-soft);margin:14px 2px 8px;font-weight:600}
-  /* Salida visible de los resultados. Sin esto el unico camino de vuelta era el
-     back del browser, que como la busqueda no tocaba el URL sacaba del sitio. */
-  .volver{display:block;margin:16px 0 0;background:var(--paper);border:1px solid var(--line);
-     border-radius:10px;padding:11px 16px;font-family:inherit;font-size:1rem;font-weight:700;
-     color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
-  .volver:hover{border-color:var(--coral);color:var(--coral-ink)}
-  /* display:block le ganaba al atributo hidden del navegador, asi que el boton
-     "Volver al inicio" se veia estando en el inicio. El atributo tiene que ganar. */
-  .volver[hidden]{display:none}
-  .vacio{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 18px;
-         box-shadow:var(--shadow);text-align:center}
-  .vacio h2{font-size:1.1rem;margin-bottom:6px}
-  .vacio p{font-size:1rem;color:var(--ink-soft);margin-bottom:14px}
-
-  .btn{display:inline-block;background:var(--coral-ink);color:#fff;text-decoration:none;
-       padding:11px 20px;border-radius:10px;font-weight:700;font-size:1rem}
-
-  /* ── pulso ── */
-  .panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;
-         box-shadow:var(--shadow);margin-top:26px}
-  .panel h2{font-size:1.12rem;margin-bottom:3px}
-  .panel .sub{font-size:1rem;color:var(--ink-soft);margin-bottom:13px}
-  .pulso{display:flex;flex-wrap:wrap;gap:8px}
-  .pterm{background:#f5f5f4;border:1px solid var(--line);border-radius:10px;padding:9px 13px;
-         font-size:1rem;font-weight:600;cursor:pointer;font-family:inherit;color:var(--ink)}
-  .pterm:hover{border-color:var(--teal);color:var(--teal-dark)}
-  .pterm b{color:var(--ink-soft);font-weight:700;margin-left:6px;font-size:1rem}
-  .pterm.hueco{background:#fff7ed;border-color:#fed7aa}
-
-  .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-  .tile{display:block;text-decoration:none;background:var(--paper);border:1px solid var(--line);
-        border-radius:14px;padding:15px;box-shadow:var(--shadow)}
-  .tile:hover{border-color:var(--teal)}
-  .tile .t{font-weight:700;font-size:1rem;margin-bottom:2px}
-  .tile .d{font-size:1rem;color:var(--ink-soft)}
-  @media(max-width:420px){.dos{grid-template-columns:1fr}}
-
-  /* La puerta del dueño: presente pero callada. 90% utilidad, 10% venta. */
-  .dueno{display:block;text-decoration:none;margin-top:12px;padding:15px 17px;border-radius:14px;
-         background:#fff7ed;border:1px solid #fed7aa;box-shadow:var(--shadow)}
-  .dueno:hover{border-color:var(--coral)}
-  .dueno .t{font-weight:700;font-size:1rem;color:#9a3412;margin-bottom:2px}
-  .dueno .d{font-size:1rem;color:var(--ink-soft)}
-
-  footer{text-align:center;padding:26px 20px 40px;color:var(--ink-cap);font-size:1rem;line-height:1.7}
-  footer a{color:var(--teal-dark);font-weight:600}
-  .conteo{font-variant-numeric:tabular-nums}
-
-  /* ── la prueba, arriba ──────────────────────────────────────────────
-     Los tres conteos vivian en gris de 13px al fondo del footer: son el
-     unico numero que ningun otro directorio de PR puede enseñar, y eran
-     el texto mas chiquito de la pagina. */
-  .prueba{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px}
-  .prueba div{padding:0 6px;border-right:1px solid rgba(255,255,255,.26);text-align:center}
-  .prueba div:last-child{border-right:0}
-  .prueba b{display:block;font-family:'Fraunces',Georgia,serif;font-size:1.3rem;font-weight:700;
-    color:#fff;font-variant-numeric:tabular-nums;line-height:1.15}
-  .prueba span{display:block;font-size:1rem;letter-spacing:.02em;
-    color:#fff;margin-top:2px}
-  .prueba.vacia{display:none}
-
-  /* ── eventos ──────────────────────────────────────────────────────
-     El API ya los mandaba en la misma respuesta del pulso y la portada
-     los botaba. Cero peticiones nuevas. */
-  .ev{display:grid;gap:8px}
-  .ev a{display:flex;gap:11px;align-items:baseline;text-decoration:none;padding:9px 11px;
-    border:1px solid var(--line);border-radius:11px;background:#fafaf9}
-  .ev a:hover{border-color:var(--teal)}
-  .ev .cuando{font-size:1rem;font-weight:700;letter-spacing:.05em;
-    color:var(--teal-dark);white-space:nowrap;flex:0 0 auto}
-  .ev .qué{font-size:1rem;font-weight:700;line-height:1.25}
-  .ev .dónde{font-size:1rem;color:var(--ink-soft);font-weight:400;display:block;margin-top:1px}
-
-  .cierre{text-align:center;margin-top:26px;padding:20px 18px;border-top:1px solid var(--line)}
-  .cierre p{font-size:1rem;color:var(--ink-soft);max-width:46ch;margin:0 auto}
-  .cierre a{color:var(--teal-dark);font-weight:700}
-
-  /* ── escritorio: el contenido usaba 570px de 1280 ── */
-  @media(min-width:900px){
-    main.wrap{max-width:1060px}
-    #res,.note,.volver{max-width:660px;margin-left:auto;margin-right:auto}
-    #inicio{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
-    #inicio .panel{margin-top:0}
-    .lado{display:grid;gap:12px;align-content:start}
-    .lado .dos{grid-template-columns:1fr;margin-top:0}
-    .lado .dueno{margin-top:0}
-    .cierre{grid-column:1/-1}
-  }
-
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* 29 sep 2026 (mayores primero): todo lo que se toca mide 48px */
-  a[class],button{min-height:48px}
-</style>
+<style>body{margin:0;background:#faf9f7;color:#1c1917}</style>
+<link rel="stylesheet" href="/home/portada.css">
 </head>
 <body>
 
-<header>
-  <div class="wrap">
+<section class="escena" id="escena">
+  <div class="mapa" id="mapa" role="img" aria-label="Mapa de Cabo Rojo: cada luz es un sitio del directorio"></div>
+  <div class="columna">
+  <div class="arriba">
     <h1>Mapa de Cabo Rojo</h1>
-    <p>Escribe lo que buscas. Te decimos quién lo resuelve.</p>
+    <p class="ahora" id="ahora" hidden></p>
+    <p class="sol" id="sol" hidden></p>
+    <p class="lema">Escribe lo que buscas. Te decimos quién lo resuelve y dónde está.</p>
     <div class="searchbox" id="sb">
       <span class="ico">🔍</span>
       <input id="q" type="search" autocomplete="off" enterkeyhint="search"
@@ -191,14 +45,26 @@
       <span class="spin" aria-hidden="true"></span>
     </div>
     <div class="chips" id="chips"></div>
-    <div class="prueba vacia" id="prueba"></div>
   </div>
-</header>
-
-<main class="wrap">
+  <div class="resultados">
   <button type="button" class="volver" id="volver" hidden>← Volver al inicio</button>
   <p class="note" id="note" hidden></p>
   <ul id="res"></ul>
+  </div>
+  </div>
+  <div class="pie-escena">
+    <div class="prueba vacia" id="prueba"></div>
+    <p class="luzcap" id="luzcap" hidden>Lo que brilla está abierto ahora. Toca una luz y te decimos qué es.</p>
+    <div class="descubre" id="descubre" hidden>
+      <p class="desc-t">¿Qué hay en Cabo Rojo?</p>
+      <div class="grupos"><button type="button" class="grupo" data-g="comer" aria-pressed="false"><span class="gn">Comer</span><span class="gc" data-gc="comer"></span></button><button type="button" class="grupo" data-g="pasear" aria-pressed="false"><span class="gn">Playa y paseo</span><span class="gc" data-gc="pasear"></span></button><button type="button" class="grupo" data-g="servicios" aria-pressed="false"><span class="gn">Servicios</span><span class="gc" data-gc="servicios"></span></button><button type="button" class="grupo" data-g="salud" aria-pressed="false"><span class="gn">Salud</span><span class="gc" data-gc="salud"></span></button></div>
+      <p class="grupo-dice" id="grupo-dice" aria-live="polite"></p>
+      <button type="button" class="vuelta-btn" id="vuelta-btn"><span aria-hidden="true">▶</span> Dame una vuelta</button>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
 
   <div id="inicio">
     <div class="panel">
@@ -217,12 +83,8 @@
 
       <div class="dos">
         <a class="tile" href="/3d">
-          <div class="t">⛰ Ver el mapa 3D</div>
-          <div class="d">El pueblo entero en relieve</div>
-        </a>
-        <a class="tile" href="https://wa.me/17874177711?text=Hola%20Veci" target="_blank" rel="noopener">
-          <div class="t">💬 Escríbele al Veci</div>
-          <div class="d">787-417-7711 · gratis, 24/7</div>
+          <div class="t">⛰ El pueblo en 3D</div>
+          <div class="d">Con sus lomas, de día y de noche</div>
         </a>
       </div>
 
@@ -236,9 +98,8 @@
     </div>
 
     <div class="cierre">
-      <p>Cada ficha de aquí la verificó una persona, no un robot que copia de otro
-        directorio. Si algo está mal, <a href="https://wa.me/17874177711?text=Encontr%C3%A9%20algo%20mal%20en%20el%20mapa"
-        target="_blank" rel="noopener">dímelo por el Veci</a> y lo arreglo.</p>
+      <p>Las fichas que dicen “confirmado” las fuimos a confirmar una por una. Las demás
+        vienen de registros públicos y de Google, y se van confirmando.</p>
     </div>
   </div>
 </main>
@@ -252,7 +113,8 @@
     <a href="/negocio/nuevo">Añade tu negocio</a> ·
     <a href="/clasico">Versión clásica</a>
   </p>
-  <p style="margin-top:10px;color:var(--ink-cap)">Verificado a mano, uno por uno, desde Cabo Rojo.</p>
+  <p style="margin-top:10px;color:var(--ink-cap)">Hecho a mano desde Cabo Rojo.</p>
+  <p style="margin-top:6px;color:var(--ink-cap)">Mapa base: OpenFreeMap · © OpenMapTiles · © colaboradores de OpenStreetMap.</p>
 </footer>
 
 <script>
@@ -265,7 +127,7 @@
   var ATAJOS=['farmacia','plomero','dentista','pizza','gasolinera','ferretería','mecánico','panadería'];
   var chips=document.getElementById('chips');
   ATAJOS.forEach(function(t){
-    var b=document.createElement('button'); b.className='chip'; b.type='button'; b.textContent=t;
+    var b=document.createElement('button'); b.className='chip claro'; b.type='button'; b.textContent=t;
     b.onclick=function(){ q.value=t; buscar(t,true); q.focus(); };
     chips.appendChild(b);
   });
@@ -277,6 +139,7 @@
 
   function tarjeta(r){
     var li=document.createElement('li'); li.className='card';
+    if(r._pin) li.setAttribute('data-pin',r._pin);
     // 10 filas de la tabla no tienen municipio. Sin este guard salía una etiqueta
     // gris vacía al lado del nombre, que se lee como si algo estuviera roto.
     var muni=(r.municipality||'').trim();
@@ -294,7 +157,7 @@
     if(r.phone) acciones='<a class="act tel" href="tel:'+esc(tel(r.phone))+'">Llamar</a>'+acciones;
 
     li.innerHTML='<a class="hit" href="/negocio/'+encodeURIComponent(r.slug)+'">'+
-      '<div class="nm">'+esc(r.name)+etiqueta+'</div>'+
+      '<div class="nm">'+(r._pin?'<span class="pin" aria-label="En el mapa: '+r._pin+'">'+r._pin+'</span>':'')+esc(r.name)+etiqueta+'</div>'+
       (meta.length?'<div class="meta">'+meta.join(' · ')+'</div>':'')+
       '</a><div class="acts">'+acciones+'</div>';
     return li;
@@ -305,9 +168,7 @@
     // Una búsqueda sin resultado es dos cosas a la vez: un vecino sin resolver
     // y un hueco de mercado. Se le habla a los dos, en ese orden.
     li.innerHTML='<h2>Eso todavía no lo tengo</h2>'+
-      '<p>Nadie ha registrado “'+esc(term)+'” por aquí. El Veci sí puede buscarte la vuelta a mano.</p>'+
-      '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/17874177711?text='+
-      encodeURIComponent('Busco '+term+' en Cabo Rojo')+'">Preguntarle al Veci</a>'+
+      '<p>Nadie ha registrado “'+esc(term)+'” por aquí.</p>'+
       '<p style="margin:14px 0 0;font-size:1rem">¿Tú resuelves esto? '+
       '<a href="/pon-tu-negocio-en-el-mapa" style="color:var(--teal-dark);font-weight:600">Ponte en el mapa</a>.</p>';
     return li;
@@ -318,7 +179,10 @@
     if(idPeticion<ultimo) return;   // llegó tarde, ya hay una búsqueda más nueva
     ultimo=idPeticion;
     res.innerHTML='';
-    var r=(data&&data.results)||[];
+    var r=(data&&data.results)||[], nPin=0;
+    r.forEach(function(x){ if(x.lat&&x.lon) x._pin=++nPin; });
+    document.body.classList.add('buscando');
+    if(window.MAPA){ setTimeout(function(){ MAPA.resize(); MAPA.hits(r); },80); }
     inicio.hidden=true;
     volver.hidden=false;
     if(!r.length){ note.hidden=true; res.appendChild(vacio(term)); return; }
@@ -341,7 +205,7 @@
   function registrar(term){
     if(!term || term===ultimoLogueado) return;
     ultimoLogueado=term;
-    fetch('/api/public?action=buscar&log=1&q='+encodeURIComponent(term)).catch(function(){});
+    fetch('https://www.mapadecaborojo.com/api/public?action=buscar&log=1&q='+encodeURIComponent(term)).catch(function(){});
     if(window.gtag) gtag('event','search',{search_term:term});
   }
 
@@ -350,7 +214,7 @@
     if(term.length<2){ limpiar(); return; }
     var id=++contador;
     sb.classList.add('busy');
-    fetch('/api/public?action=buscar&q='+encodeURIComponent(term))
+    fetch('https://www.mapadecaborojo.com/api/public?action=buscar&q='+encodeURIComponent(term))
       .then(function(r){ return r.ok?r.json():{results:[]}; })
       .then(function(d){ pintar(term,d,id); })
       .catch(function(){ pintar(term,{results:[]},id); })
@@ -361,7 +225,9 @@
     else timerLog=setTimeout(function(){ registrar(term); },1200);
   }
 
-  function limpiar(){ res.innerHTML=''; note.hidden=true; inicio.hidden=false; volver.hidden=true; }
+  function limpiar(){ res.innerHTML=''; note.hidden=true; inicio.hidden=false; volver.hidden=true;
+    document.body.classList.remove('buscando');
+    if(window.MAPA){ MAPA.limpiar(); setTimeout(MAPA.resize,60); } }
 
   // Volver al inicio: dos caminos, porque la gente usa los dos.
   // (1) el boton visible, para quien no sabe que existe el back del browser;
@@ -391,7 +257,7 @@
   if(pre){ q.value=pre; buscar(pre,true); }
 
   // pulso + conteos vivos
-  fetch('/api/public?action=live3d').then(function(r){ return r.ok?r.json():null; }).then(function(d){
+  fetch('https://www.mapadecaborojo.com/api/public?action=live3d').then(function(r){ return r.ok?r.json():null; }).then(function(d){
     if(!d) return;
     var cont=document.getElementById('pulso');
     if(d.demand&&d.demand.length){
@@ -460,7 +326,10 @@
   }).catch(function(){});
 })();
 </script>
-<!-- veci-sms-v1 (5 oct 2026): en el celular el Veci es SMS; misma regla que api/_lib/hoja-llamada.ts veciSmsScript() -->
-<script>(function(){if(!/iPhone|iPad|iPod|Android/i.test(navigator.userAgent||''))return;var S='a[href*="wa.me/17874177711"]';function fx(a){var h=a.getAttribute('href')||'',t='',q=h.indexOf('text=');if(q>=0)t=h.slice(q+5).split('&')[0];a.setAttribute('href','sms:+17874177711'+(t?'?&body='+t:''));a.removeAttribute('target');a.setAttribute('data-veci','sms');var ic=a.querySelector('.fa-whatsapp');if(ic)ic.className=ic.className.replace('fa-brands','fa-solid').replace('fa-whatsapp','fa-comment-sms');var w=document.createTreeWalker(a,4),n;while((n=w.nextNode()))if(n.nodeValue.indexOf('WhatsApp')>=0)n.nodeValue=n.nodeValue.replace('por WhatsApp','por texto').replace('WhatsApp','Texto');}function sw(){var as=document.querySelectorAll(S);for(var i=0;i<as.length;i++)fx(as[i]);}document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest(S):null;if(a)fx(a);},true);sw();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sw);setTimeout(sw,1500);})();</script>
+<script>window.MAPA_OPTS={inset:function(){var a=document.querySelector('.arriba'),p=document.querySelector('.pie-escena'),d=innerWidth>=900;if(!d&&document.body.classList.contains('buscando'))return {top:0,bottom:0,left:0,right:0};return d?{top:0,bottom:0,left:a.offsetWidth+40,right:0}:{top:a.offsetHeight+12,bottom:0,left:0,right:0};},vista:'pueblo',padding:innerWidth>=900?{top:80,bottom:80,left:540,right:80}:{top:40,bottom:40,left:40,right:40}};</script>
+<script src="/home/mapa-pueblo-v6.js" data-puntos="/home/puntos.js" data-pueblo="/home/pueblo.json" data-casco="/home/casco.json" data-costa="/home/costa-v6.json" data-nombres="/home/nombres.json" data-recorrido="/home/recorrido-v6.js" data-musica="/home/musica-recorrido.mp3" data-fotos="/home/fotos-recorrido/" data-ficha="/negocio/"></script>
+<script>(function(){var el=document.getElementById('mapa');if(!el)return;var red=matchMedia('(prefers-reduced-motion: reduce)').matches;MAPA.montar(el,Object.assign({reducido:red},window.MAPA_OPTS||{}));MAPA.alListo(function(m,r){if(r&&r.ocaso){var s=document.getElementById('sol'),o=r.ocaso,ya=r.t.h*60+r.t.m>=o.h*60+o.m;s.textContent='Hoy el sol '+(ya?'se puso':'se pone')+' a las '+(o.h%12||12)+':'+String(o.m).padStart(2,'0')+' p. m.';s.hidden=false;}if(r){var a=document.getElementById('ahora'),hh=r.t.h,mm=r.t.m,ap=hh>=12?'p. m.':'a. m.',h12=hh%12||12,pt=document.createElement('span');pt.className='punto';pt.setAttribute('aria-hidden','true');a.textContent='Son las '+h12+':'+String(mm).padStart(2,'0')+' '+ap+' en Cabo Rojo. '+r.abiertos+' de '+r.conHorario+' sitios con horario están abiertos.';a.prepend(pt);a.hidden=false;}var n=(window.PUNTOS||[]).filter(function(p){return p[3];}).length;var c=document.getElementById('luces-n');if(c)c.textContent=n.toLocaleString('es-PR');var w=document.getElementById('luzcap');if(w)w.hidden=false;});})();</script>
+<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var p=document.getElementById('prueba');if(!p)return;var hecho=false;new MutationObserver(function(){if(hecho)return;var bs=p.querySelectorAll('b');if(!bs.length)return;hecho=true;bs.forEach(function(b){var f=+b.textContent.replace(/[^0-9]/g,'');if(!f)return;var t0=performance.now();(function paso(t){var k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);b.textContent=Math.round(f*e).toLocaleString('es-PR');if(k<1)requestAnimationFrame(paso);})(t0);});}).observe(p,{childList:true});})();</script>
+<script>(function(){var d=document.getElementById('descubre');if(!d||!window.MAPA)return;var dice=document.getElementById('grupo-dice'),vb=document.getElementById('vuelta-btn'),G=null,R=null;var nom={comer:'para comer',pasear:'de playa y paseo',servicios:'de servicios',salud:'de salud'};function pinta(){[].forEach.call(d.querySelectorAll('.grupo'),function(b){b.setAttribute('aria-pressed',b.dataset.g===G?'true':'false');});if(!G||!R){dice.textContent='';return;}var x=R.grupos[G];dice.textContent=x.n.toLocaleString('es-PR')+' sitios '+nom[G]+' en Cabo Rojo, '+x.a+(x.a===1?' abierto':' abiertos')+' ahora. Toca uno.';}MAPA.alListo(function(m,r){R=r;if(!r||!r.grupos)return;[].forEach.call(d.querySelectorAll('[data-gc]'),function(s){s.textContent=r.grupos[s.dataset.gc].n.toLocaleString('es-PR');});d.hidden=false;});[].forEach.call(d.querySelectorAll('.grupo'),function(b){b.addEventListener('click',function(){G=G===b.dataset.g?null:b.dataset.g;MAPA.filtro(G);pinta();if(G)ver(false);});});addEventListener('mapa:filtro',function(e){G=e.detail.g;pinta();});function ver(siempre){var mp=document.getElementById('mapa'),q=mp.getBoundingClientRect();if(siempre?q.top<0:q.bottom<innerHeight*.35)mp.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}vb.addEventListener('click',function(){if(vb.classList.contains('on')){if(MAPA.recorrido)MAPA.recorrido.cerrar();return;}if(G){G=null;pinta();}ver(true);MAPA.vuelta();});['mouseenter','focus','touchstart'].forEach(function(ev){vb.addEventListener(ev,function(){MAPA.precargar();},{passive:true});});addEventListener('mapa:vuelta',function(e){var on=e.detail.activa;vb.classList.toggle('on',on);vb.innerHTML=on?'<span aria-hidden="true">■</span> Parar la vuelta':'<span aria-hidden="true">▶</span> Dame una vuelta';});})();</script>
 </body>
 </html>
