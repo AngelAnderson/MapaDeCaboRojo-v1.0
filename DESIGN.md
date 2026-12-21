@@ -110,3 +110,13 @@ El público que más crece es gente mayor. Todo lo público se lee y se toca bie
 - **Celular primero (390px):** nada de 4 columnas apretadas, sin scroll horizontal.
 - **Cero inglés** en la copia; cifras en número.
 - Prueba: `node ~/.claude/skills/diseno-web/scripts/audit-mayores.mjs <url>` → 0 textos chicos · 0 contraste · 0 botones chicos antes de decir LISTO.
+
+## La portada es el mapa (20 dic 2026)
+
+Since 2026-12-20 the front door (`public/home/index.html`, served at `/`) is the town map itself, not a search-only page. Same tokens as section A (teal `#0d9488`/`#0f766e`, coral `#f97316`, canvas `#faf9f7`, Fraunces + Source Sans 3).
+
+- Files live in `public/home/`: `portada.css` (all styles; the HTML must stay under 50 KB, `scripts/smoke.mjs`), `mapa-pueblo-v6.js` (MapLibre 5.24.2, own sky canvas with real sun and moon, lighthouse beam at night), `recorrido-v6.js` (the "Dame una vuelta" tour, lazy), data (`puntos.js`, `nombres.json`, `pueblo.json`, `casco.json`, `costa-v6.json`), 5 photos and `musica-recorrido.mp3` (Kevin MacLeod, CC BY 4.0: the on-screen credit is required).
+- They are generated, not hand-edited: source and tests are in `Dropbox/Claude/Outbox/Dashboards/mapa-portada-2026-12-16/` (`build.py` → `v6.html` → `portar.py <public/home>`; `probar.mjs <hora> <url>` is the tap test).
+- Rules: music is off until tapped; no mention of El Veci or the 7711 on this page (megáfono, 18 dic 2026); Mayores primero (16 px, 48 px buttons).
+- Known debt: a terrain spike near Puerto Real at very high camera pitch.
+- Roll back: `vercel rollback https://mapa-de-cabo-rojo-v1-0-jul2gvj22-angel-6950s-projects.vercel.app --scope angel-6950s-projects`.
