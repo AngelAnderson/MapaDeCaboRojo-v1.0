@@ -1,4 +1,3 @@
-import { veciSmsScript } from './_lib/hoja-llamada.js'
 import { createClient } from '@supabase/supabase-js';
 import { opcionesConPlazo } from './_lib/db-plazo.js'
 import { correctButtonHtml } from './_lib/correct-button.js';
@@ -356,32 +355,32 @@ export default async function handler(req: any, res: any) {
     farmacia: {
       title: 'Farmacias en Cabo Rojo, horario, domingos y delivery',
       description: `${filtered.length} farmacias en Cabo Rojo, PR con teléfono, horario y quién abre domingo. Mira cuál está abierta antes de salir con la receta.`,
-      intro: `La receta no espera al lunes. Aquí tienes ${filtered.length} farmacias de Cabo Rojo con teléfono y horario, y arriba te decimos cuáles abren domingo y cuál cierra más tarde. ¿No sabes cuál te queda cerca? Escríbele FARMACIA a El Veci al 787-417-7711. ¿Quieres saber si un medicamento tiene recall de la FDA? Escríbele RECALL y el nombre del medicamento.`,
+      intro: `La receta no espera al lunes. Aquí tienes ${filtered.length} farmacias de Cabo Rojo con teléfono y horario, y arriba te decimos cuáles abren domingo y cuál cierra más tarde.`,
     },
     salud: {
       title: 'Salud en Cabo Rojo — Médicos, Farmacias, Dentistas y más',
       description: `Directorio de salud en Cabo Rojo, PR: ${filtered.length} médicos, farmacias, dentistas, laboratorios y especialistas — con teléfono, horario y verificación en el registro federal de salud (NPPES).`,
-      intro: `Todo lo de salud en Cabo Rojo en un solo sitio: médicos, farmacias, dentistas, laboratorios, ópticas, salud mental y especialistas. Filtra por lo que necesitas, mira quién está abierto, y si no sabes a quién ir, dile tu síntoma a El Veci.`,
+      intro: `Todo lo de salud en Cabo Rojo en un solo sitio: médicos, farmacias, dentistas, laboratorios, ópticas, salud mental y especialistas. Filtra por lo que necesitas y mira quién está abierto.`,
     },
     cardiologo: {
       title: 'Cardiólogos en Cabo Rojo y el Oeste de PR — Verificados, con teléfono',
       description: `Cardiólogos en Cabo Rojo, Mayagüez, San Germán, Aguadilla y todo el oeste de Puerto Rico — ${filtered.length} del registro federal NPPES, con nombre, pueblo y teléfono. PR tiene 339 cardiólogos y más de la mitad están en San Juan; aquí están los del oeste.`,
-      intro: `El corazón no espera, y en el oeste hay pocos cardiólogos — por eso casi todos hay que buscarlos por teléfono. Aquí tienes ${filtered.length} cardiólogos del oeste (Cabo Rojo, Mayagüez, San Germán, Aguadilla, Añasco y más), del registro federal NPPES, con su teléfono. Llama antes de ir para confirmar tu plan médico. ¿Buscas en otro pueblo? Escríbele CARDIOLOGO a El Veci al 787-417-7711.`,
+      intro: `El corazón no espera, y en el oeste hay pocos cardiólogos — por eso casi todos hay que buscarlos por teléfono. Aquí tienes ${filtered.length} cardiólogos del oeste (Cabo Rojo, Mayagüez, San Germán, Aguadilla, Añasco y más), del registro federal NPPES, con su teléfono. Llama antes de ir para confirmar tu plan médico.`,
     },
     cardiologos: {
       title: 'Cardiólogos en Cabo Rojo y el Oeste de PR — Verificados, con teléfono',
       description: `Cardiólogos en Cabo Rojo, Mayagüez, San Germán, Aguadilla y todo el oeste de Puerto Rico — ${filtered.length} del registro federal NPPES, con nombre, pueblo y teléfono. PR tiene 339 cardiólogos y más de la mitad están en San Juan; aquí están los del oeste.`,
-      intro: `El corazón no espera, y en el oeste hay pocos cardiólogos — por eso casi todos hay que buscarlos por teléfono. Aquí tienes ${filtered.length} cardiólogos del oeste (Cabo Rojo, Mayagüez, San Germán, Aguadilla, Añasco y más), del registro federal NPPES, con su teléfono. Llama antes de ir para confirmar tu plan médico. ¿Buscas en otro pueblo? Escríbele CARDIOLOGO a El Veci al 787-417-7711.`,
+      intro: `El corazón no espera, y en el oeste hay pocos cardiólogos — por eso casi todos hay que buscarlos por teléfono. Aquí tienes ${filtered.length} cardiólogos del oeste (Cabo Rojo, Mayagüez, San Germán, Aguadilla, Añasco y más), del registro federal NPPES, con su teléfono. Llama antes de ir para confirmar tu plan médico.`,
     },
     cardiologia: {
       title: 'Cardiólogos en Cabo Rojo y el Oeste de PR — Verificados, con teléfono',
       description: `Cardiólogos en Cabo Rojo, Mayagüez, San Germán, Aguadilla y todo el oeste de Puerto Rico — ${filtered.length} del registro federal NPPES, con nombre, pueblo y teléfono. PR tiene 339 cardiólogos y más de la mitad están en San Juan; aquí están los del oeste.`,
-      intro: `El corazón no espera, y en el oeste hay pocos cardiólogos — por eso casi todos hay que buscarlos por teléfono. Aquí tienes ${filtered.length} cardiólogos del oeste (Cabo Rojo, Mayagüez, San Germán, Aguadilla, Añasco y más), del registro federal NPPES, con su teléfono. Llama antes de ir para confirmar tu plan médico. ¿Buscas en otro pueblo? Escríbele CARDIOLOGO a El Veci al 787-417-7711.`,
+      intro: `El corazón no espera, y en el oeste hay pocos cardiólogos — por eso casi todos hay que buscarlos por teléfono. Aquí tienes ${filtered.length} cardiólogos del oeste (Cabo Rojo, Mayagüez, San Germán, Aguadilla, Añasco y más), del registro federal NPPES, con su teléfono. Llama antes de ir para confirmar tu plan médico.`,
     },
     'cardiología': {
       title: 'Cardiólogos en Cabo Rojo y el Oeste de PR — Verificados, con teléfono',
       description: `Cardiólogos en Cabo Rojo, Mayagüez, San Germán, Aguadilla y todo el oeste de Puerto Rico — ${filtered.length} del registro federal NPPES, con nombre, pueblo y teléfono. PR tiene 339 cardiólogos y más de la mitad están en San Juan; aquí están los del oeste.`,
-      intro: `El corazón no espera, y en el oeste hay pocos cardiólogos — por eso casi todos hay que buscarlos por teléfono. Aquí tienes ${filtered.length} cardiólogos del oeste (Cabo Rojo, Mayagüez, San Germán, Aguadilla, Añasco y más), del registro federal NPPES, con su teléfono. Llama antes de ir para confirmar tu plan médico. ¿Buscas en otro pueblo? Escríbele CARDIOLOGO a El Veci al 787-417-7711.`,
+      intro: `El corazón no espera, y en el oeste hay pocos cardiólogos — por eso casi todos hay que buscarlos por teléfono. Aquí tienes ${filtered.length} cardiólogos del oeste (Cabo Rojo, Mayagüez, San Germán, Aguadilla, Añasco y más), del registro federal NPPES, con su teléfono. Llama antes de ir para confirmar tu plan médico.`,
     },
     gimnasio: {
       title: 'Gimnasios y Fitness en Cabo Rojo',
@@ -397,98 +396,98 @@ export default async function handler(req: any, res: any) {
     electrico: {
       title: 'Electricistas en Cabo Rojo',
       description: `Electricistas en Cabo Rojo, PR — instalación, breakers, emergencias eléctricas post-apagón. ${filtered.length} opciones locales con teléfono, rating y WhatsApp.`,
-      intro: `Cuando se va la luz o un breaker no para de saltar, necesitas un electricista de confianza en Cabo Rojo — no el primer resultado de Google que queda en San Juan. Aquí tienes ${filtered.length} opciones locales con teléfono y rating real. Si no sabes a quién llamar, El Veci te lo dice al momento.`,
+      intro: `Cuando se va la luz o un breaker no para de saltar, necesitas un electricista de confianza en Cabo Rojo — no el primer resultado de Google que queda en San Juan. Aquí tienes ${filtered.length} opciones locales con teléfono y rating real.`,
     },
     electricista: {
       title: 'Electricistas en Cabo Rojo',
       description: `Electricistas en Cabo Rojo, PR — instalación, breakers, emergencias eléctricas post-apagón. ${filtered.length} opciones locales con teléfono, rating y WhatsApp.`,
-      intro: `Cuando se va la luz o un breaker no para de saltar, necesitas un electricista de confianza en Cabo Rojo — no el primer resultado de Google que queda en San Juan. Aquí tienes ${filtered.length} opciones locales con teléfono y rating real. Si no sabes a quién llamar, El Veci te lo dice al momento.`,
+      intro: `Cuando se va la luz o un breaker no para de saltar, necesitas un electricista de confianza en Cabo Rojo — no el primer resultado de Google que queda en San Juan. Aquí tienes ${filtered.length} opciones locales con teléfono y rating real.`,
     },
     electricistas: {
       title: 'Electricistas en Cabo Rojo',
       description: `Electricistas en Cabo Rojo, PR — instalación, breakers, emergencias eléctricas post-apagón. ${filtered.length} opciones locales con teléfono, rating y WhatsApp.`,
-      intro: `Cuando se va la luz o un breaker no para de saltar, necesitas un electricista de confianza en Cabo Rojo — no el primer resultado de Google que queda en San Juan. Aquí tienes ${filtered.length} opciones locales con teléfono y rating real. Si no sabes a quién llamar, El Veci te lo dice al momento.`,
+      intro: `Cuando se va la luz o un breaker no para de saltar, necesitas un electricista de confianza en Cabo Rojo — no el primer resultado de Google que queda en San Juan. Aquí tienes ${filtered.length} opciones locales con teléfono y rating real.`,
     },
     plomero: {
       title: 'Plomeros en Cabo Rojo',
       description: `Plomeros en Cabo Rojo, PR — emergencias, salideros, calentadores, sistemas sépticos. ${filtered.length} plomeros locales con teléfono y rating real.`,
-      intro: `Un salidero a las 11pm no espera. Aquí tienes ${filtered.length} opciones de plomeros de Cabo Rojo con su teléfono directo y rating real — pa' que llames al que resuelve, no al que te roba. Si no sabes por dónde empezar, pregúntale a El Veci.`,
+      intro: `Un salidero a las 11pm no espera. Aquí tienes ${filtered.length} opciones de plomeros de Cabo Rojo con su teléfono directo y rating real — pa' que llames al que resuelve, no al que te roba.`,
     },
     plomeros: {
       title: 'Plomeros en Cabo Rojo',
       description: `Plomeros en Cabo Rojo, PR — emergencias, salideros, calentadores, sistemas sépticos. ${filtered.length} plomeros locales con teléfono y rating real.`,
-      intro: `Un salidero a las 11pm no espera. Aquí tienes ${filtered.length} opciones de plomeros de Cabo Rojo con su teléfono directo y rating real — pa' que llames al que resuelve, no al que te roba. Si no sabes por dónde empezar, pregúntale a El Veci.`,
+      intro: `Un salidero a las 11pm no espera. Aquí tienes ${filtered.length} opciones de plomeros de Cabo Rojo con su teléfono directo y rating real — pa' que llames al que resuelve, no al que te roba.`,
     },
     ac: {
       title: 'AC y Refrigeración en Cabo Rojo',
       description: `Técnicos de aire acondicionado y refrigeración en Cabo Rojo, PR — instalación, mantenimiento y reparación. ${filtered.length} opciones con teléfono y rating.`,
-      intro: `En el calor de Cabo Rojo, un AC dañado es emergencia. Aquí tienes ${filtered.length} opciones de técnicos de aire acondicionado y refrigeración locales, con teléfono y rating real. El Veci te ayuda a escoger si no sabes a quién llamar.`,
+      intro: `En el calor de Cabo Rojo, un AC dañado es emergencia. Aquí tienes ${filtered.length} opciones de técnicos de aire acondicionado y refrigeración locales, con teléfono y rating real.`,
     },
     'aire-acondicionado': {
       title: 'AC y Refrigeración en Cabo Rojo',
       description: `Técnicos de aire acondicionado y refrigeración en Cabo Rojo, PR — instalación, mantenimiento y reparación. ${filtered.length} opciones con teléfono y rating.`,
-      intro: `En el calor de Cabo Rojo, un AC dañado es emergencia. Aquí tienes ${filtered.length} opciones de técnicos de aire acondicionado y refrigeración locales, con teléfono y rating real. El Veci te ayuda a escoger si no sabes a quién llamar.`,
+      intro: `En el calor de Cabo Rojo, un AC dañado es emergencia. Aquí tienes ${filtered.length} opciones de técnicos de aire acondicionado y refrigeración locales, con teléfono y rating real.`,
     },
     solar: {
       title: 'Instaladores de Placas Solares en Cabo Rojo',
       description: `Instaladores de placas solares en Cabo Rojo, PR — baja tu factura de LUMA, baterías, financiamiento. ${filtered.length} instaladores que sirven Cabo Rojo, con teléfono y rating.`,
-      intro: `Con la luz subiendo cada año, las placas solares dejaron de ser lujo. Aquí tienes ${filtered.length} opciones de instaladores de placas solares que sirven Cabo Rojo, con teléfono y rating real — pa' que compares antes de firmar nada. Si quieres orientación primero, pregúntale a El Veci.`,
+      intro: `Con la luz subiendo cada año, las placas solares dejaron de ser lujo. Aquí tienes ${filtered.length} opciones de instaladores de placas solares que sirven Cabo Rojo, con teléfono y rating real — pa' que compares antes de firmar nada.`,
     },
     solares: {
       title: 'Instaladores de Placas Solares en Cabo Rojo',
       description: `Instaladores de placas solares en Cabo Rojo, PR — baja tu factura de LUMA, baterías, financiamiento. ${filtered.length} instaladores que sirven Cabo Rojo, con teléfono y rating.`,
-      intro: `Con la luz subiendo cada año, las placas solares dejaron de ser lujo. Aquí tienes ${filtered.length} opciones de instaladores de placas solares que sirven Cabo Rojo, con teléfono y rating real — pa' que compares antes de firmar nada. Si quieres orientación primero, pregúntale a El Veci.`,
+      intro: `Con la luz subiendo cada año, las placas solares dejaron de ser lujo. Aquí tienes ${filtered.length} opciones de instaladores de placas solares que sirven Cabo Rojo, con teléfono y rating real — pa' que compares antes de firmar nada.`,
     },
     placas: {
       title: 'Instaladores de Placas Solares en Cabo Rojo',
       description: `Instaladores de placas solares en Cabo Rojo, PR — baja tu factura de LUMA, baterías, financiamiento. ${filtered.length} instaladores que sirven Cabo Rojo, con teléfono y rating.`,
-      intro: `Con la luz subiendo cada año, las placas solares dejaron de ser lujo. Aquí tienes ${filtered.length} opciones de instaladores de placas solares que sirven Cabo Rojo, con teléfono y rating real — pa' que compares antes de firmar nada. Si quieres orientación primero, pregúntale a El Veci.`,
+      intro: `Con la luz subiendo cada año, las placas solares dejaron de ser lujo. Aquí tienes ${filtered.length} opciones de instaladores de placas solares que sirven Cabo Rojo, con teléfono y rating real — pa' que compares antes de firmar nada.`,
     },
     // ── Demanda real del bot *7711 (2026-06) — comida + utilidad ──
     helados: {
       title: 'Heladerías en Cabo Rojo, dónde comer helados y mantecado',
       description: `${filtered.length} heladerías y sitios de mantecado en Cabo Rojo, PR, con dirección, horario y rating real. Mira cuál está abierto antes de salir con el calor.`,
-      intro: `Con el calor de Cabo Rojo, un helado no se discute. Aquí tienes ${filtered.length} heladerías y sitios de mantecado con su pueblo, horario y rating real, pa' que no llegues y esté cerrado. ¿Buscas algo cerca ahora mismo? Escríbele HELADOS a El Veci al 787-417-7711.`,
+      intro: `Con el calor de Cabo Rojo, un helado no se discute. Aquí tienes ${filtered.length} heladerías y sitios de mantecado con su pueblo, horario y rating real, pa' que no llegues y esté cerrado.`,
     },
     panaderia: {
       title: 'Panaderías y Reposterías en Cabo Rojo',
       description: `${filtered.length} panaderías y reposterías en Cabo Rojo, PR. Pan caliente, bizcochos y repostería por encargo, con teléfono y horario.`,
-      intro: `El pan de la mañana y el bizcocho del cumpleaños salen de aquí. ${filtered.length} panaderías y reposterías de Cabo Rojo, con teléfono pa' encargar y horario pa' que no llegues tarde. ¿Necesitas un bizcocho pa' este finde? Escríbele PANADERIA a El Veci al 787-417-7711.`,
+      intro: `El pan de la mañana y el bizcocho del cumpleaños salen de aquí. ${filtered.length} panaderías y reposterías de Cabo Rojo, con teléfono pa' encargar y horario pa' que no llegues tarde.`,
     },
     pizza: {
       title: 'Pizzerías en Cabo Rojo, dónde comer pizza',
       description: `${filtered.length} pizzerías en Cabo Rojo, PR, con teléfono, horario y rating real. Mira cuál entrega y cuál está abierta esta noche.`,
-      intro: `Pizza un viernes en la noche es plan seguro. Aquí tienes ${filtered.length} pizzerías de Cabo Rojo con su teléfono, horario y rating real, pa' que llames antes y no des la vuelta en balde. ¿Cuál entrega cerca de ti? Escríbele PIZZA a El Veci al 787-417-7711.`,
+      intro: `Pizza un viernes en la noche es plan seguro. Aquí tienes ${filtered.length} pizzerías de Cabo Rojo con su teléfono, horario y rating real, pa' que llames antes y no des la vuelta en balde.`,
     },
     mariscos: {
       title: 'Restaurantes de Mariscos en Cabo Rojo, de Joyuda a Boquerón',
       description: `${filtered.length} restaurantes de mariscos y pescado fresco en Cabo Rojo, PR, con dirección, horario y rating. Joyuda, Boquerón y El Combate.`,
-      intro: `Cabo Rojo es mariscos: Joyuda, Boquerón, El Combate. Aquí tienes ${filtered.length} restaurantes de mariscos con su zona, horario y rating real, pa' que escojas con calma y no por el primer letrero. ¿Cuál tiene vista al mar y está abierto? Escríbele MARISCOS a El Veci al 787-417-7711.`,
+      intro: `Cabo Rojo es mariscos: Joyuda, Boquerón, El Combate. Aquí tienes ${filtered.length} restaurantes de mariscos con su zona, horario y rating real, pa' que escojas con calma y no por el primer letrero.`,
     },
     lavanderia: {
       title: 'Lavanderías en Cabo Rojo, laundromats abiertos',
       description: `${filtered.length} lavanderías y laundromats en Cabo Rojo, PR, con dirección y horario. La utilidad que nadie te dice dónde queda, aquí sí.`,
-      intro: `Buscar una lavandería en un pueblo nuevo es un dolor de cabeza, y Google casi nunca lo resuelve. Aquí tienes ${filtered.length} lavanderías y laundromats de Cabo Rojo con su dirección y horario. ¿La más cerca de ti? Escríbele LAVANDERIA a El Veci al 787-417-7711.`,
+      intro: `Buscar una lavandería en un pueblo nuevo es un dolor de cabeza, y Google casi nunca lo resuelve. Aquí tienes ${filtered.length} lavanderías y laundromats de Cabo Rojo con su dirección y horario.`,
     },
     cafe: {
       title: 'Cafés y Brunch en Cabo Rojo',
       description: `${filtered.length} cafés y sitios de brunch en Cabo Rojo, PR, con horario y rating real. Café de la mañana, desayuno tarde y buen ambiente.`,
-      intro: `Un buen café o un brunch sin prisa cambian el día. Aquí tienes ${filtered.length} cafés y sitios de brunch de Cabo Rojo, con horario y rating real. ¿Cuál abre temprano cerca de ti? Escríbele CAFE a El Veci al 787-417-7711.`,
+      intro: `Un buen café o un brunch sin prisa cambian el día. Aquí tienes ${filtered.length} cafés y sitios de brunch de Cabo Rojo, con horario y rating real.`,
     },
     barberia: {
       title: 'Barberías en Cabo Rojo',
       description: `${filtered.length} barberías en Cabo Rojo, PR, con teléfono, horario y rating real. Mira cuál coge walk-in y cuál es por cita.`,
-      intro: `Un buen corte no se improvisa. Aquí tienes ${filtered.length} barberías de Cabo Rojo con su teléfono, horario y rating real, pa' que sepas cuál coge walk-in y cuál es por cita. ¿La más cerca? Escríbele BARBERIA a El Veci al 787-417-7711.`,
+      intro: `Un buen corte no se improvisa. Aquí tienes ${filtered.length} barberías de Cabo Rojo con su teléfono, horario y rating real, pa' que sepas cuál coge walk-in y cuál es por cita.`,
     },
     peluqueria: {
       title: 'Peluquerías y Salones de Belleza en Cabo Rojo',
       description: `${filtered.length} peluquerías y salones en Cabo Rojo, PR, con teléfono y horario. Corte, color, uñas y más, con rating real.`,
-      intro: `Aquí tienes ${filtered.length} peluquerías y salones de Cabo Rojo, con teléfono pa' coger cita y rating real. ¿Cuál te queda cerca y tiene buena reseña? Escríbele PELUQUERIA a El Veci al 787-417-7711.`,
+      intro: `Aquí tienes ${filtered.length} peluquerías y salones de Cabo Rojo, con teléfono pa' coger cita y rating real.`,
     },
     imprenta: {
       title: 'Imprentas y Rotulación en Cabo Rojo, flyers, banners y letreros',
       description: `${filtered.length} imprentas y servicios de rotulación que sirven Cabo Rojo: flyers, banners, stickers, tazas, camisas y letreros, con teléfono.`,
-      intro: `Cuando necesitas flyers pa'l negocio, un banner pa'l evento o stickers, esto es lo que hay. ${filtered.length} imprentas y servicios de rotulación que sirven Cabo Rojo, con su teléfono. ¿Cuál te hace el trabajo rápido? Escríbele IMPRENTA a El Veci al 787-417-7711.`,
+      intro: `Cuando necesitas flyers pa'l negocio, un banner pa'l evento o stickers, esto es lo que hay. ${filtered.length} imprentas y servicios de rotulación que sirven Cabo Rojo, con su teléfono.`,
     },
   };
   // ── Restaurantes tier-up (2026-07-24): zona + abierto-ahora + sub-páginas + FAQ ──
@@ -555,7 +554,7 @@ export default async function handler(req: any, res: any) {
     CATEGORY_SEO.restaurante = CATEGORY_SEO.restaurantes = {
       title: 'Restaurantes en Cabo Rojo — Joyuda, Boquerón, El Combate y el pueblo',
       description: `${filtered.length} restaurantes en Cabo Rojo, PR con teléfono, horario y rating real. Mariscos en Joyuda, ambiente en Boquerón, atardecer en El Combate y la comida criolla del pueblo — mira cuál está abierto antes de salir.`,
-      intro: `En Cabo Rojo se come por zona: mariscos frente al mar en Joyuda, el ambiente del poblado de Boquerón, el atardecer de El Combate y la comida criolla del pueblo. Aquí tienes ${filtered.length} lugares para comer con teléfono, horario y rating real — filtra por zona, mira cuál está abierto ahora, y llama antes de dar la vuelta en balde. ¿No sabes cuál escoger? Escríbele COMIDA a El Veci al 787-417-7711.`,
+      intro: `En Cabo Rojo se come por zona: mariscos frente al mar en Joyuda, el ambiente del poblado de Boquerón, el atardecer de El Combate y la comida criolla del pueblo. Aquí tienes ${filtered.length} lugares para comer con teléfono, horario y rating real — filtra por zona, mira cuál está abierto ahora, y llama antes de dar la vuelta en balde.`,
     };
   }
   if (cat === 'farmacias' && CATEGORY_SEO.farmacia) CATEGORY_SEO.farmacias = CATEGORY_SEO.farmacia;
@@ -863,7 +862,7 @@ export default async function handler(req: any, res: any) {
     ? `${filtered.length} lugares para comer. Mira cuáles están abiertos, compáralos y evita la vuelta en balde. Aquí se come por zona: Joyuda, Boquerón, El Combate y el pueblo.`
     : isHealth
       ? 'Cada ficha dice quién confirmó el dato y cuándo. Importado de un registro no es lo mismo que confirmado por una persona, y aquí se distingue.'
-      : `Lo que hay en Cabo Rojo, con teléfono, dirección y la fecha en que se verificó. Si no lo encuentras, escríbele a El Veci al 787-417-7711.`;
+      : `Lo que hay en Cabo Rojo, con teléfono, dirección y la fecha en que se verificó.`;
   // Fecha real de la ultima confirmacion humana en esta categoria (para el sello del markdown).
   const _ultimaVerif = (() => {
     const fechas = _verif
@@ -930,7 +929,6 @@ export default async function handler(req: any, res: any) {
       },
       relacionadas: [
         { pregunta: '¿Qué hay abierto ahora mismo en Cabo Rojo?', url: `${baseUrl}/necesito` },
-        { pregunta: '¿Cómo le pregunto algo a alguien en Cabo Rojo?', url: `${baseUrl}/veci` },
       ],
     }, req)
   }
@@ -969,7 +967,7 @@ export default async function handler(req: any, res: any) {
       ${farmaciaTarde.length ? `<p style="margin:0 0 0.25rem;"><strong>Cierran más tarde entre semana:</strong> ${farmaciaTarde.map((f: any) => `${farmaciaLink(f)} (${esc(f.h)})`).join(' · ')}</p>` : ''}
       ${farmaciaDelivery.length ? `<p style="margin:0 0 0.25rem;"><strong>Con delivery:</strong> ${farmaciaDelivery.map((f: any) => farmaciaLink({ name: f.name, slug: f.slug || f.id })).join(' · ')}</p>` : ''}
       <p style="margin:0.35rem 0 0.25rem;"><strong>Pa' la nevera:</strong> <a href="${baseUrl}/nevera" style="color:#0f766e;font-weight:600;">los números que resuelven en Cabo Rojo</a>, con fecha de verificación y PDF gratis.</p>
-      <p style="margin:0.35rem 0 0;font-size:1rem;color:#475569;">Horarios según lo que cada farmacia publica. Si encuentras uno cambiado, <a href="https://wa.me/17874177711?text=${encodeURIComponent('DATO farmacia: ')}" style="color:#0f766e;">cuéntaselo a El Veci</a> y lo corregimos.</p>
+      <p style="margin:0.35rem 0 0;font-size:1rem;color:#475569;">Horarios según lo que cada farmacia publica. Si encuentras uno cambiado, usa <a href="#cb-root" onclick="var b=document.getElementById('cb-open');if(b){b.click();return false;}" style="color:#0f766e;">«Avísanos»</a> al final de la página y lo corregimos.</p>
     </div>` : '';
 
   // Resolve capture-category key + singular noun for FAQ + urgency banner
@@ -985,10 +983,10 @@ export default async function handler(req: any, res: any) {
   };
   // Emergency / intent-first FAQ (the money question — what someone with the problem types)
   const CAPTURE_URGENT_FAQ: Record<string, { q: string; a: string }> = {
-    electricista: { q: '¿A quién llamo si se va la luz o un breaker no para de saltar en Cabo Rojo?', a: `Textea ELECTRICISTA al 787-417-7711 y El Veci te dice qué electricista local de Cabo Rojo está disponible, con su teléfono. Aquí tienes ${filtered.length} electricistas listados con rating real.` },
-    plomero: { q: '¿A quién llamo para una emergencia de plomería en Cabo Rojo?', a: `Textea PLOMERO al 787-417-7711 y El Veci te recomienda un plomero local de confianza. Aquí tienes ${filtered.length} plomeros de Cabo Rojo con teléfono y rating.` },
-    ac: { q: '¿Quién repara aire acondicionado en Cabo Rojo?', a: `Textea AC al 787-417-7711 y El Veci te dice qué técnico de refrigeración está disponible. Aquí tienes ${filtered.length} opciones locales con teléfono y rating.` },
-    solar: { q: '¿Quién instala placas solares en Cabo Rojo?', a: `Aquí tienes ${filtered.length} instaladores de placas solares que sirven Cabo Rojo. Textea SOLAR al 787-417-7711 si quieres que El Veci te oriente antes de pedir cotización.` },
+    electricista: { q: '¿A quién llamo si se va la luz o un breaker no para de saltar en Cabo Rojo?', a: `Aquí tienes ${filtered.length} electricistas listados con rating real.` },
+    plomero: { q: '¿A quién llamo para una emergencia de plomería en Cabo Rojo?', a: `Aquí tienes ${filtered.length} plomeros de Cabo Rojo con teléfono y rating.` },
+    ac: { q: '¿Quién repara aire acondicionado en Cabo Rojo?', a: `Aquí tienes ${filtered.length} opciones locales con teléfono y rating.` },
+    solar: { q: '¿Quién instala placas solares en Cabo Rojo?', a: `Aquí tienes ${filtered.length} instaladores de placas solares que sirven Cabo Rojo.` },
   };
 
   let faqItems: { q: string; a: string }[] = [];
@@ -1000,12 +998,11 @@ export default async function handler(req: any, res: any) {
     const artSg = HEALTH_CTA_NOUN[cat]?.article || 'un';
     const artPl = artSg === 'una' ? 'las' : 'los';
     const artPlQ = artSg === 'una' ? 'Cuántas' : 'Cuántos';
-    const kw = nounSg.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
     faqItems = [
       { q: `¿${artPlQ} ${nounPl} hay en Cabo Rojo?`, a: `Hay ${filtered.length} ${nounPl} en Cabo Rojo, Puerto Rico en MapaDeCaboRojo.com, cada una con teléfono, dirección y la fecha en que se verificó.` },
       ...(topRated ? [{ q: `¿Cuál es ${artSg === 'una' ? 'la' : 'el'} ${nounSg} con mejor rating en Cabo Rojo?`, a: `${topRated.name} tiene la mejor valoración en Google con ${topRated.google_rating}/5 estrellas${topRated.google_review_count ? ` basado en ${topRated.google_review_count} reseñas` : ''}.` }] : []),
       ...((cat === 'farmacia' || cat === 'farmacias') && farmaciaDomingo.length ? [{ q: '¿Qué farmacias abren domingo en Cabo Rojo?', a: `Según el horario publicado: ${farmaciaDomingo.map((f: any) => `${f.name} (${f.h})`).join(', ')}. Llama antes de ir, el horario puede cambiar.` }] : []),
-      { q: `¿Cómo encuentro ${artPl} ${nounPl} cerca de mí en Cabo Rojo?`, a: `Explora la lista aquí en MapaDeCaboRojo.com o escríbele ${kw} a El Veci al 787-417-7711 y te recomienda al momento.` },
+      { q: `¿Cómo encuentro ${artPl} ${nounPl} cerca de mí en Cabo Rojo?`, a: `Explora la lista aquí en MapaDeCaboRojo.com.` },
     ];
   } else if (captureKey) {
     const singular = CAPTURE_SINGULAR[captureKey];
@@ -1013,17 +1010,17 @@ export default async function handler(req: any, res: any) {
       CAPTURE_URGENT_FAQ[captureKey],
       { q: `¿Cuántos ${displayName.toLowerCase()} hay en Cabo Rojo?`, a: `Hay ${filtered.length} ${displayName.toLowerCase()} listados en Cabo Rojo en MapaDeCaboRojo.com, con teléfono y rating. De esos, ${_verif.length} los confirmó una persona; el resto sale de registros públicos y de Google.` },
       ...(topRated ? [{ q: `¿Cuál es el ${singular} mejor evaluado en Cabo Rojo?`, a: `${topRated.name} tiene ${topRated.google_rating}/5 estrellas${topRated.google_review_count ? ` (${topRated.google_review_count} reseñas)` : ''}.` }] : []),
-      { q: `¿Cómo encuentro un ${singular} cerca de mí en Cabo Rojo?`, a: `Explora la lista aquí en MapaDeCaboRojo.com o textea "${displayName}" al 787-417-7711 para que El Veci te recomiende al momento.` },
+      { q: `¿Cómo encuentro un ${singular} cerca de mí en Cabo Rojo?`, a: `Explora la lista aquí en MapaDeCaboRojo.com.` },
     ];
   } else if (isRestaurant) {
     const joyudaN = zoneCounts.get('joyuda')?.n || 0;
     const boqueronN = zoneCounts.get('boqueron')?.n || 0;
     faqItems = [
-      { q: '¿Dónde se come mariscos en Cabo Rojo?', a: `La zona clásica de mariscos es Joyuda, la "milla de oro del buen comer" en la carretera 102${joyudaN ? ` — aquí tienes ${joyudaN} restaurantes de esa zona` : ''}. También hay mariscos en Boquerón y El Combate. Mira la lista completa en mapadecaborojo.com/categoria/mariscos o textea MARISCOS al 787-417-7711.` },
+      { q: '¿Dónde se come mariscos en Cabo Rojo?', a: `La zona clásica de mariscos es Joyuda, la "milla de oro del buen comer" en la carretera 102${joyudaN ? ` — aquí tienes ${joyudaN} restaurantes de esa zona` : ''}. También hay mariscos en Boquerón y El Combate. Mira la lista completa en mapadecaborojo.com/categoria/mariscos.` },
       { q: '¿Cuántos restaurantes hay en Cabo Rojo?', a: `Hay ${filtered.length} restaurantes listados en Cabo Rojo, Puerto Rico en MapaDeCaboRojo.com, con teléfono, horario y rating real, organizados por zona: Joyuda, Boquerón, El Combate, Puerto Real y el pueblo.` },
       ...(topRated ? [{ q: '¿Cuál es el restaurante mejor evaluado en Cabo Rojo?', a: `${topRated.name} tiene ${topRated.google_rating}/5 estrellas${topRated.google_review_count ? ` (${topRated.google_review_count} reseñas)` : ''}.` }] : []),
       { q: '¿Qué restaurantes hay en el poblado de Boquerón?', a: `El poblado de Boquerón tiene ${boqueronN || 'varios'} restaurantes listados — desde pinchos y ostiones en la calle hasta restaurantes frente a la bahía. Usa el filtro "Boquerón" en esta página para verlos.` },
-      { q: '¿Cómo sé cuál restaurante está abierto ahora en Cabo Rojo?', a: `Cada restaurante en esta página muestra si está abierto o cerrado en tiempo real (hora de Puerto Rico). También puedes textear COMIDA al 787-417-7711 y El Veci te dice qué está abierto cerca de ti.` },
+      { q: '¿Cómo sé cuál restaurante está abierto ahora en Cabo Rojo?', a: `Cada restaurante en esta página muestra si está abierto o cerrado en tiempo real (hora de Puerto Rico).` },
     ];
   }
 
@@ -1061,7 +1058,7 @@ export default async function handler(req: any, res: any) {
   }
 
   const cardsHtml = filtered.length === 0
-    ? `<p style="color:var(--piedra-honda);text-align:center;padding:3rem 1rem;">Todavía no tenemos negocios en esta categoría. Si conoces uno, escríbele a El Veci al 787-417-7711.</p>`
+    ? `<p style="color:var(--piedra-honda);text-align:center;padding:3rem 1rem;">Todavía no tenemos negocios en esta categoría. Si conoces uno, usa <a href="#cb-root" onclick="var b=document.getElementById('cb-open');if(b){b.click();return false;}">«Avísanos»</a> al final de la página.</p>`
     : filtered.map((p: any) => {
         const slug = p.slug || p.id;
         const rc = Number(p.google_review_count) || 0;
@@ -1119,17 +1116,14 @@ export default async function handler(req: any, res: any) {
                </p>
                <p style="font-size:1rem;color:#a16207;margin:0.3rem 0 0;font-style:italic;">— ${memoriaSig}</p>
              </div>`
-          : (detailRoute
-            ? `<a href="https://wa.me/17874177711?text=${encodeURIComponent('DATO ' + p.name + ': ')}" style="display:block;border-top:1px solid var(--arena-suave);padding:0.6rem 1rem;background:var(--lino);color:var(--piedra-honda);text-decoration:none;font-size:1rem;text-align:center;">
-                 ¿Sabes algo de ${esc(p.name)}? Cuéntale a El Veci &rarr;
-               </a>`
-            : (!getOpenStatusLabel(p.opening_hours)
+          : (!detailRoute && !getOpenStatusLabel(p.opening_hours)
+
               // La palabra es la misma que lleva el flyer impreso: 1 sistema,
               // no 2. El bot la contesta (twilio-webhook, keyword HORARIO).
-              ? `<a href="https://wa.me/17874177711?text=${encodeURIComponent('HORARIO ' + p.name + ': ')}" style="display:block;border-top:1px solid var(--arena-suave);padding:0.6rem 1rem;background:var(--lino);color:var(--piedra-honda);text-decoration:none;font-size:1rem;text-align:center;">
+              ? `<a href="#cb-root" data-msg="Horario de ${esc(p.name)}: " onclick="var b=document.getElementById('cb-open');if(b){document.getElementById('cb-msg').value=this.dataset.msg;b.click();return false;}" style="display:block;border-top:1px solid var(--arena-suave);padding:0.6rem 1rem;background:var(--lino);color:var(--piedra-honda);text-decoration:none;font-size:1rem;text-align:center;">
                    ¿Sabes a qué hora abre? Dilo y lo arreglamos &rarr;
                  </a>`
-              : ''));
+              : '');
         // La zona (Joyuda, Boqueron, El Combate...) es el dato que nadie mas
         // tiene, asi que sube a kicker encima del nombre en vez de esconderse
         // dentro de la direccion.
@@ -1198,14 +1192,8 @@ export default async function handler(req: any, res: any) {
       }).join('');
 
   // Emergency banner for urgent service categories (solar excluded — not an emergency)
-  const URGENT_BANNER: Record<string, string> = {
-    electricista: '⚡ ¿Se fue la luz o un breaker no para de saltar? Textea <strong>ELECTRICISTA</strong> al 787-417-7711 y El Veci te dice a quién llamar — al momento.',
-    plomero: '🔧 ¿Salidero o emergencia de plomería ahora? Textea <strong>PLOMERO</strong> al 787-417-7711 y El Veci te recomienda al que resuelve.',
-    ac: '❄️ ¿AC dañado en pleno calor? Textea <strong>AC</strong> al 787-417-7711 y El Veci te dice qué técnico está disponible.',
-  };
-  const urgentBanner = captureKey && URGENT_BANNER[captureKey]
-    ? `<a href="https://wa.me/17874177711?text=${encodeURIComponent(displayName)}" style="display:block;background:#fef2f2;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:10px;padding:0.9rem 1.1rem;margin-bottom:0.6rem;color:#7f1d1d;text-decoration:none;font-size:1rem;line-height:1.5;">${URGENT_BANNER[captureKey]}</a>
-       <p style="font-size:1rem;color:#475569;margin:0 0 1.25rem;">📌 Guárdate los 8 que resuelven en casa, con fecha de verificación: <a href="${baseUrl}/nevera" style="color:#0f766e;font-weight:700;">mapadecaborojo.com/nevera</a></p>`
+  const urgentBanner = captureKey && ['electricista', 'plomero', 'ac'].includes(captureKey)
+    ? `<p style="font-size:1rem;color:#475569;margin:0 0 1.25rem;">📌 Guárdate los 8 que resuelven en casa, con fecha de verificación: <a href="${baseUrl}/nevera" style="color:#0f766e;font-weight:700;">mapadecaborojo.com/nevera</a></p>`
     : '';
 
   // ── Salud umbrella: triage band ("¿Necesitas algo ahora?") + specialty filter pills ──
@@ -1219,7 +1207,6 @@ export default async function handler(req: any, res: any) {
     <div class="triage">
       <h2>🩺 ¿Necesitas algo ahora?</h2>
       ${triageBtns ? `<div class="triage-row">${triageBtns}</div>` : ''}
-      <a class="triage-veci" href="https://wa.me/17874177711?text=${encodeURIComponent('SALUD: ')}">¿No sabes a quién ir? Dile tu síntoma a El Veci → 787-417-7711</a>
     </div>
     ${specGroups.length > 1 ? `
     <div class="pills" id="spec-pills">
@@ -1230,7 +1217,6 @@ export default async function handler(req: any, res: any) {
       .triage { background:linear-gradient(135deg,#ecfeff,#f0fdfa); border:1px solid #99f6e4; border-radius:14px; padding:1.1rem 1.25rem; margin-bottom:1.1rem; }
       .triage h2 { font-size:1.05rem; font-weight:700; color:#0f766e; margin-bottom:0.7rem; }
       .triage-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:0.85rem; }
-      .triage-veci { display:block; background:var(--oceano); color:#fff; text-decoration:none; text-align:center; padding:14px 18px; border-radius:8px; font-weight:700; font-size:1rem; }
       .pills { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:1.25rem; }
       .sb-pill { background:var(--lino); border:1px solid var(--arena); color:var(--tinta); padding:8px 15px; border-radius:999px; font-size:1rem; cursor:pointer; font-weight:600; transition:all .15s; }
       .sb-pill:hover { border-color:var(--oceano); background:var(--papel); }
@@ -1285,7 +1271,6 @@ export default async function handler(req: any, res: any) {
         ${FOOD_SUBPAGES.map(s => `<a href="${baseUrl}/categoria/${s.slug}" style="display:inline-flex;align-items:center;gap:5px;background:white;border:1px solid #cbd5e1;border-radius:20px;padding:5px 13px;font-size:1rem;color:#334155;text-decoration:none;">${s.emoji} ${esc(s.label)} →</a>`).join('')}
       </div>
       <p style="font-family:var(--mono);font-size:1rem;letter-spacing:0.01em;color:var(--piedra-honda);margin:18px 0 0;line-height:1.7;">Cómo se ordena: la nota de Google pesada por cuántas reseñas la sostienen. Un 5 de 3 reseñas no le gana a un 4.9 de 200. Arriba van los <strong>Destacados</strong>, que subimos a mano y llevan su etiqueta: ninguno pagó por ese puesto.</p>
-      <a class="triage-veci" href="https://wa.me/17874177711?text=${encodeURIComponent('COMIDA: ')}">No escojas entre ${filtered.length}. Dile a El Veci qué quieres comer y te da 3 opciones abiertas → 787-417-7711</a>
     </div>
     <style>
       /* Paleta del sistema (DESIGN.md). Antes: degradado ambar + naranja
@@ -1293,8 +1278,6 @@ export default async function handler(req: any, res: any) {
       .triage { background:var(--papel); border:1px solid var(--arena); border-radius:12px; padding:24px; margin-bottom:32px; box-shadow:var(--sombra-sm); }
       .triage h2 { font-size:1.3rem; font-weight:700; color:var(--tinta); margin-bottom:16px; }
       .triage-lbl { font-family:var(--mono); font-size:1rem; font-weight:500;  letter-spacing:0.01em; color:var(--salinas); margin:16px 0 10px; }
-      .triage-veci { display:block; background:var(--oceano); color:#fff; text-decoration:none; text-align:center; padding:14px 18px; border-radius:8px; font-weight:700; font-size:1rem; margin-top:20px; }
-      .triage-veci:hover { background:#16404D; }
       .pills { display:flex; flex-wrap:wrap; gap:8px; }
       .sb-pill { background:var(--lino); border:1px solid var(--arena); color:var(--tinta); padding:8px 15px; border-radius:999px; font-size:1rem; cursor:pointer; font-weight:600; transition:all .15s; }
       .sb-pill:hover { border-color:var(--oceano); background:var(--papel); }
@@ -1755,21 +1738,17 @@ export default async function handler(req: any, res: any) {
     </style>
     <script>
       (function(){
-        var WA = 'https://wa.me/17874177711?text=';
-        var rec = ${JSON.stringify(filtered[0]?.name || 'POS Depot (Power On Solar)')};
         function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
         document.querySelectorAll('.solar-bill-btn').forEach(function(b){
           b.addEventListener('click', function(){
             var bill = parseInt(b.dataset.bill, 10);
             var newLow = Math.round(bill*0.2), newHigh = Math.round(bill*0.5);
             var saveLow = Math.round(bill*0.5)*12, saveHigh = Math.round(bill*0.8)*12;
-            var msg = 'SOLAR — pago como $' + bill + ' al mes de luz, quiero una cotización';
             var res = document.getElementById('solar-calc-result');
             res.innerHTML =
               '<p style="font-size:1rem;color:#374151;margin-bottom:0.5rem;">Con un sistema bien diseñado, una factura de ~$'+bill+'/mes podría bajar a <strong>$'+newLow+'–$'+newHigh+'</strong> al mes.</p>'+
               '<p style="font-size:1.05rem;color:#92400e;font-weight:700;margin-bottom:0.5rem;">Ahorro estimado: $'+saveLow+'–$'+saveHigh+' al año</p>'+
-              '<p style="font-size:1rem;color:#9ca3af;margin-bottom:0.9rem;font-style:italic;">Estimado — depende de tu techo, tu consumo real y el sistema. La cotización exacta es gratis.</p>'+
-              '<a href="'+WA+encodeURIComponent(msg)+'" style="display:inline-block;background:#f59e0b;color:white;text-decoration:none;padding:0.6rem 1.2rem;border-radius:8px;font-weight:700;font-size:1rem;">Textea tu factura al 787-417-7711 → '+esc(rec)+' te cotiza</a>';
+              '<p style="font-size:1rem;color:#9ca3af;margin-bottom:0.9rem;font-style:italic;">Estimado — depende de tu techo, tu consumo real y el sistema. La cotización exacta es gratis.</p>';
             res.style.display='block';
             try { gtag('event','solar_calc',{ bill: bill }); } catch(e) {}
           });
@@ -1801,10 +1780,7 @@ export default async function handler(req: any, res: any) {
 
     <a class="back" href="${baseUrl}">← Volver al mapa</a>
 
-    ${isSaludUmbrella ? saludTriageHtml : isRestaurant ? restaurantHtml : `<div class="cta-bar">
-      <p>¿Buscas algo específico? Pregúntale a El Veci.</p>
-      <a href="https://wa.me/17874177711?text=${encodeURIComponent(displayName)}">Textea al 787-417-7711</a>
-    </div>`}
+    ${isSaludUmbrella ? saludTriageHtml : isRestaurant ? restaurantHtml : ''}
 
     <div class="grid"${detailRoute && !isSaludUmbrella ? ' data-open-first="1"' : ''}>
       ${cardsHtml}
@@ -1823,7 +1799,7 @@ export default async function handler(req: any, res: any) {
     ${demandRows.length > 0 ? (() => {
       const totalUsers = demandRows.reduce((s, r) => s + r.users, 0);
       const totalFailed = demandRows.reduce((s, r) => s + r.failed, 0);
-      const subtitle = `Últimos 90 días en El Veci (*7711) · ${totalUsers} ${totalUsers === 1 ? 'persona' : 'personas'}${totalFailed > 0 ? ` · ${totalFailed} sin resultado` : ''}`;
+      const subtitle = `Búsquedas por texto, últimos 90 días · ${totalUsers} ${totalUsers === 1 ? 'persona' : 'personas'}${totalFailed > 0 ? ` · ${totalFailed} sin resultado` : ''}`;
       const items = demandRows.map(r => {
         const failBadge = r.failed > 0 ? '<span style="font-size:1rem;color:#dc2626;background:#fee2e2;padding:0.1rem 0.45rem;border-radius:999px;margin-left:0.5rem;font-weight:600;">sin resultado</span>' : '';
         return `<li style="padding:0.55rem 0;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;gap:0.5rem;font-size:1rem;color:#334155;">
@@ -1846,12 +1822,12 @@ export default async function handler(req: any, res: any) {
         const totalUsers = demandRows.reduce((s, r) => s + r.users, 0);
         const totalFailed = demandRows.reduce((s, r) => s + r.failed, 0);
         // Sin precios en páginas públicas (capa discovery, 27 ago): el negocio trae su idea y se habla 1 a 1.
-        if (isRestaurant) return `<strong>La Selección se gana. La Vitrina se compra. El ranking no se vende.</strong> El orden sale de la nota de Google pesada por cuántas reseñas la sostienen, para que un 5 de 3 reseñas no le gane a un 4.9 de 200. Los marcados «Destacado» los subimos a mano por criterio editorial y no pagaron por ese puesto. Lo que sí se paga es la ficha: foto, horario y datos al día, donde la gente decide dónde comer. Si te interesa, tráeme tu idea y lo cuadramos.`;
-        if (totalFailed >= 2) return `${totalFailed} vecinos buscaron y NO encontraron resultado este trimestre. Si ese negocio es el tuyo, tráeme tu idea: te digo cómo aparecer primero, con tus servicios y fotos a la vista.`;
-        if (totalUsers >= 3) return `${totalUsers} vecinos buscaron ${pluralEs(cat, displayName)} en El Veci este trimestre. Si quieres que te encuentren primero, tráeme tu idea y lo cuadramos.`;
-        return `Si quieres aparecer primero, con servicios, fotos y reseñas a la vista, tráeme tu idea y lo cuadramos.`;
+        if (isRestaurant) return `<strong>La Selección se gana. La Vitrina se compra. El ranking no se vende.</strong> El orden sale de la nota de Google pesada por cuántas reseñas la sostienen, para que un 5 de 3 reseñas no le gane a un 4.9 de 200. Los marcados «Destacado» los subimos a mano por criterio editorial y no pagaron por ese puesto. Lo que sí se paga es la ficha: foto, horario y datos al día, donde la gente decide dónde comer.`;
+        if (totalFailed >= 2) return `${totalFailed} vecinos buscaron y NO encontraron resultado este trimestre.`;
+        if (totalUsers >= 3) return `${totalUsers} vecinos buscaron ${pluralEs(cat, displayName)} por texto este trimestre.`;
+        return '';
       })()}</p>
-      <a href="https://wa.me/17874177711?text=${encodeURIComponent('VITRINA ' + displayName)}" style="display:inline-block;background:white;color:#0f766e;text-decoration:none;padding:0.65rem 1.5rem;border-radius:8px;font-weight:700;font-size:1rem;">Textea VITRINA al 787-417-7711</a>
+      <a href="https://caborojo.com/vitrina" style="display:inline-block;min-height:48px;line-height:28px;background:white;color:#0f766e;text-decoration:none;padding:0.65rem 1.5rem;border-radius:8px;font-weight:700;font-size:1rem;">Mira La Vitrina en caborojo.com/vitrina →</a>
     </div>
 
     <footer style="margin-top: 48px; padding: 24px 0; border-top: 1px solid #e2e8f0; text-align: center;">
@@ -2009,7 +1985,6 @@ export default async function handler(req: any, res: any) {
     } catch (e) {}
   })();
   </script>
-${veciSmsScript()}
 </body>
 </html>`;
 

@@ -15,7 +15,6 @@
  */
 
 const SITE_URL = 'https://www.mapadecaborojo.com';
-const PHONE_CTA = '787-417-7711';
 
 function esc(str: string | null | undefined): string {
   if (!str) return '';
@@ -141,12 +140,7 @@ function formHtml(prefill?: { vin?: string; make?: string; model?: string; year?
     <input type="text" name="year" placeholder="Año (ej. 2019)" value="${esc(prefill?.year || '')}" class="px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
   </div>
   <button type="submit" class="w-full sm:w-auto px-5 py-2 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-sm font-bold">Buscar</button>
-</form>
-
-<div class="bg-teal-50 border border-teal-200 rounded-xl p-4 text-sm text-slate-700">
-  <p class="font-semibold mb-1">📲 Más fácil por texto</p>
-  <p>Textea <strong>CARRO</strong> al <a href="https://wa.me/17874177711?text=CARRO" class="underline font-semibold">${PHONE_CTA}</a> con tu VIN o marca/modelo/año — El Veci te contesta.</p>
-</div>`;
+</form>`;
 }
 
 function recallCard(r: Recall): string {
@@ -179,9 +173,7 @@ function resultsHtml(vehicle: { make: string; model: string; year: string }, rec
 <h1 class="text-2xl font-bold text-slate-900 mb-4">${esc(label)}</h1>
 ${body}
 <div class="bg-teal-50 border border-teal-200 rounded-xl p-4 text-sm text-slate-700 mt-6">
-  <p class="font-semibold mb-1">¿Tienes un recall? Dos pasos:</p>
-  <p class="mb-2">1. Textea <strong>CARRO</strong> al <a href="https://wa.me/17874177711?text=CARRO ${esc(vehicle.year)} ${esc(vehicle.make)} ${esc(vehicle.model)}" class="underline font-semibold">${PHONE_CTA}</a> pa' guardar esto y que te avisemos de recalls nuevos.</p>
-  <p>2. ¿No es un recall, sino que el carro necesita servicio? <a href="/categoria/mecanico" class="underline font-semibold">Mira los mecánicos verificados de Cabo Rojo →</a></p>
+  <p>¿No es un recall, sino que el carro necesita servicio? <a href="/categoria/mecanico" class="underline font-semibold">Mira los mecánicos verificados de Cabo Rojo →</a></p>
 </div>`;
 }
 

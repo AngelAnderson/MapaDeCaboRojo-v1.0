@@ -1102,12 +1102,12 @@ function computeHeatIndex(realSearches: { q_norm: string; cnt: number }[], place
 
 // Map a search query to a destination URL.
 // If the query matches a known category bucket → /categoria/[slug].
-// Else → wa.me deep-link to *7711 with query pre-filled (closes loop: surface demand → bot conversation).
-function searchQueryUrl(q: string): string {
+// Else → null: se muestra el dato sin enlace.
+function searchQueryUrl(q: string): string | null {
   for (const b of HEAT_BUCKETS_DEF) {
     if (b.categorySlug && b.qRegex.test(q)) return `/categoria/${b.categorySlug}`;
   }
-  return `https://wa.me/17874177711?text=${encodeURIComponent(q)}`;
+  return null;
 }
 
 async function handle_municipio(req: any, res: any) {
@@ -1180,14 +1180,14 @@ async function handle_municipio(req: any, res: any) {
     // ============ HTML TEMPLATE ============
     const renderHeatBucket = (h: HeatBucket, accent: string, bgTint: string) => {
       const ratioStr = h.ratio >= 999 ? '∞' : h.ratio.toFixed(1);
-      const linkUrl = h.categorySlug ? `/categoria/${h.categorySlug}` : `https://wa.me/17874177711?text=${encodeURIComponent(h.label.toLowerCase())}`;
-      return `<a href="${linkUrl}" style="display:block;text-decoration:none;color:inherit;padding:12px;background:${bgTint};border-radius:8px;margin-bottom:8px;border-left:3px solid ${accent};transition:transform 0.1s;">
+      const [open, close] = h.categorySlug ? [`a href="/categoria/${h.categorySlug}"`, 'a'] : ['div', 'div'];
+      return `<${open} style="display:block;text-decoration:none;color:inherit;padding:12px;background:${bgTint};border-radius:8px;margin-bottom:8px;border-left:3px solid ${accent};transition:transform 0.1s;">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span style="font-size:14px;font-weight:600;color:#1e293b;">${h.emoji} ${esc(h.label)}</span>
           <span style="font-size:11px;color:${accent};font-weight:700;">${ratioStr}×</span>
         </div>
         <div style="font-size:11px;color:#64748b;margin-top:2px;">${h.demand} búsquedas · ${h.supply} negocios</div>
-      </a>`;
+      </${close}>`;
     };
 
     const html = `<!DOCTYPE html>
@@ -1196,9 +1196,9 @@ async function handle_municipio(req: any, res: any) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>El Pulso de Cabo Rojo — lo que el pueblo busca, lo que existe, lo que falta</title>
-<meta name="description" content="En vivo: qué está buscando la gente de Cabo Rojo por el *7711, cuáles negocios están verificados a mano, y dónde hay demanda que nadie está llenando. El pueblo de verdad, no Google.">
+<meta name="description" content="En vivo: qué está buscando la gente de Cabo Rojo en búsquedas por texto, cuáles negocios están verificados a mano, y dónde hay demanda que nadie está llenando. El pueblo de verdad, no Google.">
 <meta property="og:title" content="El Pulso de Cabo Rojo — en vivo">
-<meta property="og:description" content="Lo que el pueblo busca, lo que existe, y dónde hay oportunidad que nadie está llenando todavía. Datos reales del *7711.">
+<meta property="og:description" content="Lo que el pueblo busca, lo que existe, y dónde hay oportunidad que nadie está llenando todavía. Datos reales de búsquedas por texto.">
 <meta name="robots" content="index,follow">
 <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f1f5f9;color:#1e293b;-webkit-font-smoothing:antialiased}a{color:inherit}a:hover{opacity:0.85}</style>
 </head>
@@ -1210,7 +1210,7 @@ async function handle_municipio(req: any, res: any) {
     <div style="flex:1;min-width:280px;">
       <div style="font-size:12px;color:#5eead4;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;margin-bottom:8px;">📡 El Pulso de Cabo Rojo · en vivo</div>
       <h1 style="font-size:30px;font-weight:800;letter-spacing:-0.6px;line-height:1.2;">Lo que el pueblo busca, lo que existe, y lo que falta.</h1>
-      <p style="font-size:15px;color:#cbd5e1;margin-top:12px;max-width:640px;line-height:1.55;">Esta página te enseña, en tiempo real, qué está buscando la gente de Cabo Rojo cuando le escribe al <strong style="color:#fff;">*7711</strong>, cuáles negocios verifiqué a mano, y <strong style="color:#fbbf24;">dónde hay demanda que nadie está llenando todavía</strong>. Sin Google, sin invento: el pueblo de verdad.</p>
+      <p style="font-size:15px;color:#cbd5e1;margin-top:12px;max-width:640px;line-height:1.55;">Esta página te enseña, en tiempo real, qué está buscando la gente de Cabo Rojo cuando busca por texto, cuáles negocios verifiqué a mano, y <strong style="color:#fbbf24;">dónde hay demanda que nadie está llenando todavía</strong>. Sin Google, sin invento: el pueblo de verdad.</p>
     </div>
     <div style="text-align:right;flex-shrink:0;">
       <div style="font-size:11px;color:#64748b;">Datos en vivo · actualizado</div>
@@ -1227,14 +1227,14 @@ async function handle_municipio(req: any, res: any) {
   <!-- LO ESCONDIDO — the hidden demand only this page sees -->
   <div style="background:linear-gradient(135deg,#1e293b 0%,#0f172a 100%);border-radius:14px;padding:26px 28px;margin-bottom:28px;box-shadow:0 4px 14px rgba(0,0,0,0.15);border:1px solid #334155;">
     <div style="font-size:12px;color:#fbbf24;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;margin-bottom:10px;">💎 Lo escondido — lo que solo se ve aquí</div>
-    <div style="font-size:17px;color:#fff;font-weight:600;line-height:1.45;">Cada vez que un vecino le escribe al *7711, queda registrado. Esto es la demanda real del pueblo: la que Google no enseña y ningún negocio sabe que existe.</div>
+    <div style="font-size:17px;color:#fff;font-weight:600;line-height:1.45;">Cada búsqueda por texto queda registrada. Esto es la demanda real del pueblo: la que Google no enseña y ningún negocio sabe que existe.</div>
     ${calientesHero.length > 0 ? `
     <div style="background:rgba(0,0,0,0.25);border-radius:10px;padding:16px 18px;margin-top:16px;">
       <div style="font-size:12px;color:#fdba74;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">🔥 La oportunidad más caliente ahora mismo</div>
-      <a href="${calientesHero[0].categorySlug ? `/categoria/${calientesHero[0].categorySlug}` : `https://wa.me/17874177711?text=${encodeURIComponent(calientesHero[0].label.toLowerCase())}`}" style="display:block;text-decoration:none;color:inherit;">
+      ${calientesHero[0].categorySlug ? `<a href="/categoria/${calientesHero[0].categorySlug}" style="display:block;text-decoration:none;color:inherit;">` : `<div>`}
         <div style="font-size:22px;font-weight:800;color:#fff;">${calientesHero[0].emoji} ${esc(calientesHero[0].label)}</div>
         <div style="font-size:14px;color:#fed7aa;margin-top:4px;line-height:1.5;">${calientesHero[0].demand} búsquedas en 90 días · solo ${calientesHero[0].supply} negocio${calientesHero[0].supply === 1 ? '' : 's'} en el directorio. <span style="color:#fff;font-weight:600;">El que abra aquí, atiende demanda que ya existe.</span></div>
-      </a>
+      ${calientesHero[0].categorySlug ? `</a>` : `</div>`}
       ${calientesHero.length > 1 ? `<div style="font-size:13px;color:#fed7aa;margin-top:12px;border-top:1px solid rgba(255,255,255,0.15);padding-top:10px;">Otras calientes: ${calientesHero.slice(1, 4).map(h => `<strong style="color:#fff;">${esc(h.label)}</strong> (${h.demand} búsq. / ${h.supply} neg.)`).join(' · ')}</div>` : ''}
     </div>
     <div style="font-size:12px;color:#94a3b8;margin-top:12px;">El mapa completo de demanda vs oferta está más abajo. 👇</div>
@@ -1247,7 +1247,7 @@ async function handle_municipio(req: any, res: any) {
       { label: 'Negocios totales', value: total.toLocaleString('es-PR'), icon: '🏢', color: '#0d9488', tooltip: 'Todos los places de Cabo Rojo en nuestra base de datos (visibles al público). Algunos pueden estar cerrados temporalmente.' },
       { label: 'Abiertos hoy', value: openCount.toLocaleString('es-PR'), icon: '✅', color: '#16a34a', tooltip: 'Negocios con status=open en Cabo Rojo. La diferencia con "totales" son places cerrados o de estado dudoso.' },
       { label: 'Verif. en 90 días', value: `${fresh90d.toLocaleString('es-PR')} · ${freshnessPct}%`, icon: '🛡️', color: freshnessPct >= 80 ? '#16a34a' : freshnessPct >= 60 ? '#ca8a04' : '#dc2626', tooltip: tooltipFrescas },
-      { label: 'Búsquedas al *7711 (30d)', value: totalSearches30d.toLocaleString('es-PR'), icon: '🔍', color: '#0369a1', tooltip: 'Suma de las 10 categorías más buscadas al *7711 en los últimos 30 días. El total absoluto es mayor — esto es la concentración de demanda en lo más pedido.' },
+      { label: 'Búsquedas por texto (30d)', value: totalSearches30d.toLocaleString('es-PR'), icon: '🔍', color: '#0369a1', tooltip: 'Suma de las 10 categorías más buscadas por texto en los últimos 30 días. El total absoluto es mayor — esto es la concentración de demanda en lo más pedido.' },
       { label: 'Eventos próximos', value: upcomingEvents.length.toString(), icon: '📅', color: '#ea580c', tooltip: 'Eventos públicos en CR con fecha futura, mostrando los 6 más cercanos. Click en cada uno para detalles + cómo llegar.' },
       { label: 'Negocios sponsor', value: sponsorCount.toString(), icon: '⭐', color: '#7c3aed', tooltip: 'Negocios con Vitrina pagada o featured manualmente. Por hoy: Luis David Refrigeración + Marina Puerto Real. Detalles en caborojo.com/vitrina.' },
     ].map((c) => `
@@ -1286,8 +1286,7 @@ async function handle_municipio(req: any, res: any) {
   <!-- SUGERENCIA 1: LO QUE CABO ROJO ESTÁ BUSCANDO -->
   <div style="background:#fff;border-radius:12px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,0.08);margin-bottom:24px;">
     <h2 style="font-size:18px;font-weight:700;color:#1e293b;margin-bottom:4px;">🔍 Lo Que Cabo Rojo Está Buscando</h2>
-    <p style="font-size:13px;color:#64748b;margin-bottom:8px;">Estas son las palabras que vecinos textean al <strong>*7711</strong> cuando necesitan algo. No es Google — es lo que pide el pueblo.</p>
-    <p style="font-size:11px;color:#94a3b8;margin-bottom:18px;">Click en una búsqueda → te lleva al directorio o abre WhatsApp con el bot.</p>
+    <p style="font-size:13px;color:#64748b;margin-bottom:8px;">Estas son las búsquedas reales por texto de los vecinos cuando necesitan algo. No es Google — es lo que pide el pueblo.</p>
     ${topSearchesResult.length === 0
       ? `<p style="color:#64748b;font-size:13px;font-style:italic;">Sin búsquedas reales en los últimos 30 días.</p>`
       : `<table style="width:100%;border-collapse:collapse;">
@@ -1373,7 +1372,7 @@ async function handle_municipio(req: any, res: any) {
   <div style="background:#fff;border-radius:12px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,0.08);margin-bottom:24px;">
     <h2 style="font-size:16px;font-weight:700;color:#1e293b;margin-bottom:4px;">🆕 Nuevos al Directorio Este Mes</h2>
     ${newThisMonth.length === 0
-      ? `<p style="font-size:13px;color:#64748b;margin-top:8px;">Ningún negocio nuevo este mes todavía. <strong style="color:#1e293b;">¿Conoces uno que falta?</strong> Texteámelo al <a href="https://wa.me/17874177711?text=Quiero%20proponer%20un%20negocio%20para%20el%20directorio" style="color:#0d9488;font-weight:600;text-decoration:none;">787-417-7711</a> y lo verifico.</p>`
+      ? `<p style="font-size:13px;color:#64748b;margin-top:8px;">Ningún negocio nuevo este mes todavía. <strong style="color:#1e293b;">¿Conoces uno que falta?</strong> <a href="/pon-tu-negocio-en-el-mapa" style="color:#0d9488;font-weight:700;">Poner mi negocio gratis →</a></p>`
       : `<p style="font-size:12px;color:#64748b;margin-bottom:12px;">${newThisMonth.length} negocio${newThisMonth.length === 1 ? '' : 's'} agregado${newThisMonth.length === 1 ? '' : 's'} desde el ${formatDate(new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString())}.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;">
           ${newThisMonth.map((p: any) => `
@@ -1413,7 +1412,7 @@ async function handle_municipio(req: any, res: any) {
         <div style="font-size:32px;font-weight:800;color:#5eead4;">${total.toLocaleString('es-PR')}</div>
         <div style="font-size:11px;color:#94a3b8;margin-top:4px;text-transform:uppercase;letter-spacing:0.05em;">Negocios indexados</div>
       </div>
-      <div title="Búsquedas reales que llegaron al bot *7711 en los últimos 90 días desde toda la región oeste (CR + Lajas + Hormigueros + San Germán + Mayagüez). Toda demanda local conectada al ecosistema CaboRojo.com." style="text-align:center;padding:16px;background:#0f172a;border-radius:10px;cursor:help;">
+      <div title="Búsquedas reales por texto en los últimos 90 días desde toda la región oeste (CR + Lajas + Hormigueros + San Germán + Mayagüez). Toda demanda local conectada al ecosistema CaboRojo.com." style="text-align:center;padding:16px;background:#0f172a;border-radius:10px;cursor:help;">
         <div style="font-size:32px;font-weight:800;color:#5eead4;">${total90dReal.toLocaleString('es-PR')}</div>
         <div style="font-size:11px;color:#94a3b8;margin-top:4px;text-transform:uppercase;letter-spacing:0.05em;">Búsquedas regionales 90d</div>
       </div>
@@ -1439,7 +1438,6 @@ async function handle_municipio(req: any, res: any) {
     </div>
 
     <div style="text-align:center;">
-      <a href="https://wa.me/17874177711?text=Soy%20alcalde%2Falcaldesa%20de%20%5BTU%20MUNICIPIO%5D%20-%20quiero%20demo%20de%20Cabo%20Rojo%20OS" style="background:#0d9488;color:#fff;padding:12px 24px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;display:inline-block;margin-right:8px;">Pedir demo de mi municipio</a>
       <a href="https://www.mapadecaborojo.com" style="background:#334155;color:#fff;padding:12px 24px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;display:inline-block;">Ver directorio completo</a>
     </div>
   </div>
@@ -1584,9 +1582,8 @@ async function handle_turismo(req: any, res: any) {
     <div style="max-width:760px;margin:0 auto;">
       <div style="font-size:3rem;margin-bottom:16px;">📊</div>
       <h1 style="font-size:2.4rem;font-weight:800;margin:0 0 16px;line-height:1.2;">Tourism Intelligence API<br><span style="color:#5eead4;">Cabo Rojo</span></h1>
-      <p style="font-size:1.2rem;color:rgba(255,255,255,0.85);margin:0 0 32px;max-width:560px;margin-left:auto;margin-right:auto;">Sabe qué buscan los turistas en Cabo Rojo — en tiempo real. Datos reales del bot El Veci, sin encuestas, sin suposiciones.</p>
+      <p style="font-size:1.2rem;color:rgba(255,255,255,0.85);margin:0 0 32px;max-width:560px;margin-left:auto;margin-right:auto;">Sabe qué buscan los turistas en Cabo Rojo — en tiempo real. Datos reales de búsquedas por texto, sin encuestas, sin suposiciones.</p>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-        <a href="https://wa.me/17874177711?text=TURISMO" style="background:#f97316;color:white;text-decoration:none;padding:14px 28px;border-radius:8px;font-weight:700;font-size:1rem;">Comienza gratis →</a>
         <a href="#pricing" style="background:rgba(255,255,255,0.15);color:white;text-decoration:none;padding:14px 28px;border-radius:8px;font-weight:600;font-size:1rem;border:1px solid rgba(255,255,255,0.3);">Ver precios</a>
       </div>
     </div>
@@ -1712,7 +1709,6 @@ Ejemplo de respuesta:
               <li style="padding:6px 0;border-bottom:1px solid #f1f5f9;">✅ JSON + CSV</li>
               <li style="padding:6px 0;">✅ Top 20 términos</li>
             </ul>
-            <a href="https://wa.me/17874177711?text=TURISMO" style="display:block;background:#0d9488;color:white;text-decoration:none;padding:12px;border-radius:8px;font-weight:600;font-size:0.9rem;">Comienza gratis</a>
           </div>
         </td>
         <td style="width:33%;padding:8px;">
@@ -1728,7 +1724,6 @@ Ejemplo de respuesta:
               <li style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.15);">✅ Gaps de mercado</li>
               <li style="padding:6px 0;">✅ Soporte prioritario</li>
             </ul>
-            <a href="https://wa.me/17874177711?text=TURISMO PRO" style="display:block;background:white;color:#0d9488;text-decoration:none;padding:12px;border-radius:8px;font-weight:700;font-size:0.9rem;">Textea TURISMO PRO</a>
           </div>
         </td>
         <td style="width:33%;padding:8px;">
@@ -1743,22 +1738,14 @@ Ejemplo de respuesta:
               <li style="padding:6px 0;border-bottom:1px solid #f1f5f9;">✅ Dashboard privado</li>
               <li style="padding:6px 0;">✅ SLA + factura</li>
             </ul>
-            <a href="https://wa.me/17874177711?text=TURISMO ENTERPRISE" style="display:block;background:#0f172a;color:white;text-decoration:none;padding:12px;border-radius:8px;font-weight:600;font-size:0.9rem;">Contactar</a>
           </div>
         </td>
       </tr>
     </table>
 
-    <!-- CTA FINAL -->
-    <div style="background:linear-gradient(135deg,#f97316,#ea580c);border-radius:12px;padding:40px 32px;text-align:center;margin-bottom:48px;">
-      <h2 style="color:white;font-size:1.5rem;font-weight:700;margin:0 0 12px;">¿Listo para saber qué buscan los turistas?</h2>
-      <p style="color:rgba(255,255,255,0.85);margin:0 0 24px;font-size:1rem;">Textea TURISMO al 787-417-7711 y tu API key llega en minutos.</p>
-      <a href="https://wa.me/17874177711?text=TURISMO" style="background:white;color:#ea580c;text-decoration:none;padding:14px 32px;border-radius:8px;font-weight:700;font-size:1rem;display:inline-block;">Textea TURISMO al 787-417-7711</a>
-    </div>
-
     <footer style="border-top:1px solid #e2e8f0;padding:24px 0;text-align:center;">
       <p style="color:#94a3b8;font-size:0.8rem;margin:0;">Powered by <a href="${baseUrl}" style="color:#0d9488;text-decoration:none;">MapaDeCaboRojo.com</a> · Un proyecto de <a href="https://angelanderson.com" style="color:#0d9488;text-decoration:none;">Angel Anderson</a></p>
-      <p style="color:#94a3b8;font-size:0.75rem;margin:4px 0 0;">Datos basados en búsquedas reales del bot El Veci (*7711) en Cabo Rojo, Puerto Rico.</p>
+      <p style="color:#94a3b8;font-size:0.75rem;margin:4px 0 0;">Datos basados en búsquedas reales por texto en Cabo Rojo, Puerto Rico.</p>
     </footer>
   </div>
 
@@ -1930,7 +1917,7 @@ async function handle_demanda(req: any, res: any) {
     <div style="background:white;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,0.08);padding:24px;margin-bottom:24px;">
       <div style="display:inline-block;background:#ecfeff;color:#0f766e;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:10px;">🔺 CONFIRMADO POR DOS VÍAS</div>
       <h2 style="margin:0 0 6px;font-size:18px;font-weight:800;color:#0f172a;">Lo que se textea Y lo que se googlea</h2>
-      <p style="margin:0 0 14px;color:#475569;font-size:14px;line-height:1.55;">El radar de arriba es lo que la gente <strong>textea</strong> al Veci — demanda urgente, "lo necesito ahora". Esto lo cruzamos con lo que la gente <strong>busca en Google</strong> y llega a nuestros sitios — lo que se planifica con calma. Cuando las dos señales apuntan a la misma categoría, la demanda deja de ser opinión: tiene <strong>dos testigos independientes</strong>.</p>
+      <p style="margin:0 0 14px;color:#475569;font-size:14px;line-height:1.55;">El radar de arriba es lo que la gente <strong>busca por texto</strong> — demanda urgente, "lo necesito ahora". Esto lo cruzamos con lo que la gente <strong>busca en Google</strong> y llega a nuestros sitios — lo que se planifica con calma. Cuando las dos señales apuntan a la misma categoría, la demanda deja de ser opinión: tiene <strong>dos testigos independientes</strong>.</p>
       <div style="overflow:auto;border:1px solid #e2e8f0;border-radius:12px;">
         <table style="width:100%;border-collapse:collapse;font-size:13.5px;">
           <thead><tr style="background:#f8fafc;text-align:left;color:#64748b;font-size:11.5px;text-transform:uppercase;letter-spacing:0.03em;">
@@ -1972,8 +1959,6 @@ async function handle_demanda(req: any, res: any) {
     </tr>`;
   }).join('');
 
-  const oppWa = (term: string) => `https://wa.me/17874177711?text=${encodeURIComponent(`Hola, vi que en Cabo Rojo buscaron "${term}" esta semana. Mi negocio resuelve eso y quiero aparecer de primero.`)}`;
-  const recoWa = (term: string) => `https://wa.me/17874177711?text=${encodeURIComponent(`RECOMIENDO para "${term}": `)}`;
   const opportunityCards = opportunities.length > 0
     ? opportunities.map(row => {
       const tag = intentTag(row.term);
@@ -1985,10 +1970,6 @@ async function handle_demanda(req: any, res: any) {
         </div>
         <div style="color:#78350f;font-size:14px;margin:0 0 6px;"><strong>${row.this_week} búsquedas esta semana.</strong></div>
         <div style="color:#78350f;font-size:13.5px;margin:0 0 12px;">${tag.sell}</div>
-        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
-          <a href="${oppWa(row.term)}" style="display:inline-block;background:#d4603a;color:white;text-decoration:none;padding:9px 18px;border-radius:8px;font-weight:700;font-size:13.5px;">¿Tú resuelves esto? Aparece de primero →</a>
-          <a href="${recoWa(row.term)}" style="color:#0f766e;text-decoration:none;font-weight:700;font-size:13px;">¿Conoces uno bueno? Recomiéndalo →</a>
-        </div>
       </div>`;
     }).join('')
     : '<p style="color:#64748b;font-size:14px;">Esta semana no apareció una categoría nueva sin cubrir. Vuelve el lunes — el radar cambia cada semana.</p>';
@@ -2060,7 +2041,6 @@ async function handle_demanda(req: any, res: any) {
     }).join('');
 
   const baseUrl = 'https://www.mapadecaborojo.com';
-  const waLink = `https://wa.me/17874177711?text=${encodeURIComponent('Hola, vi el radar de demanda y quiero que mi negocio aparezca en Cabo Rojo')}`;
 
   // "El negocio que le falta" — demand ÷ supply opportunity engine (get_demand_opportunities RPC).
   // Turns the dashboard into ONE decision at the top: what business to open / where to appear #1.
@@ -2069,8 +2049,6 @@ async function handle_demanda(req: any, res: any) {
   const allOpps: any[] = Array.isArray(oppsRaw) ? oppsRaw : [];
   const opps = allOpps.filter(o => o && o.is_opportunity);
   const heroOpp = opps[0] || null;
-  const oppOpenWa = (label: string) => `https://wa.me/17874177711?text=${encodeURIComponent(`Vi en el Radar de MapaDeCaboRojo que en Cabo Rojo falta "${label}". Quiero montar/abrir esto. ¿Me orientas?`)}`;
-  const oppOwnWa = (label: string) => `https://wa.me/17874177711?text=${encodeURIComponent(`Yo hago "${label}" en Cabo Rojo. Vi que lo buscan y no hay suficiente. Quiero aparecer #1 cuando lo busquen.`)}`;
   const heroOppHtml = heroOpp ? `
     <div style="background:linear-gradient(135deg,#d4603a,#b91c1c);border-radius:18px;padding:28px 26px;margin-bottom:20px;color:white;box-shadow:0 8px 30px rgba(180,30,30,0.22);">
       <div style="font-size:13px;text-transform:uppercase;letter-spacing:0.1em;opacity:0.92;margin-bottom:8px;">🎯 El negocio que le falta a Cabo Rojo</div>
@@ -2081,10 +2059,6 @@ async function handle_demanda(req: any, res: any) {
         Si abres esto, ya tienes clientes esperando.
       </div>
       <div style="display:inline-block;background:rgba(255,255,255,0.2);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:18px;">${esc(heroOpp.verdict)}</div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <a href="${oppOpenWa(heroOpp.label)}" style="flex:1;min-width:170px;text-align:center;background:white;color:#b91c1c;text-decoration:none;padding:12px 16px;border-radius:10px;font-weight:800;font-size:14px;">Quiero abrir esto →</a>
-        <a href="${oppOwnWa(heroOpp.label)}" style="flex:1;min-width:170px;text-align:center;background:rgba(0,0,0,0.28);color:white;text-decoration:none;padding:12px 16px;border-radius:10px;font-weight:800;font-size:14px;">Ya lo hago, ponme #1 →</a>
-      </div>
       ${opps.length > 1 ? `<details style="margin-top:16px;"><summary style="cursor:pointer;font-size:13px;opacity:0.92;list-style:none;">Ver las ${opps.length} oportunidades del mes ▾</summary>
         <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;">
           ${opps.map(o => `<div style="display:flex;justify-content:space-between;gap:10px;background:rgba(255,255,255,0.12);border-radius:8px;padding:8px 12px;font-size:13px;"><span style="text-transform:capitalize;font-weight:700;">${esc(o.label)}</span><span style="opacity:0.92;white-space:nowrap;">${o.demand_30d} buscan · ${o.supply} ofrecen</span></div>`).join('')}
@@ -2108,7 +2082,7 @@ async function handle_demanda(req: any, res: any) {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
     name: 'Demanda local de Cabo Rojo',
-    description: `Búsquedas reales de residentes, visitantes y diáspora al asistente *7711 y al directorio MapaDeCaboRojo.com. ${accumulated} búsquedas acumuladas. Actualizado cada semana. Datos agregados, sin información personal.`,
+    description: `Búsquedas reales por texto y en el directorio MapaDeCaboRojo.com de residentes, visitantes y diáspora. ${accumulated} búsquedas acumuladas. Actualizado cada semana. Datos agregados, sin información personal.`,
     url: `${baseUrl}/demanda`,
     keywords: ['Cabo Rojo', 'Puerto Rico', 'demanda local', 'búsquedas de negocios', 'intención de compra'],
     temporalCoverage: '2026/..',
@@ -2118,7 +2092,7 @@ async function handle_demanda(req: any, res: any) {
     publisher: { '@type': 'Organization', name: 'MapaDeCaboRojo.com', url: baseUrl },
     spatialCoverage: { '@type': 'Place', name: 'Cabo Rojo, Puerto Rico' },
     variableMeasured: 'Volumen de búsquedas por categoría y término',
-    measurementTechnique: 'Conteo de consultas reales al asistente *7711 y al buscador del directorio, normalizadas y filtradas de datos personales',
+    measurementTechnique: 'Conteo de consultas reales por texto y en el buscador del directorio, normalizadas y filtradas de datos personales',
     distribution: { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${baseUrl}/api/intelligence` },
   })}</script>
 </head>
@@ -2130,14 +2104,14 @@ async function handle_demanda(req: any, res: any) {
     <div style="font-size:40px;margin-bottom:8px;">📈</div>
     <h1 style="color:white;font-size:28px;font-weight:800;margin:0 0 10px 0;">Radar de Demanda</h1>
     <p style="color:white;font-size:17px;font-weight:600;margin:0 auto 8px;max-width:500px;line-height:1.4;">La gente ya está buscando.<br>El problema es que no siempre encuentra a quién comprarle.</p>
-    <p style="color:rgba(255,255,255,0.8);font-size:13px;margin:0 auto;max-width:480px;">Demanda real del Veci *7711 y el Mapa de Cabo Rojo, cruzada con lo que ya existe en el directorio. Lo que la gente busca y nadie resuelve = el negocio que falta.</p>
+    <p style="color:rgba(255,255,255,0.8);font-size:13px;margin:0 auto;max-width:480px;">Demanda real de búsquedas por texto y del Mapa de Cabo Rojo, cruzada con lo que ya existe en el directorio. Lo que la gente busca y nadie resuelve = el negocio que falta.</p>
   </div>
 
   <div style="max-width:720px;margin:-24px auto 0;padding:0 16px 48px;">
 
     <!-- Abuelita-friendly explainer (item 2) -->
     <div style="background:white;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08);padding:20px 24px;margin-bottom:16px;">
-      <p style="margin:0;color:#334155;font-size:15px;">Este radar muestra las <strong>búsquedas reales</strong> que la gente hace en el Veci *7711 y en el mapa. Si muchas personas buscan plomero, comida, neveras o cerrajero, eso es <strong>demanda</strong>. Si tu negocio resuelve eso, debe aparecer aquí.</p>
+      <p style="margin:0;color:#334155;font-size:15px;">Este radar muestra las <strong>búsquedas reales</strong> que la gente hace por texto y en el mapa. Si muchas personas buscan plomero, comida, neveras o cerrajero, eso es <strong>demanda</strong>. Si tu negocio resuelve eso, debe aparecer aquí.</p>
     </div>
 
     <!-- Two paths (item 3) -->
@@ -2254,10 +2228,10 @@ async function handle_demanda(req: any, res: any) {
       <p style="margin:16px 0 0;font-size:13px;color:#cbd5e1;line-height:1.6;"><strong style="color:#fff;">El alivio:</strong> no arriesgues tus ahorros en lo saturado. Aquí está el hueco con demanda probada, y —si es salud— el dinero federal que te paga por llenarlo. Si te sirve, úsalo. Si no, sigue tu camino.</p>
     </div>
 
-    <!-- Captura de lead inbound (item 9) — tabla demand_alerts existente, el Veci avisa -->
+    <!-- Captura de lead inbound (item 9) — tabla demand_alerts existente -->
     <div id="tu-negocio" style="background:linear-gradient(135deg,#0d9488,#0f766e);border-radius:16px;padding:26px 24px;margin-bottom:16px;color:white;scroll-margin-top:16px;">
       <h2 style="margin:0 0 6px;font-size:20px;font-weight:800;">Avísame cuando te busquen</h2>
-      <p style="margin:0 0 16px;font-size:14px;opacity:0.92;">Déjame tu negocio. Cuando alguien busque lo que tú resuelves en el Veci, te aviso por WhatsApp. Gratis.</p>
+      <p style="margin:0 0 16px;font-size:14px;opacity:0.92;">Déjame tu negocio. Cuando alguien busque por texto lo que tú resuelves, te aviso por WhatsApp. Gratis.</p>
       <form id="alertForm" style="display:flex;flex-direction:column;gap:10px;">
         <input name="business_name" required maxlength="120" placeholder="Nombre de tu negocio" style="padding:12px 14px;border:none;border-radius:9px;font-size:15px;">
         <input name="phone" required maxlength="20" inputmode="tel" placeholder="Tu WhatsApp (787...)" style="padding:12px 14px;border:none;border-radius:9px;font-size:15px;">
@@ -2278,7 +2252,7 @@ async function handle_demanda(req: any, res: any) {
           fetch('/demanda',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({business_name:f.business_name.value,phone:f.phone.value,keywords:f.keywords.value})})
             .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
             .then(function(){ f.style.display='none'; document.getElementById('alertOk').style.display='block'; })
-            .catch(function(){ btn.disabled=false; btn.textContent='Avísame →'; alert('Hubo un error. Escríbeme al 787-417-7711.'); });
+            .catch(function(){ btn.disabled=false; btn.textContent='Avísame →'; alert('Hubo un error. Intenta de nuevo en un rato.'); });
         });
       })();
     </script>
@@ -2291,18 +2265,17 @@ async function handle_demanda(req: any, res: any) {
       <div style="border:1px solid #e2e8f0;border-radius:12px;padding:18px 20px;margin-bottom:14px;">
         <div style="display:inline-block;background:#dcfce7;color:#15803d;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:8px;">GRATIS</div>
         <h3 style="margin:0 0 4px;font-size:16px;color:#0f172a;">Aparece en el directorio</h3>
-        <p style="margin:0 0 12px;color:#64748b;font-size:14px;">Que te encuentren en el mapa y en el Veci *7711. No cuesta nada — solo verificamos que existes.</p>
+        <p style="margin:0 0 12px;color:#64748b;font-size:14px;">Que te encuentren en el mapa. No cuesta nada — solo verificamos que existes.</p>
         <a href="${baseUrl}/pon-tu-negocio-en-el-mapa" style="display:inline-block;background:#0d9488;color:white;text-decoration:none;padding:10px 22px;border-radius:8px;font-weight:700;font-size:14px;">Poner mi negocio gratis →</a>
       </div>
 
       <div style="border:1px solid #fcd34d;border-radius:12px;padding:18px 20px;background:#fffbeb;">
         <div style="display:inline-block;background:#fef3c7;color:#92400e;font-size:16px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:8px;">LA VITRINA</div>
         <h3 style="margin:0 0 4px;font-size:18px;color:#0f172a;">Que el pueblo te vea cada semana</h3>
-        <p style="margin:0 0 14px;color:#475569;font-size:16px;">1 publicación por semana en el Facebook de CaboRojo.com, tu ficha completa con fotos reales y una página hecha para que Google te encuentre. Mira qué incluye en caborojo.com/vitrina. Para empezar, textea VITRINA al 787-417-7711.</p>
+        <p style="margin:0 0 14px;color:#475569;font-size:16px;">1 publicación por semana en el Facebook de CaboRojo.com, tu ficha completa con fotos reales y una página hecha para que Google te encuentre. Mira qué incluye en caborojo.com/vitrina.</p>
         <a href="https://caborojo.com/vitrina" style="display:inline-block;background:#d4603a;color:white;text-decoration:none;padding:12px 22px;border-radius:8px;font-weight:700;font-size:16px;">Ver La Vitrina →</a>
       </div>
 
-      <a href="${waLink}" style="display:block;text-align:center;margin-top:14px;background:#f1f5f9;color:#0f766e;text-decoration:none;padding:12px;border-radius:8px;font-weight:700;font-size:14px;">💬 Textear al Veci · 787-417-7711</a>
     </div>
 
     <!-- Cierre con urgencia semanal (item 10) -->
@@ -2316,13 +2289,12 @@ async function handle_demanda(req: any, res: any) {
     <!-- Metodología y fuente (item 7) — lo que la hace citable por AI y prensa -->
     <div style="background:white;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,0.08);padding:24px;margin-bottom:24px;">
       <h2 style="margin:0 0 10px;font-size:16px;font-weight:700;color:#0f172a;">Metodología y fuente</h2>
-      <p style="margin:0 0 8px;color:#475569;font-size:13.5px;">Cada número viene de <strong>búsquedas reales</strong> que vecinos, visitantes y diáspora le hacen al asistente *7711 y al buscador de MapaDeCaboRojo.com — no de encuestas ni estimados. Total acumulado: <strong>${accumulated.toLocaleString('es-PR')}</strong> búsquedas. Se actualiza cada semana.</p>
+      <p style="margin:0 0 8px;color:#475569;font-size:13.5px;">Cada número viene de <strong>búsquedas reales</strong> que vecinos, visitantes y diáspora le hacen por texto y en el buscador de MapaDeCaboRojo.com — no de encuestas ni estimados. Total acumulado: <strong>${accumulated.toLocaleString('es-PR')}</strong> búsquedas. Se actualiza cada semana.</p>
       <p style="margin:0 0 8px;color:#475569;font-size:13.5px;">Además, cruzamos esa demanda con <strong>Google Search Console</strong> — lo que la gente busca en Google y llega a nuestros sitios — para confirmar la señal por dos vías independientes (texteo + búsqueda). Es demanda del oeste y la diáspora que busca la región, no una proyección de todo Puerto Rico.</p>
       <p style="margin:0 0 8px;color:#475569;font-size:13.5px;">Los datos se muestran <strong>agregados por categoría y término genérico</strong>. Nunca publicamos nombres de personas, teléfonos ni mensajes privados.</p>
-      <p style="margin:0;color:#94a3b8;font-size:12.5px;">Fuente citable: <em>Radar de Demanda — MapaDeCaboRojo.com</em>. Datos abiertos en <a href="${baseUrl}/api/intelligence" style="color:#0d9488;text-decoration:none;">/api/intelligence</a>. Prensa e investigadores: escriban al 787-417-7711.</p>
+      <p style="margin:0;color:#94a3b8;font-size:12.5px;">Fuente citable: <em>Radar de Demanda — MapaDeCaboRojo.com</em>. Datos abiertos en <a href="${baseUrl}/api/intelligence" style="color:#0d9488;text-decoration:none;">/api/intelligence</a>. Prensa e investigadores: escriban a <a href="mailto:angel@angelanderson.com?subject=Prensa%20Radar%20de%20Demanda" style="color:inherit;font-weight:700;text-decoration:underline;">angel@angelanderson.com</a>.</p>
     </div>
 
-    <p style="text-align:center;color:#94a3b8;font-size:13px;margin:0 0 24px;">¿Preguntas? Textea al <a href="${waLink}" style="color:#0d9488;text-decoration:none;font-weight:600;">787-417-7711</a> — te contesta el Veci.</p>
 
     <footer style="text-align:center;padding:16px 0;border-top:1px solid #e2e8f0;">
       <p style="color:#94a3b8;font-size:12px;margin:0;">Hecho con orgullo en Cabo Rojo, Puerto Rico</p>
@@ -2695,7 +2667,6 @@ ${event.image_url ? `
       ${event.ticket_link ? `<a href="${esc(event.ticket_link)}" target="_blank" rel="noopener" style="background:#7c3aed;color:#fff;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;">🎟️ Boletos</a>` : ''}
       ${event.official_website ? `<a href="${esc(event.official_website)}" target="_blank" rel="noopener" style="background:#1e293b;color:#fff;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;">🌐 Sitio oficial</a>` : ''}
       ${event.instagram_handle ? `<a href="https://instagram.com/${esc(event.instagram_handle.replace('@',''))}" target="_blank" rel="noopener" style="background:#e1306c;color:#fff;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;">📸 Instagram</a>` : ''}
-      <a href="https://wa.me/17874177711?text=${encodeURIComponent('Info sobre el evento: ' + event.title)}" style="background:#15803D;color:#fff;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;">💬 Pregunta al *7711</a>
     </div>
 
   </div>
@@ -2705,12 +2676,6 @@ ${event.image_url ? `
     <div style="font-size:12px;color:#ea580c;letter-spacing:0.1em;text-transform:uppercase;font-weight:700;margin-bottom:6px;">⭐ Negocio anfitrión</div>
     <a href="/negocio/${esc(sponsorPlace.slug)}" style="font-size:18px;font-weight:700;color:#1e293b;text-decoration:none;">${esc(sponsorPlace.name)} →</a>
   </div>` : ''}
-
-  <div style="background:#1e293b;border-radius:12px;padding:24px;color:#fff;text-align:center;margin-bottom:20px;">
-    <div style="font-size:15px;font-weight:600;margin-bottom:8px;">¿Conoces más eventos de Cabo Rojo?</div>
-    <div style="font-size:13px;color:#94a3b8;margin-bottom:14px;">Texteámelos al *7711 y los agrego al directorio.</div>
-    <a href="https://wa.me/17874177711?text=Quiero%20agregar%20un%20evento" style="background:#0d9488;color:#fff;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;display:inline-block;">Textea al 787-417-7711</a>
-  </div>
 
 </div>
 
@@ -3479,15 +3444,15 @@ async function handle_pueblo_en_numeros(req: any, res: any) {
       const isDenser = r.verdict === 'denser';
       const isZero = r.verdict === 'zero';
       const accent = isZero ? '#dc2626' : isDenser ? '#dc2626' : r.verdict === 'parity' ? '#0d9488' : '#16a34a';
-      const linkUrl = r.categorySlug ? `/categoria/${r.categorySlug}` : `https://wa.me/17874177711?text=${encodeURIComponent(r.label)}`;
+      const [open, close] = r.categorySlug ? [`a href="/categoria/${r.categorySlug}"`, 'a'] : ['div', 'div'];
       const tag = isZero ? `🔥 cero supply, demanda real` : isDenser ? `${r.multiplier.toFixed(1)}× más denso que PR` : r.verdict === 'parity' ? 'paridad con PR' : `${(1 / r.multiplier).toFixed(1)}× menos denso`;
       const audienceLabel = r.audienceCr === CABO_ROJO_BASELINE.regional_pull ? 'audiencia regional' : 'residentes CR';
-      return `<a href="${linkUrl}" style="display:block;text-decoration:none;color:inherit;padding:10px 12px;background:#f8fafc;border-radius:8px;margin-bottom:8px;">
+      return `<${open} style="display:block;text-decoration:none;color:inherit;padding:10px 12px;background:#f8fafc;border-radius:8px;margin-bottom:8px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;">
           <span style="font-size:13px;font-weight:600;color:#1e293b;">${r.emoji} ${esc(r.label)} · ${r.supplyCr}</span>
           <span style="font-size:11px;color:${accent};font-weight:700;">${tag}</span>
         </div>
-        ${!isZero ? `<div style="font-family:'SF Mono',Monaco,Menlo,monospace;font-size:10px;color:#64748b;margin-bottom:6px;">${fmt(r.audienceCr)} ${audienceLabel} ÷ ${r.supplyCr} negocios = 1 cada ${fmt(r.perCapitaCr)}</div>` : `<div style="font-size:10px;color:#dc2626;margin-bottom:6px;">0 negocios listed · demanda existe en bot *7711</div>`}
+        ${!isZero ? `<div style="font-family:'SF Mono',Monaco,Menlo,monospace;font-size:10px;color:#64748b;margin-bottom:6px;">${fmt(r.audienceCr)} ${audienceLabel} ÷ ${r.supplyCr} negocios = 1 cada ${fmt(r.perCapitaCr)}</div>` : `<div style="font-size:10px;color:#dc2626;margin-bottom:6px;">0 negocios listed · demanda en búsquedas por texto</div>`}
         <div style="display:grid;grid-template-columns:48px 1fr;gap:6px;font-size:10px;align-items:center;">
           <span style="color:#475569;font-weight:600;">CR</span>
           <div style="background:#e2e8f0;height:10px;border-radius:3px;position:relative;">
@@ -3500,7 +3465,7 @@ async function handle_pueblo_en_numeros(req: any, res: any) {
             <span style="position:absolute;right:6px;top:-1px;font-size:10px;color:#1e293b;font-weight:700;">1 cada ${fmt(r.perCapitaPr)}</span>
           </div>
         </div>
-      </a>`;
+      </${close}>`;
     };
 
     // Build geo concentration top-8 categories
@@ -3757,8 +3722,8 @@ async function handle_pueblo_en_numeros(req: any, res: any) {
   <!-- SECTION 1.4: HONESTY BANNER (trimmed v4 — only principio + autoridad + contacto) -->
   <div class="card" style="background:#fef3c7;border-left:4px solid #f59e0b;padding:16px 20px;">
     <div style="font-size:11px;color:#92400e;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;margin-bottom:6px;">⚠️ Trabajo en construcción · esta página vive y se corrige sola</div>
-    <p style="font-size:13px;color:#78350f;line-height:1.65;margin:0 0 8px 0;">La data viene de <a href="https://data.census.gov/profile?q=Cabo+Rojo+Municipio,+Puerto+Rico" target="_blank" rel="noopener" style="color:#92400e;text-decoration:underline;">Census ACS 2019-23</a> (Cabo Rojo, FIPS 72023) + verificación a pie + bot *7711. Es <strong>direccionalmente correcta</strong>, no precisa al dólar.</p>
-    <p style="font-size:13px;color:#78350f;line-height:1.65;margin:0;"><strong>¿Encontraste un error?</strong> Textea al <a href="https://wa.me/17874177711?text=Encontr%C3%A9%20un%20error%20en%20pueblo-en-numeros" target="_blank" rel="noopener" style="color:#92400e;text-decoration:underline;font-weight:700;">787-417-7711</a> — lo arreglamos hoy con tu corrección citada.</p>
+    <p style="font-size:13px;color:#78350f;line-height:1.65;margin:0 0 8px 0;">La data viene de <a href="https://data.census.gov/profile?q=Cabo+Rojo+Municipio,+Puerto+Rico" target="_blank" rel="noopener" style="color:#92400e;text-decoration:underline;">Census ACS 2019-23</a> (Cabo Rojo, FIPS 72023) + verificación a pie + búsquedas por texto. Es <strong>direccionalmente correcta</strong>, no precisa al dólar.</p>
+    <p style="font-size:13px;color:#78350f;line-height:1.65;margin:0;"><strong>¿Encontraste un error?</strong> Escríbelo a <a href="mailto:angel@angelanderson.com?subject=Error%20en%20pueblo-en-numeros" style="color:inherit;font-weight:700;text-decoration:underline;">angel@angelanderson.com</a> y lo arreglamos hoy con tu corrección citada.</p>
   </div>
 
   <!-- SECTION 1.5: TL;DR ABUELA (plain-language summary) -->
@@ -3811,13 +3776,12 @@ async function handle_pueblo_en_numeros(req: any, res: any) {
       var d = byKey[k];
       if(!d){ out.innerHTML=''; return; }
       var lbl = d.label.toLowerCase();
-      var wa = 'https://wa.me/17874177711?text='+encodeURIComponent(d.label);
       var big='', p='', cta='', color='';
       if(d.verdict==='zero'){
         color='#16a34a';
         big='Nadie lo resuelve — y '+f(d.demand)+' vecinos lo buscaron.';
         p='Hay <b>0</b> '+lbl+' en el directorio. Esto no es un mercado lleno: es uno <b>vacío con gente esperando</b>. Si lo abres bien, empiezas sin competencia.';
-        cta='<a href="'+wa+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;background:#16a34a;color:#fff;padding:11px 18px;border-radius:9px;font-weight:800;font-size:14px;text-decoration:none;">Dile a Angel que lo vas a resolver →</a>';
+        cta='';
       } else if(d.verdict==='over'){
         color='#dc2626';
         var demas = d.supply - d.vSurvive;
@@ -3880,8 +3844,8 @@ async function handle_pueblo_en_numeros(req: any, res: any) {
   <!-- SECTION 1.45: LO QUE CABO ROJO BUSCÓ — tablero de demanda real (shareable + money) -->
   <div class="card" id="demanda" style="border-left:4px solid #0d9488;scroll-margin-top:20px;">
     <div class="kicker">🔍 La voz del pueblo · en vivo</div>
-    <h2 style="font-size:22px;font-weight:800;color:#1e293b;margin-bottom:6px;">Lo que Cabo Rojo buscó en el *7711</h2>
-    <p style="font-size:14px;color:#475569;margin-bottom:6px;line-height:1.55;">Esto no es una encuesta. Son las búsquedas reales que la gente le texteó al <strong>787-417-7711</strong> en los últimos 90 días. <strong>${fmt(demandTotal)} búsquedas</strong> en las categorías de abajo. Nadie más en Puerto Rico publica esto, porque nadie más lo tiene.</p>
+    <h2 style="font-size:22px;font-weight:800;color:#1e293b;margin-bottom:6px;">Lo que Cabo Rojo buscó por texto</h2>
+    <p style="font-size:14px;color:#475569;margin-bottom:6px;line-height:1.55;">Esto no es una encuesta. Son las búsquedas reales por texto de la gente en los últimos 90 días. <strong>${fmt(demandTotal)} búsquedas</strong> en las categorías de abajo. Nadie más en Puerto Rico publica esto, porque nadie más lo tiene.</p>
     <p style="font-size:12px;color:#94a3b8;margin-bottom:18px;">🟢 lo tienes cubierto · 🟡 mucha demanda, pocos lo resuelven · 🔥 lo buscan y nadie aparece en el directorio.</p>
     <div style="display:flex;flex-direction:column;gap:8px;">
       ${demandTop.map((d, i) => {
@@ -3890,8 +3854,8 @@ async function handle_pueblo_en_numeros(req: any, res: any) {
         const vEmoji = d.verdict === 'gap' ? '🔥' : d.verdict === 'tight' ? '🟡' : '🟢';
         const vColor = d.verdict === 'gap' ? '#dc2626' : d.verdict === 'tight' ? '#ca8a04' : '#0d9488';
         const vText = d.verdict === 'gap' ? 'nadie lo resuelve' : d.verdict === 'tight' ? `solo ${d.supply} lo resuelve${d.supply === 1 ? '' : 'n'}` : `${d.supply} negocios lo resuelven`;
-        const link = d.slug ? `/categoria/${d.slug}` : `https://wa.me/17874177711?text=${encodeURIComponent(d.label)}`;
-        return `<a href="${link}" style="display:block;text-decoration:none;color:inherit;background:#f8fafc;border-radius:8px;padding:11px 14px;">
+        const [open, close] = d.slug ? [`a href="/categoria/${d.slug}"`, 'a'] : ['div', 'div'];
+        return `<${open} style="display:block;text-decoration:none;color:inherit;background:#f8fafc;border-radius:8px;padding:11px 14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:5px;">
             <span style="font-size:14px;font-weight:700;color:#1e293b;">${d.emoji} ${esc(d.label)}</span>
             <span style="font-size:12px;font-weight:700;color:${vColor};white-space:nowrap;">${vEmoji} ${esc(vText)}</span>
@@ -3902,18 +3866,18 @@ async function handle_pueblo_en_numeros(req: any, res: any) {
             </div>
             <span style="font-size:12px;font-weight:700;color:#475569;white-space:nowrap;min-width:92px;text-align:right;">${fmt(d.demand)} búsquedas</span>
           </div>
-        </a>`;
+        </${close}>`;
       }).join('')}
     </div>
     ${demandGaps.length > 0 ? `
     <div style="margin-top:16px;padding:14px 16px;background:#fef2f2;border-radius:10px;border-left:3px solid #dc2626;">
       <div style="font-size:13px;font-weight:800;color:#991b1b;margin-bottom:4px;">💰 Si tú resuelves una de estas, el pueblo ya te está buscando</div>
       <p style="font-size:12px;color:#7f1d1d;line-height:1.55;margin:0 0 8px 0;">Demanda real, poco o ningún negocio en el directorio: <strong>${demandGaps.map(g => esc(g.label.toLowerCase())).join(' · ')}</strong>. Si tienes ese negocio o lo vas a abrir, te ponemos en el mapa pa' que te encuentren. Gratis los primeros 30 días.</p>
-      <a href="https://wa.me/17874177711?text=${encodeURIComponent('Resuelvo uno de los que el pueblo busca y quiero salir en el mapa')}" target="_blank" rel="noopener" style="display:inline-block;background:#dc2626;color:#fff;padding:9px 16px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;min-height:40px;line-height:22px;">Quiero aparecer →</a>
+      <a href="/pon-tu-negocio-en-el-mapa" style="display:inline-flex;align-items:center;min-height:48px;background:#dc2626;color:#fff;padding:0 16px;border-radius:7px;font-size:16px;font-weight:700;text-decoration:none;">Poner mi negocio gratis →</a>
     </div>` : ''}
     <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
       <span style="font-size:12px;color:#64748b;font-weight:600;">¿Útil? Mándaselo a alguien:</span>
-      <a href="https://wa.me/?text=${encodeURIComponent('Esto es lo que Cabo Rojo buscó este mes (búsquedas reales del *7711): https://www.mapadecaborojo.com/pueblo-en-numeros')}" target="_blank" rel="noopener" style="background:#15803D;color:#fff;padding:8px 14px;border-radius:7px;font-size:12px;font-weight:700;text-decoration:none;min-height:38px;display:inline-flex;align-items:center;gap:6px;">💬 WhatsApp</a>
+      <a href="https://wa.me/?text=${encodeURIComponent('Esto es lo que Cabo Rojo buscó este mes (búsquedas reales por texto): https://www.mapadecaborojo.com/pueblo-en-numeros')}" target="_blank" rel="noopener" style="background:#15803D;color:#fff;padding:8px 14px;border-radius:7px;font-size:12px;font-weight:700;text-decoration:none;min-height:38px;display:inline-flex;align-items:center;gap:6px;">💬 WhatsApp</a>
       <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.mapadecaborojo.com/pueblo-en-numeros')}" target="_blank" rel="noopener" style="background:#1877f2;color:#fff;padding:8px 14px;border-radius:7px;font-size:12px;font-weight:700;text-decoration:none;min-height:38px;display:inline-flex;align-items:center;gap:6px;">f Facebook</a>
     </div>
   </div>
@@ -4001,7 +3965,7 @@ async function handle_pueblo_en_numeros(req: any, res: any) {
       </div>
       <div style="padding:14px;background:#fff;border-radius:8px;">
         <div style="font-size:13px;font-weight:700;color:#1e293b;">Demanda</div>
-        <div style="font-size:12px;color:#475569;margin-top:6px;line-height:1.5;"><strong>Qué pide la gente.</strong> Cuántas veces alguien texteó al *7711 buscando esa categoría en los últimos 90 días. La voz del pueblo, en números.</div>
+        <div style="font-size:12px;color:#475569;margin-top:6px;line-height:1.5;"><strong>Qué pide la gente.</strong> Cuántas veces alguien buscó esa categoría por texto en los últimos 90 días. La voz del pueblo, en números.</div>
       </div>
       <div style="padding:14px;background:#fff;border-radius:8px;">
         <div style="font-size:13px;font-weight:700;color:#1e293b;">Sobreoferta</div>
@@ -4141,10 +4105,6 @@ async function handle_pueblo_en_numeros(req: any, res: any) {
         <p style="font-size:12px;color:#475569;line-height:1.6;margin-bottom:10px;">Restaurante casual, food truck, salón de belleza, boutique, car wash, gimnasio, abogado nuevo, gasolinera. La matemática dice que la próxima abre en mercado ya pisado.</p>
         <div style="font-size:13px;color:#1e293b;font-weight:600;margin-bottom:6px;">Donde el pueblo TE NECESITA:</div>
         <p style="font-size:12px;color:#475569;line-height:1.6;margin-bottom:10px;">Plomero, electricista, AC tech, cardiólogo, ginecólogo, especialistas médicos, nursing home, repostería con licencia, terapia física. Si tienes la habilidad — esa apertura paga rápido.</p>
-        <div style="margin-top:12px;padding:10px 12px;background:#fff;border-radius:6px;border-top:2px solid #0d9488;">
-          <div style="font-size:11px;color:#0f766e;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">📅 Tu próximo paso ESTA semana</div>
-          <p style="font-size:12px;color:#1e293b;line-height:1.55;margin:0;">Textea <strong>ABRIR + tu categoría</strong> al <a href="https://wa.me/17874177711?text=ABRIR%20" target="_blank" rel="noopener" style="color:#0f766e;font-weight:700;">787-417-7711</a>. Te mando la fila exacta + las 5 banderas pa' revisar antes de firmar contrato. Gratis. Sin agendas.</p>
-        </div>
       </div>
 
       <div id="3-movidas" style="padding:18px;background:#fef3c7;border-radius:10px;border-left:3px solid #ca8a04;scroll-margin-top:20px;">
@@ -4156,24 +4116,10 @@ async function handle_pueblo_en_numeros(req: any, res: any) {
           <li><strong>Especializarte en UN tipo de cliente.</strong> No "todo el mundo." El bar de los músicos locales con bookings semanales. La barbería de los hombres que cortan corto y rápido en el almuerzo.</li>
         </ol>
         <p style="font-size:11px;color:#92400e;margin-top:8px;font-style:italic;">"Mejor servicio" o "renovamos imagen" es ilusión en mercado sobrecargado.</p>
-        <div style="margin-top:12px;padding:10px 12px;background:#fff;border-radius:6px;border-top:2px solid #ca8a04;">
-          <div style="font-size:11px;color:#ca8a04;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">📅 Tu próximo paso ESTA semana</div>
-          <p style="font-size:12px;color:#1e293b;line-height:1.55;margin:0;">Textea <strong>ANGULO + tu categoría</strong> al <a href="https://wa.me/17874177711?text=ANGULO%20" target="_blank" rel="noopener" style="color:#ca8a04;font-weight:700;">787-417-7711</a>. Te mando 3 movidas concretas pa' tu caso: 1 B2B + 1 nicho + 1 specialization angle.</p>
-        </div>
       </div>
 
     </div>
 
-    <!-- Bottom: alcalde demoted to single small banner -->
-    <div style="padding:14px 16px;border-radius:8px;border-left:3px solid #0369a1;background:#f8fafc;">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-        <div style="flex:1;min-width:240px;">
-          <div style="font-size:11px;font-weight:700;color:#0369a1;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">🏛️ ¿Alcalde · Cámara Comercio · concejal?</div>
-          <p style="margin:0;font-size:12px;color:#475569;line-height:1.55;">Cabo Rojo aprueba patentes sin data de saturación. Esta página muestra qué categorías están sobrecargadas — útil pa' patentes informadas. Hacemos el mismo análisis pa' tu municipio en 2 semanas.</p>
-        </div>
-        <a href="https://wa.me/17874177711?text=MUNICIPIO%20" target="_blank" rel="noopener" style="background:#0369a1;color:#fff;padding:12px 18px;border-radius:6px;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;display:inline-block;min-height:44px;line-height:20px;">Pídeme el de tu pueblo →</a>
-      </div>
-    </div>
   </div>
 
   <!-- SECTION 4.7: DENSITY COMPARISON (contexto — qué tan denso es CR vs PR) -->
@@ -4344,7 +4290,7 @@ async function handle_pueblo_en_numeros(req: any, res: any) {
     <h2 style="font-size:22px;font-weight:800;color:#1e293b;margin-bottom:6px;">¿Cuántos especialistas tenemos? Esto es lo que sabemos.</h2>
     <p style="font-size:13px;color:#475569;margin-bottom:8px;">Conteo en vivo de nuestro directorio verificado: Cabo Rojo + Mayagüez + San Germán + Lajas + Hormigueros + Sabana Grande + Añasco. <strong>No es la lista oficial de nadie — es la que estamos construyendo entre todos.</strong> Si sabes de un especialista que falta (¿uno en Ponce que esté cogiendo citas?), dínoslo y lo agregamos.</p>
     <div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:12px;color:#134e4a;">
-      📲 <strong>¿Falta uno?</strong> Textea <strong>ESPECIALISTA + nombre y pueblo</strong> al <a href="https://wa.me/17874177711?text=ESPECIALISTA%20" style="color:#0d9488;font-weight:700;">787-417-7711</a> y lo verificamos. Así se mantiene viva esta tabla.
+      📲 <strong>¿Falta uno?</strong> Escribe el nombre y pueblo a <a href="mailto:angel@angelanderson.com?subject=Especialista%20que%20falta" style="color:inherit;font-weight:700;text-decoration:underline;">angel@angelanderson.com</a> y lo verificamos. Así se mantiene viva esta tabla.
     </div>
     <div style="overflow-x:auto;">
     <table style="width:100%;border-collapse:collapse;font-size:13px;">
@@ -4352,7 +4298,7 @@ async function handle_pueblo_en_numeros(req: any, res: any) {
         <th style="padding:6px 8px;color:#475569;">Especialidad</th>
         <th style="padding:6px 8px;color:#475569;text-align:center;">Oeste</th>
         <th style="padding:6px 8px;color:#475569;text-align:center;">Cabo Rojo</th>
-        <th style="padding:6px 8px;color:#475569;text-align:center;">Búsquedas *7711 (90d)</th>
+        <th style="padding:6px 8px;color:#475569;text-align:center;">Búsquedas por texto (90d)</th>
       </tr></thead>
       <tbody>
       ${specialistCensus.map(r => {
@@ -4369,7 +4315,7 @@ async function handle_pueblo_en_numeros(req: any, res: any) {
     </table>
     </div>
     <p style="font-size:11px;color:#64748b;margin-top:10px;line-height:1.6;">
-      🔴 = uno solo en toda la región según nuestro directorio · 🟡 = cero en Cabo Rojo con gente buscándolo en el *7711.
+      🔴 = uno solo en toda la región según nuestro directorio · 🟡 = cero en Cabo Rojo con gente buscándolo por texto.
       ${specialistSolitarios.length > 0 ? `Hoy: ${specialistSolitarios.map(s => esc(s.label.toLowerCase())).join(', ')} — si ese profesional se muda o se retira, la región queda en cero.` : ''}
       ${specialistCeroCr.length > 0 ? ` Cabo Rojo no tiene: ${specialistCeroCr.map(s => esc(s.label.toLowerCase())).join(', ')} — pa' eso se viaja a Mayagüez o más lejos.` : ''}
     </p>
@@ -4382,7 +4328,7 @@ async function handle_pueblo_en_numeros(req: any, res: any) {
     <h2 style="font-size:22px;font-weight:800;color:#1e293b;margin-bottom:6px;">¿Qué hay pa' los nenes después de la escuela? Esto es lo que sabemos.</h2>
     <p style="font-size:13px;color:#475569;margin-bottom:8px;">Conteo en vivo de actividades extracurriculares en el directorio: Cabo Rojo + Mayagüez + San Germán + Lajas + Hormigueros + Sabana Grande + Añasco. <strong>No es la lista oficial de nadie — es la que estamos construyendo entre todos.</strong> Si tu nene va a una academia, liga o clase que no aparece aquí, dínoslo y la agregamos.</p>
     <div style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:12px;color:#4c1d95;">
-      📲 <strong>¿Falta una?</strong> Textea <strong>SUGERIR + nombre y pueblo</strong> al <a href="https://wa.me/17874177711?text=SUGERIR%20" style="color:#7c3aed;font-weight:700;">787-417-7711</a> y la verificamos. Así se mantiene viva esta tabla.
+      📲 <strong>¿Falta una?</strong> Escribe el nombre y pueblo a <a href="mailto:angel@angelanderson.com?subject=Actividad%20que%20falta" style="color:inherit;font-weight:700;text-decoration:underline;">angel@angelanderson.com</a> y la verificamos. Así se mantiene viva esta tabla.
     </div>
     <div style="overflow-x:auto;">
     <table style="width:100%;border-collapse:collapse;font-size:13px;">
@@ -4390,7 +4336,7 @@ async function handle_pueblo_en_numeros(req: any, res: any) {
         <th style="padding:6px 8px;color:#475569;">Actividad</th>
         <th style="padding:6px 8px;color:#475569;text-align:center;">Oeste</th>
         <th style="padding:6px 8px;color:#475569;text-align:center;">Cabo Rojo</th>
-        <th style="padding:6px 8px;color:#475569;text-align:center;">Búsquedas *7711 (90d)</th>
+        <th style="padding:6px 8px;color:#475569;text-align:center;">Búsquedas por texto (90d)</th>
       </tr></thead>
       <tbody>
       ${youthCensus.map(r => {
@@ -4411,7 +4357,7 @@ async function handle_pueblo_en_numeros(req: any, res: any) {
       ${youthCeroOeste.length > 0 ? `Hoy el oeste entero no tiene registrado: ${youthCeroOeste.map(s => esc(s.label.toLowerCase())).join(', ')} — en un pueblo con tres playas bandera, cero escuelas de natación registradas. Si existe una, nadie la puede encontrar. Ese es el problema que esta tabla arregla.` : ''}
       ${youthCeroCr.length > 0 ? ` Cabo Rojo no tiene: ${youthCeroCr.map(s => esc(s.label.toLowerCase())).join(', ')} — pa' eso se viaja.` : ''}
     </p>
-    <p style="font-size:11px;color:#94a3b8;margin-top:6px;font-style:italic;">Mismo método que el censo de especialistas: directorio verificado a mano + búsquedas reales del *7711. Seguro faltan ligas, clubes y maestros independientes — por eso la tabla pide ayuda en vez de pretender que está completa.</p>
+    <p style="font-size:11px;color:#94a3b8;margin-top:6px;font-style:italic;">Mismo método que el censo de especialistas: directorio verificado a mano + búsquedas reales por texto. Seguro faltan ligas, clubes y maestros independientes — por eso la tabla pide ayuda en vez de pretender que está completa.</p>
   </div>
 
   <!-- SECTION 6: AJÁ MOMENTS -->
@@ -4451,13 +4397,13 @@ async function handle_pueblo_en_numeros(req: any, res: any) {
     <ul style="padding-left:20px;font-size:13px;color:#374151;line-height:1.85;list-style:none;">
       <li style="padding:8px 0;border-bottom:1px solid #f1f5f9;">📍 <strong>Población (47,158):</strong> abre <a href="https://data.census.gov/profile?q=Cabo+Rojo+Municipio,+Puerto+Rico" target="_blank" rel="noopener" style="color:#0d9488;font-weight:600;">data.census.gov</a> → busca "Cabo Rojo Municipio". FIPS 72023. ACS 5-year 2019-2023.</li>
       <li style="padding:8px 0;border-bottom:1px solid #f1f5f9;">🏢 <strong>Supply (negocios open):</strong> <a href="https://www.mapadecaborojo.com" target="_blank" rel="noopener" style="color:#0d9488;font-weight:600;">mapadecaborojo.com</a> → directorio live. Cada place tiene <code style="background:#f1f5f9;padding:1px 4px;border-radius:3px;">last_verified_at</code>.</li>
-      <li style="padding:8px 0;border-bottom:1px solid #f1f5f9;">🔍 <strong>Demanda:</strong> logs reales del bot *7711 (visible en <a href="/admin/municipio" style="color:#0d9488;font-weight:600;">/admin/municipio</a> si tienes acceso admin).</li>
+      <li style="padding:8px 0;border-bottom:1px solid #f1f5f9;">🔍 <strong>Demanda:</strong> registro de búsquedas por texto (visible en <a href="/admin/municipio" style="color:#0d9488;font-weight:600;">/admin/municipio</a> si tienes acceso admin).</li>
       <li style="padding:8px 0;border-bottom:1px solid #f1f5f9;">💵 <strong>Per-cápita spend:</strong> <a href="https://www.bls.gov/cex/tables.htm" target="_blank" rel="noopener" style="color:#0d9488;font-weight:600;">BLS CES Tables</a> + industry sources (NRA, NACS, NCPDP, IHRSA, ADA).</li>
       <li style="padding:8px 0;border-bottom:1px solid #f1f5f9;">📊 <strong>Lo mínimo pa' no quebrar:</strong> <a href="https://www.bls.gov/cew/" target="_blank" rel="noopener" style="color:#0d9488;font-weight:600;">data oficial del gobierno (BLS QCEW)</a> — negocios y pagos de salarios por industria.</li>
       <li style="padding:8px 0;">🏖️ <strong>Visitantes (250K/año):</strong> estimate de <a href="https://www.tourism.pr.gov/" target="_blank" rel="noopener" style="color:#0d9488;font-weight:600;">PRTC turismo</a> — la próxima versión lo calibra con counters reales en Boquerón / Joyuda / Combate.</li>
     </ul>
     <div style="margin-top:14px;padding:12px 14px;background:#ecfdf5;border-radius:8px;font-size:12px;color:#134e4a;">
-      <strong>¿Encontraste un error?</strong> Texteanos al <a href="https://wa.me/17874177711?text=Encontr%C3%A9%20un%20error%20en%20pueblo-en-numeros" target="_blank" rel="noopener" style="color:#0d9488;font-weight:700;">787-417-7711</a>. Si tienes razón, lo arreglamos hoy + agregamos tu corrección citada en el reporte.
+      <strong>¿Encontraste un error?</strong> Escríbenos a <a href="mailto:angel@angelanderson.com?subject=Error%20en%20pueblo-en-numeros" style="color:inherit;font-weight:700;text-decoration:underline;">angel@angelanderson.com</a>. Si tienes razón, lo arreglamos hoy + agregamos tu corrección citada en el reporte.
     </div>
   </div>
 
@@ -4500,18 +4446,6 @@ async function handle_pueblo_en_numeros(req: any, res: any) {
     </div>
   </div>
 
-  <!-- SECTION 9: B2B FOLD -->
-  <div class="card" style="background:#1e293b;color:#fff;">
-    <div style="text-align:center;margin-bottom:24px;">
-      <div style="font-size:13px;color:#94a3b8;letter-spacing:0.1em;text-transform:uppercase;font-weight:700;margin-bottom:6px;">🏛️ Para alcaldes y municipios</div>
-      <div style="font-size:24px;font-weight:800;color:#fff;margin-bottom:8px;">Tu municipio también tiene este patrón.</div>
-      <div style="font-size:14px;color:#cbd5e1;max-width:600px;margin:0 auto;">Te lo encontramos en 2 semanas. El moat es la verificación humana sostenida — nadie más en PR está mapeando densidad por categoría con data civic abierta.</div>
-    </div>
-    <div style="text-align:center;">
-      <a href="https://wa.me/17874177711?text=Soy%20alcalde%2Falcaldesa%20de%20%5BTU%20MUNICIPIO%5D%20-%20quiero%20demo%20de%20Cabo%20Rojo%20OS%20para%20mi%20municipio" style="background:#0d9488;color:#fff;padding:12px 24px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;display:inline-block;">Pedir demo de mi municipio</a>
-    </div>
-  </div>
-
   <!-- SECTION 10: SOURCES + FOOTER -->
   <div class="card" style="background:#f8fafc;">
     <div class="kicker">Sources verificables</div>
@@ -4520,7 +4454,7 @@ async function handle_pueblo_en_numeros(req: any, res: any) {
       <strong>Visitantes:</strong> <a href="https://www.tourism.pr.gov/" target="_blank" rel="noopener" style="color:#0d9488;">PRTC turismo</a> estimate (próxima versión lo calibra). ·
       <strong>Per-cápita spend:</strong> <a href="https://www.bls.gov/cex/tables.htm" target="_blank" rel="noopener" style="color:#0d9488;">BLS CES</a>, <a href="https://restaurant.org/research-and-media/research/economic-impact/" target="_blank" rel="noopener" style="color:#0d9488;">NRA</a>, <a href="https://www.convenience.org/Research" target="_blank" rel="noopener" style="color:#0d9488;">NACS</a>, <a href="https://www.ncpdp.org/" target="_blank" rel="noopener" style="color:#0d9488;">NCPDP</a>, <a href="https://www.ihrsa.org/" target="_blank" rel="noopener" style="color:#0d9488;">IHRSA</a>, <a href="https://www.ada.org/resources/research" target="_blank" rel="noopener" style="color:#0d9488;">ADA</a>, <a href="https://www.cms.gov/" target="_blank" rel="noopener" style="color:#0d9488;">CMS</a>, <a href="https://www.probeauty.org/" target="_blank" rel="noopener" style="color:#0d9488;">PBA</a> — industry benchmarks. ·
       <strong>Supply:</strong> <a href="https://www.mapadecaborojo.com" target="_blank" rel="noopener" style="color:#0d9488;">Live directorio MapaDeCaboRojo.com</a>. ·
-      <strong>Demand:</strong> Live bot *7711 search logs (90 días). ·
+      <strong>Demand:</strong> Búsquedas por texto (90 días). ·
       <strong>Densidad PR para comparar:</strong> <a href="https://www.bls.gov/cew/" target="_blank" rel="noopener" style="color:#0d9488;">BLS QCEW 2023</a> — PR ${fmt(VERIFIED_FEDERAL_DATA.qcew_estabs_pr_2023)} establecimientos, Cabo Rojo ${fmt(VERIFIED_FEDERAL_DATA.qcew_estabs_cr_2023)} (verificado 29 jun 2026). La calibración por categoría individual sigue pendiente Phase 2. ·
       <strong>Fondos federales:</strong> <a href="https://www.usaspending.gov/" target="_blank" rel="noopener" style="color:#0d9488;">USASpending.gov</a> (grants FY2020-26, lugar de ejecución Cabo Rojo).
     </p>
@@ -4784,8 +4718,8 @@ type MCVeredictoCat = {
   status: MCStatusColor;       // fallback editorial si no hay match vivo
   headline_number: string;     // fallback editorial si no hay match vivo
   one_sentence: string;
-  pasos_lunes: [string, string, string];
-  cross_link: {
+  pasos_lunes: string[];
+  cross_link?: {
     type: 'ajorao' | 'vitrina' | 'verify_name' | 'bot_search' | 'call_angel';
     url: string;
     copy: string;
@@ -4801,7 +4735,6 @@ const MC_VEREDICTOS: MCVeredictoCat[] = [
     one_sentence: 'El mercado capturable da ~$5,100/mes por restaurante — y el breakeven real es $8,400.',
     pasos_lunes: [
       'Camina Boquerón 7-9pm un viernes y cuenta cuántos están medio-vacíos',
-      'Textea PIZZA al 787-417-7711 — ve quién ya rankea antes de invertir',
       'Lee "Cómo abrir negocio en CR sin quebrar" — $9.99 y te ahorra un error de $50K',
     ],
     cross_link: { type: 'ajorao', url: 'https://buy.stripe.com/aFa3cu5VOa0n0EpbAL0co0l', copy: '📖 Lee el libro antes de invertir — $9.99' },
@@ -4814,7 +4747,6 @@ const MC_VEREDICTOS: MCVeredictoCat[] = [
     one_sentence: '92% del dinero en ropa se va a Marshalls, Amazon o el Mayagüez Mall — la matemática no da.',
     pasos_lunes: [
       'Anota qué compró la gente cercana última vez — ¿fue en CR o en Mayagüez?',
-      'Textea ROPA al 787-417-7711 pa\' ver cuánta gente lo busca aquí',
       'Si tienes algo que Marshalls no tiene (tallaje grande, ropa folclórica, costura a mano) — eso sí puede funcionar',
     ],
     cross_link: { type: 'ajorao', url: 'https://buy.stripe.com/aFa3cu5VOa0n0EpbAL0co0l', copy: '📖 Primero lee esto — $9.99' },
@@ -4839,10 +4771,9 @@ const MC_VEREDICTOS: MCVeredictoCat[] = [
     one_sentence: 'Dos de los tres no mantienen presencia visible — cuando el AC se rompe un sábado, solo Luis David contesta.',
     pasos_lunes: [
       'Si tienes certificación HVAC, entra al directorio hoy — el bot te empieza a recomendar mañana',
-      'Textea HOLA al 787-417-7711 — ve cuánta gente busca AC sin encontrar',
       'La barrera es la certificación, no la competencia — si la tienes, el mercado es tuyo',
     ],
-    cross_link: { type: 'vitrina', url: 'https://wa.me/17874177711?text=Quiero%20Vitrina', copy: '📋 Entra al directorio gratis o con Vitrina' },
+    cross_link: { type: 'vitrina', url: '/pon-tu-negocio-en-el-mapa', copy: '📋 Entra al directorio gratis o con Vitrina' },
   },
   {
     key: 'electricista', label: 'Electricista', emoji: '⚡',
@@ -4851,10 +4782,9 @@ const MC_VEREDICTOS: MCVeredictoCat[] = [
     one_sentence: 'Existen pero operan boca-a-boca, sin perfil digital — el primero que entra se come el mercado.',
     pasos_lunes: [
       'Crea tu perfil en el directorio hoy — gratis, sin contratos',
-      'Textea ELECTRICISTA al 787-417-7711 — verás la demanda que hoy no te llega',
       'Necesitas licencia de electricista PR — si la tienes, tienes la oportunidad',
     ],
-    cross_link: { type: 'vitrina', url: 'https://wa.me/17874177711?text=Quiero%20agregar%20mi%20negocio', copy: '📋 Agrega tu negocio al directorio' },
+    cross_link: { type: 'vitrina', url: '/pon-tu-negocio-en-el-mapa', copy: '📋 Agrega tu negocio al directorio' },
   },
   {
     key: 'plomeria', engineKey: 'plomero', label: 'Plomería', emoji: '🔧',
@@ -4863,10 +4793,9 @@ const MC_VEREDICTOS: MCVeredictoCat[] = [
     one_sentence: 'Operan 100% por referido — el que entra al directorio captura la demanda que el referido pierde.',
     pasos_lunes: [
       'Entra al directorio — no necesitas web, solo tu nombre y teléfono',
-      'Textea PLOMERO al 787-417-7711 — ve cuántas búsquedas hay sin resultado',
       'La licencia de plomero PR es requisito — si la tienes, el mercado te espera',
     ],
-    cross_link: { type: 'vitrina', url: 'https://wa.me/17874177711?text=Quiero%20agregar%20mi%20negocio', copy: '📋 Entra al directorio' },
+    cross_link: { type: 'vitrina', url: '/pon-tu-negocio-en-el-mapa', copy: '📋 Entra al directorio' },
   },
   {
     key: 'farmacia', label: 'Farmacia', emoji: '💊',
@@ -4887,7 +4816,7 @@ const MC_VEREDICTOS: MCVeredictoCat[] = [
     one_sentence: 'Médico general: borderline. Cardiólogo, dermatólogo, gastroenterólogo: escaso — la gente va a Mayagüez porque no hay aquí.',
     pasos_lunes: [
       'Si eres generalista: analiza la zona — Boquerón/Puerto Real tienen menos cobertura que Pueblo',
-      'Si eres especialista: hay espacio real — textea MÉDICO al 787-417-7711 pa\' ver qué buscan',
+      'Si eres especialista: hay espacio real',
       'Investiga si aceptas los planes del 90% de CR (Triple-S, Humana, MCS) — sin eso la práctica no arranca',
     ],
     cross_link: { type: 'verify_name', url: '/categoria/medico', copy: '🔍 Ve qué especialistas hay en el directorio' },
@@ -4901,7 +4830,6 @@ const MC_VEREDICTOS: MCVeredictoCat[] = [
     pasos_lunes: [
       'Si piensas en CR-Pueblo: analiza si hay hueco de horario (sábados, noches) vs abrir oficina nueva',
       'Si piensas en zona costera (Joyuda/Combate/Puerto Real) — la demanda existe sin cobertura',
-      'Textea DENTISTA al 787-417-7711 — ve cuánta gente busca sin encontrar',
     ],
     cross_link: { type: 'verify_name', url: '/categoria/dentista', copy: '🔍 Ve los dentistas del directorio' },
   },
@@ -4911,7 +4839,6 @@ const MC_VEREDICTOS: MCVeredictoCat[] = [
     headline_number: 'Demanda moderada — pocas clínicas cubren el pueblo',
     one_sentence: 'Servicio de emergencia 24h y especialidades (dermatología animal, oncología) — hueco real.',
     pasos_lunes: [
-      'Textea VETERINARIO al 787-417-7711 — ve cuántas búsquedas van sin resultado',
       'Clinica móvil o servicio a domicilio: idea con mercado en CR (zonas rurales, dueños sin carro)',
       'El generalista 24h tiene ventaja porque las emergencias no esperan',
     ],
@@ -4950,7 +4877,6 @@ const MC_VEREDICTOS: MCVeredictoCat[] = [
     pasos_lunes: [
       'Investiga si la zona tiene taller que haga inspección sticker + mecánica en un solo sitio',
       'La especialidad (AC de carro, transmisión, bodywork) tiene más margen que la mecánica general',
-      'Textea MECÁNICO al 787-417-7711 — ve cuánta gente busca sin encontrar',
     ],
     cross_link: { type: 'verify_name', url: '/categoria/automotriz', copy: '🔍 Ve talleres en el directorio' },
   },
@@ -4962,9 +4888,8 @@ const MC_VEREDICTOS: MCVeredictoCat[] = [
     pasos_lunes: [
       'Entra al directorio hoy — el bot te empieza a recomendar cuando alguien pregunte',
       'Precio por hora + materiales + foto del trabajo terminado = reputación que construye sola',
-      'Textea HANDYMAN al 787-417-7711 — ve la demanda real que hoy no te llega',
     ],
-    cross_link: { type: 'vitrina', url: 'https://wa.me/17874177711?text=Quiero%20agregar%20mi%20negocio', copy: '📋 Entra al directorio' },
+    cross_link: { type: 'vitrina', url: '/pon-tu-negocio-en-el-mapa', copy: '📋 Entra al directorio' },
   },
   {
     key: 'pintor', label: 'Pintor / Pintura', emoji: '🎨',
@@ -4973,10 +4898,9 @@ const MC_VEREDICTOS: MCVeredictoCat[] = [
     one_sentence: 'Fotos del trabajo antes/después + WhatsApp activo + precio honesto = clientes sin publicidad cara.',
     pasos_lunes: [
       'Crea perfil en el directorio con 3 fotos de trabajos reales',
-      'Textea PINTOR al 787-417-7711 — ve si hay búsqueda sin resultado en tu zona',
       'Especialidad (pintura epóxica, mural, impermeabilizante) cobra 2× el precio del genérico',
     ],
-    cross_link: { type: 'vitrina', url: 'https://wa.me/17874177711?text=Quiero%20agregar%20mi%20negocio', copy: '📋 Entra al directorio' },
+    cross_link: { type: 'vitrina', url: '/pon-tu-negocio-en-el-mapa', copy: '📋 Entra al directorio' },
   },
   {
     key: 'carpintero', label: 'Carpintero / Muebles', emoji: '🪵',
@@ -4986,9 +4910,8 @@ const MC_VEREDICTOS: MCVeredictoCat[] = [
     pasos_lunes: [
       'Muestra el trabajo en fotos antes de abrir local — clientes vienen al artesano, no al local',
       'Enfócate en una especialidad (cocinas, pergolas, mobiliario comercial) — el generalista lucha',
-      'Textea CARPINTERO al 787-417-7711 — ve si hay demanda sin respuesta',
     ],
-    cross_link: { type: 'vitrina', url: 'https://wa.me/17874177711?text=Quiero%20agregar%20mi%20negocio', copy: '📋 Entra al directorio' },
+    cross_link: { type: 'vitrina', url: '/pon-tu-negocio-en-el-mapa', copy: '📋 Entra al directorio' },
   },
   {
     key: 'catering', label: 'Catering / Cocina', emoji: '🥘',
@@ -4998,7 +4921,6 @@ const MC_VEREDICTOS: MCVeredictoCat[] = [
     pasos_lunes: [
       'Primero ofrece 3 eventos a costo para conseguir fotos y reseñas reales',
       'Define tu nicho: bodas, quinceañeros, corporativo, comida regional — el genérico compite con el restaurante',
-      'Textea CATERING al 787-417-7711 — ve cuánto piden vs cuántos ofrecen',
     ],
     cross_link: { type: 'verify_name', url: '/categoria/catering', copy: '🔍 Ve catering en el directorio' },
   },
@@ -5010,7 +4932,6 @@ const MC_VEREDICTOS: MCVeredictoCat[] = [
     pasos_lunes: [
       'Turista de Boquerón + diáspora que regresa = tu cliente primario — ¿estás en Boquerón o en Pueblo?',
       'Reserva online elimina la fricción más grande — sin eso, pierdes al turista que no conoce el pueblo',
-      'Textea SPA al 787-417-7711 — ve si hay demanda real',
     ],
     cross_link: { type: 'verify_name', url: '/categoria/bienestar', copy: '🔍 Ve spas en el directorio' },
   },
@@ -5021,10 +4942,8 @@ const MC_VEREDICTOS: MCVeredictoCat[] = [
     one_sentence: 'Tour de kayak, bioluminiscencia, eBike, senderismo y pesca deportiva tienen demanda real sin proveedor en CR.',
     pasos_lunes: [
       'El turista que llega a Boquerón no sabe que existe Combate, Playa Sucia, o bioluminiscencia — tú puedes serlo',
-      'Textea TOUR al 787-417-7711 — ve qué busca la gente que visita',
       'Licencia de guía turístico es requisito — investiga tiempo de tramitación antes de comprometerte',
     ],
-    cross_link: { type: 'call_angel', url: 'https://wa.me/17874177711?text=Quiero%20info%20de%20tour%20operator%20en%20CR', copy: '💬 Pregúntale al bot sobre turismo CR' },
   },
   {
     key: 'bicicleta', label: 'Bicicleta / eBike', emoji: '🚲',
@@ -5036,7 +4955,6 @@ const MC_VEREDICTOS: MCVeredictoCat[] = [
       'Renta por hora + tours guiados Combate-Boquerón = experiencia premium',
       'Capital inicial: 5-10 eBikes + seguros + espacio — investiga antes de comprometerte',
     ],
-    cross_link: { type: 'call_angel', url: 'https://wa.me/17874177711?text=eBike%20tours%20Cabo%20Rojo', copy: '💬 Habla con el bot sobre turismo CR' },
   },
   {
     key: 'gimnasio', label: 'Gimnasio', emoji: '🏋️',
@@ -5058,7 +4976,6 @@ const MC_VEREDICTOS: MCVeredictoCat[] = [
     pasos_lunes: [
       'Portafolio online (Instagram/TikTok) antes de abrir local — clientes siguen al artista, no al local',
       'Cumplimiento de DSCA (Departamento de Salud) — requisito, investiga antes de comprometerte',
-      'Textea TATUAJE al 787-417-7711 — ve si hay demanda sin respuesta',
     ],
     cross_link: { type: 'verify_name', url: '/categoria/arte-y-entretenimiento', copy: '🔍 Ve estudios en el directorio' },
   },
@@ -5070,7 +4987,6 @@ const MC_VEREDICTOS: MCVeredictoCat[] = [
     pasos_lunes: [
       'Define: ¿venue, coordinador, catering, fotografía? Bodas requiere ecosistema — estudia cuál pieza falta',
       'Precio promedio boda Boquerón: $8-15K total — ¿cuál parte del pastel quieres?',
-      'Textea BODAS al 787-417-7711 — ve si hay demanda sin resultado',
     ],
     cross_link: { type: 'verify_name', url: '/categoria/eventos', copy: '🔍 Ve servicios de eventos en el directorio' },
   },
@@ -5082,7 +4998,6 @@ const MC_VEREDICTOS: MCVeredictoCat[] = [
     pasos_lunes: [
       'Sesiones online + presenciales = más clientes que solo presencial',
       'Certificación ACE/NASM + CPR — requisito pa\' trabajar con cliente premium',
-      'Textea TRAINER al 787-417-7711 — ve si hay demanda sin resultado',
     ],
     cross_link: { type: 'verify_name', url: '/categoria/gimnasio', copy: '🔍 Ve trainers en el directorio' },
   },
@@ -5094,9 +5009,8 @@ const MC_VEREDICTOS: MCVeredictoCat[] = [
     pasos_lunes: [
       'Antes de abrir local: prueba por WhatsApp 30 días — cobra, toma citas, ve si hay demanda',
       'Uniformes escolares + arreglos de bodas = temporada garantizada en agosto y diciembre',
-      'Textea COSTURERA al 787-417-7711 — ve cuánta gente busca sin encontrar',
     ],
-    cross_link: { type: 'vitrina', url: 'https://wa.me/17874177711?text=Quiero%20agregar%20mi%20negocio', copy: '📋 Entra al directorio' },
+    cross_link: { type: 'vitrina', url: '/pon-tu-negocio-en-el-mapa', copy: '📋 Entra al directorio' },
   },
 ];
 
@@ -5268,10 +5182,10 @@ function mc_renderScreen1(): string {
 
 <!-- HONESTY NOTE -->
 <div style="background:#fef3c7;border-left:3px solid #f59e0b;border-radius:8px;padding:14px 16px;font-size:12px;color:#78350f;line-height:1.6;">
-  <strong>Honestidad de entrada:</strong> Los números vienen del directorio (verificado humano) + bot *7711 (8,000+ búsquedas reales). Son direccionalmente correctos, no precisos al centavo. Si encuentras un error — textea al 787-417-7711 y lo arreglamos hoy.
+  <strong>Honestidad de entrada:</strong> Los números vienen del directorio (verificado humano) + 8,000+ búsquedas reales por texto. Son direccionalmente correctos, no precisos al centavo. Si encuentras un error — escríbelo a <a href="mailto:angel@angelanderson.com?subject=Error%20en%20Me%20Conviene" style="color:inherit;font-weight:700;text-decoration:underline;">angel@angelanderson.com</a> y lo arreglamos hoy.
 </div>
 `;
-  return mc_pageShell(body, '¿Me Conviene? · Decisión de Negocio en Cabo Rojo', 'Antes de abrir negocio en Cabo Rojo, chequea la matemática del pueblo. Gratis. 60 segundos. Datos reales del directorio + demanda bot *7711.');
+  return mc_pageShell(body, '¿Me Conviene? · Decisión de Negocio en Cabo Rojo', 'Antes de abrir negocio en Cabo Rojo, chequea la matemática del pueblo. Gratis. 60 segundos. Datos reales del directorio + demanda de búsquedas por texto.');
 }
 
 function mc_renderScreen2(): string {
@@ -5411,7 +5325,7 @@ function mc_renderVeredicto(cat: string, zona: string, byKey: Record<string, Bus
   const isGreen = status === '🟢';
   const pasosHeader = isGreen ? "🚀 Tu camino pa' abrir: empieza esta semana" : status === '🔴' ? '🛑 Antes de invertir un peso, piensa esto' : '📋 Antes de invertir, haz esto el lunes';
 
-  const waText = encodeURIComponent(`¿Me conviene abrir ${v.label} en ${zonaLabel}, Cabo Rojo? Resultado: ${status} ${statusWord}. ${headline}. Pasos: (1) ${v.pasos_lunes[0]} (2) ${v.pasos_lunes[1]} (3) ${v.pasos_lunes[2]}. Chequéalo en mapadecaborojo.com/me-conviene`);
+  const waText = encodeURIComponent(`¿Me conviene abrir ${v.label} en ${zonaLabel}, Cabo Rojo? Resultado: ${status} ${statusWord}. ${headline}. Pasos: ${v.pasos_lunes.map((p, i) => `(${i + 1}) ${p}`).join(' ')}. Chequéalo en mapadecaborojo.com/me-conviene`);
 
   const body = `
 <!-- PROGRESS -->
@@ -5448,18 +5362,10 @@ ${zonaInfo && zona !== 'no_se' ? `
 <!-- PASOS (verde = arranca · rojo = frena) -->
 <div class="card"${isGreen ? ' style="border:2px solid #6ee7b7;"' : ''}>
   <p style="font-size:12px;color:${isGreen ? '#16a34a' : '#0d9488'};font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px;">${pasosHeader}</p>
-  <div class="paso">
-    <div class="paso-num"${isGreen ? ' style="background:#16a34a;"' : ''}>1</div>
-    <div style="font-size:14px;color:#1e293b;line-height:1.5;">${esc(v.pasos_lunes[0])}</div>
-  </div>
-  <div class="paso">
-    <div class="paso-num"${isGreen ? ' style="background:#16a34a;"' : ''}>2</div>
-    <div style="font-size:14px;color:#1e293b;line-height:1.5;">${esc(v.pasos_lunes[1])}</div>
-  </div>
-  <div class="paso">
-    <div class="paso-num"${isGreen ? ' style="background:#16a34a;"' : ''}>3</div>
-    <div style="font-size:14px;color:#1e293b;line-height:1.5;">${esc(v.pasos_lunes[2])}</div>
-  </div>
+  ${v.pasos_lunes.map((p, i) => `<div class="paso">
+    <div class="paso-num"${isGreen ? ' style="background:#16a34a;"' : ''}>${i + 1}</div>
+    <div style="font-size:14px;color:#1e293b;line-height:1.5;">${esc(p)}</div>
+  </div>`).join('')}
 </div>
 
 ${status === '🔴' ? `
@@ -5470,7 +5376,7 @@ ${status === '🔴' ? `
 </a>` : ''}
 
 <!-- CTA PRINCIPAL -->
-<a href="${esc(v.cross_link.url)}" target="_blank" rel="noopener" class="btn btn-primary" style="text-align:center;display:block;margin-bottom:12px;">${esc(v.cross_link.copy)}</a>
+${v.cross_link ? `<a href="${esc(v.cross_link.url)}" target="_blank" rel="noopener" class="btn btn-primary" style="text-align:center;display:block;margin-bottom:12px;">${esc(v.cross_link.copy)}</a>` : ''}
 
 <!-- WA SHARE -->
 <a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener" class="btn btn-secondary" style="display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;">
@@ -5489,7 +5395,7 @@ ${status === '🔴' ? `
     <input type="hidden" id="leadStatus" value="${esc(v.status)}">
     <button type="submit" class="btn btn-primary" id="leadBtn">Avísame en 30 días 📱</button>
     <div id="leadMsg" style="display:none;font-size:13px;text-align:center;margin-top:10px;color:#065f46;font-weight:600;">✓ Listo — te texteamos en 30 días.</div>
-    <div id="leadErr" style="display:none;font-size:13px;text-align:center;margin-top:10px;color:#dc2626;">Algo falló — textea directo al 787-417-7711.</div>
+    <div id="leadErr" style="display:none;font-size:13px;text-align:center;margin-top:10px;color:#dc2626;">Algo falló. Intenta de nuevo en un rato.</div>
   </form>
 </div>
 
@@ -5567,23 +5473,19 @@ function mc_renderFallbackVeredicto(cat: string, zona: string, byKey: Record<str
     <span style="font-size:64px;font-weight:900;letter-spacing:-2px;line-height:0.9;color:${numColor};">${esc(heroNum)}</span>
     <span style="font-size:16px;color:#374151;line-height:1.4;max-width:330px;text-align:left;">${heroSub}</span>
   </div>
-  <p style="font-size:13px;color:#64748b;margin-top:10px;">Veredicto vivo del directorio + demanda *7711. ${esc(live.label)} en Cabo Rojo.</p>
+  <p style="font-size:13px;color:#64748b;margin-top:10px;">Veredicto vivo del directorio + demanda de búsquedas por texto. ${esc(live.label)} en Cabo Rojo.</p>
 </div>
-<a href="https://wa.me/17874177711?text=${encodeURIComponent(live.label + ' en Cabo Rojo')}" target="_blank" rel="noopener" class="btn btn-primary" style="display:block;text-align:center;margin-bottom:12px;">${isGreen ? `📋 Entra al directorio — texteale ${esc(kwUpper)}` : `💬 Pregúntale al Veci sobre ${esc(noun)}`}</a>
+${isGreen ? '<a href="/pon-tu-negocio-en-el-mapa" class="btn btn-primary" style="display:block;text-align:center;margin-bottom:12px;">📋 Entra al directorio</a>' : ''}
 <div style="text-align:center;margin-top:8px;"><a href="/pueblo-en-numeros" style="font-size:13px;color:#0d9488;font-weight:600;">🔍 Verifica los números → /pueblo-en-numeros</a></div>
 <div style="text-align:center;margin-top:4px;"><a href="/me-conviene" style="font-size:13px;color:#94a3b8;">Evalúa otra categoría →</a></div>
 `;
-    return mc_pageShell(body, `${status} ${esc(live.label)} en Cabo Rojo · ¿Me Conviene?`, `¿Conviene abrir ${esc(live.label)} en Cabo Rojo? ${statusWord} según el directorio + demanda real del *7711.`);
+    return mc_pageShell(body, `${status} ${esc(live.label)} en Cabo Rojo · ¿Me Conviene?`, `¿Conviene abrir ${esc(live.label)} en Cabo Rojo? ${statusWord} según el directorio + demanda real de búsquedas por texto.`);
   }
   const body = `
 <div class="card" style="text-align:center;padding:32px 24px;">
   <div style="font-size:48px;margin-bottom:12px;">🟡</div>
   <h2 style="font-size:20px;font-weight:800;margin-bottom:10px;">Tenemos data parcial pa' esta categoría</h2>
   <p style="font-size:15px;color:#475569;line-height:1.5;margin-bottom:20px;">No tenemos suficiente data del directorio + bot pa' darte un veredicto certero en "${esc(cat)}".</p>
-  <p style="font-size:14px;color:#1e293b;font-weight:600;margin-bottom:8px;">Textea esto al 787-417-7711:</p>
-  <div style="background:#f1f5f9;border-radius:10px;padding:14px;font-size:15px;font-weight:700;color:#0d9488;margin-bottom:20px;">ANGULO ${esc(cat.toUpperCase())}</div>
-  <p style="font-size:13px;color:#64748b;">Angel te responde con lo que sabe — sin pitch, sin venta automática.</p>
-  <a href="https://wa.me/17874177711?text=ANGULO%20${encodeURIComponent(cat.toUpperCase())}" target="_blank" class="btn btn-primary" style="margin-top:16px;display:block;">Textea ANGULO ${esc(cat.toUpperCase())} →</a>
 </div>
 <div style="text-align:center;margin-top:8px;">
   <a href="/me-conviene" style="font-size:13px;color:#94a3b8;">← Evalúa otra categoría</a>
@@ -5673,7 +5575,7 @@ async function handle_sistema(req: any, res: any) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>El Sistema · La capa de verdad económica de Cabo Rojo</title>
-<meta name="description" content="Qué negocio necesita Cabo Rojo, en vivo. Demanda real del *7711 cruzada con oferta verificada a mano. La capa de inteligencia económica de un pueblo — replicable a cualquier municipio.">
+<meta name="description" content="Qué negocio necesita Cabo Rojo, en vivo. Demanda real de búsquedas por texto cruzada con oferta verificada a mano. La capa de inteligencia económica de un pueblo — replicable a cualquier municipio.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://www.mapadecaborojo.com/sistema">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5792,24 +5694,14 @@ a{color:inherit}
   <div class="sec">
     <div class="kick">Por qué esto no existe en ningún otro sitio</div>
     <div class="h2" style="margin-top:6px;">No es data. Es data que alguien verificó a mano.</div>
-    <p style="font-size:15px;color:#cbd5e1;line-height:1.65;margin-top:10px;">Google te da resultados. El censo te da promedios viejos. Esto es distinto: cada negocio se verificó uno por uno, la demanda sale de lo que la gente de verdad textea al *7711, y se corrige sola cada vez que alguien busca algo y no lo encuentra. Es la combinación que ningún mapa, ninguna AI y ninguna agencia tiene de un pueblo de 50,000: <strong style="color:#fff;">verificado, citable, mantenido humano-y-AI, y al día.</strong></p>
-  </div>
-
-  <!-- B2B FOLD (la monetización nivel 20) -->
-  <div class="sec">
-    <div style="background:linear-gradient(135deg,#0d9488,#0f766e);border-radius:16px;padding:26px 24px;">
-      <div class="kick" style="color:#a7f3d0;">Para municipios, bancos y capital</div>
-      <div style="font-size:22px;font-weight:800;color:#fff;margin:8px 0 10px;line-height:1.25;">Esta es la capa de verdad económica de UN pueblo. Tu municipio puede tener la suya.</div>
-      <p style="font-size:15px;color:#d1fae5;line-height:1.6;margin-bottom:18px;">Antes de aprobar un préstamo, repartir un incentivo, o decidir dónde abrir — saber qué necesita de verdad cada barrio cambia la apuesta. Esto se construye en semanas, no años. El moat es la verificación humana sostenida, y ya está corriendo.</p>
-      <a href="https://wa.me/17874177711?text=${encodeURIComponent('Quiero hablar de la capa económica /sistema para mi municipio/banco/empresa')}" style="display:inline-block;background:#fff;color:#0f766e;padding:13px 24px;border-radius:10px;font-weight:800;font-size:15px;text-decoration:none;">Hablar con Angel →</a>
-    </div>
+    <p style="font-size:15px;color:#cbd5e1;line-height:1.65;margin-top:10px;">Google te da resultados. El censo te da promedios viejos. Esto es distinto: cada negocio se verificó uno por uno, la demanda sale de lo que la gente de verdad busca por texto, y se corrige sola cada vez que alguien busca algo y no lo encuentra. Es la combinación que ningún mapa, ninguna AI y ninguna agencia tiene de un pueblo de 50,000: <strong style="color:#fff;">verificado, citable, mantenido humano-y-AI, y al día.</strong></p>
   </div>
 
   <!-- CTA ciudadano -->
   <div class="sec" style="text-align:center;">
     <p style="font-size:16px;color:#cbd5e1;margin-bottom:14px;">¿Tú o alguien tuyo va a abrir negocio?</p>
     <a href="/me-conviene" style="display:inline-block;background:#5eead4;color:#0a0e1a;padding:13px 26px;border-radius:10px;font-weight:800;font-size:15px;text-decoration:none;">Mira tu apuesta en números →</a>
-    <p style="font-size:12px;color:#475569;margin-top:18px;">Demanda: bot *7711 (90 días). Oferta: directorio verificado a mano. Mismo motor que <a href="/pueblo-en-numeros" style="color:#5eead4;">/pueblo-en-numeros</a>. Cero estimate inventado.</p>
+    <p style="font-size:12px;color:#475569;margin-top:18px;">Demanda: búsquedas por texto (90 días). Oferta: directorio verificado a mano. Mismo motor que <a href="/pueblo-en-numeros" style="color:#5eead4;">/pueblo-en-numeros</a>. Cero estimate inventado.</p>
   </div>
 
 </div>
@@ -6030,14 +5922,11 @@ async function handle_cultura(req: any, res: any) {
       const searchText = `${(p.name || '').toLowerCase()} ${(p.address || '').toLowerCase()}`;
       const nextEvent = nextEventByPlace[p.id];
       const eventHTML = formatEvent(nextEvent);
-      const claimMsg = encodeURIComponent(`CLAIM ${p.slug || p.name}`);
+      const claimMsg = encodeURIComponent(`Reclamar: ${p.name}`);
       const placeName = (p.name || '').replace(/"/g, '&quot;');
 
       return `<div class="cultura-card" data-section="${sec}" data-name="${esc(searchText)}" data-phone="${hasPhone}" data-fresh-days="${verif.days}" data-hours='${esc(hoursJson)}' data-id="${esc(p.id)}" data-cardname="${esc(placeName)}" data-slug="${esc(p.slug || '')}" style="padding:16px;border:1px solid #e2e8f0;border-left:4px solid ${color};border-radius:8px;background:#fff;margin-bottom:12px;position:relative;">
-        <label style="position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;user-select:none;background:#f1f5f9;padding:4px 8px;border-radius:6px;font-size:11px;color:#475569;font-weight:600;">
-          <input type="checkbox" class="itin-pick" data-pickname="${esc(placeName)}" style="cursor:pointer;margin:0;"> Itinerario
-        </label>
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:6px;padding-right:90px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:6px;">
           <h3 style="margin:0;font-size:17px;color:#1e293b;font-weight:700;line-height:1.3;">
             ${p.slug ? `<a href="${href}" style="color:#1e293b;text-decoration:none;">${esc(p.name)}</a>` : esc(p.name)}
           </h3>
@@ -6051,7 +5940,7 @@ async function handle_cultura(req: any, res: any) {
         </div>
         ${eventHTML}
         <div style="margin-top:10px;padding-top:8px;border-top:1px dashed #e2e8f0;font-size:11px;color:#94a3b8;">
-          ¿Este lugar es tuyo? <a href="https://wa.me/17874177711?text=${claimMsg}" style="color:#0d9488;font-weight:600;text-decoration:none;">Recláma gratis →</a>
+          ¿Este lugar es tuyo? <a href="mailto:angel@angelanderson.com?subject=${claimMsg}" style="color:#0d9488;font-weight:600;text-decoration:none;">Recláma gratis →</a>
         </div>
       </div>`;
     };
@@ -6154,26 +6043,17 @@ async function handle_cultura(req: any, res: any) {
     <div style="background:linear-gradient(135deg,#0d9488 0%,#0f766e 100%);color:white;padding:18px 22px;border-radius:10px;margin-bottom:32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
       <div style="flex:1;min-width:240px;">
         <p style="margin:0 0 4px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;opacity:0.85;">Demanda real · últimos 30 días</p>
-        <p style="margin:0;font-size:16px;font-weight:700;"><span style="font-size:24px;color:#5eead4;">${culturaDemand30d}</span> vecinos preguntaron al *7711 por sitios culturales</p>
+        <p style="margin:0;font-size:16px;font-weight:700;"><span style="font-size:24px;color:#5eead4;">${culturaDemand30d}</span> búsquedas por texto sobre sitios culturales</p>
       </div>
-      <a href="https://wa.me/17874177711?text=Faro%20Los%20Morrillos" style="background:#f97316;color:white;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:700;font-size:13px;white-space:nowrap;">Probar ahora →</a>
     </div>
 
     <!-- MOAT NOTE -->
     <div style="background:#fefce8;border-left:4px solid #eab308;padding:16px 20px;border-radius:6px;margin-bottom:40px;">
-      <p style="margin:0;font-size:14px;color:#713f12;"><strong>¿Por qué este directorio importa?</strong> Cada lugar fue confirmado a mano — no scrapeado, no AI-generated. Si encuentras algo desactualizado, <a href="https://wa.me/17874177711?text=DATO%20CULTURA" style="color:#a16207;font-weight:600;">avísanos al *7711</a>.</p>
+      <p style="margin:0;font-size:14px;color:#713f12;"><strong>¿Por qué este directorio importa?</strong> Cada lugar fue confirmado a mano — no scrapeado, no AI-generated. Si encuentras algo desactualizado, <a href="mailto:angel@angelanderson.com?subject=Dato%20cultural" style="color:#a16207;font-weight:600;">escríbenos a angel@angelanderson.com</a>.</p>
     </div>
 
     <!-- SECTIONS -->
     ${sectionsHTML}
-
-    <!-- CTA Veci -->
-    <div style="background:#0f766e;color:white;padding:32px 24px;border-radius:12px;text-align:center;margin:40px 0;">
-      <p style="margin:0 0 8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:0.85;">Antes de dar vueltas</p>
-      <h2 style="margin:0 0 10px;font-size:22px;color:white;border:none;padding:0;">Pregúntale al Veci</h2>
-      <p style="margin:0 0 18px;font-size:15px;opacity:0.92;max-width:520px;margin-left:auto;margin-right:auto;">¿Buscas un sitio cultural específico? ¿Quieres saber si está abierto hoy? Textea y te contesto al momento.</p>
-      <a href="https://wa.me/17874177711?text=Pregunta%20cultural%20Cabo%20Rojo" style="background:#f97316;color:white;text-decoration:none;padding:13px 26px;border-radius:8px;font-weight:700;font-size:1rem;display:inline-block;">Textea al 787-417-7711 →</a>
-    </div>
 
     <!-- M9: VERIFIERS (transparencia) -->
     <div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:20px 24px;margin-bottom:24px;">
@@ -6194,13 +6074,6 @@ async function handle_cultura(req: any, res: any) {
       <p style="margin:0 0 6px;">Verificado uno por uno · actualizado mayo 2026 · próxima revisión agosto 2026</p>
       <p style="margin:0;font-style:italic;">— Angel | Menos revolú, más sistema, mejor vida.</p>
     </div>
-  </div>
-
-  <!-- M10: ITINERARY FLOATING BAR -->
-  <div id="itin-bar" style="display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#0f766e;color:white;padding:12px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,0.25);z-index:1000;font-size:14px;font-weight:600;align-items:center;gap:12px;">
-    <span id="itin-count">0 sitios</span>
-    <button id="itin-send" style="background:#f97316;color:white;border:none;padding:8px 16px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer;">📲 Enviar al *7711 →</button>
-    <button id="itin-clear" style="background:transparent;color:white;border:1px solid rgba(255,255,255,0.3);padding:6px 12px;border-radius:999px;font-size:11px;cursor:pointer;">Limpiar</button>
   </div>
 
   <script>
@@ -6288,41 +6161,6 @@ async function handle_cultura(req: any, res: any) {
         });
       });
 
-      // M10: itinerary
-      const itinBar = document.getElementById('itin-bar');
-      const itinCount = document.getElementById('itin-count');
-      const itinSend = document.getElementById('itin-send');
-      const itinClear = document.getElementById('itin-clear');
-      const picks = new Set();
-
-      function updateItinUI() {
-        if (picks.size === 0) {
-          itinBar.style.display = 'none';
-        } else {
-          itinBar.style.display = 'inline-flex';
-          itinCount.textContent = picks.size + ' sitio' + (picks.size === 1 ? '' : 's');
-        }
-      }
-
-      document.querySelectorAll('.itin-pick').forEach(cb => {
-        cb.addEventListener('change', e => {
-          const name = e.target.dataset.pickname || '';
-          if (e.target.checked) picks.add(name);
-          else picks.delete(name);
-          updateItinUI();
-        });
-      });
-
-      itinSend.addEventListener('click', () => {
-        const list = Array.from(picks).join(', ');
-        const msg = encodeURIComponent('ITINERARIO: ' + list + ' — ¿en qué orden me conviene y a qué hora abren?');
-        window.location.href = 'https://wa.me/17874177711?text=' + msg;
-      });
-      itinClear.addEventListener('click', () => {
-        picks.clear();
-        document.querySelectorAll('.itin-pick').forEach(cb => { cb.checked = false; });
-        updateItinUI();
-      });
     })();
   </script>
 
@@ -6349,7 +6187,7 @@ function handle_privacidad(req: any, res: any) {
   const isPRSF = /puertoricosinfiltros\.com/i.test(host);
   const brand = isPRSF ? 'Puerto Rico Sin Filtros' : isReg ? 'Registro Médico PR' : 'Mapa de Cabo Rojo';
   const canonicalBase = isPRSF ? 'https://puertoricosinfiltros.com' : isReg ? 'https://registromedicopr.com' : 'https://www.mapadecaborojo.com';
-  const FECHA = '17 de diciembre de 2026';
+  const FECHA = '23 de diciembre de 2026';
 
   const h2 = (t: string) => `<h2 style="font-size:20px;font-weight:800;color:#0f172a;margin:34px 0 10px;letter-spacing:-0.3px;">${t}</h2>`;
   const p = (t: string) => `<p style="font-size:15px;color:#334155;line-height:1.65;margin:0 0 12px;">${t}</p>`;
@@ -6362,7 +6200,7 @@ function handle_privacidad(req: any, res: any) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Política de Privacidad · ${brand}</title>
-<meta name="description" content="Cómo el ecosistema de Caborojo.com (${brand}, El Veci 787-417-7711 y los sitios hermanos) recopila, usa y protege tu información. No vendemos datos. Nunca.">
+<meta name="description" content="Cómo el ecosistema de Caborojo.com (${brand} y los sitios hermanos) recopila, usa y protege tu información. No vendemos datos. Nunca.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="${canonicalBase}/privacidad">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6385,12 +6223,12 @@ a{color:#0d9488}
 <div class="wrap" style="padding:44px 20px 70px;">
   <h1 style="font-size:clamp(26px,5vw,36px);font-weight:800;letter-spacing:-0.8px;line-height:1.15;">Política de Privacidad</h1>
   <p style="font-size:13px;color:#64748b;margin:10px 0 6px;">Última actualización: <strong>${FECHA}</strong></p>
-  ${p(`Esta política cubre todo el ecosistema: <strong>caborojo.com</strong>, <strong>mapadecaborojo.com</strong>, <strong>registromedicopr.com</strong>, <strong>puertoricosinfiltros.com</strong> y <strong>El Veci</strong> (SMS y WhatsApp al 787-417-7711). Todo lo opera Angel Anderson desde Cabo Rojo, Puerto Rico. Una sola política, en español claro, sin letra chiquita escondida.`)}
+  ${p(`Esta política cubre todo el ecosistema: <strong>caborojo.com</strong>, <strong>mapadecaborojo.com</strong>, <strong>registromedicopr.com</strong>, <strong>puertoricosinfiltros.com</strong> y <strong>nuestro número de textos</strong> (SMS y WhatsApp). Todo lo opera Angel Anderson desde Cabo Rojo, Puerto Rico. Una sola política, en español claro, sin letra chiquita escondida.`)}
 
   ${h2('1. Lo que recopilamos')}
   ${ul([
     li('<strong>En los sitios web:</strong> estadísticas de uso (qué páginas se visitan, desde qué pueblo, con qué dispositivo) vía Google Analytics, y lo que buscas en el directorio o el mapa.'),
-    li('<strong>En El Veci:</strong> tu número de teléfono y los mensajes que envías. Sin eso no te podemos contestar.'),
+    li('<strong>En nuestro número de textos:</strong> tu número de teléfono y los mensajes que envías. Sin eso no te podemos contestar.'),
     li('<strong>Si te suscribes al correo:</strong> tu dirección de email.'),
     li('<strong>Si registras un negocio o evento:</strong> la información que tú mismo nos das (nombre, teléfono comercial, dirección, horario).'),
   ])}
@@ -6398,7 +6236,7 @@ a{color:#0d9488}
 
   ${h2('2. Para qué la usamos')}
   ${ul([
-    li('Contestarte y mejorar las respuestas del Veci.'),
+    li('Contestarte y mejorar las respuestas de nuestro número de textos.'),
     li('Medir demanda de forma <strong>agregada</strong>: contamos qué se busca y cuántas veces (ej. "12 vecinos buscaron plomero este mes"). Esos números se publican sin nombre y sin número de teléfono.'),
     li('Enviarte el newsletter solo si te suscribiste. Darte de baja es 1 click.'),
   ])}
@@ -6419,12 +6257,12 @@ a{color:#0d9488}
 
   ${isReg && /^ca-pub-\d{10,20}$/.test(process.env.ADSENSE_PUB || '') ? p('<strong>Anuncios (16 nov 2026).</strong> Esta página enseña anuncios de Google en las listas. Google usa cookies para escoger qué anuncio enseñar. Puedes apagar los anuncios personalizados en <a href="https://adssettings.google.com" style="color:#0f766e;">adssettings.google.com</a>. Nosotros no le damos a Google tu nombre ni tu teléfono.') : ''}
 
-  ${h2('6. Mensajería · El Veci (787-417-7711)')}
+  ${h2('6. Mensajería · nuestro número de textos')}
   ${ul([
     li('Te escribimos cuando tú escribiste primero o pediste un aviso.'),
     li('A veces le escribimos a una oficina o negocio del directorio para confirmar sus datos o darle las gracias. Ese mensaje dice cómo no recibir más.'),
     li('Responde <strong>STOP</strong> y no recibes más mensajes.'),
-    li('Escríbenos <strong>BORRAR</strong> al 787-417-7711 (o un correo) y borramos tu historial de conversación en un plazo de 7 días.'),
+    li('Escríbenos <strong>BORRAR</strong> a <a href="mailto:angel@angelanderson.com">angel@angelanderson.com</a> y borramos tu historial de conversación en un plazo de 7 días.'),
     li('Tu compañía celular puede cobrar tarifas de mensajes y data.'),
   ])}
 
@@ -6435,7 +6273,7 @@ a{color:#0d9488}
   ${p('Las conversaciones y señales se guardan mientras el servicio opere o hasta que pidas borrarlas. Las estadísticas agregadas (que no te identifican) se conservan como parte del archivo público del pueblo.')}
 
   ${h2('9. Tus derechos')}
-  ${p('Puedes pedir ver lo que tenemos tuyo, corregirlo o borrarlo. Escríbenos <strong>BORRAR</strong> al 787-417-7711 o un correo a <a href="mailto:angel@angelanderson.com">angel@angelanderson.com</a>. Contestamos en menos de 30 días. Nota: el nombre, teléfono comercial y dirección de un negocio son información pública del negocio, no data personal; igual puedes pedir corrección en cualquier momento.')}
+  ${p('Puedes pedir ver lo que tenemos tuyo, corregirlo o borrarlo. Escríbenos <strong>BORRAR</strong> a <a href="mailto:angel@angelanderson.com">angel@angelanderson.com</a>. Contestamos en menos de 30 días. Nota: el nombre, teléfono comercial y dirección de un negocio son información pública del negocio, no data personal; igual puedes pedir corrección en cualquier momento.')}
 
   ${h2('10. Menores')}
   ${p('Estos servicios son para adultos. No recopilamos información de menores de 13 años a sabiendas. Si un menor nos escribió, avísanos y lo borramos.')}
@@ -6447,7 +6285,7 @@ a{color:#0d9488}
   ${p('Si esta política cambia, actualizamos la fecha de arriba. Los cambios grandes se anuncian en el sitio.')}
 
   ${h2('13. Contacto')}
-  ${p('Angel Anderson · Cabo Rojo, Puerto Rico · <a href="mailto:angel@angelanderson.com">angel@angelanderson.com</a> · 787-417-7711.')}
+  ${p('Angel Anderson · Cabo Rojo, Puerto Rico · <a href="mailto:angel@angelanderson.com">angel@angelanderson.com</a>.')}
 </div>
 </body>
 </html>`;
@@ -6458,86 +6296,10 @@ a{color:#0d9488}
 }
 
 
-// /veci — "guarda a El Veci": tarjeta de contacto .vcf + botones WhatsApp/SMS + add to home screen.
+// /veci y /veci.vcf: la tarjeta de contacto se retiro (23 dic 2026); quien llegue va a la portada.
 function handle_veci(req: any, res: any) {
-  if (req.query?.vcf !== undefined) {
-    const vcard = ['BEGIN:VCARD', 'VERSION:3.0', 'FN:El Veci (Cabo Rojo)', 'N:Veci;El;;;', 'ORG:CaboRojo.com', 'TITLE:Tu vecino digital 24/7', 'TEL;TYPE=CELL:+17874177711', 'URL:https://wa.me/17874177711', 'PHOTO;ENCODING=b;TYPE=PNG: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', 'NOTE:Escribeme por WhatsApp o texto al 787-417-7711. Mandame texto, nota de voz, foto o tu ubicacion. Busco negocios, eventos, medicos y mas en Cabo Rojo. Gratis, 24/7. Menos revolu, mas sistema.', 'END:VCARD'].join('\r\n');
-    res.setHeader('Content-Type', 'text/vcard; charset=utf-8');
-    res.setHeader('Content-Disposition', 'inline; filename="el-veci.vcf"');
-    res.setHeader('Cache-Control', 'public, max-age=86400');
-    return res.status(200).send(vcard);
-  }
-  const icon = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><rect width="180" height="180" rx="40" fill="#0d9488"/><text x="90" y="122" font-size="96" text-anchor="middle">👋</text></svg>');
-  const html = `<!doctype html><html lang="es-PR"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>El Veci · tu vecino digital de Cabo Rojo</title>
-<meta name="theme-color" content="#0d9488">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="El Veci">
-<link rel="apple-touch-icon" href="${icon}">
-<link rel="icon" href="${icon}">
-<meta property="og:title" content="El Veci · guárdame en tu teléfono">
-<meta property="og:description" content="Escríbeme por WhatsApp o texto al 787-417-7711. Busco negocios, eventos, médicos y más en Cabo Rojo.">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,system-ui,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:36px 20px;text-align:center}
-.wave{width:96px;height:96px;border-radius:28px;background:#0d9488;display:flex;align-items:center;justify-content:center;font-size:52px;margin-bottom:16px}
-h1{font-size:27px;font-weight:800;color:#fff}
-.sub{color:#94a3b8;font-size:15px;margin:8px 0 28px;max-width:340px;line-height:1.55}
-.btn{display:block;width:100%;max-width:360px;padding:16px;border-radius:14px;font-size:17px;font-weight:700;text-decoration:none;margin-bottom:12px}
-.wa{background:#15803D;color:#062e14}
-.sms{background:#0d9488;color:#fff}
-.save{background:#fff;color:#0f172a}
-.card{background:#1e293b;border-radius:16px;padding:20px;max-width:360px;width:100%;margin-top:16px;text-align:left}
-.card h2{font-size:15px;color:#5eead4;margin-bottom:8px}
-.card ol{margin-left:18px;color:#cbd5e1;font-size:14px;line-height:1.75}
-.foot{color:#64748b;font-size:12px;margin-top:28px;max-width:340px;line-height:1.5}
-</style></head><body>
-<div class="wave">👋</div>
-<h1>El Veci</h1>
-<p class="sub">Tu vecino digital de Cabo Rojo, 24/7. Mándame <strong>texto, nota de voz, una foto o tu ubicación</strong> y te resuelvo. Menos revolú, más sistema.</p>
-<a class="btn wa" href="https://wa.me/17874177711?text=Hola%20Veci">💬 Escríbeme por WhatsApp</a>
-<a class="btn sms" href="sms:+17874177711">💬 Escríbeme por texto (SMS)</a>
-<a class="btn save" href="/veci.vcf">📇 Guárdame en tus contactos</a>
-<div class="card">
-  <h2>🪄 4 maneras de hablarme (todas por WhatsApp)</h2>
-  <ol style="list-style:none;margin-left:0">
-    <li><strong style="color:#5eead4">🎤 Nota de voz</strong> — háblame normal, como a un vecino. No tienes que escribir nada.</li>
-    <li><strong style="color:#5eead4">📷 Foto</strong> — un letrero, un producto, un medicamento. La miro y te digo.</li>
-    <li><strong style="color:#5eead4">📍 Tu ubicación</strong> — comparte el pin y te digo qué tienes cerca, de verdad.</li>
-    <li><strong style="color:#5eead4">💬 Texto</strong> — pregunta lo que sea, a la hora que sea.</li>
-  </ol>
-</div>
-<div class="card">
-  <h2>⚡ Palabras mágicas (textéalas tal cual)</h2>
-  <ol style="list-style:none;margin-left:0">
-    <li><strong style="color:#5eead4">PLOMERO</strong> (o lo que necesites) — te digo quién resuelve</li>
-    <li><strong style="color:#5eead4">ALERTA</strong> — te aviso si hay emergencia o agua en TU pueblo</li>
-    <li><strong style="color:#5eead4">CUPON</strong> — dinero federal que quizás no estás cobrando</li>
-    <li><strong style="color:#5eead4">COSTO</strong> — qué pasó con tu dólar este mes, sin filtro</li>
-    <li><strong style="color:#5eead4">MEDICO</strong> — la verdad de los médicos en PR + quién queda</li>
-  </ol>
-</div>
-<div class="card">
-  <h2>📱 Ponme en tu pantalla de inicio</h2>
-  <ol>
-    <li>Abre esta página en <strong>Safari</strong>.</li>
-    <li>Toca <strong>Compartir</strong> (el cuadrito con la flecha ↑).</li>
-    <li>Baja y toca <strong>"Añadir a inicio"</strong>.</li>
-    <li>Listo: tendrás a El Veci como un ícono, a un tap.</li>
-  </ol>
-</div>
-<div class="card" style="text-align:center">
-  <h2>🤝 Comparte a El Veci</h2>
-  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAAEICAIAAAAslP2oAAAE8UlEQVR4nO3dwY0bNxiA0V0jBeiYHtx/Ke4hR3WgnGN/A2QAEiSl9242BFna1QcK85vD79fr9QX814/f/gwIA5oVA4IwIAgDgjAgCAOCMCAIA4IwIAgDgjAgCAOCMCAIA8JfXzc9/v75dYLnP7+GvK+r57n7+Nk/51Hv9+7zP97082DFgCAMCMKAIAwIwoAgDAjCgBFzjCujrt/fteo6+uw5yap/d9TP83n458GKAUEYEIQBQRgQhAFBGBCEATPnGFdOuS6+23X9U+YV7/p5sGJAEAYEYUAQBgRhQBAGBGHAijnG6XbbV3D1ela9zndlxYAgDAjCgCAMCMKAIAwIwoBgjvGh91/abZ/GbqwYEIQBQRgQhAFBGBCEAUEYsGKOsds+gd3Oqbg7Nxj1+mefU37K5+GKFQOCMCAIA4IwIAgDgjAgCANmzjHe9f/xj9qnMfvxV2a/nnf9PFgxIAgDgjAgCAOCMCAIA4IwIHy/Xq/6+4+zan/CKXOA5yH7KEaxYkAQBgRhQBAGBGFAEAYEYcCI/Rir7mt097r+qvMfTtm/cffxj0X7OlaxYkAQBgRhQBAGBGFAEAYEYcAJ+zFGzStGPf+qf3e388Ufi34vq57HigFBGBCEAUEYEIQBQRgQhAEj5hi7/T/72fsrTt9vMHt+8ly07+XKqJ+/FQOCMCAIA4IwIAgDgjAgCANG3Fdq9n2f3vU+VKvmLXetms88N5uHWDEgCAOCMCAIA4IwIAgDgjBg5vkYV0Zd/z59n8CVUa9z1e/lsdl5Ke4rBRP5KgVBGBCEAUEYEIQBQRiw4nyM3e6/9GnnVa+6r9TprBgQhAFBGBCEAUEYEIQBQRhwwn6M2edYz97Xsepc6iunz4tGcc43DOCrFARhQBAGBGFAEAYEYcCIOcaV3a7fz7bqevxu52c/Nju3xDnfMJGvUhCEAUEYEIQBQRgQhAEzz/m+cvo52aOul686L2K39/U8ZE5lxYAgDAjCgCAMCMKAIAwIwoCZ52PMvh/UKrP3D4x6nlMef2W357FiQBAGBGFAEAYEYUAQBgRhwMzzMVbdd+j0Oclsq/ZLPA45R+WKFQOCMCAIA4IwQBjw/1gxIAgDZu7HOMWq/QZ3X88oq/aHnD4nsWJAEAYEYUAQBgRhQBAGBGHAiDnG7Pv/jDL79Zz+ft/1HPFRrBgQhAFBGBCEAUEYEIQBQRgQ7MfYdB/CqvNGVu0/eU6+z5j9GDCAr1IQhAFBGBCEAUEYEIQBM8/H2M3Vdeu718tHvd9V53zP9pj8elb9HKwYEIQBQRgQhAFBGBCEAUEYMGKOcWW36+ijHn/6PoRPu5/VY9B8w4oBQRgQhAFBGBCEAUEYEIQBM+cYV1bdF+ju84zajzFqH8jd5599bsnjkHnIKFYMCMKAIAwIwoAgDAjCgCAMWDHH2M3sucqqczNGzTdm7w85Zd5lxYAgDAjCgCAMCMKAIAwIwoDwcXOMUdf7V90n6spu53jsNkdyXykYwFcpCMKAIAwIwoAgDAjCgBVzjN3uF7TbfOOU/QnPyb/H2ftS7rJiQBAGBGFAEAYEYUAQBgRhwMw5xuz9BqPMnjOccn+n2eejn86KAUEYEIQBQRgQhAFBGBCEAeH79XrV38NHs2JAEAYEYUAQBgRhQBAGBGFAEAYEYUAQBgRhQBAGBGFAEAYEYcDXn/4F5Tc65QNk2HUAAAAASUVORK5CYII=" alt="QR de El Veci" style="width:180px;height:180px;border-radius:12px;background:#fff;padding:6px;margin:8px auto 4px;display:block">
-  <p style="color:#cbd5e1;font-size:13px;line-height:1.5">Enséñale este código a un vecino: lo escanea con la cámara y ya está hablando conmigo.</p>
-</div>
-<p class="foot">787-417-7711 · WhatsApp o SMS · Cabo Rojo, PR<br>Gratis. Escríbeme lo que sea.</p>
-</body></html>`;
-  res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=3600');
-  return res.status(200).send(html);
+  res.writeHead(301, { Location: '/' });
+  return res.end();
 }
 
 
@@ -6589,7 +6351,6 @@ async function handle_nevera(req: any, res: any) {
   const demanda = (o: typeof OFICIOS[number]) => { const set = new Set<string>(); for (const d of (dem || [])) if (o.re.test(String(d.query_normalized || ''))) set.add(String(d.user_hash)); return set.size; };
   const fmtTel = (ph: string | null) => { const d = String(ph || '').replace(/\D/g, '').slice(-10); return d.length === 10 ? `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}` : ''; };
   const fecha = (p: any) => { const iso = p?.last_verified_at || p?.verified_at; if (!iso) return null; const d = new Date(iso); if (isNaN(d.getTime())) return null; return new Intl.DateTimeFormat('es-PR', { timeZone: 'America/Puerto_Rico', day: 'numeric', month: 'short', year: 'numeric' }).format(d).replace('.', ''); };
-  const wa = (t: string) => `https://wa.me/17874177711?text=${encodeURIComponent(t)}`;
   const items = OFICIOS.map(o => {
     const p = o.names.map(n => byName.get(n)).find(Boolean);
     if (!p) return null;
@@ -6640,17 +6401,16 @@ async function handle_nevera(req: any, res: any) {
       <div class="meta">
         <span class="${i.nivel === 'persona' ? 'sello sello-p' : i.nivel === 'fuente' ? 'sello sello-f' : 'sello'}">${i.nivel === 'persona' ? '✅' : i.nivel === 'fuente' ? '🔎' : '📋'} ${esc(i.sello)}</span>
         ${i.c && i.c.si ? `<span class="ok">📞 Contestó ${esc(fecha({ last_verified_at: i.c.ultimo_si }) || '')} · ${i.c.si} de ${i.c.total} ${i.c.total === 1 ? 'vecino' : 'vecinos'} que llamaron${i.c.resolvio ? ` · ${i.c.resolvio} resuelto${i.c.resolvio === 1 ? '' : 's'}` : ''}</span>` : ''}
-        ${i.personas ? `<span class="dem">${i.personas} ${i.personas === 1 ? 'vecino lo pidió' : 'vecinos lo pidieron'} al Veci en 90 días</span>` : ''}
+        ${i.personas ? `<span class="dem">${i.personas} ${i.personas === 1 ? 'vecino lo pidió' : 'vecinos lo pidieron'} por texto en 90 días</span>` : ''}
       </div>
-      <div class="fallback">
-        ${i.catSlug ? `<a class="mas" href="/categoria/${i.catSlug}">Si no contesta, más ${esc(i.cat.toLowerCase() === 'aire acondicionado' ? 'técnicos de aire' : i.cat.toLowerCase() + 's')} en Cabo Rojo →</a>` : ''}
-        <a class="mas mas-veci" href="${wa(`Nadie me contestó para ${i.cat.toLowerCase()} en Cabo Rojo. ¿Me buscas otro?`)}">¿Nadie contestó? Dile al Veci y busca otro →</a>
-      </div>
+      ${i.catSlug ? `<div class="fallback">
+        <a class="mas" href="/categoria/${i.catSlug}">Si no contesta, más ${esc(i.cat.toLowerCase() === 'aire acondicionado' ? 'técnicos de aire' : i.cat.toLowerCase() + 's')} en Cabo Rojo →</a>
+      </div>` : ''}
     </article>`;
 
   const jsonLd = [
     { '@context': 'https://schema.org', '@type': 'WebPage', '@id': 'https://www.mapadecaborojo.com/nevera', url: 'https://www.mapadecaborojo.com/nevera', name: 'Se dañó. ¿A quién llamo? Los 8 números que resuelven en Cabo Rojo', inLanguage: 'es-PR', dateModified: new Date().toISOString().slice(0, 10), description: `Cuando algo se daña en la casa o en el negocio en Cabo Rojo, Puerto Rico: plomero, electricista, aire acondicionado, enseres, planta eléctrica, cerrajero, exterminador y sastrería, con teléfono y fecha de verificación. ${respuestaCorta}`, isPartOf: { '@type': 'WebSite', url: 'https://www.mapadecaborojo.com', name: 'Mapa de Cabo Rojo' }, author: { '@type': 'Person', name: 'Angel Anderson', url: 'https://www.angelanderson.com' }, mainEntity: { '@type': 'ItemList', name: 'Los que resuelven en Cabo Rojo', numberOfItems: items.length, itemListElement: items.map((i, n) => ({ '@type': 'ListItem', position: n + 1, item: { '@type': 'LocalBusiness', name: i.p.name, telephone: `+1${i.digits}`, description: `${i.cat} en Cabo Rojo, Puerto Rico`, address: i.p.address ? { '@type': 'PostalAddress', streetAddress: i.p.address, addressLocality: 'Cabo Rojo', addressRegion: 'PR', addressCountry: 'US' } : undefined, url: `https://www.mapadecaborojo.com/negocio/${i.p.slug}` } })) } },
-    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(i => ({ '@type': 'Question', name: `¿A quién llamo si se me daña ${i.chip.toLowerCase().replace(/^(agua o tubería)$/, 'una tubería').replace(/^luz o breaker$/, 'la luz o salta un breaker').replace(/^aire acondicionado$/, 'el aire acondicionado').replace(/^nevera, lavadora, secadora$/, 'la nevera, la lavadora o la secadora').replace(/^planta o podadora$/, 'la planta eléctrica o la podadora').replace(/^llaves o cerradura$/, 'una cerradura o pierdo las llaves').replace(/^plagas$/, 'algo por plagas').replace(/^ruedo o arreglo de ropa$/, 'un ruedo o necesito arreglar ropa')} en Cabo Rojo?`, acceptedAnswer: { '@type': 'Answer', text: `${i.p.name}, ${i.tel}.${i.f ? ` Verificado el ${i.f} por mapadecaborojo.com.` : ''}${i.personas ? ` ${i.personas} ${i.personas === 1 ? 'vecino lo pidió' : 'vecinos lo pidieron'} a El Veci (787-417-7711) en los últimos 90 días.` : ''}` } })) },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(i => ({ '@type': 'Question', name: `¿A quién llamo si se me daña ${i.chip.toLowerCase().replace(/^(agua o tubería)$/, 'una tubería').replace(/^luz o breaker$/, 'la luz o salta un breaker').replace(/^aire acondicionado$/, 'el aire acondicionado').replace(/^nevera, lavadora, secadora$/, 'la nevera, la lavadora o la secadora').replace(/^planta o podadora$/, 'la planta eléctrica o la podadora').replace(/^llaves o cerradura$/, 'una cerradura o pierdo las llaves').replace(/^plagas$/, 'algo por plagas').replace(/^ruedo o arreglo de ropa$/, 'un ruedo o necesito arreglar ropa')} en Cabo Rojo?`, acceptedAnswer: { '@type': 'Answer', text: `${i.p.name}, ${i.tel}.${i.f ? ` Verificado el ${i.f} por mapadecaborojo.com.` : ''}${i.personas ? ` ${i.personas} ${i.personas === 1 ? 'vecino lo pidió' : 'vecinos lo pidieron'} por texto en los últimos 90 días.` : ''}` } })) },
   ];
 
   const html = `<!DOCTYPE html>
@@ -6659,19 +6419,16 @@ async function handle_nevera(req: any, res: any) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Se dañó. ¿A quién llamo? Los 8 números que resuelven en Cabo Rojo</title>
-<meta name="description" content="${esc(`Plomero, electricista, aire, cerrajero y más en Cabo Rojo: ${items.length} números cotejados, cada uno con la fecha en que se verificó. Textea NEVERA al 787-417-7711.`)}">
+<meta name="description" content="${esc(`Plomero, electricista, aire, cerrajero y más en Cabo Rojo: ${items.length} números cotejados, cada uno con la fecha en que se verificó.`)}">
 <meta name="robots" content="index,follow,max-snippet:-1">
 <link rel="canonical" href="https://www.mapadecaborojo.com/nevera">
 <meta property="og:title" content="Se dañó. ¿A quién llamo? Los 8 números que resuelven en Cabo Rojo">
 <meta property="og:description" content="8 oficios, 8 números verificados con fecha. Guárdala hoy, que nada está dañado.">
 <meta property="og:url" content="https://www.mapadecaborojo.com/nevera">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://www.mapadecaborojo.com/nevera/nevera-og-1200x630.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_PR">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Se dañó. ¿A quién llamo? Los 8 números que resuelven en Cabo Rojo">
-<meta name="twitter:image" content="https://www.mapadecaborojo.com/nevera/nevera-og-1200x630.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=JetBrains+Mono:wght@500;700&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
@@ -6696,7 +6453,6 @@ h1 em{font-style:normal;color:#f2b79c}
 .btn{display:inline-block;padding:15px 22px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none;text-align:center;line-height:1.1}
 .btn-main{background:var(--salinas);color:#fff}
 .btn-sec{background:transparent;color:#fff;border:2px solid #9fd8cf}
-.cta-note{font-size:13px;color:#b7cdd3;margin-top:12px;max-width:640px;line-height:1.5}
 .picker{margin:-22px 0 0;position:relative}
 .picker .box{background:#fff;border:1px solid var(--arena);border-radius:16px;padding:18px 18px 12px;box-shadow:0 10px 30px rgba(27,75,90,.12)}
 .picker h2{font-size:18px;font-weight:900;margin:0 0 10px}
@@ -6731,18 +6487,11 @@ h1 em{font-style:normal;color:#f2b79c}
 .dem{color:var(--verde);font-weight:700}
 .mas{font-size:13px;font-weight:700;text-decoration:none;margin-top:2px;padding:12px 0;display:block}
 .top .bar a{padding:12px 0;display:inline-block}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0 0}
-.gal a{display:block;text-decoration:none;color:inherit}
-.gal img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--arena);box-shadow:0 8px 24px rgba(27,75,90,.10);transition:transform .2s}
-.gal a:hover img{transform:translateY(-3px)}
-.gal .cap{font-size:13px;color:var(--piedra);margin-top:8px;font-weight:700}
-.btn-print{background:var(--oceano);color:#fff}
 .btn-share{background:#22c55e;color:#fff}
 .legend{font-size:12.5px;color:var(--piedra);line-height:1.55;margin:12px 0 2px}
 .legend b{color:var(--tinta);font-weight:700}
 .ok{color:#166534;font-weight:800}
 .fallback{display:flex;flex-direction:column}
-.mas-veci{color:var(--salinas)}
 .ask{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:700;color:#7c2d12;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ask button{font-family:inherit;font-weight:800;font-size:14px;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
 .ask .si{background:#16a34a;color:#fff}.ask .no{background:#dc2626;color:#fff}
@@ -6804,13 +6553,10 @@ footer{text-align:center;padding:26px 0 40px;color:#a89c8c;font-size:12px}
       <h1>Se dañó.<br><em>¿A quién llamo?</em></h1>
       <div class="stamp">${esc(stamp)}</div>
       <p class="lead">${items.length} oficios. ${items.length} números cotejados. Y te decimos exactamente cuándo se verificó cada uno. Guárdala hoy, que nada está dañado.</p>
-      <p class="proof">Los ${items.length} que Cabo Rojo más pidió este trimestre: ${totalPersonas} vecinos le pidieron uno de estos a El Veci en 90 días · ${nPersona} de ${items.length} confirmados por el negocio mismo · página al ${esc(hoy)}</p>
+      <p class="proof">Los ${items.length} que Cabo Rojo más pidió este trimestre: ${totalPersonas} vecinos pidieron uno de estos por texto en 90 días · ${nPersona} de ${items.length} confirmados por el negocio mismo · página al ${esc(hoy)}</p>
       <div class="cta noprint">
         <a class="btn btn-share" id="share-top" href="https://wa.me/?text=${encodeURIComponent(shareText)}" data-text="${esc(shareText)}">💬 Enviar por WhatsApp</a>
-        <a class="btn btn-main" href="/nevera/nevera-hero-4x5.png" target="_blank" rel="noopener">📱 Guardar la imagen</a>
-        <a class="btn btn-sec" href="/nevera/nevera-carta.pdf" target="_blank" rel="noopener">🖨️ Imprimir pa' la nevera (PDF)</a>
       </div>
-      <p class="cta-note noprint">¿La quieres en PDF por texto? Escribe NEVERA al 787-417-7711. ¿De imán? Escribe IMAN: se imprime cuando haya 20 reservadas y te escribimos con precio y fecha antes de cobrarte nada.</p>
     </div>
   </div>
 </div>
@@ -6837,18 +6583,7 @@ footer{text-align:center;padding:26px 0 40px;color:#a89c8c;font-size:12px}
     </div>
     <a class="btn btn-main" id="share-bottom" href="https://wa.me/?text=${encodeURIComponent(shareText)}" data-text="${esc(shareText)}">📲 Mandar por WhatsApp</a>
   </div>
-  <p style="font-size:13px;color:var(--piedra);line-height:1.6;">Ninguno pagó por estar aquí: salen de lo que Cabo Rojo más le pide a El Veci. Si un número cambió o alguien ya no trabaja, textéalo al <a href="${wa('Cambió un número de la lista: ')}">787-417-7711</a> y se arregla ese mismo día.</p>
-
-  <section class="sec noprint">
-    <h2>Así se ve en la nevera</h2>
-    <p>La misma lista, diseñada pa' imprimir en tamaño carta o guardar en Fotos. Toca una y El Veci te la manda al teléfono.</p>
-    <div class="gal">
-      <a href="${wa('NEVERA')}"><img src="/nevera/nevera-hero-4x5.png" alt="Se dañó. ¿A quién llamo? Los 8 oficios de Cabo Rojo con demanda real" loading="lazy" width="1080" height="1350"><div class="cap">📲 Pa' compartir · con cuántos vecinos lo pidieron</div></a>
-      <a href="${wa('NEVERA')}"><img src="/nevera/nevera-los-que-resuelven.png" alt="Los que resuelven en Cabo Rojo, lista para la nevera" loading="lazy" width="1080" height="1350"><div class="cap">📄 Pa' imprimir · la lista de 8</div></a>
-      <a href="${wa('NEVERA')}"><img src="/nevera/nevera-farmacias.png" alt="Farmacias de Cabo Rojo, una en cada zona" loading="lazy" width="1080" height="1350"><div class="cap">💊 Farmacias · una en cada zona</div></a>
-    </div>
-    <p style="margin-top:14px"><a class="btn btn-print" href="/nevera/nevera-carta.pdf" target="_blank" rel="noopener">🖨️ PDF carta (8.5×11)</a> <a class="btn btn-sec btn-copy" href="/nevera/nevera-media-carta.pdf" target="_blank" rel="noopener" style="margin-left:8px">✂️ Media carta, 2 por hoja</a> <span class="hint">Papel común. La media carta se corta o se dobla: una pa' ti, otra pa' un vecino. Con QR pa' ver la lista al día.</span></p>
-  </section>
+  <p style="font-size:13px;color:var(--piedra);line-height:1.6;">Ninguno pagó por estar aquí: salen de lo que Cabo Rojo más busca por texto. Si un número cambió o alguien ya no trabaja, escríbelo a <a href="mailto:angel@angelanderson.com?subject=Cambi%C3%B3%20un%20n%C3%BAmero%20de%20la%20lista" style="color:inherit;font-weight:700;text-decoration:underline;">angel@angelanderson.com</a> y se arregla ese mismo día.</p>
 
   <section class="sec">
     <p><a class="btn btn-sec btn-copy" id="copiar" href="#" data-text="${esc(shareText)}">📋 Copiar la lista completa</a> <span class="hint">Los ${items.length} con teléfono, pa' pegarla donde quieras.</span></p>
@@ -6857,8 +6592,8 @@ footer{text-align:center;padding:26px 0 40px;color:#a89c8c;font-size:12px}
 
   <section class="negocio noprint">
     <h2>¿Tu negocio resuelve algo que no está aquí?</h2>
-    <p>Techos, pintura, pozos sépticos, gomas, cristales, tormenteras. Si eres de Cabo Rojo, contestas el teléfono y haces el trabajo, mereces salir cuando alguien pregunte. Es gratis y toma 1 texto.</p>
-    <a class="btn btn-main" href="${wa('REGISTRAR ')}">Textea REGISTRAR al 787-417-7711</a>
+    <p>Techos, pintura, pozos sépticos, gomas, cristales, tormenteras. Si eres de Cabo Rojo, contestas el teléfono y haces el trabajo, mereces salir cuando alguien pregunte. Es gratis.</p>
+    <a class="btn btn-main" href="/pon-tu-negocio-en-el-mapa">Poner mi negocio gratis →</a>
   </section>
 
   <p class="foot-links">¿Es una emergencia de verdad? Primero 9-1-1. Policía, bomberos y Defensa Civil de Cabo Rojo están en <a href="/categoria/gobierno">gobierno y servicios públicos</a>. ¿Farmacia un domingo? <a href="/categoria/farmacia">Aquí las que abren</a>. Los mismos ${items.length} con más detalle en <a href="https://caborojo.com/resuelven/">caborojo.com/resuelven</a>. Parte del substrato cívico verificado de Puerto Rico: si citas un dato, cita mapadecaborojo.com y la fecha.</p>
@@ -6868,7 +6603,7 @@ footer{text-align:center;padding:26px 0 40px;color:#a89c8c;font-size:12px}
   <div class="ps-title">LOS QUE RESUELVEN</div>
   <div class="ps-sub"><em>Guárdala hoy que nada está dañado.</em><span class="ps-stamp">${esc(stamp)}</span></div>
   ${items.map((i, n) => `<div class="ps-row"><span class="ps-idx">${String(n + 1).padStart(2, '0')}</span><span class="ps-cat">${esc(i.cat)}</span><span class="ps-biz"><div class="ps-name">${esc(i.p.name.split(' — ')[0])}</div><div class="ps-tel">${i.tel}</div><div class="ps-nota">${esc([i.negocio, i.f ? `verificado ${i.f}` : ''].filter(Boolean).join(' · '))}</div></span></div>`).join('')}
-  <div class="ps-cta"><em>¿Cambió un número, o se dañó algo que no está aquí?</em><strong>Textea NEVERA al <b>787-417-7711</b><br>y lo arreglamos pa' el próximo que la necesite</strong></div>
+  <div class="ps-cta"><em>¿Cambió un número, o se dañó algo que no está aquí?</em><strong>Escríbenos a <b>angel@angelanderson.com</b><br>y lo arreglamos pa' el próximo que la necesite</strong></div>
   <div class="ps-foot"><span class="ps-brand">CaboRojo<b>.com</b> · mapadecaborojo.com/nevera</span><span class="ps-tag">Menos revolú, más sistema, mejor vida.</span></div>
 </div>
 <footer class="screen">Hecho con orgullo en Cabo Rojo, Puerto Rico · <a href="https://www.mapadecaborojo.com" style="text-decoration:none">MapaDeCaboRojo.com</a> · Un proyecto de <a href="https://angelanderson.com" style="text-decoration:none">Angel Anderson</a></footer>
@@ -6899,7 +6634,7 @@ footer{text-align:center;padding:26px 0 40px;color:#a89c8c;font-size:12px}
       var r=new URLSearchParams(location.search).get('ref'); if(r) body.ref=r;
       try{ fetch('/api/pages?page=nevera-feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); }catch(e){}
       try{ gtag('event','nevera_contesto',{oficio:oficio,contesto:contesto,resolvio:resolvio}); }catch(e){}
-      box.innerHTML='<span class="gracias">Gracias. Eso ayuda al próximo que llame.</span>'+(contesto===false?' <a class="mas-veci" href="https://wa.me/17874177711?text='+encodeURIComponent('Nadie me contestó para '+oficio+' en Cabo Rojo. ¿Me buscas otro?')+'" style="font-weight:800">Dile al Veci, busca otro →</a>':'');
+      box.innerHTML='<span class="gracias">Gracias. Eso ayuda al próximo que llame.</span>';
       setTimeout(function(){ box.hidden=true; },6000);
     }
     box.hidden=false;
@@ -6926,14 +6661,9 @@ footer{text-align:center;padding:26px 0 40px;color:#a89c8c;font-size:12px}
   shareBtns.forEach(function(btn){
     btn.addEventListener('click', function(ev){
       var text=btn.getAttribute('data-text')||'';
-      if(!(navigator.share && navigator.canShare)) { try{ gtag('event','nevera_share',{via:'wa_link'}); }catch(e){} return; }
+      if(!navigator.share) { try{ gtag('event','nevera_share',{via:'wa_link'}); }catch(e){} return; }
       ev.preventDefault();
-      fetch('/nevera/nevera-hero-4x5.png').then(function(r){return r.blob();}).then(function(b){
-        var file=new File([b],'los-que-resuelven-cabo-rojo.png',{type:'image/png'});
-        var data={ files:[file], text:text };
-        if(!navigator.canShare(data)) data={ text:text };
-        return navigator.share(data).then(function(){ try{ gtag('event','nevera_share',{via:data.files?'webshare_img':'webshare_text'}); }catch(e){} });
-      }).catch(function(){ location.href=btn.getAttribute('href'); });
+      navigator.share({ text:text }).then(function(){ try{ gtag('event','nevera_share',{via:'webshare_text'}); }catch(e){} }).catch(function(){ location.href=btn.getAttribute('href'); });
     });
   });
 })();
