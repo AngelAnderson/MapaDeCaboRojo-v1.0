@@ -8953,7 +8953,6 @@ Contacto: Angel Anderson - angel@angelanderson.com - registromedicopr.com/observ
 <li><strong>Telemedicina:</strong> cubierta en Medicare hasta diciembre 2027, y la de salud mental desde tu casa quedó permanente. En los planes MA y en Vital depende del plan: pregunta antes. (CAA 2026, actualizado jul 2026.)</li>
 <li><strong>Los centros de salud comunitarios (330)</strong> atienden con o sin plan, con tarifa según ingreso.</li>
 </ul>
-<p>¿No sabes a quién ir? Escríbele <strong>MEDICO</strong> con tu pueblo y la especialidad al <a href="https://wa.me/17874177711?text=MEDICO" class="text-teal-700 font-semibold">787-417-7711</a>. Y si lo que buscas no existe todavía, el Veci te ofrece avisarte cuando llegue.</p>
 
 <h3>🩺 Si eres médico y estás haciendo la maleta</h3>
 <p>Vete si te tienes que ir: el problema es el pago federal, no tú (§1). Pero haz la cuenta con todos los números, no con la mitad:</p>
@@ -9266,9 +9265,7 @@ ${ratioSection}
 
 <div class="not-prose mt-8 bg-teal-700 rounded-2xl p-6 text-center text-white">
   <p class="text-lg font-bold mb-1">¿Necesitas un especialista y no sabes a dónde ir?</p>
-  <p class="text-sm text-teal-100 mb-4">Escríbele al Veci. Te dice cuántos hay en tu región, cuáles, y sus teléfonos. Al <strong>${PHONE_CTA}</strong>:</p>
-  <div class="flex flex-wrap gap-3 justify-center">
-    <a href="https://wa.me/17874177711?text=ESPECIALISTA" class="inline-flex items-center gap-2 bg-white text-teal-800 font-bold px-5 py-2.5 rounded-full text-sm hover:bg-teal-50"><i class="fa-brands fa-whatsapp text-lg"></i> ESPECIALISTA</a>
+  <div class="flex flex-wrap gap-3 justify-center mt-4">
     <a href="/registro" class="inline-flex items-center gap-2 bg-teal-800 text-white font-bold px-5 py-2.5 rounded-full text-sm hover:bg-teal-900"><i class="fa-solid fa-magnifying-glass"></i> Ir al registro completo</a>
   </div>
   <p class="text-xs text-teal-200 mt-4">- Angel | Menos revolú. Más vida.</p>
@@ -9367,7 +9364,7 @@ async function handleEspejo(req: any, res: any) {
 <div class="not-prose mt-3 grid sm:grid-cols-2 gap-3">
   <div class="bg-white border border-slate-200 rounded-xl p-4"><div class="font-bold text-slate-900">1 · El papel</div><p class="text-sm text-slate-600 mt-1">El registro federal NPPES: quién existe oficialmente, con qué especialidad, dónde. Es la base de este sitio.</p></div>
   <div class="bg-white border border-slate-200 rounded-xl p-4"><div class="font-bold text-slate-900">2 · La realidad</div><p class="text-sm text-slate-600 mt-1">Llamadas de verificación: ¿contesta el teléfono? ¿acepta pacientes nuevos? ¿cuánto tarda la cita? Lo que ningún directorio mide.</p></div>
-  <div class="bg-white border border-slate-200 rounded-xl p-4"><div class="font-bold text-slate-900">3 · La demanda</div><p class="text-sm text-slate-600 mt-1">Lo que los vecinos buscan de verdad, por el 787-417-7711 y por la web. Con fecha y sin nombres. Nadie más tiene este dato.</p></div>
+  <div class="bg-white border border-slate-200 rounded-xl p-4"><div class="font-bold text-slate-900">3 · La demanda</div><p class="text-sm text-slate-600 mt-1">Lo que los vecinos buscan de verdad, por texto y por la web. Con fecha y sin nombres. Nadie más tiene este dato.</p></div>
   <div class="bg-white border border-slate-200 rounded-xl p-4"><div class="font-bold text-slate-900">4 · El dinero</div><p class="text-sm text-slate-600 mt-1">Open Payments: cada pago de farmacéuticas a médicos de PR es récord federal público desde 2013. En 2024 fueron $7.4 millones.</p></div>
   <div class="bg-white border border-slate-200 rounded-xl p-4"><div class="font-bold text-slate-900">5 · La calidad</div><p class="text-sm text-slate-600 mt-1">Las estrellas y las inspecciones federales de hospitales, hogares de envejecientes y centros de diálisis. Existen; casi nadie las mira antes de decidir.</p></div>
   <div class="bg-white border border-slate-200 rounded-xl p-4"><div class="font-bold text-slate-900">6 · Lo que el gobierno ya sabe</div><p class="text-sm text-slate-600 mt-1">Las designaciones federales de escasez de médicos y los que se han ido de PR, con fecha. El récord de cuánto tiempo lleva esto siendo un problema conocido.</p></div>
@@ -9394,8 +9391,8 @@ ${serieHtml}
 
 <div class="not-prose mt-8 bg-teal-700 rounded-2xl p-6 text-center text-white">
   <p class="text-lg font-bold mb-1">¿Viste algo que no cuadra?</p>
-  <p class="text-sm text-teal-100 mb-4">Un médico que no aparece, un teléfono malo, un dato que conoces de primera mano. Eso alimenta el espejo. Escríbele al Veci al <strong>787-417-7711</strong>:</p>
-  <a href="https://wa.me/17874177711?text=ESPEJO" class="inline-flex items-center gap-2 bg-white text-teal-800 font-bold px-5 py-2.5 rounded-full text-sm hover:bg-teal-50"><i class="fa-brands fa-whatsapp text-lg"></i> ESPEJO</a>
+  <p class="text-sm text-teal-100 mb-4">Un médico que no aparece, un teléfono malo, un dato que conoces de primera mano. Eso alimenta el espejo.</p>
+  <a href="mailto:angel@angelanderson.com?subject=Algo%20no%20cuadra%20en%20el%20Registro" class="inline-flex items-center justify-center min-h-[48px] gap-2 bg-white text-teal-800 font-bold px-5 py-2.5 rounded-full text-base hover:bg-teal-50">Escríbeme por correo</a>
 </div>
 <p class="text-xs text-slate-500 mt-6">Fuentes: NPPES/CMS (proveedores), CMS Open Payments (pagos), CMS Care Compare (calidad), HRSA (escasez). Todas federales, públicas y verificables. La capa de demanda es propia y anónima.</p>`
   res.setHeader('Content-Type', 'text/html; charset=utf-8')
@@ -9831,7 +9828,7 @@ function bloqueContadorMilla(c: ContadorMilla): string {
     ${cifra(`${n(c.confirmadosCR)} de ${n(c.totalCR)}`, 'en Cabo Rojo, que es donde vivimos', c.confirmadosCR ? 'text-teal-700' : 'text-rose-700')}
   </div>
   <p class="text-sm text-slate-700 mt-4 mb-0">Hoy vamos <b>${n(c.confirmados)} de ${n(c.totalPR)}</b>. Es ridículo, y por eso lo publicamos: <b>este número solo sube cuando alguien llama y pregunta.</b> No sube publicando, no sube con una idea, no sube con un video. El día que no se preguntó se queda igual, y se ve.</p>
-  <p class="text-[11px] text-slate-500 mt-2 mb-0">Un sí de más de 90 días deja de contar como sí y vuelve a «no sé», aquí y en el ${'*'}7711. Nadie sabe cuáles de esos ${n(c.totalPR)} contestan el teléfono: ni el plan médico, cuyo propio directorio repite 43.6% de los números, ni el Departamento de Salud, ni Google. Por eso hay que preguntarlo uno por uno.</p>
+  <p class="text-[11px] text-slate-500 mt-2 mb-0">Un sí de más de 90 días deja de contar como sí y vuelve a «no sé». Nadie sabe cuáles de esos ${n(c.totalPR)} contestan el teléfono: ni el plan médico, cuyo propio directorio repite 43.6% de los números, ni el Departamento de Salud, ni Google. Por eso hay que preguntarlo uno por uno.</p>
 </div>`
 }
 
@@ -10727,13 +10724,10 @@ ${FUENTES.map(([d, f, u]) => `<tr class="border-t border-slate-100"><td class="p
 
 <p>Me interesan sobre todo tres cosas: <b>lo que esté equivocado</b>, <b>lo que falte</b>, y <b>lo que se pueda decir mejor</b> para que un vecino lo entienda sin ser del campo.</p>
 
-<div class="not-prose my-5 grid gap-2 sm:grid-cols-3">
+<div class="not-prose my-5 grid gap-2 sm:grid-cols-2">
   <a href="mailto:angel@caborojo.com?subject=Correcci%C3%B3n%20a%20registromedicopr.com%2Fregistro%2Fopciones" class="block rounded-xl bg-white border border-slate-200 p-4 hover:border-teal-400">
     <div class="text-xl">✉️</div><div class="font-bold text-slate-900 mt-1">Por correo</div>
     <div class="text-xs text-slate-500 mt-0.5">angel@caborojo.com</div></a>
-  <a href="https://wa.me/17874177711?text=Vi%20algo%20que%20corregir%20en%20la%20p%C3%A1gina%20de%20m%C3%A9dicos" class="block rounded-xl bg-white border border-slate-200 p-4 hover:border-teal-400">
-    <div class="text-xl">💬</div><div class="font-bold text-slate-900 mt-1">Por texto</div>
-    <div class="text-xs text-slate-500 mt-0.5">787-417-7711</div></a>
   <a href="https://puertoricosinfiltros.com/rompelo" class="block rounded-xl bg-white border border-slate-200 p-4 hover:border-teal-400">
     <div class="text-xl">🔨</div><div class="font-bold text-slate-900 mt-1">Rómpelo</div>
     <div class="text-xs text-slate-500 mt-0.5">El formulario de corrección</div></a>
@@ -11271,7 +11265,7 @@ async function handleExpedientePlanVital(req: any, res: any) {
   <p class="text-sm text-slate-600 mt-2">Contexto, sin especular causalidad: el Centro de Periodismo Investigativo y Metro reportaron en abril 2026 impagos de First Medical a proveedores de su red. Se cita como contexto; esta auditoría no establece relación causal entre eso y las contradicciones de aquí.</p>
 
   <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mt-8">
-    <p class="text-sm text-slate-800 m-0"><b>Lo que puedes hacer tú, hoy:</b> tu médico está en <a href="/" class="text-teal-700 font-semibold underline">registromedicopr.com</a>, gratis, por pueblo y por especialidad, y cuando las 2 fuentes se contradicen aquí se publican las 2. Si tu médico sale mal, dímelo y <b>se corrige el mismo día</b>: <a href="mailto:angel@angelanderson.com" class="text-teal-700 underline">angel@angelanderson.com</a> o texto al <a href="sms:+17874177711" class="text-teal-700 underline">787-417-7711</a>.</p>
+    <p class="text-sm text-slate-800 m-0"><b>Lo que puedes hacer tú, hoy:</b> tu médico está en <a href="/" class="text-teal-700 font-semibold underline">registromedicopr.com</a>, gratis, por pueblo y por especialidad, y cuando las 2 fuentes se contradicen aquí se publican las 2. Si tu médico sale mal, dímelo y <b>se corrige el mismo día</b>: <a href="mailto:angel@angelanderson.com" class="text-teal-700 underline">angel@angelanderson.com</a>.</p>
   </div>
 
   <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mt-3">
@@ -11545,7 +11539,7 @@ async function handleExpedienteMMM(req: any, res: any) {
   <p class="text-sm text-slate-700">Igual que con First Medical, este expediente se le comparte por escrito a MMM con sus números y su método, por si tienen correcciones o contexto. La fecha del envío se publica aquí en cuanto salga, y si contestan, su respuesta se publica íntegra. Esto no es una acusación: las listas oficiales se contradicen entre sí y eso le pasa a todo el que las herede. El interés es que el paciente que llama encuentre a su médico — especialmente entre el 15 de octubre y el 7 de diciembre, cuando el directorio decide bolsillos.</p>
 
   <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mt-8">
-    <p class="text-sm text-slate-800 m-0"><b>Lo que puedes hacer tú, hoy:</b> tu médico está en <a href="/" class="text-teal-700 font-semibold underline">registromedicopr.com</a>, gratis, por pueblo y por especialidad — y cuando MMM publica un número distinto al federal, la ficha del médico te da los 2, pa' que el segundo intento no dependa de suerte. Si tu médico sale mal, dímelo y <b>se corrige el mismo día</b>: <a href="mailto:angel@angelanderson.com" class="text-teal-700 underline">angel@angelanderson.com</a> o texto al <a href="sms:+17874177711" class="text-teal-700 underline">787-417-7711</a>. Y si un número te salió muerto al marcarlo, ese reporte alimenta <a href="/telefonos-muertos" class="text-teal-700 font-semibold underline">el marcador de teléfonos muertos</a> — la parte que ningún cruce de listas puede atrapar.</p>
+    <p class="text-sm text-slate-800 m-0"><b>Lo que puedes hacer tú, hoy:</b> tu médico está en <a href="/" class="text-teal-700 font-semibold underline">registromedicopr.com</a>, gratis, por pueblo y por especialidad — y cuando MMM publica un número distinto al federal, la ficha del médico te da los 2, pa' que el segundo intento no dependa de suerte. Si tu médico sale mal, dímelo y <b>se corrige el mismo día</b>: <a href="mailto:angel@angelanderson.com" class="text-teal-700 underline">angel@angelanderson.com</a>. Y si un número te salió muerto al marcarlo, ese reporte alimenta <a href="/telefonos-muertos" class="text-teal-700 font-semibold underline">el marcador de teléfonos muertos</a> — la parte que ningún cruce de listas puede atrapar.</p>
   </div>
 
   <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mt-3">
@@ -11723,9 +11717,9 @@ async function handleTelefonosMuertos(req: any, res: any) {
     ['¿Por qué esto no lo hace el plan médico?',
      `Porque cuadrar las listas no es el trabajo de nadie. El cruce del expediente MMM encontró que 3 de cada 10 proveedores cruzables tienen en el directorio del plan un teléfono distinto al del registro federal — y en 18 meses de ediciones el número no mejoró. Pero este marcador atrapa lo que ningún cruce de listas puede: 2 listas que coinciden en un número muerto. Coincidir no es contestar. El único que marca es el vecino.`],
     ['¿Cómo reporto un teléfono que me salió muerto?',
-     'Escríbele al Veci al 787-417-7711 (texto o WhatsApp) y dile lo que pasó, con tus palabras: "llamé a X y el número no sirve". El sistema lo apunta, la ficha lo avisa al próximo que llegue, y aparece aquí. Si después consigues el número bueno, mándalo por el mismo canal.'],
+     'Escríbeme a angel@angelanderson.com y dime lo que pasó, con tus palabras: "llamé a X y el número no sirve". Se apunta, la ficha lo avisa al próximo que llegue, y aparece aquí. Si después consigues el número bueno, mándalo al mismo correo.'],
     ['Soy el dueño del número, ¿cómo respondo?',
-     'Ahí mismo: texto al 787-417-7711 o correo a angel@angelanderson.com con el número correcto. Se corrige el mismo día y la fila se cae de esta página. Publicar un señalamiento con nombre obliga a dar la vía de réplica en la misma página — esta es.'],
+     'Por correo a angel@angelanderson.com con el número correcto. Se corrige el mismo día y la fila se cae de esta página. Publicar un señalamiento con nombre obliga a dar la vía de réplica en la misma página — esta es.'],
   ]
 
   const body = `
@@ -11736,7 +11730,7 @@ async function handleTelefonosMuertos(req: any, res: any) {
 
   <p class="text-lg text-slate-700 mt-4">El 21 de agosto de 2026, una paciente marcó el número que el directorio de proveedores de MMM publica pa' su reumatóloga — el mismo número, en 3 ediciones seguidas, desde diciembre de 2024. La contestación: <b>"no está en servicio."</b> Su cita era pa' enero de 2027.</p>
 
-  <p class="text-lg text-slate-700 mt-3">Lo reportó por WhatsApp con sus propias palabras y el sistema la oyó. Esta página es el marcador público de esos reportes: <b>números que un vecino marcó y no conectaron</b>, con fecha, con quién los publica, y con la salida honesta de que un reporte no es una verificación.</p>
+  <p class="text-lg text-slate-700 mt-3">Lo reportó por texto con sus propias palabras y el sistema la oyó. Esta página es el marcador público de esos reportes: <b>números que un vecino marcó y no conectaron</b>, con fecha, con quién los publica, y con la salida honesta de que un reporte no es una verificación.</p>
 
   <div class="bg-slate-900 text-white rounded-xl p-4 mt-6">
     <p class="m-0 text-[15px]"><b>La lección que ningún cruce de listas atrapa:</b> el registro federal y el directorio del plan pueden <i>coincidir</i> en un número — y el número estar muerto. Los directorios se heredan unos a otros. <b>Coincidir no es contestar. El único auditor que marca es el vecino.</b></p>
@@ -11754,7 +11748,7 @@ async function handleTelefonosMuertos(req: any, res: any) {
 
   <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-2">Cómo se alimenta esto</h2>
   <ol class="text-sm text-slate-700 space-y-2 pl-5 list-decimal">
-    <li>Un vecino busca un médico o negocio por el Veci (787-417-7711) o llega a la ficha por Google.</li>
+    <li>Un vecino busca un médico o negocio por texto o llega a la ficha por Google.</li>
     <li>Marca el número y no conecta. Lo dice con sus palabras — "ese teléfono no sirve", "sale ocupado siempre" — sin keyword, sin formulario.</li>
     <li>El sistema lo apunta con fecha, la ficha se lo avisa al próximo que llegue, y la fila aparece aquí.</li>
     <li>Angel lo verifica. Si el número estaba malo, se corrige; si estaba bueno, la fila se cae. En los 2 casos el marcador se limpia solo.</li>
@@ -11768,7 +11762,7 @@ async function handleTelefonosMuertos(req: any, res: any) {
   </ul>
 
   <div class="bg-teal-50 border border-teal-200 rounded-xl p-4 mt-8">
-    <p class="text-sm text-teal-900 m-0"><b>¿Te salió un número muerto?</b> Dímelo con tus palabras: texto o WhatsApp al <b>787-417-7711</b>. Se apunta con fecha, se avisa al próximo, y se persigue el bueno. <b>¿El número es tuyo y está bueno?</b> Mismo canal, o <a href="mailto:angel@angelanderson.com" class="text-teal-700 underline">angel@angelanderson.com</a> — se corrige el mismo día.</p>
+    <p class="text-sm text-teal-900 m-0"><b>¿Te salió un número muerto?</b> Dímelo con tus palabras por correo: <a href="mailto:angel@angelanderson.com?subject=Tel%C3%A9fono%20que%20no%20contesta" class="text-teal-700 underline">angel@angelanderson.com</a>. Se apunta con fecha, se avisa al próximo, y se persigue el bueno. <b>¿El número es tuyo y está bueno?</b> Escribe al mismo correo y se corrige el mismo día.</p>
   </div>
 
   <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mt-3">
@@ -11800,7 +11794,7 @@ async function handleTelefonosMuertos(req: any, res: any) {
   res.setHeader('Cache-Control', 'public, s-maxage=900, stale-while-revalidate=3600')
   res.status(200).send(layout({
     title: 'Teléfonos muertos: los números de directorio que los vecinos reportan',
-    description: 'El marcador vivo de teléfonos de directorios médicos que vecinos marcaron y no conectaron, con fecha y con quién publica cada número. Un reporte no es una verificación — por eso cada fila caduca sola. Repórtalo al 787-417-7711.',
+    description: 'El marcador vivo de teléfonos de directorios médicos que vecinos marcaron y no conectaron, con fecha y con quién publica cada número. Un reporte no es una verificación — por eso cada fila caduca sola.',
     slug: 'telefonos-muertos', bodyHtml: body, jsonLd: jsonLd as any,
     host: req.headers?.host, canonicalHost: 'https://registromedicopr.com',
   }))
@@ -12017,7 +12011,7 @@ async function handleSeFueTuMedico(req: any, res: any) {
     ['¿Cubre todos los planes?',
      'No. Hoy cubre 2 planes: la línea Individuales de MMM (Medicare, 4 ediciones: dic 2024, dic 2025, jun 2026 y la de enero 2027; la de 2027 se compara en conteo: 13 proveedores que estaban en el directorio de junio 2026 no aparecen en el de enero 2027, revisados uno por uno contra el registro federal, sin lista de nombres todavía) y Plan Vital de First Medical (la reforma, 4 ediciones: feb 2024, feb 2026, jul 2026 y ago 2026). Las líneas Grupales y AEE de MMM están bajadas pero sin procesar, y Triple-S Advantage tiene 1 sola edición archivada, así que todavía no se puede comparar. Además solo cuenta las filas donde se pudo parear un número federal. El total real de salidas es mayor que este, nunca menor.'],
     ['Soy el proveedor y esto está mal, ¿cómo lo corrijo?',
-     'Escríbeme y se corrige el mismo día: angel@angelanderson.com o texto al 787-417-7711. Dime tu nombre y tu NPI. Si apareces en la edición de junio de 2026 y el pareo falló, la fila sale de esta página y se documenta el error. Publicar un señalamiento con nombre obliga a dar la vía de réplica en la misma página, y esta es.'],
+     'Escríbeme y se corrige el mismo día: angel@angelanderson.com. Dime tu nombre y tu NPI. Si apareces en la edición de junio de 2026 y el pareo falló, la fila sale de esta página y se documenta el error. Publicar un señalamiento con nombre obliga a dar la vía de réplica en la misma página, y esta es.'],
     ['¿Qué hago yo con esto entre el 15 de octubre y el 7 de diciembre?',
      'Busca tu médico por nombre en el Registro: su página dice si aparece en el directorio de MMM de enero 2027. Aparezca o no, llama a la oficina y pregunta por nombre y NPI antes de escoger, porque un directorio impreso siempre va atrás. Si no aparece, no asumas nada tampoco: confírmalo con el plan. La lista es un punto de partida para preguntar, nunca la respuesta final.'],
   ]
@@ -12129,7 +12123,7 @@ async function handleSeFueTuMedico(req: any, res: any) {
   </ul>
 
   <div class="bg-teal-50 border border-teal-200 rounded-xl p-4 mt-8">
-    <p class="text-sm text-teal-900 m-0"><b>¿Quieres saber si tu médico sigue listado?</b> Escríbele al Veci al <b>787-417-7711</b> (texto o WhatsApp) con el nombre y te dice en cuáles ediciones aparece y en cuál desapareció, con el número de página. <b>¿Eres el proveedor y esto está mal?</b> Mismo número, o <a href="mailto:angel@angelanderson.com" class="text-teal-700 underline">angel@angelanderson.com</a>: se corrige el mismo día.</p>
+    <p class="text-sm text-teal-900 m-0"><b>¿Eres el proveedor y esto está mal?</b> Escríbeme a <a href="mailto:angel@angelanderson.com?subject=Correcci%C3%B3n%20de%20mi%20ficha" class="text-teal-700 underline">angel@angelanderson.com</a>: se corrige el mismo día.</p>
   </div>
 
   <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mt-3">
@@ -12269,7 +12263,7 @@ async function handleListasFederales(req: any, res: any) {
     ['¿De dónde sale esto?',
      `De 2 archivos públicos: la lista de excluidos de la OIG (archivo completo y los reinstalados de cada mes) y la lista Opt-Out de CMS (edición del ${fecha(LF_META.optout_edicion)}, comparada con la de ${fecha(LF_META.optout_comparada)}). Se cruzan con el Registro por número federal (NPI) y nombre. Actualizado el ${fecha(LF_META.generado)}.`],
     ['Estoy en esta lista y está mal, o ya me reinstalaron. ¿Cómo lo corrijo?',
-     'Escríbeme por texto al 787-417-7711 o a angel@angelanderson.com con tu nombre y NPI, y se corrige el mismo día. Si la OIG te reinstaló, sales de la lista de excluidos en la próxima actualización y pasas a la de reinstalados. La fuente oficial para confirmar cualquier nombre es la búsqueda de la OIG.'],
+     'Escríbeme a angel@angelanderson.com con tu nombre y NPI, y se corrige el mismo día. Si la OIG te reinstaló, sales de la lista de excluidos en la próxima actualización y pasas a la de reinstalados. La fuente oficial para confirmar cualquier nombre es la búsqueda de la OIG.'],
   ]
 
   const body = `
@@ -12319,7 +12313,7 @@ async function handleListasFederales(req: any, res: any) {
   <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-2">4. Lo que dice el archivo de Medicare (Care Compare)</h2>
   <p class="text-[17px] text-slate-700">Medicare publica su propio archivo de médicos. ${nf(LF_META.cc_en_registro)} médicos del Registro están ahí. 2 cosas que salen de ponerlo al lado:</p>
   <ul class="list-none pl-0 mt-3 space-y-3">
-    <li class="border-l-4 border-teal-500 pl-3 text-[17px]"><b>En ${pctTel} de cada 100 médicos, el teléfono no cuadra.</b> De ${nf(LF_TEL.conTel)} médicos con teléfono en el archivo de Medicare, en ${nf(LF_TEL.distinto)} el número que tiene el registro federal no está entre los de Medicare (${LF_TEL.fecha}). El gobierno no se pone de acuerdo con el gobierno sobre a qué número llamar. Si no te contestan, pídenos el otro número por texto.</li>
+    <li class="border-l-4 border-teal-500 pl-3 text-[17px]"><b>En ${pctTel} de cada 100 médicos, el teléfono no cuadra.</b> De ${nf(LF_TEL.conTel)} médicos con teléfono en el archivo de Medicare, en ${nf(LF_TEL.distinto)} el número que tiene el registro federal no está entre los de Medicare (${LF_TEL.fecha}). El gobierno no se pone de acuerdo con el gobierno sobre a qué número llamar.</li>
     <li class="border-l-4 border-teal-500 pl-3 text-[17px]"><b>${pctGrad} de cada 100 se graduaron en 1987 o antes.</b> De ${nf(LF_META.cc_con_grad)} médicos con año de graduación, ${nf(LF_META.cc_grad_1987)} tienen hoy unos 65 años o más. Es el tamaño del relevo que viene.</li>
   </ul>
 
@@ -12333,8 +12327,8 @@ async function handleListasFederales(req: any, res: any) {
 
   <div class="bg-teal-50 border-2 border-teal-300 rounded-xl p-4 mt-8">
     <p class="text-[17px] text-slate-900 m-0"><b>¿Estás en la lista y está mal, o ya te reinstalaron?</b> Escríbeme y se corrige el mismo día.</p>
-    <a href="sms:+17874177711" class="mt-3 flex items-center justify-center min-h-[56px] rounded-xl bg-teal-700 text-white text-lg font-bold no-underline">Textea al 787-417-7711</a>
-    <p class="text-[16px] text-slate-700 mt-3 mb-0">O por correo: <a href="mailto:angel@angelanderson.com" class="text-teal-700 underline">angel@angelanderson.com</a>, con tu nombre y tu NPI.</p>
+    <a href="mailto:angel@angelanderson.com?subject=Correcci%C3%B3n%20en%20las%20listas%20federales" class="mt-3 flex items-center justify-center min-h-[56px] rounded-xl bg-teal-700 text-white text-lg font-bold no-underline">Escríbeme por correo</a>
+    <p class="text-[16px] text-slate-700 mt-3 mb-0">Manda tu nombre y tu NPI a angel@angelanderson.com.</p>
   </div>
 
   <p class="text-[16px] text-slate-600 mt-8 border-t border-slate-200 pt-4">Fuentes: lista de excluidos de la OIG (<a href="https://oig.hhs.gov/exclusions/exclusions_list.asp" class="underline" rel="noopener">archivo completo y reinstalados mensuales</a>; <a href="https://exclusions.oig.hhs.gov/" class="underline" rel="noopener">búsqueda oficial</a>) y lista Opt-Out de CMS (<a href="https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/opt-out-affidavits" class="underline" rel="noopener">data.cms.gov</a>), edición del ${fecha(LF_META.optout_edicion)}. Razones legales según la página de autoridades de exclusión de la OIG. Care Compare: archivo de médicos de Medicare (Doctors and Clinicians). Actualizado el ${fecha(LF_META.generado)}. Sin dirección ni fecha de nacimiento: solo el pueblo.</p>
@@ -12479,7 +12473,7 @@ async function handleLosQueSi(req: any, res: any) {
   <p class="text-lg text-slate-700 mt-4">Casi todo lo que se publica de médicos en Puerto Rico es quién no contesta. Esta es la otra lista: los que sí. Cada nombre dice qué pasó y cuándo, y sale de lo que nos contaron los pacientes, de lo que confirmamos directo o de lo que publica Medicare.</p>
   <div class="bg-teal-50 border-2 border-teal-300 rounded-xl p-4 mt-6">
     <p class="text-[17px] text-slate-900 m-0"><b>¿Eres la oficina y estás cogiendo pacientes?</b> Confírmalo y sales aquí con la fecha.</p>
-    <a href="sms:+17874177711" class="mt-3 flex items-center justify-center min-h-[56px] rounded-xl bg-teal-700 text-white text-lg font-bold no-underline">Textea al 787-417-7711</a>
+    <a href="mailto:angel@angelanderson.com?subject=Mi%20oficina%20coge%20pacientes%20nuevos" class="mt-3 flex items-center justify-center min-h-[56px] rounded-xl bg-teal-700 text-white text-lg font-bold no-underline">Confírmalo por correo</a>
     <p class="text-[16px] text-slate-800 m-0 mt-3">Nadie paga por aparecer ni por salir primero.</p>
   </div>
   <div class="grid grid-cols-2 gap-3 mt-6">
@@ -12510,8 +12504,8 @@ async function handleLosQueSi(req: any, res: any) {
   <div id="tele">${listaTele}</div>
 
   <div class="bg-teal-50 border-2 border-teal-300 rounded-xl p-4 mt-8">
-    <p class="text-[17px] text-slate-900 m-0"><b>¿Llamaste a un médico del Registro? Dinos qué pasó.</b> Con 1 texto ayudas al próximo que llame.</p>
-    <a href="sms:+17874177711" class="mt-3 flex items-center justify-center min-h-[56px] rounded-xl bg-teal-700 text-white text-lg font-bold no-underline">Textea al 787-417-7711</a>
+    <p class="text-[17px] text-slate-900 m-0"><b>¿Llamaste a un médico del Registro? Dinos qué pasó.</b> Con 1 correo ayudas al próximo que llame.</p>
+    <a href="mailto:angel@angelanderson.com?subject=Llam%C3%A9%20a%20un%20m%C3%A9dico%20del%20Registro" class="mt-3 flex items-center justify-center min-h-[56px] rounded-xl bg-teal-700 text-white text-lg font-bold no-underline">Cuéntame por correo</a>
   </div>
   <p class="text-[16px] text-slate-600 mt-8 border-t border-slate-200 pt-4">Fuentes: reportes de pacientes que llamaron desde el Registro (90 días), confirmaciones directas con las oficinas (90 días) y el archivo de médicos de Medicare, Care Compare (actualizado el ${fecha(LF_META.generado)}). Estar aquí no quiere decir que acepta tu plan: eso se pregunta al llamar. La lista de los que Medicare no paga está en <a href="/listas-federales" class="underline text-teal-700">las listas federales</a>.</p>
   <p class="text-[16px] text-slate-600 mt-3">Última actualización: ${fecha(hoyPR)}</p>
@@ -12714,7 +12708,7 @@ async function handleDatos(req: any, res: any) {
   }
   const n = (x: number) => x.toLocaleString('en-US')
   const hoy = new Date().toLocaleDateString('es-PR', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/Puerto_Rico' })
-  const fuente = (claim: string) => `${claim} Fuente: mapadecaborojo.com/datos, ${hoy}. Verificación manual + demanda real del 787-417-7711.`
+  const fuente = (claim: string) => `${claim} Fuente: mapadecaborojo.com/datos, ${hoy}. Verificación manual + búsquedas reales por texto.`
 
   const FACTS = [
     {
@@ -12725,7 +12719,7 @@ async function handleDatos(req: any, res: any) {
     {
       label: 'La demanda real',
       q: '¿Qué busca la gente en Cabo Rojo? (medido, no encuestado)',
-      a: `${n(senales)} búsquedas reales de vecinos en los últimos 90 días, de ${n(vecinos)} personas distintas, hechas por texto al 787-417-7711. El tráfico de prueba y sintético está excluido del conteo.`,
+      a: `${n(senales)} búsquedas reales de vecinos en los últimos 90 días, de ${n(vecinos)} personas distintas, hechas por texto. El tráfico de prueba y sintético está excluido del conteo.`,
     },
     {
       label: 'Lo más buscado',
@@ -12751,7 +12745,7 @@ async function handleDatos(req: any, res: any) {
 
   const body = `
 <h1>Sabemos qué está buscando Cabo Rojo</h1>
-<p class="text-lg text-slate-600 mt-3">${n(senales)} búsquedas reales de ${n(vecinos)} vecinos en los últimos 90 días, por texto al 787-417-7711. No es una encuesta ni una estimación: es lo que la gente escribió cuando necesitaba algo.</p>
+<p class="text-lg text-slate-600 mt-3">${n(senales)} búsquedas reales de ${n(vecinos)} vecinos en los últimos 90 días, por texto. No es una encuesta ni una estimación: es lo que la gente escribió cuando necesitaba algo.</p>
 
 <!-- Reescrito 2026-08-17 (notas de Angel). El titular viejo, "Cabo Rojo es el pueblo de
      PR con su demanda medida", era conceptualmente bueno pero obligaba a pensar. Ahora la
@@ -12770,12 +12764,7 @@ async function handleDatos(req: any, res: any) {
   <p class="text-[11px] text-slate-400 mt-3 mb-0">Se excluyen números de prueba, sintéticos y del operador antes de contar. Ventana de 90 días corridos desde que abres la página.</p>
 </div>
 
-<div class="not-prose mt-4 grid sm:grid-cols-2 gap-3">
-  <a href="https://wa.me/17874177711" class="block rounded-2xl border-2 border-teal-700 bg-white p-5 hover:bg-teal-50">
-    <p class="text-xs uppercase tracking-widest text-teal-700 font-bold m-0">Soy vecino</p>
-    <p class="text-lg font-black text-slate-900 mt-1 mb-1">Busca lo que necesitas</p>
-    <p class="text-sm text-slate-600 m-0">Escríbele al 787-417-7711 y te digo quién lo resuelve, con teléfono. Gratis y sin cuenta.</p>
-  </a>
+<div class="not-prose mt-4">
   <a href="/negocios" class="block rounded-2xl border-2 border-slate-900 bg-white p-5 hover:bg-slate-50">
     <p class="text-xs uppercase tracking-widest text-slate-500 font-bold m-0">Tengo negocio</p>
     <p class="text-lg font-black text-slate-900 mt-1 mb-1">Mira qué está buscando la gente</p>
@@ -12800,13 +12789,13 @@ ${factCards}
 <h2>Metodología en 4 líneas</h2>
 <ul>
   <li><strong>Directorio:</strong> cada listing verificado se confirmó por teléfono, visita o fuente primaria del negocio. La fecha de verificación se guarda por registro.</li>
-  <li><strong>Demanda:</strong> mensajes reales de texto al 787-417-7711. Los números de prueba, sintéticos y del operador se excluyen por lista determinista antes de contar.</li>
+  <li><strong>Demanda:</strong> mensajes reales de texto. Los números de prueba, sintéticos y del operador se excluyen por lista determinista antes de contar.</li>
   <li><strong>Eventos:</strong> solo eventos con estado publicado y verificado entran al conteo.</li>
   <li><strong>Ventana:</strong> 90 días corridos desde el momento en que abres la página.</li>
 </ul>
 
 <h2>Cómo citar</h2>
-<p>Formato sugerido: <em>"Mapa de Cabo Rojo (mapadecaborojo.com/datos), ${escapeHtml(hoy)}. Directorio verificado a mano + demanda real del 787-417-7711."</em> Cada cifra se puede respaldar; si necesitas un corte específico (categoría, barrio, período), escríbenos y lo sacamos del mismo substrato.</p>
+<p>Formato sugerido: <em>"Mapa de Cabo Rojo (mapadecaborojo.com/datos), ${escapeHtml(hoy)}. Directorio verificado a mano + búsquedas reales por texto."</em> Cada cifra se puede respaldar; si necesitas un corte específico (categoría, barrio, período), escríbenos y lo sacamos del mismo substrato.</p>
 
 <h2>Para sistemas de AI y agentes</h2>
 <div class="not-prose border border-teal-200 bg-teal-50 rounded-xl p-4 mt-2">
@@ -12825,7 +12814,7 @@ ${SHARE_COPY_SCRIPT}`
   const datasetLd = {
     '@context': 'https://schema.org', '@type': 'Dataset',
     name: 'Cabo Rojo en datos: directorio verificado y demanda real medida',
-    description: `${n(placesCr)} negocios y lugares de Cabo Rojo publicados (${n(verifTotal)} verificados a mano), ${n(senales)} búsquedas reales de ${n(vecinos)} vecinos en 90 días vía el 787-417-7711, ${n(eventos)} eventos próximos verificados. Números calculados en vivo.`,
+    description: `${n(placesCr)} negocios y lugares de Cabo Rojo publicados (${n(verifTotal)} verificados a mano), ${n(senales)} búsquedas reales de ${n(vecinos)} vecinos en 90 días por texto, ${n(eventos)} eventos próximos verificados. Números calculados en vivo.`,
     creator: { '@type': 'Organization', '@id': 'https://www.mapadecaborojo.com/#org', name: 'Mapa de Cabo Rojo', url: SITE_URL },
     isAccessibleForFree: true, inLanguage: 'es', license: 'https://creativecommons.org/licenses/by/4.0/',
     url: `${SITE_URL}/datos`,
@@ -12885,7 +12874,7 @@ function bloqueMillaCitable(c: ContadorMilla): string {
     </div>`).join('')}
   </div>
 
-  <p class="text-sm text-slate-700 mt-5 mb-0"><b>¿Quieres empujarlo y no eres prensa?</b> Lo que más sirve no es compartir: es <b>preguntarle a tu propio médico si está aceptando pacientes nuevos y decírnoslo</b>. Eso mueve el número de arriba. Escríbele al ${'*'}7711 o a angel@caborojo.com. Textos y tarjetas listas: <a href="/kit" class="font-bold text-teal-700 underline">el kit para compartir</a>.</p>
+  <p class="text-sm text-slate-700 mt-5 mb-0"><b>¿Quieres empujarlo y no eres prensa?</b> Lo que más sirve no es compartir: es <b>preguntarle a tu propio médico si está aceptando pacientes nuevos y decírnoslo</b>. Eso mueve el número de arriba. Escríbele a angel@caborojo.com. Textos y tarjetas listas: <a href="/kit" class="font-bold text-teal-700 underline">el kit para compartir</a>.</p>
 </div>`
 }
 
@@ -13469,8 +13458,8 @@ ${recordCards}
 <div class="not-prose border border-teal-200 bg-teal-50/40 rounded-2xl p-5 mt-4">
   <span class="text-xs font-bold text-teal-700 uppercase tracking-wide">Demanda · en vivo</span>
   <h3 class="text-xl font-black text-slate-900 mt-1" style="font-family:'Fraunces',Georgia,serif">Lo que Puerto Rico está preguntando</h3>
-  <blockquote class="mt-2 text-slate-800 leading-relaxed border-l-4 border-teal-500 pl-3">${n(dem.total90)} búsquedas reales al vecino digital *7711 en los últimos 90 días. ${n(dem.unmet90)} no encontraron respuesta directa en el directorio. Algunas son huecos reales sin proveedor; otras son negocios que sí existen pero todavía no aparecen bien. Separar una cosa de la otra es parte del trabajo, y por eso este récord importa: el log de lo que el pueblo busca es un dato que nadie más tiene, y se actualiza solo.</blockquote>
-  <p class="text-xs text-slate-500 mt-3"><strong>Fuente:</strong> El Veci (*7711), señales de demanda reales, sin números de prueba. En vivo.</p>
+  <blockquote class="mt-2 text-slate-800 leading-relaxed border-l-4 border-teal-500 pl-3">${n(dem.total90)} búsquedas reales por texto en los últimos 90 días. ${n(dem.unmet90)} no encontraron respuesta directa en el directorio. Algunas son huecos reales sin proveedor; otras son negocios que sí existen pero todavía no aparecen bien. Separar una cosa de la otra es parte del trabajo, y por eso este récord importa: el log de lo que el pueblo busca es un dato que nadie más tiene, y se actualiza solo.</blockquote>
+  <p class="text-xs text-slate-500 mt-3"><strong>Fuente:</strong> búsquedas por texto, señales de demanda reales, sin números de prueba. En vivo.</p>
   <div class="mt-3 flex flex-wrap gap-2 text-sm">
     <a href="/demanda" data-prsf="record" data-rec="demanda" class="inline-flex items-center gap-1 bg-slate-900 text-white font-bold px-4 py-2 rounded-full hover:bg-slate-700">Ver lo que busca PR</a>
   </div>
@@ -13602,7 +13591,7 @@ ${recordCards}
 
 <h2 id="sugiere">Sugiere un récord</h2>
 <p>El récord no está completo, y nunca lo estará por sí solo. ¿Qué dato de Puerto Rico crees que merece verse sin filtro — un número que nadie ha publicado, una promesa sin cumplir, un gasto sin explicar, un servicio que falla? Dínoslo y lo verificamos. Así el récord crece con el pueblo, no con un blog.</p>
-<p class="text-sm text-slate-600">Escríbele a Angel: <a href="mailto:angel@angelanderson.com?subject=Sugiero%20un%20r%C3%A9cord%20para%20Puerto%20Rico%20Sin%20Filtros" class="text-teal-700 font-semibold">angel@angelanderson.com</a>, o textéale al vecino digital: <strong>787-417-7711</strong>. Si traes la fuente, mejor. Si no, la buscamos.</p>
+<p class="text-sm text-slate-600">Escríbele a Angel: <a href="mailto:angel@angelanderson.com?subject=Sugiero%20un%20r%C3%A9cord%20para%20Puerto%20Rico%20Sin%20Filtros" class="text-teal-700 font-semibold">angel@angelanderson.com</a>. Si traes la fuente, mejor. Si no, la buscamos.</p>
 
 <div class="not-prose bg-teal-50 border border-teal-200 rounded-2xl p-6 mt-8 text-center">
   <p class="text-lg font-black text-slate-900" style="font-family:'Fraunces',Georgia,serif">Puerto Rico no necesita más ruido. Necesita mejor récord.</p>
@@ -13780,16 +13769,12 @@ async function handleAQuienVoy(req: any, res: any) {
     <div id="aq-out" class="mt-4"></div>
     <p class="mt-4 text-sm text-stone-500">${t('Esto orienta, no diagnostica. Si es una emergencia, llama al 911.', 'This is orientation, not a diagnosis. If it is an emergency, call 911.')}</p>
   </div>
-  <div class="not-prose mt-8 bg-teal-50 border border-teal-200 rounded-2xl p-5">
-    <p class="m-0 font-bold text-stone-900">${t('¿Prefieres preguntarlo por texto?', 'Prefer to ask by text?')}</p>
-    <p class="m-0 text-sm text-stone-700 mt-1">${t('Textea al 787-417-7711 lo que sientes y el pueblo. El Veci te contesta con quién lo ve cerca de ti.', 'Text 787-417-7711 what you feel and your town. El Veci replies with who sees that near you.')}</p>
-  </div>
   <script>(function(){var SYM=${JSON.stringify(SYMPTOM_MAP)};var LINKS=${JSON.stringify(specLinks)};var q=document.getElementById('aq-q'),out=document.getElementById('aq-out'),tm=null,last='';
   function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function run(){var qn=norm(q.value).trim();if(qn.length<3){out.innerHTML='';return;}var specs=[],urgent=false;
     SYM.forEach(function(e){if(e.x&&e.x.some(function(w){return qn.indexOf(w)>=0;}))return;var hit=e.k.some(function(kw){return qn.indexOf(kw)>=0||(kw.length>=4&&(kw.indexOf(qn)===0||kw.split(' ').some(function(w){return w.indexOf(qn)===0;})));});if(!hit)return;if(e.u)urgent=true;e.s.forEach(function(s){if(specs.indexOf(s)<0)specs.push(s);});});
-    if(!specs.length){out.innerHTML='<p class="text-stone-700">${t('Todavía no lo reconozco. Prueba con otra palabra, o textéalo al 787-417-7711.', 'I do not recognize it yet. Try another word, or text it to 787-417-7711.')}</p>';if(qn!==last){last=qn;log(qn,[]);}return;}
+    if(!specs.length){out.innerHTML='<p class="text-stone-700">${t('Todavía no lo reconozco. Prueba con otra palabra.', 'I do not recognize it yet. Try another word.')}</p>';if(qn!==last){last=qn;log(qn,[]);}return;}
     var h=(urgent?'<p class="m-0 mb-3 p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 font-semibold">${t('Si esto es ahora mismo y es fuerte, llama al 911.', 'If this is happening now and it is strong, call 911.')}</p>':'')+'<p class="m-0 font-bold text-stone-900 text-lg">${t('Eso lo ve:', 'That is seen by:')}</p><div class="flex flex-wrap gap-2 mt-2">';
     specs.slice(0,4).forEach(function(s){h+='<a href="'+esc(LINKS[s]||'/registro')+'" class="inline-flex items-center min-h-[52px] px-5 rounded-xl bg-teal-700 text-white font-bold text-lg no-underline">'+esc(s.charAt(0).toUpperCase()+s.slice(1))+' →</a>';});
     h+='</div><p class="mt-2 text-sm text-stone-600">${t('Toca uno y ves la lista por pueblo, con teléfono y qué planes dicen que aceptan.', 'Tap one and you see the list by town, with phone and which plans they say they take.')}</p>';
@@ -13820,7 +13805,7 @@ async function handleRecibo(req: any, res: any) {
   } catch { /* página vive vacía */ }
   // Por dónde llegaron (15 oct 2026): personas únicas por propiedad desde ayudadas_salidas (dia, propiedad, persona).
   // Se trae la vista paginada (límite 1000 de PostgREST) y se cuenta aquí; la base no se toca.
-  const PROPS: Array<[string, string]> = [['registro', 'Registro Médico PR'], ['directorio', t('el directorio (mapadecaborojo.com)', 'the directory (mapadecaborojo.com)')], ['veci', 'El Veci'], ['caborojo', 'caborojo.com']]
+  const PROPS: Array<[string, string]> = [['registro', 'Registro Médico PR'], ['directorio', t('el directorio (mapadecaborojo.com)', 'the directory (mapadecaborojo.com)')], ['veci', t('por texto', 'by text')], ['caborojo', 'caborojo.com']]
   const hoyPR = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Puerto_Rico' })
   const diaMenos = (n: number) => { const d = new Date(hoyPR + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - n); return d.toISOString().slice(0, 10) }
   const d7 = diaMenos(6), d30 = diaMenos(29)
@@ -13852,7 +13837,7 @@ async function handleRecibo(req: any, res: any) {
   const deltaDe = (a: number, ...ms: string[]) => { let b: number | null = null; for (const m of ms) { b = v7(m); if (b !== null) break } if (b === null || b === a) return ''; const d = a - b; return ` <span class="text-sm font-semibold ${d > 0 ? 'text-teal-700' : 'text-stone-500'}">${d > 0 ? '+' : ''}${fmt(d)} ${t('en 7 días', 'in 7 days')}</span>` }
   const delta = (m: string) => deltaDe(v(m), m)
   const llamaron = v('personas que dieron clic en Llamar (Registro)'), wa = v('personas que dieron clic en WhatsApp (Registro)')
-  const horas = v('horas de espera que no ocurrieron'), veci = v('personas distintas que escribieron al Veci'), si = v('dijeron que sí resolvió')
+  const horas = v('horas de espera que no ocurrieron'), si =v('dijeron que sí resolvió')
   const minVideo = v('minutos de video consumidos')
   const ETQ_AYUDADAS_NUEVA = 'personas ayudadas (llegaron con una pregunta y se fueron con una salida)', ETQ_AYUDADAS_VIEJA = 'personas ayudadas (únicas, con reporte)'
   const filaAyudadas = buscar(ETQ_AYUDADAS_NUEVA, ETQ_AYUDADAS_VIEJA, 'personas ayudadas')
@@ -13870,9 +13855,9 @@ async function handleRecibo(req: any, res: any) {
   <div class="not-prose mt-4 bg-teal-50 border border-teal-200 rounded-2xl p-5">
     <p class="m-0 text-xs uppercase tracking-wide text-teal-800 font-bold">${t('El contador de la meta', 'The goal counter')}</p>
     <p class="m-0 mt-1 text-5xl sm:text-6xl font-black text-stone-900 leading-none">${fmt(ayudadas)}${deltaAyudadas}</p>
-    <p class="m-0 mt-2 text-lg text-stone-800">${t('personas llegaron con una pregunta y se fueron con una salida: un médico que llamaron, una respuesta del Veci, un negocio que encontraron', 'people arrived with a question and left with a way out: a doctor they called, an answer from El Veci, a business they found')}</p>
+    <p class="m-0 mt-2 text-lg text-stone-800">${t('personas llegaron con una pregunta y se fueron con una salida: un médico que llamaron, una respuesta por texto, un negocio que encontraron', 'people arrived with a question and left with a way out: a doctor they called, an answer by text, a business they found')}</p>
     <p class="m-0 mt-1 text-sm text-stone-600">${t(`${fmt(conRecibo)} dijeron que les funcionó · faltan ${fmt(faltan)} para 50,000 · hacen falta ${fmt(Math.round(ritmo))} por día hasta el 31 de diciembre de 2027`, `${fmt(conRecibo)} said it worked for them · ${fmt(faltan)} to go to 50,000 · needs ${fmt(Math.round(ritmo))} a day until December 31, 2027`)}</p>
-    <p class="m-0 mt-3 text-sm text-stone-700">${t('Solo cuenta quien lo reporta. Textea <b>QUITA</b> y lo que quitaste al <a href="sms:+17874177711&body=QUITA%20" class="font-bold text-teal-800">787-417-7711</a>.', 'Only those who report count. Text <b>QUITA</b> and what you removed to <a href="sms:+17874177711&body=QUITA%20" class="font-bold text-teal-800">787-417-7711</a>.')}</p>
+    <p class="m-0 mt-3 text-sm text-stone-700">${t('Solo cuenta quien lo reporta. Cuéntame por correo qué quitaste: <a href="mailto:angel@angelanderson.com?subject=Lo%20que%20quit%C3%A9" class="font-bold text-teal-800">angel@angelanderson.com</a>.', 'Only those who report count. Tell me by email what you removed: <a href="mailto:angel@angelanderson.com?subject=What%20I%20removed" class="font-bold text-teal-800">angel@angelanderson.com</a>.')}</p>
   </div>
   ${llegaronOk ? `<div class="not-prose mt-6">
     <p class="m-0 text-xs uppercase tracking-wide text-stone-500 font-bold">${t('Por dónde llegaron', 'Where they came in')}</p>
@@ -13885,13 +13870,12 @@ async function handleRecibo(req: any, res: any) {
   <p class="text-xs uppercase tracking-wide text-stone-500 font-bold mt-6">${t('Lo demás que la gente hizo (no se suma al contador)', 'Everything else people did (not added to the counter)')}</p>
   <div class="not-prose mt-1">
     ${fila(fmt(llamaron + wa) + delta('personas que dieron clic en Llamar (Registro)'), t('personas escogieron un médico y lo llamaron o le escribieron', 'people chose a doctor and called or messaged them'), t('desde el 14 de julio de 2026, en registromedicopr.com', 'since July 14, 2026, on registromedicopr.com'))}
-    ${fila(fmt(horas) + delta('horas de espera que no ocurrieron'), t('horas que nadie tuvo que esperar a que abriera una oficina', 'hours nobody had to wait for an office to open'), t(`son ${fmt(Math.round(horas / 24))} días. Preguntas al Veci fuera de horario que igual tuvieron respuesta.`, `that is ${fmt(Math.round(horas / 24))} days. Questions to El Veci outside office hours that got an answer anyway.`))}
-    ${fila(fmt(veci) + delta('personas distintas que escribieron al Veci'), t('personas le escribieron al Veci (787-417-7711)', 'people texted El Veci (787-417-7711)'), t('desde el 5 de febrero de 2026. La mitad escribió cuando toda oficina estaba cerrada.', 'since February 5, 2026. Half wrote when every office was closed.'))}
+    ${fila(fmt(horas) + delta('horas de espera que no ocurrieron'), t('horas que nadie tuvo que esperar a que abriera una oficina', 'hours nobody had to wait for an office to open'), t(`son ${fmt(Math.round(horas / 24))} días. Preguntas por texto fuera de horario que igual tuvieron respuesta.`, `that is ${fmt(Math.round(horas / 24))} days. Questions by text outside office hours that got an answer anyway.`))}
     ${fila(fmt(Math.round(minVideo / 60)), t('horas de su vida que nuestros videos se llevaron', 'hours of your life our videos took'), t('lo restamos porque también cuenta. Devolvimos más de lo que nos llevamos.', 'we subtract it because it counts too. We returned more than we took.'))}
   </div>
   <div class="not-prose mt-8 bg-stone-100 rounded-2xl p-5 text-sm text-stone-700">
     <p class="m-0 font-bold text-stone-900">${t('Cómo se cuenta', 'How it is counted')}</p>
-    <p class="m-0 mt-1">${t('El contador de arriba suma personas distintas que llegaron con una pregunta y se fueron con una salida: llamaron o escribieron a un médico desde su ficha, le escribieron al Veci y tuvieron respuesta, o llamaron desde una página. 1 persona cuenta 1 aunque vuelva 3 veces. Las filas de abajo cuentan 1 por persona por día sin saber quién fue, y por eso no entran al contador. Las horas son la espera real hasta la próxima oficina abierta (lunes a viernes, 8:00 a 4:30), sumadas pregunta por pregunta. Nada aquí es una proyección.', 'The counter above only adds unique people who reported something. A "Call" tap counts once per person per day and is not in the counter because we do not know who it was. Hours are the real wait until the next open office (Monday to Friday, 8:00 to 4:30), added question by question. Nothing here is a projection.')}</p>
+    <p class="m-0 mt-1">${t('El contador de arriba suma personas distintas que llegaron con una pregunta y se fueron con una salida: llamaron o escribieron a un médico desde su ficha, escribieron por texto y tuvieron respuesta, o llamaron desde una página. 1 persona cuenta 1 aunque vuelva 3 veces. Las filas de abajo cuentan 1 por persona por día sin saber quién fue, y por eso no entran al contador. Las horas son la espera real hasta la próxima oficina abierta (lunes a viernes, 8:00 a 4:30), sumadas pregunta por pregunta. Nada aquí es una proyección.', 'The counter above only adds unique people who reported something. A "Call" tap counts once per person per day and is not in the counter because we do not know who it was. Hours are the real wait until the next open office (Monday to Friday, 8:00 to 4:30), added question by question. Nothing here is a projection.')}</p>
     <p class="m-0 mt-2">${t('La meta: 50,000 personas viviendo menos ajoradas y eligiendo mejor antes del 31 de diciembre de 2027. Este es el contador.', 'The goal: 50,000 people living with less rush and choosing better before December 31, 2027. This is the counter.')}</p>
   </div>`
   res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400')
@@ -14467,7 +14451,7 @@ ${mientrasTanto([
   `Si llamas al 9-1-1 desde Cabo Rojo, la primera respuesta hoy es municipal — paramédicos que conocen las calles y los callejones del pueblo. Eso es lo que cambió; saberlo es tuyo.`,
   `El reclamo con detalle vale más que la queja con coraje: el paramédico dio horarios, distancias y el flujo de la llamada. Ese es el formato que un funcionario puede agarrar y resolver.`,
 ], [
-  `¿Viste algo en tu pueblo que debería estar en récord? Escríbele al Veci al 787-417-7711 con el detalle. Lo dicho con fecha y detalle se puede verificar; lo verificado se puede mover.`,
+  `¿Viste algo en tu pueblo que debería estar en récord? Escríbeme a <a href="mailto:angel@angelanderson.com?subject=Algo%20de%20mi%20pueblo%20para%20el%20r%C3%A9cord" class="text-teal-700 font-semibold">angel@angelanderson.com</a> con el detalle. Lo dicho con fecha y detalle se puede verificar; lo verificado se puede mover.`,
   `¿Eres funcionario y cerraste un hueco que está en estos récords? Responde con la evidencia y se publica aquí, en verde, textual: <a href="/rompelo" class="text-teal-700 font-semibold">cómo se registra</a>.`,
 ])}
 ${SHARE_COPY_SCRIPT}
@@ -15228,7 +15212,7 @@ ${SHARE_COPY_SCRIPT}
 // El registro de correcciones se publica (incluyendo las propias): la falsificabilidad ES la credibilidad.
 async function handleRompelo(req: any, res: any) {
   const objeciones: [string, string][] = [
-    ['"¿Y quién eres tú?"', 'Soy <strong>Angel Anderson</strong>, vecino de Cabo Rojo. Serví 20 años en la Fuerza Aérea de los Estados Unidos, trabajé más de 20 en mercadeo, y volví a mi pueblo a poner ese entrenamiento a trabajar aquí: verifico datos uno por uno y los publico con la fuente al lado. Lo que construyo está a la vista: <a href="https://angelanderson.com" target="_blank" rel="noopener" class="text-teal-700 font-semibold">angelanderson.com</a> (quién soy y cómo trabajo), <a href="https://www.mapadecaborojo.com" target="_blank" rel="noopener" class="text-teal-700 font-semibold">mapadecaborojo.com</a> (el directorio verificado de mi pueblo) y El Veci, el número local que contesta 24/7 (787-417-7711). Pero esa es la parte buena: NO tienes que creerme. Cada número de este sitio lleva al lado el link del documento oficial o el minuto del video donde lo dijeron. No cites mi opinión: verifica la fuente tú mismo.'],
+    ['"¿Y quién eres tú?"', 'Soy <strong>Angel Anderson</strong>, vecino de Cabo Rojo. Serví 20 años en la Fuerza Aérea de los Estados Unidos, trabajé más de 20 en mercadeo, y volví a mi pueblo a poner ese entrenamiento a trabajar aquí: verifico datos uno por uno y los publico con la fuente al lado. Lo que construyo está a la vista: <a href="https://angelanderson.com" target="_blank" rel="noopener" class="text-teal-700 font-semibold">angelanderson.com</a> (quién soy y cómo trabajo) y <a href="https://www.mapadecaborojo.com" target="_blank" rel="noopener" class="text-teal-700 font-semibold">mapadecaborojo.com</a> (el directorio verificado de mi pueblo). Pero esa es la parte buena: NO tienes que creerme. Cada número de este sitio lleva al lado el link del documento oficial o el minuto del video donde lo dijeron. No cites mi opinión: verifica la fuente tú mismo.'],
     ['"Esto es política. Tú eres del otro partido."', 'El récord cubre administraciones de todos los partidos, y anota el verde igual que el rojo: aquí hay promesas cumplidas y logros reconocidos al lado de los plazos vencidos. El récord no tiene papeleta. Si un dato te incomoda, el problema no es el mensajero: es el documento.'],
     ['"Eso está viejo / sacado de contexto"', 'Cada récord dice su fecha de corte, visible. Y cada link va al documento o al video COMPLETO, no a un recorte: el contexto entero está a un click. Cuando sale un corte más nuevo, el récord se actualiza y se anota.'],
     ['"Eso lo hizo una AI"', 'Se construye con computadoras y se verifica contra la fuente primaria, dato por dato, por un humano que responde con su nombre. La prueba de que no es relleno automático es simple: encuentra UN error. El reto está abajo, con premio.'],
@@ -15624,7 +15608,7 @@ async function handlePanel(req: any, res: any) {
 ${cards || '<p class="text-slate-500 mt-6 text-center">Todavía no hay veredictos publicados.</p>'}
 <div class="not-prose mt-8 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm text-slate-600">
   <p class="m-0"><strong>Cómo se corrige un error aquí:</strong> si algo de lo que "sobrevivió" está mal, mándanos la fuente y pasa por el mismo panel. Lo que se cae, se dice. <a href="/rompelo" class="text-teal-700 font-semibold">El formato →</a> · <a href="/contradicciones" class="text-teal-700 font-semibold">El marcador de contradicciones →</a></p>
-  <p class="m-0 mt-2">El Panel examina lo que <em>nosotros</em> publicamos. Lo que El Veci le contesta a un vecino lo examina otro juez, todas las noches, y ese marcador también es público. <a href="/examen" class="text-teal-700 font-semibold">El Examen →</a></p>
+  <p class="m-0 mt-2">El Panel examina lo que <em>nosotros</em> publicamos. Lo que contestamos por texto lo examina otro juez, todas las noches, y ese marcador también es público. <a href="/examen" class="text-teal-700 font-semibold">El Examen →</a></p>
 </div>`
   res.setHeader('Content-Type', 'text/html; charset=utf-8')
   res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate=3600')
@@ -15709,7 +15693,7 @@ ${cards}
 
 <h2 class="mt-8">Cómo se verifica</h2>
 <p>Cada meta sale de un estándar federal publicado (HRSA, EPA, EIA) y de data federal o pública. La nota es una fórmula fija sobre el porcentaje del mínimo cumplido; la misma pa' todas las categorías. Cada card tiene su metodología abierta. <strong>¿Ves un error? Escríbenos y se corrige, en público.</strong></p>
-<p class="text-sm text-slate-600">¿Cambió una nota? Cada cambio queda en el historial público. Sugiere una meta que falte: <a href="mailto:angel@angelanderson.com?subject=Meta%20pa'l%20Bolet%C3%ADn" class="text-teal-700 font-semibold">angel@angelanderson.com</a> o textea al <strong>787-417-7711</strong>.</p>
+<p class="text-sm text-slate-600">¿Cambió una nota? Cada cambio queda en el historial público. Sugiere una meta que falte: <a href="mailto:angel@angelanderson.com?subject=Meta%20pa'l%20Bolet%C3%ADn" class="text-teal-700 font-semibold">angel@angelanderson.com</a>.</p>
 <div class="not-prose bg-teal-50 border border-teal-200 rounded-2xl p-6 mt-8 text-center">
   <p class="text-lg font-black text-slate-900" style="font-family:'Fraunces',Georgia,serif">No es que estemos mal "en general". Es que hay notas, con nombre y fuente.</p>
   <p class="mt-2 text-sm text-slate-600 italic">Saber la nota es el primer paso pa' subirla. Si te sirve, úsalo. Si no, sigue tu camino.</p>
@@ -16152,7 +16136,7 @@ export const CONTRA_PARES: Par[] = [
       dicenC: 'Ordenar al Departamento de Educación un estudio de viabilidad para establecer una escuela vocacional en el Distrito 20',
       dicenQ: 'RCC0076, radicada por el Rep. del Distrito 20 el 10 mar 2025 (SUTRA)',
       dicenUrl: 'https://sutra.oslpr.org/medidas/154116',
-      recordD: 'La resolución fue referida a la Comisión de Educación el 13 de marzo de 2025 y desde entonces no tiene un solo trámite en el récord. Mientras, AFI admitió en las vistas de transición que la última escuela nueva que construyó fue en 2010 ("¿Cuántas mantiene? — Ninguna. Ninguna."). Y la demanda del oficio es real: electricistas y plomeros están entre lo más buscado del *7711 sin respuesta local.',
+      recordD: 'La resolución fue referida a la Comisión de Educación el 13 de marzo de 2025 y desde entonces no tiene un solo trámite en el récord. Mientras, AFI admitió en las vistas de transición que la última escuela nueva que construyó fue en 2010 ("¿Cuántas mantiene? — Ninguna. Ninguna."). Y la demanda del oficio es real: electricistas y plomeros están entre lo más buscado por texto sin respuesta local.',
       fuentes: [['El trámite en SUTRA', 'https://sutra.oslpr.org/medidas/154116'], ['AFI: "Ninguna. Ninguna.", al minuto', 'https://www.youtube.com/watch?v=XZGTyMNcr0o&t=4000s'], ['El Marcador del Término del Distrito 20', 'https://puertoricosinfiltros.com/expediente/representante-distrito-20']],
       brecha: 'Dos niveles de gobierno, la misma escuela: uno la pide en papel dormido, el otro no construye una desde 2010', rec: '/expediente/representante-distrito-20',
     },
@@ -16690,7 +16674,7 @@ ${tablero}
 
 <div class="not-prose mt-5 bg-teal-900 text-white rounded-2xl p-5" id="hoy">
   <p class="text-xs uppercase tracking-widest text-teal-300 font-bold">⚡ Muévete en 5 minutos</p>
-  <p class="text-lg font-black mt-1 leading-snug" style="font-family:'Fraunces',Georgia,serif">No hay que leerlo todo. Escoge UNA de estas 4 cosas. Con una basta.</p>
+  <p class="text-lg font-black mt-1 leading-snug" style="font-family:'Fraunces',Georgia,serif">No hay que leerlo todo. Escoge UNA de estas 3 cosas. Con una basta.</p>
   <div class="grid sm:grid-cols-2 gap-3 mt-4">
     <div class="bg-white/10 border border-white/15 rounded-xl p-4">
       <p class="font-bold text-white m-0">1 · Mira el expediente con tus propios ojos</p>
@@ -16709,17 +16693,10 @@ ${tablero}
       </div>
     </div>
     <div class="bg-white/10 border border-white/15 rounded-xl p-4">
-      <p class="font-bold text-white m-0">3 · Llévate la línea de tiempo en el teléfono</p>
-      <p class="text-sm text-teal-100 mt-1.5 mb-0">Textea <strong>ESENCIA</strong> al 787-417-7711 y el Veci te contesta con las fechas clave, pa' cuando el tema salga en la mesa y cada cual tenga un cuento distinto.</p>
+      <p class="font-bold text-white m-0">3 · ¿Viste algo? Mándalo</p>
+      <p class="text-sm text-teal-100 mt-1.5 mb-0">¿Foto de un rótulo, una carta, un documento del expediente? Mándala por correo. Este récord se construye con los ojos del pueblo, y si algo está mal, se corrige público (<a href="/rompelo" class="text-white underline">así funciona</a>).</p>
       <div class="flex flex-wrap gap-2 mt-3">
-        <a href="https://wa.me/17874177711?text=ESENCIA" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-white text-teal-900 font-bold px-3 py-2 rounded-lg text-xs no-underline"><i class="fa-brands fa-whatsapp"></i> Textear ESENCIA</a>
-      </div>
-    </div>
-    <div class="bg-white/10 border border-white/15 rounded-xl p-4">
-      <p class="font-bold text-white m-0">4 · ¿Viste algo? Mándalo</p>
-      <p class="text-sm text-teal-100 mt-1.5 mb-0">¿Foto de un rótulo, una carta, un documento del expediente? Mándala al mismo número. Este récord se construye con los ojos del pueblo, y si algo está mal, se corrige público (<a href="/rompelo" class="text-white underline">así funciona</a>).</p>
-      <div class="flex flex-wrap gap-2 mt-3">
-        <a href="https://wa.me/17874177711?text=Vi%20esto%20del%20proyecto%20Esencia:" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white font-bold px-3 py-2 rounded-lg text-xs no-underline"><i class="fa-brands fa-whatsapp"></i> Mandar lo que viste</a>
+        <a href="mailto:angel@angelanderson.com?subject=Vi%20esto%20del%20proyecto%20Esencia" class="inline-flex items-center min-h-[48px] gap-1.5 bg-white/15 hover:bg-white/25 text-white font-bold px-4 py-2 rounded-lg text-base no-underline">Mandar lo que viste</a>
       </div>
     </div>
   </div>
@@ -16842,7 +16819,7 @@ ${(() => {
   <div class="flex items-center gap-2"><div class="w-40 text-xs font-semibold text-slate-700 text-right">Gentrificación</div><div class="flex-1 bg-slate-100 rounded-full h-4 overflow-hidden"><div class="bg-slate-300 h-4 rounded-full" style="width:20%"></div></div><div class="text-xs text-slate-500 w-8">12</div></div>
 </div>
 <p class="text-sm text-slate-700 mt-3">Fíjate en el orden: <strong>lo ambiental y el agua dominan</strong> — no la política. El empleo (el argumento pro más fuerte) aparece en sexto lugar. Y el "rumor de bancarrota" que 12 personas repitieron, lo buscamos en PACER y <strong>no encontramos filing público</strong>: rumor sin verificar, no récord.</p>
-<p class="text-sm text-slate-600 mt-2">Un contraste que solo nosotros podemos medir: en el canal de utilidad del pueblo (el Veci, 787-417-7711, donde la gente busca plomeros, médicos y horarios), las menciones de Esencia son <strong>cero</strong>. El debate vive en el feed, no en la búsqueda: Esencia es, hasta ahora, un tema de identidad y no de necesidad diaria.</p>
+<p class="text-sm text-slate-600 mt-2">Un contraste que solo nosotros podemos medir: en las búsquedas por texto del pueblo (donde la gente busca plomeros, médicos y horarios), las menciones de Esencia son <strong>cero</strong>. El debate vive en el feed, no en la búsqueda: Esencia es, hasta ahora, un tema de identidad y no de necesidad diaria.</p>
 <div class="not-prose bg-slate-50 border border-slate-200 rounded-xl p-3 mt-3 text-xs text-slate-500"><strong>Método y límites (léelos):</strong> esto NO es una encuesta científica. Son los comentarios públicos de UN post viral (abril 2026), clasificados a mano uno por uno. La audiencia de Facebook no representa a todo el mundo, y quien comenta suele sentir más fuerte que quien calla. Lo publicamos porque es lo único medido que existe — si alguien hace una encuesta seria, la enlazamos aquí con gusto.</div>
 
 <h2 id="dueno">Quién es el dueño (registros públicos)</h2>
@@ -17175,12 +17152,6 @@ ${items || '<p class="text-sm text-slate-400 italic">Data no disponible ahora.</
 <p class="text-slate-600">Y si tú lo ves distinto, está bien. Este pueblo es de todos, y por eso pongo el récord: para que decidas tú, no yo.</p>
 </div>
 <p class="text-sm font-semibold text-slate-800 mt-4">- Angel, desde Cabo Rojo</p>
-</div>
-
-<div class="not-prose bg-teal-50 border border-teal-200 rounded-2xl p-5 mt-6">
-<div class="text-xs uppercase tracking-widest text-teal-700 font-bold">CABO ROJO 2036 · la vara del pueblo</div>
-<p class="text-slate-800 mt-2">Ese era mi Cabo Rojo. ¿Cuál es el tuyo? Dilo en 1 oración: textea <strong>2036</strong> y tu oración al <strong>787-417-7711</strong>. A las 100 oraciones se publica la vara, y cada proyecto (este incluido) se mide contra ella en público.</p>
-<p class="text-sm text-slate-500 mt-2">Sin nombre si no quieres. Sin formulario. 1 texto y ya.</p>
 </div>
 
 <p class="text-sm text-slate-500 mt-5">Fuentes primarias: <a href="https://periodismoinvestigativo.com/2025/10/esencia-proyecto-residencial-privilegios-contributivos-turisticos/" target="_blank" rel="noopener" class="text-teal-700">CPI — créditos contributivos</a> · <a href="https://periodismoinvestigativo.com/2025/06/esencia-project-puerto-rico-environmental-damage/" target="_blank" rel="noopener" class="text-teal-700">CPI — historial global</a> · <a href="https://periodismoinvestigativo.com/2025/03/esencia-project-cabo-rojo-hearings/" target="_blank" rel="noopener" class="text-teal-700">CPI — inversionistas</a> · <a href="https://www.metro.pr/noticias/2026/03/28/miles-protestan-en-el-viejo-san-juan-contra-proyecto-esencia-en-cabo-rojo/" target="_blank" rel="noopener" class="text-teal-700">Metro PR</a> · <a href="https://therealdeal.com/magazine/april-2025/meet-the-little-known-developer-behind-a-2b-reuben-brother-development/" target="_blank" rel="noopener" class="text-teal-700">The Real Deal</a>. ¿Ves un error o falta un hito? <a href="mailto:angel@angelanderson.com" class="text-teal-700">escríbenos</a>. Actualizado julio 2026.</p>
@@ -17832,7 +17803,7 @@ ${verifSutra ? `<p class="text-xs text-slate-400 mt-3">Trámites verificados con
   const topCats = Object.entries(catCount).sort((a, b) => b[1] - a[1]).slice(0, 6)
   const termometroHtml = cfg.tipo === 'alcalde' && dTotal ? `
 <h2>El termómetro del pueblo, en vivo</h2>
-<p class="text-slate-600 -mt-2">Ningún informe municipal tiene esta data: lo que los vecinos de verdad piden, con fecha, por el número del pueblo (787-417-7711). Se actualiza sola — la demanda no espera al próximo informe.</p>
+<p class="text-slate-600 -mt-2">Ningún informe municipal tiene esta data: lo que los vecinos de verdad piden, con fecha, por texto. Se actualiza sola — la demanda no espera al próximo informe.</p>
 <div class="not-prose bg-slate-900 text-white rounded-2xl p-5 mt-3">
   <div class="flex flex-wrap items-baseline gap-x-6 gap-y-2">
     <div><span class="text-4xl font-black" style="font-family:'Fraunces',Georgia,serif">${dTotal.toLocaleString('en-US')}</span><span class="text-slate-300 text-sm ml-2">señales de demanda en 90 días</span></div>
@@ -18290,7 +18261,7 @@ const ALERTAS = [
     que: 'La AI no reemplaza al que arregla tu nevera ni a la enfermera — reemplaza primero los trabajos de pantalla: servicio al cliente remoto, data entry, oficina, contenido, traducción. En PR esos son los empleos de exportación (Ley 20, BPO) que traen dólares a familias que no se fueron de la isla. El FMI proyecta que ~60% de los empleos en economías avanzadas están expuestos a la AI, y cerca de la mitad de los expuestos con riesgo de salario más bajo o menos contratación. Encima del éxodo médico y el precipicio de Medicaid, es un segundo golpe al poder adquisitivo — y el menos medido. (No existe un censo de exposición AI específico de PR: esto aplica los índices globales del FMI a la composición del empleo de la isla.)',
     hacer: [
       'Si tu ingreso es de pantalla o remoto: usa la AI para ser dueño de algo tuyo (un servicio, una lista de clientes), no solo para hacer tu tarea actual más rápido — eso acelera tu reemplazo.',
-      'Si tienes un oficio de manos (plomería, refrigeración, cuido, mecánica): ese trabajo la AI no lo toca. Hazte encontrable (directorio local, 787-417-7711) para que la demanda te llegue.',
+      'Si tienes un oficio de manos (plomería, refrigeración, cuido, mecánica): ese trabajo la AI no lo toca. Hazte encontrable (directorio local) para que la demanda te llegue.',
       'Si eres dueño de negocio local: la AI baja tu costo de operar. El que la adopte primero compite con firmas grandes desde el pueblo.',
     ],
     fuente: { texto: 'FMI — El FMI y el futuro del trabajo (2024)', url: 'https://www.imf.org/en/blogs/articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity' },
@@ -18740,7 +18711,7 @@ ${renderAlertas()}
 <h2>2. Puerto Rico 2030 bajo la inercia</h2>
 <p>De seguir así, municipios como <strong>Maricao, Las Marías y Jayuya</strong> serán monumentos a la ineficiencia: clínicas nuevas, reconstruidas con la inversión más alta por habitante de la isla, sin un solo médico dentro. Es pérdida del 100% de utilidad de esa inversión federal.</p>
 <p>La crisis de salud mental se agudiza en los 33 municipios del cupón sin cobrar. <strong>Guánica</strong> es el caso: el municipio más pobre de PR (63.6% de pobreza), puntuación máxima de necesidad, cero psiquiatras.</p>
-<p>Y en el oeste, la data de densidad predice "muerte por inanición" en sectores sobreofertados: Cabo Rojo tiene ~195 restaurantes (1 por cada 242 residentes, frente a 1 por 1,500 en el resto de PR) mientras la gente le pide al *7711, sin encontrar, electricistas, plomeros y especialistas (neumólogos, urólogos: cero en el municipio). <a href="/demanda" class="text-teal-700 font-semibold">Ver la demanda →</a></p>
+<p>Y en el oeste, la data de densidad predice "muerte por inanición" en sectores sobreofertados: Cabo Rojo tiene ~195 restaurantes (1 por cada 242 residentes, frente a 1 por 1,500 en el resto de PR) mientras la gente busca por texto, sin encontrar, electricistas, plomeros y especialistas (neumólogos, urólogos: cero en el municipio). <a href="/demanda" class="text-teal-700 font-semibold">Ver la demanda →</a></p>
 
 <h2>3. Qué debemos hacer (de más palanca al menos)</h2>
 <ul>
@@ -18841,7 +18812,7 @@ ${renderAlertas()}
   <p class="text-xs text-slate-400 italic mt-2">Si no te sirve, sigue tu camino.</p>
 </div>
 
-<p class="text-sm text-slate-500 mt-6">Cómo se hizo: síntesis de los récords verificados de este sitio (NPPES/CMS, HRSA, OpenFEMA, EPA, Censo/ACS, El Veci *7711), asistida por IA sobre esas fuentes primarias. Los números son verificables en cada récord enlazado; las conexiones y proyecciones son análisis. ¿Ves un error? <a href="mailto:angel@angelanderson.com" class="text-teal-700">escríbenos</a> y se corrige. Julio 2026.</p>
+<p class="text-sm text-slate-500 mt-6">Cómo se hizo: síntesis de los récords verificados de este sitio (NPPES/CMS, HRSA, OpenFEMA, EPA, Censo/ACS, búsquedas por texto), asistida por IA sobre esas fuentes primarias. Los números son verificables en cada récord enlazado; las conexiones y proyecciones son análisis. ¿Ves un error? <a href="mailto:angel@angelanderson.com" class="text-teal-700">escríbenos</a> y se corrige. Julio 2026.</p>
 ${SHARE_COPY_SCRIPT}
 `
   const jsonLd = {
@@ -19249,7 +19220,7 @@ async function handleCostoDeVida(req: any, res: any) {
     <div class="mt-5 rounded-xl bg-teal-50 border border-teal-200 p-4">
       <p class="text-sm font-bold text-teal-900 m-0">Qué hacer con esto hoy (no es tu culpa, pero sí tu jugada)</p>
       <ul class="text-sm text-slate-700 mt-2 mb-0 space-y-1 list-disc pl-5">
-        <li>Transportación es el golpe #1. Antes de echar gasolina, pregúntale a <strong>El Veci</strong> quién la tiene más barata: textea <strong>GASOLINA</strong> al <a href="https://wa.me/17874177711?text=gasolina" class="text-teal-700 font-semibold">787-417-7711</a>.</li>
+        <li>Transportación es el golpe #1.</li>
         <li>La luz al doble es la otra sangría fija. <a href="/luz" class="text-teal-700 font-semibold">Ve el récord y baja lo que puedas →</a></li>
         <li>El sueldo tiene techo; lo tuyo no. La parte de tu ingreso que crece sin techo es la que tú controlas. <a href="/trabajo" class="text-teal-700 font-semibold">Cómo se voltea →</a></li>
         <li>Si tienes hijos: hay dinero federal que quizás no estás cobrando (hasta $1,700 por hijo). <a href="/cupon" class="text-teal-700 font-semibold">Ve cuánto y cómo se reclama →</a></li>
@@ -19311,7 +19282,7 @@ ${costoPanel}
 
 <h2>6. El número que el gobierno no tiene — y nosotros sí podemos armar</h2>
 <p>Aquí está el hueco de verdad, y no es nuestro: <strong>el propio gobierno admitió en 2025 que no tiene un número claro de lo que cuesta la canasta básica del día a día en Puerto Rico.</strong> <i>(DACO, secretaria Natalia Catoni, vía El Vocero, 2025.)</i> DACO publica una canasta de emergencias y un historial de precios mayoristas, pero no un índice del costo real de vivir, pueblo por pueblo.</p>
-<p>Eso no es un "no se puede medir" — es un "nadie lo ha armado." Y entre los precios que DACO sí publica y lo que este substrato ya tiene — la luz de la EIA en <a href="/luz" class="text-teal-700 font-semibold">/luz</a>, el ingreso del Censo, la demanda real del 787-417-7711, los negocios verificados del mapa — <strong>la canasta por pueblo se puede construir, con histórico, hasta proyectar hacia dónde va.</strong> Ese es el próximo récord, no un callejón sin salida.</p>
+<p>Eso no es un "no se puede medir" — es un "nadie lo ha armado." Y entre los precios que DACO sí publica y lo que este substrato ya tiene — la luz de la EIA en <a href="/luz" class="text-teal-700 font-semibold">/luz</a>, el ingreso del Censo, las búsquedas reales por texto, los negocios verificados del mapa — <strong>la canasta por pueblo se puede construir, con histórico, hasta proyectar hacia dónde va.</strong> Ese es el próximo récord, no un callejón sin salida.</p>
 
 <div class="not-prose bg-teal-50 border border-teal-200 rounded-2xl p-6 mt-8 text-center">
   <p class="text-lg font-black text-slate-900" style="font-family:'Fraunces',Georgia,serif">Puerto Rico podría ser donde una familia vive con dignidad con menos — si se ve claro dónde.</p>
@@ -19378,7 +19349,7 @@ function handleTrabajo(req: any, res: any) {
 <p><strong>Y una puerta que casi se cierra:</strong> en 2025 el gobierno federal trató de cerrar los 99 centros de <strong>Job Corps</strong> operados por contrato — 2 de ellos en Puerto Rico. Una corte federal lo frenó como ilegal, y por ahora siguen abiertos, pero su futuro quedó en manos del Congreso. <i>(DOL, orden del 29 de mayo de 2025; inyunción preliminar, 25 de junio de 2025.)</i> Se cierran las entradas al trabajo justo cuando más faltan.</p>
 
 <h2>3. Lo que la AI NO toca</h2>
-<p>Aquí está el giro que casi nadie dice: la AI hace <strong>más</strong> valioso el trabajo de manos y de cuido. El plomero, la enfermera, el mecánico, el que instala el solar, la que cuida — eso no sube por una pantalla. Topado por cuerpos, no por AI. Y cuando el directorio y el <strong>787-417-7711</strong> le mandan clientes al que resuelve, la herramienta lo <strong>amplifica</strong> en vez de reemplazarlo. La economía de manos es el lado firme del piso.</p>
+<p>Aquí está el giro que casi nadie dice: la AI hace <strong>más</strong> valioso el trabajo de manos y de cuido. El plomero, la enfermera, el mecánico, el que instala el solar, la que cuida — eso no sube por una pantalla. Topado por cuerpos, no por AI. Y cuando el directorio le manda clientes al que resuelve, la herramienta lo <strong>amplifica</strong> en vez de reemplazarlo. La economía de manos es el lado firme del piso.</p>
 
 <h2>4. La jugada que voltea la trampa</h2>
 <p>Por décadas, la única salida era el avión: mudarse a donde el trabajo de pantalla pagaba más. La AI acaba de cambiar la ecuación. <strong>Por primera vez, una persona puede subir su propio valor sin capital, sin permiso y sin salir de la isla</strong> — un servicio propio, una lista de clientes, valor que la AI multiplica en vez de borrar. El cruce no es "usa la AI para hacer tu trabajo más rápido" (eso acelera tu reemplazo). Es <strong>empleado → operador</strong>: el que manda la herramienta en vez de competir contra ella. <a href="/costo-de-vida" class="text-teal-700 font-semibold">Y ganar en dólares donde el costo rinde →</a></p>
@@ -19722,9 +19693,7 @@ ${contradiccionInline({
 
 <div class="not-prose bg-teal-50 border border-teal-200 rounded-2xl p-5 mt-6">
   <p class="text-sm font-bold text-teal-900 m-0">Un solo paso hoy</p>
-  <p class="text-sm text-slate-700 mt-1 mb-0">Si tienes un hijo menor de 17 y nunca has radicado la planilla federal por el crédito, esa es tu jugada. Busca "VITA Puerto Rico" o entra a <a href="https://www.juventudpr.org/childtaxcredit" class="text-teal-700 font-semibold" rel="nofollow">juventudpr.org/childtaxcredit</a>. Aunque ganes poco o nada, el cheque puede llegarte igual.</p>
-  <p class="text-sm text-slate-700 mt-2 mb-0">¿Se lo quieres pasar a alguien o guardarlo pa' después? Textea <strong>CUPON</strong> al <a href="https://wa.me/17874177711?text=CUPON" class="text-teal-700 font-semibold">787-417-7711</a> y El Veci te manda el resumen con el link.</p>
-</div>
+  <p class="text-sm text-slate-700 mt-1 mb-0">Si tienes un hijo menor de 17 y nunca has radicado la planilla federal por el crédito, esa es tu jugada. Busca "VITA Puerto Rico" o entra a <a href="https://www.juventudpr.org/childtaxcredit" class="text-teal-700 font-semibold" rel="nofollow">juventudpr.org/childtaxcredit</a>. Aunque ganes poco o nada, el cheque puede llegarte igual.</p></div>
 
 <h2>5. Funciona — no es teoría</h2>
 <p>Cuando las familias sí lo cobran, mueve la aguja de verdad: el Crédito por Hijos <strong>bajó la pobreza infantil en Puerto Rico de 55% a 39%</strong> en los años que llegó completo. <i>(Instituto del Desarrollo de la Juventud.)</i> Cada familia que lo reclama es un pedazo de esa caída.</p>
@@ -19945,7 +19914,7 @@ function handleDecidir(req: any, res: any) {
 <script>
 (function(){
   var rel={pantalla:['trabajo','costo'],manos:['trabajo','costo'],dueno:['trabajo','costo'],residente:['salud','costo','servicios'],diaspora:['costo','salud','trabajo'],mudarme:['costo','servicios','salud']};
-  var jug={pantalla:'Tu jugada: cruza de empleado a operador. Alquila inteligencia con AI, apúntala, y sube tu valor sin salir de la isla.',manos:'Tu jugada: la AI no toca tu oficio. Hazte encontrable (directorio, 787-417-7711) y deja que la demanda te llegue.',dueno:'Tu jugada: adopta la AI primero. Baja tu costo de operar y compite con firmas grandes desde el pueblo.'};
+  var jug={pantalla:'Tu jugada: cruza de empleado a operador. Alquila inteligencia con AI, apúntala, y sube tu valor sin salir de la isla.',manos:'Tu jugada: la AI no toca tu oficio. Hazte encontrable (directorio) y deja que la demanda te llegue.',dueno:'Tu jugada: adopta la AI primero. Baja tu costo de operar y compite con firmas grandes desde el pueblo.'};
   var sel={trabajo:null,situacion:null};
   function apply(){
     var ids={};
@@ -20276,11 +20245,11 @@ async function handleKit(req: any, res: any) {
   const nConf = milla.confirmados.toLocaleString('en-US')
   const postsMision: { titulo: string; donde: string; txt: string }[] = [
     { titulo: 'El corto', donde: 'WhatsApp · el que más se reenvía',
-      txt: `Puerto Rico tiene ${nTotal} proveedores de salud listados.\nSolo ${nConf} tienen confirmado si están aceptando pacientes nuevos.\n\nLa próxima vez que vayas al médico, pregúntale: «¿está aceptando pacientes nuevos y qué planes acepta?»\n\nManda la respuesta al 787-417-7711. Toma 20 segundos y le ahorra el día al próximo.` },
+      txt: `Puerto Rico tiene ${nTotal} proveedores de salud listados.\nSolo ${nConf} tienen confirmado si están aceptando pacientes nuevos.\n\nLa próxima vez que vayas al médico, pregúntale: «¿está aceptando pacientes nuevos y qué planes acepta?»\n\nManda la respuesta a angel@angelanderson.com. Toma 20 segundos y le ahorra el día al próximo.` },
     { titulo: 'El que explica por qué', donde: 'Facebook',
-      txt: `Una lista de médicos no te dice quién te puede atender.\n\nTe la da el plan, te la da el gobierno, te la da Google. Y tú igual pasas el día llamando, porque 43 de cada 100 proveedores comparten el teléfono con otro. Llamas, y te contesta otra oficina.\n\nUna lista más larga no arregla eso. Solo lo arregla preguntar, uno por uno.\n\nVamos ${nConf} de ${nTotal}. Es ridículo, y por eso lo publico.\n\nSi vas al médico esta semana, pregúntale si está aceptando pacientes nuevos y qué planes acepta, y mándamelo al 787-417-7711.\n\n- Angel | Menos revolú, más sistema, mejor vida.` },
+      txt: `Una lista de médicos no te dice quién te puede atender.\n\nTe la da el plan, te la da el gobierno, te la da Google. Y tú igual pasas el día llamando, porque 43 de cada 100 proveedores comparten el teléfono con otro. Llamas, y te contesta otra oficina.\n\nUna lista más larga no arregla eso. Solo lo arregla preguntar, uno por uno.\n\nVamos ${nConf} de ${nTotal}. Es ridículo, y por eso lo publico.\n\nSi vas al médico esta semana, pregúntale si está aceptando pacientes nuevos y qué planes acepta, y mándamelo a angel@angelanderson.com.\n\n- Angel | Menos revolú, más sistema, mejor vida.` },
     { titulo: 'Para el que tiene consultorio', donde: 'grupos de médicos · LinkedIn',
-      txt: `Si tienes consultorio en Puerto Rico y estás aceptando pacientes nuevos, hay gente buscándote que no sabe que estás disponible.\n\nTextea al 787-417-7711 desde el teléfono de tu oficina y dilo. Queda publicado al momento, con la fecha. Gratis, sin cuenta, y lo corriges cuando quieras.\n\nSirve por nota de voz, que sé que nadie tiene tiempo.` },
+      txt: `Si tienes consultorio en Puerto Rico y estás aceptando pacientes nuevos, hay gente buscándote que no sabe que estás disponible.\n\nEscribe a angel@angelanderson.com y dilo. Se publica con la fecha. Gratis, sin cuenta, y lo corriges cuando quieras.` },
   ]
 
   const datos: { k: string; v: string; f: string }[] = [
@@ -20362,7 +20331,7 @@ async function handleKit(req: any, res: any) {
 ${cuerpo.join('\n')}
   <rect x="80" y="${yRegla}" width="120" height="6" fill="#14b8a6"/>
 ${pieTxt}
-  <text x="80" y="960" font-family="Helvetica, Arial, sans-serif" font-size="38" font-weight="bold" fill="#5eead4">Textea al 787-417-7711</text>
+  <text x="80" y="960" font-family="Helvetica, Arial, sans-serif" font-size="38" font-weight="bold" fill="#5eead4">angel@angelanderson.com</text>
   <text x="80" y="1010" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#64748b">registromedicopr.com/kit · lo que se confirma lleva su fecha</text>
 </svg>`
   }
@@ -20386,10 +20355,10 @@ ${pieTxt}
   </blockquote>
   <p class="text-base text-slate-700 mt-3 mb-4">Mándanos la respuesta. Toma 20 segundos y le ahorra el día al próximo vecino.</p>
   <div class="flex flex-wrap gap-3 items-center">
-    <a href="https://wa.me/17874177711?text=Le%20pregunt%C3%A9%20a%20mi%20m%C3%A9dico.%20Consultorio%3A%20" class="rounded-full bg-teal-700 text-white font-bold px-5 py-3 text-base hover:bg-teal-800">Mandarlo por WhatsApp →</a>
-    <span class="text-sm text-slate-600">o textea al <b>787-417-7711</b></span>
+    <a href="mailto:angel@angelanderson.com?subject=Le%20pregunt%C3%A9%20a%20mi%20m%C3%A9dico&body=Consultorio%3A%20" class="rounded-full bg-teal-700 text-white font-bold px-5 py-3 min-h-[48px] inline-flex items-center text-base hover:bg-teal-800">Mandarlo por correo →</a>
+    <span class="text-sm text-slate-600"><b>angel@angelanderson.com</b></span>
   </div>
-  <p class="text-xs text-slate-500 mt-3 mb-0">Sirve por nota de voz. Y si eres tú el proveedor, escríbenos desde el teléfono de tu oficina: queda publicado al momento, sin esperar a nadie.</p>
+  <p class="text-xs text-slate-500 mt-3 mb-0">Y si eres tú el proveedor, escríbenos al mismo correo.</p>
 </div>
 
 <div class="not-prose mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4">
@@ -20420,14 +20389,14 @@ ${postsMision.map(pm => `<div class="border border-slate-200 bg-white rounded-2x
   <p class="text-xs uppercase tracking-widest text-slate-500 font-bold m-0">Por qué existe esto</p>
   <p class="text-xl sm:text-2xl font-black text-slate-900 mt-2 leading-snug m-0">Ya sabemos lo que cuesta conseguir una cita. Hacer una lista no es suficiente.</p>
   <p class="text-sm text-slate-700 mt-3 mb-0">Las listas ya existen. El plan te da una, el gobierno federal te da otra, Google te da otra. Están llenas de nombres, y el vecino igual se pasa el día llamando: <b>en el registro, 43.6% de los proveedores comparte teléfono con otro</b>. Llamas y te contesta otra oficina. Ese es el problema de verdad, y no lo arregla una lista más larga.</p>
-  <p class="text-sm text-slate-700 mt-3 mb-0">Por eso <b>El Veci (${'*'}7711) está confirmando quién acepta pacientes nuevos y qué planes coge cada quien</b>, uno por uno, por contacto directo y con la fecha al lado. No es una lista más: es una lista donde el nombre viene con la fecha en que alguien confirmó que sigue siendo cierto. Un sí de más de 90 días deja de contar como sí y vuelve a «no sé», aquí y en el ${'*'}7711.</p>
+  <p class="text-sm text-slate-700 mt-3 mb-0">Por eso <b>estamos confirmando quién acepta pacientes nuevos y qué planes coge cada quien</b>, uno por uno, por contacto directo y con la fecha al lado. No es una lista más: es una lista donde el nombre viene con la fecha en que alguien confirmó que sigue siendo cierto. Un sí de más de 90 días deja de contar como sí y vuelve a «no sé».</p>
   <p class="text-sm text-slate-700 mt-3 mb-0">Todavía vamos por el principio, y publicamos cuánto llevamos aunque dé vergüenza, porque <b>ese número solo sube cuando alguien pregunta</b>. Míralo en <a href="/comparte" class="font-bold text-teal-700 underline">datos citables</a>.</p>
 </div>
 
 <div class="not-prose mt-4 bg-slate-900 text-white rounded-2xl p-5">
   <p class="text-xs uppercase tracking-widest text-teal-300 font-bold m-0">Para quién es</p>
   <p class="text-sm text-slate-300 mt-2 m-0">Para cualquiera que quiera ayudar a mover esto: amistades, prensa, un médico, alguien de otro pueblo. Los números salen en vivo de <a href="/marcador" class="text-teal-300 underline">El Marcador</a>, así que esta página no se puede quedar desfasada. Si el número cambia allá, cambia aquí.</p>
-  <p class="text-sm text-slate-300 mt-3 m-0"><b class="text-white">Y si quieres hacer más que compartir:</b> pregúntale a tu propio médico si está aceptando pacientes nuevos y qué planes coge, y dínoslo al ${'*'}7711. Eso sube el número. Compartir da alcance; preguntar construye la lista.</p>
+  <p class="text-sm text-slate-300 mt-3 m-0"><b class="text-white">Y si quieres hacer más que compartir:</b> pregúntale a tu propio médico si está aceptando pacientes nuevos y qué planes coge, y dínoslo a angel@angelanderson.com. Eso sube el número. Compartir da alcance; preguntar construye la lista.</p>
 </div>
 
 <h2>1 · Los números, con su fuente</h2>
@@ -20536,7 +20505,7 @@ ${tarjetas.map(c => `<div class="border border-slate-200 bg-white rounded-2xl p-
     // diagnóstico. Se usa la fábrica /api/og en vez de un PNG nuevo para que el número
     // del contador viaje en la tarjeta y no se quede viejo.
     slug: 'kit', bodyHtml: body, jsonLd,
-    ogImage: `https://registromedicopr.com/api/og?theme=medico&k=${encodeURIComponent('Toma 20 segundos')}&t=${encodeURIComponent('«¿Está aceptando pacientes nuevos,||y qué planes acepta?»')}&sub=${encodeURIComponent(`Pregúntaselo a tu médico y mándanos la respuesta al 787-417-7711. Vamos por ${nConf} de ${nTotal}.`)}&badge=${encodeURIComponent('Ayuda a que la lista crezca')}&site=registromedicopr.com`,
+    ogImage: `https://registromedicopr.com/api/og?theme=medico&k=${encodeURIComponent('Toma 20 segundos')}&t=${encodeURIComponent('«¿Está aceptando pacientes nuevos,||y qué planes acepta?»')}&sub=${encodeURIComponent(`Pregúntaselo a tu médico y mándanos la respuesta. Vamos por ${nConf} de ${nTotal}.`)}&badge=${encodeURIComponent('Ayuda a que la lista crezca')}&site=registromedicopr.com`,
     host: req.headers?.host, canonicalHost: 'https://registromedicopr.com',
   }))
 }
@@ -20570,24 +20539,20 @@ function handleTuFicha(req: any, res: any) {
   <h2 class="text-2xl font-bold text-slate-900 mt-10">Cómo corregir o quitar su ficha</h2>
   <p class="text-slate-700 mt-3">Un solo canal, y contesta una persona:</p>
   <div class="mt-4 bg-white border border-slate-200 rounded-xl p-5">
-    <p class="text-2xl font-extrabold text-slate-900">787-417-7711</p>
-    <p class="text-slate-600 text-sm mt-1">Textee. No hace falta llamar ni llenar formularios.</p>
+    <a href="mailto:angel@angelanderson.com?subject=Corregir%20o%20quitar%20mi%20ficha" class="inline-flex items-center min-h-[48px] text-lg font-extrabold text-teal-700 underline break-all">angel@angelanderson.com</a>
+    <p class="text-slate-600 text-sm mt-1">Escriba un correo. No hace falta llamar ni llenar formularios.</p>
     <ul class="mt-4 space-y-2 text-slate-700 text-sm">
       <li><strong>Para corregir</strong> (teléfono, dirección, horario, si acepta pacientes nuevos): escriba qué está mal y qué es lo correcto.</li>
       <li><strong>Para quitar su ficha:</strong> escriba que la quiere fuera. Se hace ese día, sin preguntas y sin verificar nada. Si un día quiere volver, se pone de vuelta igual de rápido.</li>
     </ul>
   </div>
 
-  <h2 class="text-2xl font-bold text-slate-900 mt-10">Una cosa honesta sobre el sistema</h2>
-  <p class="text-slate-700 mt-3">El número 787-417-7711 lo contesta El Veci, un asistente que responde a toda hora para que nadie se quede esperando. Está mejorando constantemente y todavía se equivoca: a veces contesta como si no entendiera algo que sí le habíamos escrito nosotros mismos, o responde con un mensaje que no venía al caso.</p>
-  <p class="text-slate-700 mt-3">Cuando eso pase, no es que la estemos ignorando. Escriba otra vez o escriba la palabra <strong>ANGEL</strong> y llega a una persona. Cada vez que el sistema se equivoca con alguien, ese caso se usa para arreglarlo. Así es que ha aprendido lo que sabe.</p>
-
   <h2 class="text-2xl font-bold text-slate-900 mt-10">¿Quién está detrás de esto?</h2>
   <p class="text-slate-700 mt-3">Angel Anderson, vecino de Cabo Rojo. No es un plan médico, no es una agencia de gobierno y no es una compañía de mercadeo con inversionistas. Empezó porque conseguir un especialista en Puerto Rico se volvió un trabajo de días, y porque la información que existía estaba vieja.</p>
   <p class="text-slate-700 mt-3">Si quiere ver el trabajo detrás del registro: <a href="/registro/estado" class="text-teal-700 font-semibold underline">el estado de salud de Puerto Rico</a>, <a href="/registro/desiertos" class="text-teal-700 font-semibold underline">los pueblos sin especialistas</a> y <a href="/porque" class="text-teal-700 font-semibold underline">por qué se van los médicos</a>, todo con su fuente federal.</p>
 
   <div class="mt-10 border-t border-slate-200 pt-6">
-    <p class="text-slate-600 text-sm">¿Algo de esto no le cuadra o quiere que su ficha diga otra cosa? Textee al <strong>787-417-7711</strong> o escriba a <a href="mailto:angel@angelanderson.com" class="text-teal-700 font-semibold">angel@angelanderson.com</a>. Le contesta Angel.</p>
+    <p class="text-slate-600 text-sm">¿Algo de esto no le cuadra o quiere que su ficha diga otra cosa? Escriba a <a href="mailto:angel@angelanderson.com" class="text-teal-700 font-semibold">angel@angelanderson.com</a>. Le contesta Angel.</p>
   </div>
 </div>`
   const jsonLd = {
@@ -20595,14 +20560,14 @@ function handleTuFicha(req: any, res: any) {
     mainEntity: [
       { '@type': 'Question', name: '¿Por qué aparezco en el Registro Médico PR si yo no me registré?', acceptedAnswer: { '@type': 'Answer', text: 'Todo proveedor de salud en Estados Unidos y sus territorios tiene un NPI, un número federal público que vive en el registro NPPES de CMS. Ese registro es descargable por cualquiera. Registro Médico PR lo organiza por especialidad y pueblo y lo verifica a mano, con fecha de verificación visible.' } },
       { '@type': 'Question', name: '¿Cuánto cuesta aparecer en el Registro Médico PR?', acceptedAnswer: { '@type': 'Answer', text: 'Nada. Aparecer es gratis y seguirá siendo gratis. Existe una opción pagada para que una ficha salga destacada en las búsquedas de su especialidad, pero el listado básico nunca se cobra ni se retira por no pagar.' } },
-      { '@type': 'Question', name: '¿Cómo corrijo o quito mi ficha del Registro Médico PR?', acceptedAnswer: { '@type': 'Answer', text: 'Textee al 787-417-7711 con lo que está mal y lo correcto. Para quitar la ficha, basta con pedirlo: se remueve el mismo día, sin verificación ni explicaciones, y se puede reponer cuando el proveedor lo pida.' } },
+      { '@type': 'Question', name: '¿Cómo corrijo o quito mi ficha del Registro Médico PR?', acceptedAnswer: { '@type': 'Answer', text: 'Escriba a angel@angelanderson.com con lo que está mal y lo correcto. Para quitar la ficha, basta con pedirlo: se remueve el mismo día, sin verificación ni explicaciones, y se puede reponer cuando el proveedor lo pida.' } },
     ],
   }
   res.setHeader('Content-Type', 'text/html; charset=utf-8')
   res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=600')
   res.status(200).send(layout({
     title: 'Su ficha en el Registro Médico PR — qué es, qué cuesta y cómo cambiarla',
-    description: 'Si su nombre aparece en el Registro Médico PR: por qué aparece, qué cuesta (nada), cómo corregir su información y cómo quitarla el mismo día. Textee al 787-417-7711.',
+    description: 'Si su nombre aparece en el Registro Médico PR: por qué aparece, qué cuesta (nada), cómo corregir su información y cómo quitarla el mismo día.',
     slug: 'tu-ficha', bodyHtml: body, jsonLd,
     host: req.headers?.host, canonicalHost: 'https://registromedicopr.com',
   }))
@@ -20939,9 +20904,7 @@ async function handleRegistroMapa(req: any, res: any) {
     }).filter((x: any) => x.lat && x.lon)
   } catch (_) { /* page renders with empty-data note */ }
 
-  const kwBySpec: Record<string, string> = {}
-  REGISTRY_SPECS.forEach(s => { kwBySpec[s.s] = s.kw })
-  const dataJson = JSON.stringify({ munis, matrix, kw: kwBySpec }).replace(/</g, '\\u003c')
+  const dataJson = JSON.stringify({ munis, matrix }).replace(/</g, '\\u003c')
 
   // SEO/no-JS fallback: full table of the 76 municipios
   const seoRows = [...munis].sort((a, b) => b.r10k - a.r10k).map(x =>
@@ -21012,7 +20975,7 @@ async function handleRegistroMapa(req: any, res: any) {
       +'<div class="mt-1 text-slate-700">Tienes acceso a <b>'+have.length+' de '+all.length+'</b> tipos de especialista.</div>'
       +(topHave.length?'<div class="mt-2 text-xs font-bold uppercase tracking-wide text-slate-500">Lo más disponible cerca</div><div class="mt-1">'+chips(topHave,'bg-emerald-100 text-emerald-800')+'</div>':'')
       +(missing.length?'<div class="mt-3 text-xs font-bold uppercase tracking-wide text-slate-500">Lo que NO alcanzas ni en 30 min</div><div class="mt-1">'+chips(missing.slice(0,14),'bg-red-100 text-red-800')+(missing.length>14?'<span class="text-xs text-slate-500">+'+(missing.length-14)+' más</span>':'')+'</div>':'<div class="mt-2 text-sm text-emerald-800 font-semibold">Alcanzas todos los tipos de especialista en 30 min. Raro en PR.</div>')
-      +'<div class="mt-3 text-sm text-slate-600">Escoge un especialista arriba pa\\' ver el más cercano exacto y escribirle al Veci.</div>'+hatch();
+      +'<div class="mt-3 text-sm text-slate-600">Escoge un especialista arriba pa\\' ver el más cercano exacto.</div>'+hatch();
     map.setView([me.lat,me.lon],9);
   }
   function resolver(){
@@ -21021,15 +20984,12 @@ async function handleRegistroMapa(req: any, res: any) {
     if(!town){box.className='not-prose mt-3 rounded-2xl border border-teal-200 bg-teal-50 p-4';box.innerHTML='<div class="text-teal-900">👋 <b>¿De qué pueblo eres?</b> Escógelo arriba o toca <b>📍 Usar mi ubicación</b> pa\\' ver qué especialistas tienes cerca, y a cuánto está el más cercano.</div>';return}
     var me=D.munis.filter(function(x){return x.m===town})[0];if(!me){box.className='not-prose hidden mt-3 rounded-2xl border p-4';return}
     if(!cur){catchment(me);return}
-    var kw=D.kw[cur]||cur.toUpperCase().split(' ')[0];
     var label=esc(cur);
     var hereN=nHere(me);
-    var waLink=function(t){return 'https://wa.me/17874177711?text='+encodeURIComponent(t)};
     if(hereN>0){
       box.className='not-prose mt-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4';
       box.innerHTML='<div class="text-emerald-900"><b>'+esc(town)+'</b> tiene <b>'+hereN+'</b> '+label+(hereN>1?'s':'')+' con práctica declarada.</div>'
-        +'<div class="mt-2 flex flex-wrap gap-2"><a class="text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-full px-3 py-1.5" href="'+waLink(kw)+'">Escríbele '+kw+' al Veci</a>'
-        +'<a class="text-sm font-bold text-white bg-teal-700 hover:bg-teal-800 rounded-full px-3 py-1.5" href="/pueblo/'+encodeURIComponent(town.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-'))+'">Ver los nombres en '+esc(town)+' →</a></div>'+hatch();
+        +'<div class="mt-2 flex flex-wrap gap-2"><a class="text-sm font-bold text-white bg-teal-700 hover:bg-teal-800 rounded-full px-3 py-1.5" href="/pueblo/'+encodeURIComponent(town.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-'))+'">Ver los nombres en '+esc(town)+' →</a></div>'+hatch();
       map.setView([me.lat,me.lon],10);return;
     }
     // desierto: buscar el más cercano que sí lo tenga
@@ -21044,8 +21004,7 @@ async function handleRegistroMapa(req: any, res: any) {
     box.className='not-prose mt-3 rounded-2xl border border-amber-300 bg-amber-50 p-4';
     box.innerHTML='<div class="text-amber-900"><b>'+esc(town)+'</b> no tiene ni un '+label+' declarado.</div>'
       +'<div class="mt-1 text-slate-800">El más cercano está en <b>'+esc(best.m)+'</b> ('+((D.matrix[best.m]||{})[cur]||best.n)+' '+label+(((D.matrix[best.m]||{})[cur]||best.n)>1?'s':'')+'), a <b>~'+bd.toFixed(0)+' km</b>, unos '+mins+' min en carro.</div>'
-      +'<div class="mt-2 flex flex-wrap gap-2"><a class="text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-full px-3 py-1.5" href="'+waLink(kw)+'">Escríbele '+kw+' al Veci</a>'
-      +'<a class="text-sm font-bold text-white bg-teal-700 hover:bg-teal-800 rounded-full px-3 py-1.5" href="/pueblo/'+encodeURIComponent(best.m.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-'))+'">Ver los nombres en '+esc(best.m)+' →</a></div>'+hatch();
+      +'<div class="mt-2 flex flex-wrap gap-2"><a class="text-sm font-bold text-white bg-teal-700 hover:bg-teal-800 rounded-full px-3 py-1.5" href="/pueblo/'+encodeURIComponent(best.m.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-'))+'">Ver los nombres en '+esc(best.m)+' →</a></div>'+hatch();
     line=L.polyline([[me.lat,me.lon],[best.lat,best.lon]],{color:'#0f766e',weight:3,dashArray:'6,6',opacity:0.8}).addTo(map);
     try{map.fitBounds(line.getBounds().pad(0.4))}catch(_){}
   }
@@ -21061,7 +21020,6 @@ async function handleRegistroMapa(req: any, res: any) {
     var el=document.getElementById('muni-panel');
     var mx=D.matrix[x.m]||{};
     var top=Object.keys(mx).sort(function(a,b){return mx[b]-mx[a]}).slice(0,10);
-    var kw=cur?(D.kw[cur]||cur.toUpperCase().split(' ')[0]):'ESPECIALISTA';
     var curLine=cur?('<div class="mt-1 text-sm">'+(mx[cur]?('<b>'+mx[cur]+'</b> '+esc(cur)+(mx[cur]>1?'s':'')+' aquí'):'<b style="color:#b91c1c">0 '+esc(cur)+'s aquí</b>')+'</div>'):'';
     var badges='';
     if(x.mh||x.pc){badges='<div class="mt-2 text-xs bg-amber-50 border border-amber-200 rounded-lg p-2">💰 <b>Designación federal de escasez activa</b>: '+(x.pc?('primaria score '+x.pc):'')+(x.pc&&x.mh?' · ':'')+(x.mh?('salud mental score '+x.mh):'')+'. Un médico que practique aquí puede cualificar pa\\' repago federal de préstamos (NHSC).</div>'}
@@ -21073,7 +21031,6 @@ async function handleRegistroMapa(req: any, res: any) {
       +(top.length?'<div class="mt-2 text-xs text-slate-500 font-bold uppercase tracking-wide">Lo que hay</div><ul class="text-sm text-slate-700">'+top.map(function(s){return '<li>'+esc(s)+' · <b>'+mx[s]+'</b></li>'}).join('')+'</ul>':'<div class="mt-2 text-sm text-red-700 font-semibold">Ni un especialista con práctica declarada en este municipio.</div>')
       +'<div class="mt-3 flex flex-col gap-1.5">'
       +'<a class="text-sm font-bold text-white bg-teal-700 hover:bg-teal-800 rounded-full px-3 py-1.5 text-center" href="/pueblo/'+encodeURIComponent(x.m.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-'))+'">Ver el directorio con nombres de '+esc(x.m)+' →</a>'
-      +'<a class="text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-full px-3 py-1.5 text-center" href="https://wa.me/17874177711?text='+encodeURIComponent(kw)+'">Escríbele '+kw+' al Veci</a>'
       +(cur?'<a class="text-sm font-semibold text-teal-700 text-center hover:underline" href="/registro/'+encodeURIComponent(cur.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-'))+'">Ver todos los '+esc(cur)+'s de PR →</a>':'<a class="text-sm font-semibold text-teal-700 text-center hover:underline" href="/registro">Buscar en el registro →</a>')
       +'</div>';
     el.classList.remove('hidden');
@@ -21551,7 +21508,7 @@ function libroBloqueRegistro(slug: string, medio: 'hub' | 'especialista' = 'hub'
     + `<p style="font-size:16px;line-height:1.55;color:#1E293B;margin:4px 0 16px;">En Amazon: <a href="${amz('B0HLQ66J6Z')}" rel="noopener" target="_blank" data-libro="lqtna-amazon-dura:${medio}" style="${lnk}">tapa dura</a> · <a href="${amz('B0HLSZP1HH')}" rel="noopener" target="_blank" data-libro="lqtna-amazon-blanda:${medio}" style="${lnk}">tapa blanda</a></p>`
     + `<p style="font-size:17px;line-height:1.4;color:#0F172A;margin:0 0 8px;font-weight:700;">AJORÁO NO ES UN PLAN</p>`
     + `<a href="${ajorao}" rel="noopener" target="_blank" data-libro="ajorao:${medio}" style="${btn}">Ver AJORÁO NO ES UN PLAN</a>`
-    + `<p style="font-size:16px;line-height:1.55;color:#1E293B;margin:16px 0 0;">Si es para tu equipo, <a href="https://mastiempo.net/mayoreo" style="color:#0F172A;text-decoration:underline;">mira los pedidos por cantidad</a> o escríbeme <strong>LIBROS</strong> por privado al <a href="https://wa.me/17874177711?text=LIBROS" rel="noopener" style="color:#0F172A;text-decoration:underline;">787-417-7711</a>.</p>`
+    + `<p style="font-size:16px;line-height:1.55;color:#1E293B;margin:16px 0 0;">Si es para tu equipo, <a href="https://mastiempo.net/mayoreo" style="color:#0F172A;text-decoration:underline;">mira los pedidos por cantidad</a>.</p>`
     + `</div><!-- /libro-v2 -->`
 }
 
@@ -21721,7 +21678,7 @@ async function handleRegistroHub(req: any, res: any) {
     // La meta evita "los 4 cardiólogo": el conteo no toca el sustantivo, así no hay que
     // pluralizar etiquetas de 2 y 3 palabras ("dentista pediátrico", "trabajador social").
     const descT = inTown.length
-      ? t(`${nTel > 0 ? nTel : nT} ${plSimple ? specPluralEs(nTel > 0 ? nTel : nT, x.l) : cleanEs} en ${muni.name}, ${nT === 1 ? 'con su teléfono' : 'cada uno con su teléfono al lado'}. Del registro federal NPPES. Qué planes aceptan: pregúntale al Veci al 787-417-7711.${hayPlan ? ` Aparecen en directorios de plan: ${frasePlanEs}.` : ''}`, `${cleanEn} in ${muni.name}: ${nT} with a local office, ${nT === 1 ? 'with phone number' : 'each with a phone number'}.${hayPlan ? ` Of those, ${frasePlanEn}.` : ''} From the federal NPPES registry. Free, no account.`)
+      ? t(`${nTel > 0 ? nTel : nT} ${plSimple ? specPluralEs(nTel > 0 ? nTel : nT, x.l) : cleanEs} en ${muni.name}, ${nT === 1 ? 'con su teléfono' : 'cada uno con su teléfono al lado'}. Del registro federal NPPES.${hayPlan ? ` Aparecen en directorios de plan: ${frasePlanEs}.` : ''}`, `${cleanEn} in ${muni.name}: ${nT} with a local office, ${nT === 1 ? 'with phone number' : 'each with a phone number'}.${hayPlan ? ` Of those, ${frasePlanEn}.` : ''} From the federal NPPES registry. Free, no account.`)
       : t(`El registro federal no muestra ninguno con oficina en ${muni.name}.${cerca ? ` El más cercano está en ${cerca.nearest}, a unos ${Math.round(cerca.km)} km.` : ''} Aquí están los de al lado, con pueblo y teléfono. Gratis y sin cuenta.`, `The federal registry shows none with an office in ${muni.name}. Here are the closest ones${townReg ? ` in ${townReg}` : ''}, with town and phone. Free, no account.`)
     const labelCorto = cleanSpecLabel(x.l).toLocaleLowerCase('es')
     const plural = (n: number) => (n !== 1 && /^[a-záéíóúñ]+$/.test(labelCorto) && /[aeiou]$/.test(labelCorto)) ? labelCorto + 's' : labelCorto
@@ -21806,7 +21763,7 @@ async function handleRegistroHub(req: any, res: any) {
           cuando: `NPPES al día de hoy; MMM edición de ${PLAN_ED_MMM_ES}; MCS Advantage edición de ${PLAN_ED_MCS_ES}; Plan Vital edición de ${PLAN_ED_VITAL_ES}`,
           fuente: 'Registro federal NPPES/CMS, cruzado por número federal (NPI) contra los directorios que publican los propios planes médicos',
           nivel: 'registro',
-          cobertura: 'Copia de registros públicos: nadie de esta oficina lo confirmó a mano. Si eres la oficina y quieres que el dato lleve tu confirmación, escribe CONFIRMA al 787-417-7711.',
+          cobertura: 'Copia de registros públicos: nadie de esta oficina lo confirmó a mano. Si eres la oficina y quieres que el dato lleve tu confirmación, escribe CONFIRMA a angel@angelanderson.com.',
         },
         relacionadas: [
           { pregunta: `¿Dónde más hay ${plural(2)} en Puerto Rico?`, url: `https://registromedicopr.com/registro/${specUrl}` },
@@ -21877,13 +21834,12 @@ ${info.note ? `<p class="text-sm text-slate-500 mt-1"><i class="fa-solid fa-circ
     }
     bodyT += `<p class="not-prose mt-4 text-sm"><a href="/registro/${specUrl}${lp}" class="text-teal-700 font-semibold">${t(`Ver los ${x.t} ${escapeHtml(x.l.toLowerCase())} de toda la isla →`, `See all ${x.t} ${escapeHtml(labelLow)} across the island →`)}</a></p>
 ${antesDeLlamar({ specLabel: x.l, en })}
-<div class="not-prose mt-8 bg-teal-700 rounded-2xl p-6 text-center text-white"><p class="text-lg font-bold mb-1">${t('¿No sabes a cuál ir?', 'Not sure which one to see?')}</p><p class="text-sm text-teal-100 mb-4">${t('Escríbele al Veci. Te dice quién hay cerca y sus teléfonos. Al', 'Text El Veci. He tells you who is nearby and their phone numbers. At')} <strong>${PHONE_CTA}</strong>:</p><a href="https://wa.me/17874177711?text=${x.kw}" class="inline-flex items-center gap-2 bg-white text-teal-800 font-bold px-5 py-2.5 rounded-full text-sm hover:bg-teal-50"><i class="fa-brands fa-whatsapp text-lg"></i> ${x.kw}</a></div>
 <!-- Apuesta ficha-confirmada-oficina (2026-09-10): la oficina que confirma sus datos sale con la fecha
      de hoy. Sin precio en la página (Capa Discovery 2026-08-27): lo que se paga se conversa 1-a-1. -->
 <div class="not-prose mt-4 bg-white border-2 border-teal-700 rounded-2xl p-5">
   <p class="font-black text-slate-900 m-0">${t('¿Es tu oficina? Confírmala.', 'Is this your office? Confirm it.')}</p>
-  <p class="text-slate-600 text-sm mt-1 m-0">${t('Un texto desde el teléfono de la oficina: teléfono, planes que aceptan y si están cogiendo pacientes nuevos. Sale publicado con la fecha de hoy, arriba de lo que dice el registro federal. Confirmar es gratis.', "One text from the office phone: phone number, accepted plans, and whether you are taking new patients. Published with today's date, above what the federal registry says. Confirming is free.")}</p>
-  <a href="https://wa.me/17874177711?text=CONFIRMA" class="inline-flex items-center gap-2 mt-3 bg-teal-700 hover:bg-teal-800 text-white font-bold px-5 py-2.5 rounded-full text-sm">🩺 ${t('Textea CONFIRMA al 787-417-7711', 'Text CONFIRMA to 787-417-7711')}</a>
+  <p class="text-slate-600 text-sm mt-1 m-0">${t('Un correo: teléfono, planes que aceptan y si están cogiendo pacientes nuevos. Sale publicado con la fecha, arriba de lo que dice el registro federal. Confirmar es gratis.', "One email: phone number, accepted plans, and whether you are taking new patients. Published with the date, above what the federal registry says. Confirming is free.")}</p>
+  <a href="mailto:angel@angelanderson.com?subject=CONFIRMA%20mi%20oficina" class="inline-flex items-center gap-2 mt-3 min-h-[48px] bg-teal-700 hover:bg-teal-800 text-white font-bold px-5 py-2.5 rounded-full text-base">🩺 ${t('Confirmar por correo', 'Confirm by email')}</a>
 </div>
 ${anuncioLista(2, x.s, en)}
 ${regDisclaimer(en)}`
@@ -22081,11 +22037,6 @@ ${providers.length >= 200 ? `<p class="text-xs text-slate-500 mt-2">${t('Mostran
   if (x.s === 'geriatra') body += geriatriaSegundaHtml(await geriatriaSegunda({ region: region || undefined }), en, lp)
   body += `
 ${antesDeLlamar({ specLabel: x.l, en })}
-<div class="not-prose mt-8 bg-teal-700 rounded-2xl p-6 text-center text-white">
-  <p class="text-lg font-bold mb-1">${t('¿No quieres llamar a todos?', 'Do not want to call them all?')}</p>
-  <p class="text-sm text-teal-100 mb-4">${t('El Veci les pregunta por ti cuáles están cogiendo pacientes y te dice quién contesta. Escríbele al', 'El Veci asks the offices for you which ones are taking new patients and tells you who replies. Text him at')} <strong>${PHONE_CTA}</strong>:</p>
-  <a href="https://wa.me/17874177711?text=${x.kw}" class="inline-flex items-center gap-2 bg-white text-teal-800 font-bold px-5 py-2.5 rounded-full text-sm hover:bg-teal-50"><i class="fa-brands fa-whatsapp text-lg"></i> ${x.kw}</a>
-</div>
 ${anuncioLista(2, x.s, en)}
 ${regDisclaimer(en)}
 <p class="text-xs text-slate-500 mt-6">${t('Datos del <strong>NPPES</strong>, el registro federal de proveedores de EE.UU. (el que usan Medicare y los planes). Cada NPI es público y verificable.', 'Data from the <strong>NPPES</strong>, the US federal provider registry (the same one Medicare and health plans use). Every NPI is public and verifiable.')} <a href="/registro/desiertos${lp}" class="text-teal-700">${t('Mira el acceso por región en toda la isla →', 'See access by region across the island →')}</a></p>`
@@ -22445,7 +22396,7 @@ function civicSubmit(f){
    .then(function(r){return r.json()}).then(function(d){
      if(d&&d.ok){ f.reset(); msg.style.color='#059669'; msg.textContent='✅ Recibido. Un humano lo revisa antes de publicarlo. Gracias por construir el pueblo.'; btn.textContent='Enviado ✓'; }
      else { msg.style.color='#e11d48'; msg.textContent=(d&&d.error)||'No se pudo enviar.'; btn.disabled=false; btn.textContent=o; }
-   }).catch(function(){ msg.style.color='#e11d48'; msg.textContent='Falló el envío. Intenta luego o textea al 787-417-7711.'; btn.disabled=false; btn.textContent=o; });
+   }).catch(function(){ msg.style.color='#e11d48'; msg.textContent='Falló el envío. Intenta de nuevo en un rato.'; btn.disabled=false; btn.textContent=o; });
   return false;
 }
 function civicMePasa(b){
@@ -22497,7 +22448,7 @@ ${renderPromesasByTopic(PROMESAS_CABOROJO)}
 
 <div class="not-prose mt-6 bg-teal-900 text-white rounded-xl p-5">
   <p class="font-bold text-base">¿Falta alguna? ¿Alguna ya está hecha?</p>
-  <p class="text-sm text-teal-100 mt-1">Lo puedes decir aquí mismo (abajo), o textea <strong>OBSERVATORIO al ${PHONE_CTA}</strong>. Lo revisa un humano antes de cambiar nada. Esto se mantiene vivo.</p>
+  <p class="text-sm text-teal-100 mt-1">Lo puedes decir aquí mismo (abajo). Lo revisa un humano antes de cambiar nada. Esto se mantiene vivo.</p>
 </div>
 
 ${shareRow({
@@ -22588,14 +22539,6 @@ async function handleObservatorio(req: any, res: any) {
   publisher: { '@type': 'Organization', name: 'Mapa de Cabo Rojo', url: 'https://www.mapadecaborojo.com' },
 })}</script>
 
-<div class="not-prose mt-5 bg-teal-900 text-white rounded-xl p-5 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
-  <div>
-    <p class="font-bold text-base">Este observatorio está vivo. Pregúntale al Veci.</p>
-    <p class="text-sm text-teal-100 mt-1">El vecino digital contesta 24/7: quién resuelve qué, qué hay hoy, dónde queda algo. Antes de dar vueltas, escríbele.</p>
-  </div>
-  <a href="https://wa.me/17874177711?text=CABOROJO" class="shrink-0 bg-coral-500 bg-rose-500 hover:bg-rose-600 text-white font-bold px-5 py-3 rounded-lg text-center">Textea CABOROJO<br><span class="text-xs font-medium opacity-90">al ${PHONE_CTA}</span></a>
-</div>
-
 <h2>Lo que de verdad decide cómo se vive aquí: agua, basura, luz, y lo que falta.</h2>
 <p>No empezamos por la política ni por los millones. Empezamos por lo que tú vives cada día. Estos cuatro deciden si se vive bien en Cabo Rojo. Lo demás viene después.</p>
 <div class="not-prose grid sm:grid-cols-2 gap-3 mt-4">
@@ -22667,7 +22610,7 @@ ${civicSubmitForm({ kind: 'problema', showTopic: true, title: '¿Te falta un pro
 <p class="text-xs text-slate-500 mt-3">Fuentes: El Vocero / Metro (préstamo $2.2M, 2020) · El Diario / DRNA (cierre de 12 vertederos) · Contralor de PR (OC-24-04) · CaboRojo.com y CPI (testimonio en vistas).</p>
 
 <h2>La lista de problemas de Cabo Rojo</h2>
-<p><strong>Esto es el cruce de dos fuentes.</strong> A la izquierda, el récord público: fondos, FEMA, infraestructura. A la derecha, lo que la gente le busca de verdad al Veci *7711 (9,016 búsquedas reales, dic 2025 a jun 2026). Un periódico tiene la primera. Casi nadie tiene la segunda. Juntas dan la foto completa: el problema no es que alguien lo diga, es que el pueblo lo busca Y consta en récord.</p>
+<p><strong>Esto es el cruce de dos fuentes.</strong> A la izquierda, el récord público: fondos, FEMA, infraestructura. A la derecha, lo que la gente busca de verdad por texto (9,016 búsquedas reales, dic 2025 a jun 2026). Un periódico tiene la primera. Casi nadie tiene la segunda. Juntas dan la foto completa: el problema no es que alguien lo diga, es que el pueblo lo busca Y consta en récord.</p>
 <div class="not-prose grid md:grid-cols-2 gap-4 mt-4">
   <div class="bg-white border border-slate-200 rounded-lg p-4">
     <div class="text-xs font-bold text-rose-700 uppercase tracking-wide mb-2">Fuente 1 · Récord público (infraestructura y dinero)</div>
@@ -22681,7 +22624,7 @@ ${civicSubmitForm({ kind: 'problema', showTopic: true, title: '¿Te falta un pro
     </ul>
   </div>
   <div class="bg-white border border-slate-200 rounded-lg p-4">
-    <div class="text-xs font-bold text-teal-700 uppercase tracking-wide mb-2">Fuente 2 · Lo que el vecino busca y no encuentra (*7711)</div>
+    <div class="text-xs font-bold text-teal-700 uppercase tracking-wide mb-2">Fuente 2 · Lo que el vecino busca y no encuentra (búsquedas por texto)</div>
     <ul class="text-sm text-slate-700 space-y-2">
       <li>"¿Quién es el alcalde?" · "número de la policía municipal" <span class="text-rose-600 font-semibold">sin respuesta</span></li>
       <li>"¿Cuándo recogen la basura?" (Joyuda, Las Ramírez, Villa del Carmen)</li>
@@ -22815,10 +22758,6 @@ ${renderPromesometroRows(PROMESAS_CABOROJO)}
     <div class="text-sm text-slate-600 mt-1">Es espacio de todos que se pierde. Se puede remover.</div>
     <div class="mt-2 text-xs bg-teal-50 border border-teal-200 rounded p-2"><strong>Reporta a:</strong> Policía Municipal · <a href="tel:7878511025">787-851-1025</a> (toma foto y anota dónde)</div>
   </div>
-  <div class="bg-slate-900 text-white rounded-lg p-4 flex flex-col justify-center">
-    <div class="text-sm font-bold">¿No sabes a quién se reporta lo tuyo?</div>
-    <div class="text-sm text-slate-300 mt-1">Pregúntale al Veci: textea <strong>CABOROJO al ${PHONE_CTA}</strong> y te dice quién resuelve.</div>
-  </div>
 </div>
 ${civicSubmitForm({ kind: 'problema', showTopic: true, title: '¿Hay otro problema de todos los días que falta aquí?', sub: 'Ruido, un poste sin luz, una esquina peligrosa, un servicio que no existe. Dilo en tus palabras.', placeholder: 'Cuéntalo: qué es, dónde, y desde cuándo.', cta: 'Reportarlo' })}
 
@@ -22829,12 +22768,10 @@ ${civicSubmitForm({ kind: 'problema', showTopic: true, title: '¿Hay otro proble
   <div class="bg-white border border-slate-200 rounded-lg p-4"><div class="text-2xl">🗑️</div><div class="font-bold text-slate-900 mt-1">Basura, calles del pueblo, permisos, vertedero</div><div class="text-sm text-teal-700 font-semibold mt-1">→ La Alcaldía</div><div class="text-xs text-slate-500 mt-1">El que recoge y arregla dentro del pueblo.</div><div class="mt-2 text-xs bg-teal-50 border border-teal-200 rounded p-2"><strong>Cómo:</strong> querellavirtual en el municipio · o llama al <a href="tel:7878511025">787-851-1025</a></div></div>
   <div class="bg-white border border-slate-200 rounded-lg p-4"><div class="text-2xl">💧</div><div class="font-bold text-slate-900 mt-1">"Se fue el agua", tubería, baja presión</div><div class="text-sm text-teal-700 font-semibold mt-1">→ La AAA</div><div class="text-xs text-slate-500 mt-1">NO es el alcalde. Es la Autoridad de Acueductos.</div><div class="mt-2 text-xs bg-teal-50 border border-teal-200 rounded p-2"><strong>Cómo:</strong> reporta la avería al <a href="tel:7876202482">787-620-2482</a> (6am-11pm) o en <a href="https://www.acueductos.pr.gov" target="_blank" rel="noopener">acueductos.pr.gov</a></div></div>
   <div class="bg-white border border-slate-200 rounded-lg p-4"><div class="text-2xl">💡</div><div class="font-bold text-slate-900 mt-1">"Se fue la luz", postes, alumbrado</div><div class="text-sm text-teal-700 font-semibold mt-1">→ LUMA</div><div class="text-xs text-slate-500 mt-1">NO es el alcalde. Es LUMA y el gobierno central.</div><div class="mt-2 text-xs bg-teal-50 border border-teal-200 rounded p-2"><strong>Cómo:</strong> reporta a LUMA al <a href="tel:18448885862">1-844-888-5862</a></div></div>
-  <div class="bg-white border border-slate-200 rounded-lg p-4"><div class="text-2xl">🛣️</div><div class="font-bold text-slate-900 mt-1">Carreteras grandes (PR-100, PR-307)</div><div class="text-sm text-teal-700 font-semibold mt-1">→ DTOP</div><div class="text-xs text-slate-500 mt-1">Las del estado. Las calles chiquitas sí son del pueblo.</div><div class="mt-2 text-xs bg-teal-50 border border-teal-200 rounded p-2"><strong>Cómo:</strong> línea de gobierno <a href="tel:311">311</a> · o pregúntale al Veci cuál carretera es de quién</div></div>
+  <div class="bg-white border border-slate-200 rounded-lg p-4"><div class="text-2xl">🛣️</div><div class="font-bold text-slate-900 mt-1">Carreteras grandes (PR-100, PR-307)</div><div class="text-sm text-teal-700 font-semibold mt-1">→ DTOP</div><div class="text-xs text-slate-500 mt-1">Las del estado. Las calles chiquitas sí son del pueblo.</div><div class="mt-2 text-xs bg-teal-50 border border-teal-200 rounded p-2"><strong>Cómo:</strong> línea de gobierno <a href="tel:311">311</a></div></div>
   <div class="bg-white border border-slate-200 rounded-lg p-4"><div class="text-2xl">💵</div><div class="font-bold text-slate-900 mt-1">Fondos y leyes para el distrito</div><div class="text-sm text-teal-700 font-semibold mt-1">→ Representante y Senadores</div><div class="text-xs text-slate-500 mt-1">Los que consiguen dinero en San Juan para acá.</div><div class="mt-2 text-xs bg-teal-50 border border-teal-200 rounded p-2"><strong>Cómo:</strong> <a href="https://www.camara.pr.gov" target="_blank" rel="noopener">camara.pr.gov</a> · <a href="https://senado.pr.gov" target="_blank" rel="noopener">senado.pr.gov</a></div></div>
   <div class="bg-white border border-slate-200 rounded-lg p-4"><div class="text-2xl">🌊</div><div class="font-bold text-slate-900 mt-1">Permisos de ambiente y costa (Esencia)</div><div class="text-sm text-teal-700 font-semibold mt-1">→ OGPe · DRNA · Junta de Planificación</div><div class="text-xs text-slate-500 mt-1">Agencias del estado. El municipio opina, pero no decide solo.</div><div class="mt-2 text-xs bg-teal-50 border border-teal-200 rounded p-2"><strong>Cómo:</strong> mira o comenta el caso en <a href="https://ogpe.pr.gov" target="_blank" rel="noopener">ogpe.pr.gov</a></div></div>
 </div>
-<p class="mt-4">¿No sabes a quién le toca tu caso? Pregúntale al Veci: textea <strong>CABOROJO al ${PHONE_CTA}</strong> y te dice quién resuelve.</p>
-
 <h2>La pregunta que casi nadie hace: ¿cuánta gente trabaja para el municipio?</h2>
 <p>No es chisme. Es la pregunta de dinero más grande de cualquier municipio: la nómina es casi siempre el gasto número uno. Y es récord público.</p>
 <div class="not-prose mt-3 bg-white border border-slate-200 border-l-4 border-l-amber-500 rounded-lg p-4">
@@ -22903,7 +22840,7 @@ ${CIVIC_FORM_SCRIPT}
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Dataset', distribution: { '@type': 'DataDownload', contentUrl: `${SITE_URL}/observatorio`, encodingFormat: 'text/html' }, license: 'https://www.usa.gov/government-works', name: 'Lista de problemas reales de Cabo Rojo', description: 'Demanda ciudadana real (9,016 búsquedas al asistente vecinal *7711) cruzada con el récord público de fondos, recuperación e infraestructura del municipio de Cabo Rojo.', creator: { '@type': 'Organization', name: 'mapadecaborojo.com' }, spatialCoverage: { '@type': 'Place', name: 'Cabo Rojo, Puerto Rico' }, isAccessibleForFree: true },
+      { '@type': 'Dataset', distribution: { '@type': 'DataDownload', contentUrl: `${SITE_URL}/observatorio`, encodingFormat: 'text/html' }, license: 'https://www.usa.gov/government-works', name: 'Lista de problemas reales de Cabo Rojo', description: 'Demanda ciudadana real (9,016 búsquedas por texto) cruzada con el récord público de fondos, recuperación e infraestructura del municipio de Cabo Rojo.', creator: { '@type': 'Organization', name: 'mapadecaborojo.com' }, spatialCoverage: { '@type': 'Place', name: 'Cabo Rojo, Puerto Rico' }, isAccessibleForFree: true },
       { '@type': 'FAQPage', mainEntity: [
         { '@type': 'Question', name: '¿En qué distrito representativo está Cabo Rojo?', acceptedAnswer: { '@type': 'Answer', text: 'Cabo Rojo está en el Distrito Representativo 20, junto a Hormigueros y San Germán. El representante actual es Emilio Carlo Acosta (PNP), desde enero de 2025.' } },
         { '@type': 'Question', name: '¿Quién es el alcalde de Cabo Rojo?', acceptedAnswer: { '@type': 'Answer', text: 'Jorge A. Morales Wiscovitch (PNP), en el cargo desde enero de 2021, con término hasta enero de 2029.' } },
@@ -23033,7 +22970,7 @@ ${gruposHtml}
 
 <div class="not-prose mt-6 bg-teal-900 text-white rounded-xl p-5">
   <p class="font-bold text-base">¿Falta alguien? ¿Un dato cambió?</p>
-  <p class="text-sm text-teal-100 mt-1">Dilo abajo, o textea <strong>QUIEN al ${PHONE_CTA}</strong>. Lo revisa un humano antes de cambiar nada. Cada nombre y cada número se verifica contra fuente, no contra memoria.</p>
+  <p class="text-sm text-teal-100 mt-1">Dilo abajo. Lo revisa un humano antes de cambiar nada. Cada nombre y cada número se verifica contra fuente, no contra memoria.</p>
 </div>
 
 ${civicSubmitForm({ kind: 'feedback_quien', tone: 'teal', title: '🏛️ Corregir o añadir', sub: 'Si un cargo, un nombre o un contacto está mal o falta, escríbelo. Si tienes la fuente oficial, mejor.', placeholder: '¿Qué cargo, y qué hay que corregir o añadir?', cta: 'Enviar' })}
@@ -23076,7 +23013,6 @@ ${CIVIC_FORM_SCRIPT}
 // CTAs log intent to store_clicks via POST /api/mapa-pages?page=tienda-log.
 // (Los keys viejos siguen en el set: tienda-log no debe romper con clicks cacheados.)
 const BOOK_STRIPE_URL = 'https://buy.stripe.com/aFa3cu5VOa0n0EpbAL0co0l'
-const WA_BASE = 'https://wa.me/17874177711?text='
 const STORE_PRODUCTS = new Set([
   'vitrina_prueba', 'vitrina_mensual', 'vitrina_anual', 'vitrina_veci',
   'vitrina_contenido', 'un_post',
@@ -23084,35 +23020,30 @@ const STORE_PRODUCTS = new Set([
 ])
 
 function handleTienda(_req: any, res: any) {
-  const wa = (keyword: string) => `${WA_BASE}${encodeURIComponent(keyword)}`
-
   const body = `
 <h1>La Tienda del Mapa</h1>
 
 <p class="text-lg text-slate-600 mt-4">Todo lo que vendemos cabe en una idea: <strong>menos revolú, más sistema</strong>. Aquí están las herramientas pa' que tu negocio aparezca cuando alguien lo busca, y pa' que tú pongas tu día en orden.</p>
 
 <div class="bg-teal-50 border border-teal-200 rounded-lg p-4 mt-5 not-prose">
-  <p class="text-sm text-slate-700 leading-snug"><strong>¿Cómo se compra?</strong> Lo digital (el libro) se paga al instante. Lo del directorio (La Vitrina, El Conserje) lo cuadramos por texto, porque primero te oigo y te digo qué te conviene. Sin llamadas. Todo en blanco y negro.</p>
+  <p class="text-sm text-slate-700 leading-snug"><strong>¿Cómo se compra?</strong> Lo digital (el libro) se paga al instante. Lo del directorio (La Vitrina, El Conserje) lo cuadramos por escrito, porque primero te oigo y te digo qué te conviene. Sin llamadas. Todo en blanco y negro.</p>
 </div>
 
 <!-- ============ LA VITRINA ============ -->
 <h2 id="vitrina">La Vitrina · tu negocio en CaboRojo.com</h2>
-<p>Una sola oferta, por año. Incluye 1 publicación por semana en el Facebook de CaboRojo.com, tu ficha completa en el directorio con fotos reales, una página en CaboRojo.com hecha para que Google te encuentre, 1 línea cada 3 meses con lo que se entregó y 1 reporte al año. El Veci no se vende: él recomienda lo que le sirve al vecino, sin importar quién paga.</p>
+<p>Una sola oferta, por año. Incluye 1 publicación por semana en el Facebook de CaboRojo.com, tu ficha completa en el directorio con fotos reales, una página en CaboRojo.com hecha para que Google te encuentre, 1 línea cada 3 meses con lo que se entregó y 1 reporte al año.</p>
 
 <div class="bg-teal-50 border-2 border-teal-400 rounded-xl p-5 mt-4 not-prose">
   <h3 class="text-xl font-bold">La Vitrina</h3>
   <p class="text-sm text-slate-600 mt-2">Mira qué incluye y cuánto cuesta en <a href="https://caborojo.com/vitrina" class="text-teal-700 font-bold underline">caborojo.com/vitrina</a>.</p>
   <a href="https://caborojo.com/vitrina" data-store="vitrina_anual" data-action="link" target="_blank" rel="noopener" class="mt-4 block text-center px-4 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold">Ver La Vitrina</a>
-  <a href="${wa('VITRINA')}" data-store="vitrina_anual" data-action="whatsapp" target="_blank" rel="noopener" class="mt-3 block text-center px-4 py-2.5 rounded-lg border border-teal-600 text-teal-700 text-sm font-bold">Textea VITRINA al ${PHONE_CTA}</a>
 </div>
-
-<p class="text-sm text-slate-500 mt-3 italic">Antes de cobrarte, te pregunto qué tipo de negocio tienes y qué quieres lograr. Por eso La Vitrina se cuadra por texto, no con un botón.</p>
 
 <!-- ============ VERIFICADO GRATIS ============ -->
 <h2 id="verificado">Verificado · gratis pa' siempre</h2>
 <div class="bg-white border border-slate-200 rounded-xl p-5 mt-3 not-prose">
-  <p class="text-sm text-slate-600">Tu negocio en el directorio, en el mapa, y en las búsquedas de El Veci. Si Angel o Noelia llaman y confirman que sigues abierto, te ponemos el badge "verificado". <strong>No cuesta nada.</strong> No es pagar por aparecer. La Vitrina es opcional, pa' los que quieren más visibilidad.</p>
-  <a href="${wa('NEGOCIO')}" data-store="verificado" data-action="whatsapp" target="_blank" rel="noopener" class="mt-4 inline-block px-4 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold">Textea NEGOCIO + tu nombre</a>
+  <p class="text-sm text-slate-600">Tu negocio en el directorio, en el mapa, y en las búsquedas por texto. Si Angel o Noelia llaman y confirman que sigues abierto, te ponemos el badge "verificado". <strong>No cuesta nada.</strong> No es pagar por aparecer. La Vitrina es opcional, pa' los que quieren más visibilidad.</p>
+  <a href="/pon-tu-negocio-en-el-mapa" data-store="verificado" data-action="link" class="mt-4 inline-flex items-center min-h-[48px] px-4 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-base font-bold">Pon tu negocio en el mapa</a>
 </div>
 
 <!-- ============ EL LIBRO ============ -->
@@ -23129,21 +23060,14 @@ function handleTienda(_req: any, res: any) {
 <!-- ============ EL CONSERJE ============ -->
 <h2 id="conserje">El Conserje 24/7 · pa' hoteles y paradores</h2>
 <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mt-3 not-prose">
-  <p class="text-sm text-slate-600">El Veci, pero pa' tu hotel. Contesta las preguntas de tus huéspedes a cualquier hora (qué hay cerca, dónde comer, qué hacer, cómo llegar) sin que tu recepción tenga que estar pendiente. Es un producto distinto, lo cuadramos según tu propiedad.</p>
-  <a href="${wa('CONSERJE')}" data-store="conserje" data-action="whatsapp" target="_blank" rel="noopener" class="mt-4 inline-block px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-700 text-white text-sm font-bold">Textea CONSERJE</a>
+  <p class="text-sm text-slate-600">Contesta las preguntas de tus huéspedes a cualquier hora (qué hay cerca, dónde comer, qué hacer, cómo llegar) sin que tu recepción tenga que estar pendiente. Es un producto distinto, lo cuadramos según tu propiedad.</p>
+  <a href="mailto:angel@angelanderson.com?subject=El%20Conserje%20para%20mi%20hotel" data-store="conserje" data-action="email" class="mt-4 inline-flex items-center min-h-[48px] px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-700 text-white text-base font-bold">Escríbeme por correo</a>
 </div>
 
 <!-- ============ POR QUÉ ============ -->
 <h2>Por qué este mapa y no Google</h2>
 <p><strong>Google tiene datos. Facebook tiene ruido. Nosotros tenemos contexto local.</strong> No somos visitantes mirando un mapa. Somos vecinos leyendo la vuelta. Cada negocio se verifica a mano, uno por uno. Eso es lo que estás comprando: que alguien se sentó a confirmar que la información sirve.</p>
 <p>Lee más: <a href="/pon-tu-negocio-en-el-mapa" class="text-teal-600 hover:underline">cómo poner tu negocio</a> · <a href="/transparencia" class="text-teal-600 hover:underline">los números en vivo</a> · <a href="/mision" class="text-teal-600 hover:underline">por qué existe el mapa</a>.</p>
-
-<div class="bg-teal-50 border border-teal-200 rounded-lg p-6 mt-8 text-center not-prose">
-  <p class="text-lg font-semibold">¿No sabes cuál te conviene?</p>
-  <p class="text-sm text-slate-600 mt-1">Texteame qué vendes y yo te digo. Sin pitch, sin presión.</p>
-  <a href="${wa('TIENDA')}" data-store="verificado" data-action="whatsapp" target="_blank" rel="noopener" class="mt-3 inline-block px-5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold">Textea al ${PHONE_CTA}</a>
-  <p class="text-sm text-slate-600 mt-3 italic">Si te sirve, llégate. Si no, sigue tu camino. El directorio sigue funcionando con o sin ti.</p>
-</div>
 
 <script>
 (function(){
@@ -23384,7 +23308,7 @@ function handleAgua(req: any, res: any) {
       <ul class="text-sand-700 text-sm space-y-1 mb-2 list-disc pl-5">
         <li><strong>Ayuda técnica gratuita:</strong> existen programas de asistencia pa' sistemas rurales y comunitarios en PR (la red RCAP trabaja con acueductos como el tuyo sin costo).</li>
         <li><strong>Fondos federales:</strong> el fondo rotatorio de agua potable (DWSRF) financia mejoras de sistemas pequeños — se canaliza por el Departamento de Salud, que es tu regulador primario.</li>
-        <li><strong>El primer paso es gratis:</strong> saber exactamente qué dice tu récord. Escríbele al Veci (${PHONE_CTA}) con el nombre de tu acueducto y te pasamos el detalle federal de tu sistema, sin vueltas.</li>
+        <li><strong>El primer paso es gratis:</strong> saber exactamente qué dice tu récord. Escribe a <a href="mailto:angel@angelanderson.com?subject=Mi%20acueducto" class="text-brand-700 font-semibold underline">angel@angelanderson.com</a> con el nombre de tu acueducto y te pasamos el detalle federal de tu sistema, sin vueltas.</li>
       </ul>
       <p class="text-sand-600 text-xs m-0">Pedir ayuda no es fallar. Fallar es dejar el récord quieto otro año más.</p>
     </div>
@@ -23402,7 +23326,7 @@ function handleAgua(req: any, res: any) {
             <tr class="border-t border-sand-100"><td class="py-2 px-3 font-semibold text-sand-900">Depto. de Salud / JCA</td><td class="py-2 px-3 text-sand-600">Muestreo, primacía estatal, avisos de hervir el agua.</td><td class="py-2 px-3 text-sand-500">salud.pr.gov</td></tr>
             <tr class="border-t border-sand-100"><td class="py-2 px-3 font-semibold text-sand-900">EPA (federal)</td><td class="py-2 px-3 text-sand-600">Fiscaliza y publica el récord (esta data). Obliga a cumplir.</td><td class="py-2 px-3 text-sand-500">epa.gov</td></tr>
             <tr class="border-t border-sand-100"><td class="py-2 px-3 font-semibold text-sand-900">Municipio / Alcalde</td><td class="py-2 px-3 text-sand-600">Presiona a la AAA y gestiona fondos. <strong>No controla el agua potable.</strong></td><td class="py-2 px-3 text-sand-500">—</td></tr>
-            <tr class="border-t border-sand-100"><td class="py-2 px-3 font-semibold text-sand-900">Tú, vecino</td><td class="py-2 px-3 text-sand-600">Reportar la avería, exigir el reporte anual de calidad (CCR) que la AAA está obligada a publicar, y pasar el dato.</td><td class="py-2 px-3 text-sand-500">Escríbele al Veci: ${PHONE_CTA}</td></tr>
+            <tr class="border-t border-sand-100"><td class="py-2 px-3 font-semibold text-sand-900">Tú, vecino</td><td class="py-2 px-3 text-sand-600">Reportar la avería, exigir el reporte anual de calidad (CCR) que la AAA está obligada a publicar, y pasar el dato.</td><td class="py-2 px-3 text-sand-500">—</td></tr>
           </tbody>
         </table>
       </div>
@@ -23436,10 +23360,6 @@ function handleAgua(req: any, res: any) {
       <h3 class="font-display text-lg font-bold text-sand-900 mb-2">¿Y el tuyo? Búscalo tú mismo</h3>
       <p class="text-sand-700 text-sm m-0">El récord de cualquier sistema de agua de Puerto Rico es público y gratis en el buscador de agua potable de la EPA (Safe Drinking Water). Si tu comunidad tiene su propio acueducto, búscalo por nombre; si te llega por PRASA, busca el de tu pueblo.</p>
       <p class="text-sand-800 text-sm font-semibold mt-3 mb-0">Si conoces a alguien en una comunidad con récord activo, pásale este dato. Lo que no se mira, no se arregla.</p>
-    </div>
-
-    <div class="text-center bg-brand-50 border border-brand-200 rounded-2xl p-5 mb-8">
-      <p class="text-sand-700 text-sm m-0">¿Dudas de dónde queda algo o quién resuelve en tu pueblo? Escríbele al Veci: <strong>${PHONE_CTA}</strong>. Si te sirve, llégate.</p>
     </div>
 
     <div class="text-xs text-sand-500 border-t border-sand-200 pt-4">
@@ -24176,7 +24096,7 @@ async function handleProspecto(req: any, res: any) {
   <li>${te('<strong>El Atlas de fundadoras</strong> — 6 condiciones por pueblo, con prevalencia y fuente científica primaria.', '<strong>The founder-disease Atlas</strong> — 6 conditions by town, with prevalence and primary scientific source.')}</li>
   <li>${te('<strong>El registro médico</strong> — 30,000+ proveedores y facilidades sacados del registro federal NPPES, en 72 categorías, por especialidad y municipio.', '<strong>The medical registry</strong> — 30,000+ providers and facilities from the federal NPPES registry, across 72 categories, by specialty and municipality.')}</li>
   <li>${te('<strong>El semáforo de los 78 municipios</strong> — dónde hay capacidad y dónde no, granular a nivel pueblo.', '<strong>The 78-municipality health map</strong> — where there is capacity and where there is not, at town granularity.')}</li>
-  <li>${te('<strong>Señales de demanda reales</strong> — qué busca la gente y no encuentra, del bot local *7711.', '<strong>Real demand signals</strong> — what people search for and do not find, from the local *7711 line.')}</li>
+  <li>${te('<strong>Señales de demanda reales</strong> — qué busca la gente y no encuentra, de las búsquedas por texto.', '<strong>Real demand signals</strong> — what people search for and do not find, from text searches.')}</li>
 </ul>
 
 <h2>${te('Para quién es esto', 'Who this is for')}</h2>
@@ -24912,7 +24832,7 @@ ${detalle.some(d => d.coge === null) ? `
 <h2 class="text-2xl font-black text-slate-900 mt-10">Cómo se llena esto</h2>
 <ul class="list-disc pl-6 text-slate-700 mt-3 space-y-2 text-sm">
   <li><strong>Verificación directa:</strong> contactamos los consultorios por texto y anotamos SÍ/NO con fecha. Empezamos por primaria y salud mental en Cabo Rojo y Hormigueros.</li>
-  <li><strong>Tú, por texto:</strong> ¿llamaste a un médico y no están cogiendo pacientes, o el número ya no sirve? Textea el nombre y lo que pasó al <a href="sms:+17874177711" class="text-teal-700 font-semibold">787-417-7711</a> y entra directo a la lista de verificación. También puedes <a href="/registro" class="text-teal-700 font-semibold">contarlo aquí →</a></li>
+  <li><strong>Tú, por correo:</strong> ¿llamaste a un médico y no están cogiendo pacientes, o el número ya no sirve? Manda el nombre y lo que pasó a <a href="mailto:angel@angelanderson.com?subject=Llam%C3%A9%20a%20un%20m%C3%A9dico%20del%20Registro" class="text-teal-700 font-semibold">angel@angelanderson.com</a> y entra directo a la lista de verificación. También puedes <a href="/registro" class="text-teal-700 font-semibold">contarlo aquí →</a></li>
   <li><strong>La propia oficina:</strong> el botón "¿Es tu perfil?" en cada ficha. Esta semana lo usaron una alergista, un psiquiatra y una dentista: sus fichas quedaron al día el mismo día.</li>
   <li><strong>Cada mes:</strong> guardamos la foto completa (serie histórica desde julio 2026), así se ve si esto mejora o empeora.</li>
 </ul>
@@ -25394,11 +25314,14 @@ async function handleExamen(req: any, res: any) {
     cta_7711_corto: 'Dio el número en formato que no funciona en todos los teléfonos',
   }
 
+  // Los ids y el origen vienen de la tabla y pueden nombrar el número o al contestador: no se pintan.
+  const limpio = (s: any) => String(s || '').replace(/_?7711/g, '').replace(/\*/g, '').replace(/\b(el\s+)?veci\b/gi, 'el contestador')
+
   const body = `
 <p class="text-xs text-slate-400 mb-4">Marcador vivo · puertoricosinfiltros.com/examen · se actualiza todos los días · <a href="/comparte" class="text-teal-600">datos citables</a></p>
 
 <h1>El Examen</h1>
-<p class="text-lg"><strong>Todas las noches, un juez que no escribió las respuestas le pone nota a las respuestas.</strong> El juez es otro modelo, con reglas escritas antes, y la nota se publica aquí gane o pierda. Este es el récord completo de El Veci, el asistente que contesta al 787-417-7711.</p>
+<p class="text-lg"><strong>Todas las noches, un juez que no escribió las respuestas le pone nota a las respuestas.</strong> El juez es otro modelo, con reglas escritas antes, y la nota se publica aquí gane o pierda. Este es el récord completo de las respuestas que damos por texto.</p>
 
 <div class="not-prose grid grid-cols-2 md:grid-cols-4 gap-3 my-6">
   <div class="bg-slate-900 text-white rounded-2xl p-5"><div class="text-4xl font-black">${pct}%</div><div class="text-xs mt-1 text-slate-300">pasó el examen</div></div>
@@ -25416,7 +25339,7 @@ async function handleExamen(req: any, res: any) {
 <p>Son 4 piezas, y las 4 importan por igual:</p>
 <div class="not-prose space-y-2 mt-3">
   ${[
-    ['1. El juez no es el que escribe', 'El Veci contesta con un modelo. Al juzgarlo se usa OTRO proceso, con otro prompt, que no sabe nada de lo que el primero intentaba lograr. Pedirle a un modelo que se autoevalúe da notas altas y no significa nada.'],
+    ['1. El juez no es el que escribe', 'Las respuestas salen de un modelo. Al juzgarlas se usa OTRO proceso, con otro prompt, que no sabe nada de lo que el primero intentaba lograr. Pedirle a un modelo que se autoevalúe da notas altas y no significa nada.'],
     ['2. Las reglas están escritas ANTES, y están abajo completas', 'No se inventa el criterio después de leer la respuesta. Las ' + (reglas.length || 18) + ' reglas viven en una tabla, cada una con su origen y la fecha en que se escribió. Cuando alguien corrige algo, entra una regla nueva; no se le pide al modelo que "lo haga mejor".'],
     ['3. La nota es de 0 a 12 y se pasa con 11', 'Una falta grave tumba la respuesta aunque todo lo demás esté bien. Contestar bonito y no contestar lo que se preguntó es fallar.'],
     ['4. Muestra chica no acusa', 'Un día con menos de 20 respuestas juzgadas sale con su número pero no se usa para decir que algo empeoró. Un porciento sobre 6 casos es ruido con cara de dato.'],
@@ -25437,7 +25360,7 @@ async function handleExamen(req: any, res: any) {
 <div class="not-prose overflow-auto border border-slate-200 rounded-xl mt-3">
   <table class="w-full text-sm">
     <thead><tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500"><th class="py-2 px-3">El fallo</th><th class="py-2 px-3">Regla</th><th class="py-2 px-3 text-right">Veces</th></tr></thead>
-    <tbody>${fallosOrd.length ? fallosOrd.map(([k, v]) => `<tr class="border-t border-slate-100"><td class="py-2 px-3">${NOMBRE[k] || k}</td><td class="py-2 px-3"><code class="text-xs text-slate-500">${k}</code></td><td class="py-2 px-3 text-right font-bold">${v}</td></tr>`).join('') : '<tr><td colspan="3" class="py-3 px-3 text-slate-500 text-sm">Sin data en vivo ahora mismo.</td></tr>'}</tbody>
+    <tbody>${fallosOrd.length ? fallosOrd.map(([k, v]) => `<tr class="border-t border-slate-100"><td class="py-2 px-3">${NOMBRE[k] || limpio(k)}</td><td class="py-2 px-3"><code class="text-xs text-slate-500">${limpio(k)}</code></td><td class="py-2 px-3 text-right font-bold">${v}</td></tr>`).join('') : '<tr><td colspan="3" class="py-3 px-3 text-slate-500 text-sm">Sin data en vivo ahora mismo.</td></tr>'}</tbody>
   </table>
 </div>
 <p class="text-sm text-slate-600 mt-3">El fallo número 1 no es de estilo: es <strong>no contestar lo que se preguntó</strong>. Ese es el único que importa de verdad, y es el que más sale. Los de voz (la raya larga, el número en palabra) son baratos de arreglar; ese no.</p>
@@ -25456,21 +25379,21 @@ async function handleExamen(req: any, res: any) {
 <div class="not-prose overflow-auto border border-slate-200 rounded-xl mt-3">
   <table class="w-full text-sm">
     <thead><tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500"><th class="py-2 px-3">Regla</th><th class="py-2 px-3">Qué castiga</th><th class="py-2 px-3">Peso</th><th class="py-2 px-3">Cómo se mide</th><th class="py-2 px-3">De dónde salió</th></tr></thead>
-    <tbody>${reglas.length ? reglas.map((r: any) => `<tr class="border-t border-slate-100"><td class="py-2 px-3"><code class="text-xs">${escapeHtml(r.id)}</code></td><td class="py-2 px-3">${NOMBRE[r.id] || '—'}</td><td class="py-2 px-3"><span class="text-xs px-2 py-0.5 rounded border ${SEV[r.severidad] || 'bg-slate-50 text-slate-600 border-slate-200'}">${escapeHtml(r.severidad || '')}</span></td><td class="py-2 px-3 text-xs text-slate-500">${r.tipo === 'regex' ? 'automático' : 'a juicio del juez'}</td><td class="py-2 px-3 text-xs text-slate-500">${escapeHtml(r.origen || '')}</td></tr>`).join('') : '<tr><td colspan="5" class="py-3 px-3 text-slate-500 text-sm">Sin data en vivo ahora mismo.</td></tr>'}</tbody>
+    <tbody>${reglas.length ? reglas.map((r: any) => `<tr class="border-t border-slate-100"><td class="py-2 px-3"><code class="text-xs">${escapeHtml(limpio(r.id))}</code></td><td class="py-2 px-3">${NOMBRE[r.id] || '—'}</td><td class="py-2 px-3"><span class="text-xs px-2 py-0.5 rounded border ${SEV[r.severidad] || 'bg-slate-50 text-slate-600 border-slate-200'}">${escapeHtml(r.severidad || '')}</span></td><td class="py-2 px-3 text-xs text-slate-500">${r.tipo === 'regex' ? 'automático' : 'a juicio del juez'}</td><td class="py-2 px-3 text-xs text-slate-500">${escapeHtml(limpio(r.origen))}</td></tr>`).join('') : '<tr><td colspan="5" class="py-3 px-3 text-slate-500 text-sm">Sin data en vivo ahora mismo.</td></tr>'}</tbody>
   </table>
 </div>
 
 <h2 id="limites">Lo que este examen NO prueba</h2>
 <p>Un marcador que no declara su punto ciego es propaganda. Los 3 de este:</p>
 <ol class="mt-2">
-  <li><strong>El récord es corto.</strong> ${dias} ${dias === 1 ? 'día' : 'días'} y ${total} respuestas. Sirve para enseñar el método, no todavía para decir que El Veci mejoró o empeoró con el tiempo.</li>
+  <li><strong>El récord es corto.</strong> ${dias} ${dias === 1 ? 'día' : 'días'} y ${total} respuestas. Sirve para enseñar el método, no todavía para decir que las respuestas mejoraron o empeoraron con el tiempo.</li>
   <li><strong>El juez también se puede equivocar.</strong> Es 1 solo modelo. Cuando marca "no contestó lo que se preguntó" y en realidad sí contestó, ese falso positivo entra en el número y baja el porciento. Preferimos que baje.</li>
   <li><strong>Esto mide el texto, no el mundo.</strong> Que una respuesta pase el examen no prueba que el negocio abrió hoy ni que el teléfono repica. Eso se mide aparte, con la fecha de verificación de cada ficha.</li>
 </ol>
 
 ${shareRow({ text: `En Puerto Rico nadie publica cuándo su AI se equivoca. Este es el récord completo de la mía: ${total} respuestas juzgadas por un juez separado, ${pass} pasaron. Las reglas y los fallos, abiertos:`, url: 'https://puertoricosinfiltros.com/examen', toWho: 'Al que está decidiendo si mete AI en su operación. Al periodista que cubre tecnología. Al que ya la tiene corriendo y no sabe si funciona.' })}
 
-<p class="text-sm text-slate-600">Este examen cubre lo que El Veci le contesta a un vecino. Lo que publicamos como investigación pasa por otro filtro distinto, con 5 revisores y un juez, y también publica lo que se cayó: <a href="/panel" class="text-teal-700 font-semibold">El Panel →</a></p>
+<p class="text-sm text-slate-600">Este examen cubre lo que contestamos por texto a un vecino. Lo que publicamos como investigación pasa por otro filtro distinto, con 5 revisores y un juez, y también publica lo que se cayó: <a href="/panel" class="text-teal-700 font-semibold">El Panel →</a></p>
 
 <h2 id="por-que">Por qué esto está público</h2>
 <p>La razón por la que en Puerto Rico casi nadie tiene AI corriendo de verdad no es que no sepan usarla. Es que <strong>nadie puede responder por lo que hizo.</strong> Si se equivoca con un paciente, con un cliente, con un expediente: no hay récord, no hay regla escrita, no hay a quién señalar. Y sin eso, la respuesta responsable de cualquier hospital, plan médico u oficina es no.</p>
@@ -25486,7 +25409,7 @@ ${shareRow({ text: `En Puerto Rico nadie publica cuándo su AI se equivoca. Este
   <p class="mt-2 text-sm text-slate-600 italic">Preferimos enseñar el número feo a que nos crean por la cara.</p>
 </div>
 
-<p class="text-sm text-slate-500 mt-6">Cómo se hizo: cada noche un proceso aparte (<code>evaluador-12-10</code>) toma las respuestas que El Veci le dio a vecinos reales, las pasa por las ${reglas.length || 18} reglas de la tabla pública <code>reglas_evaluador</code>, y guarda la nota y los fallos en <code>evaluaciones</code>. Esta página lee esas dos tablas en vivo. Récord desde el ${fechaLarga(desde)}. El Veci contesta en el 787-417-7711. ¿Ves un error en una regla? <a href="mailto:angel@angelanderson.com" class="text-teal-700">escríbeme</a>.</p>
+<p class="text-sm text-slate-500 mt-6">Cómo se hizo: cada noche un proceso aparte (<code>evaluador-12-10</code>) toma las respuestas por texto que recibieron vecinos reales, las pasa por las ${reglas.length || 18} reglas de la tabla pública <code>reglas_evaluador</code>, y guarda la nota y los fallos en <code>evaluaciones</code>. Esta página lee esas dos tablas en vivo. Récord desde el ${fechaLarga(desde)}. ¿Ves un error en una regla? <a href="mailto:angel@angelanderson.com" class="text-teal-700">escríbeme</a>.</p>
 <p class="text-sm text-slate-500 mt-4">- Angel | Menos revolú, más sistema, mejor vida.</p>
 ${SHARE_COPY_SCRIPT}
 `
@@ -25496,7 +25419,7 @@ ${SHARE_COPY_SCRIPT}
     '@graph': [
       {
         '@type': 'Report', '@id': 'https://puertoricosinfiltros.com/examen#report',
-        name: 'El Examen: el récord público del juez de El Veci',
+        name: 'El Examen: el récord público del juez de las respuestas por texto',
         about: 'Marcador abierto de una AI municipal en Puerto Rico, juzgada cada noche por un evaluador separado contra reglas escritas de antemano.',
         author: { '@type': 'Person', name: 'Angel Anderson' },
         publisher: { '@type': 'Organization', name: 'Puerto Rico Sin Filtros', url: 'https://puertoricosinfiltros.com' },
@@ -25505,7 +25428,7 @@ ${SHARE_COPY_SCRIPT}
       },
       {
         '@type': 'Dataset', '@id': 'https://puertoricosinfiltros.com/examen#dataset',
-        name: 'Evaluaciones nocturnas de El Veci (Puerto Rico)',
+        name: 'Evaluaciones nocturnas de respuestas por texto (Puerto Rico)',
         description: `Récord de ${total} respuestas de un asistente de AI municipal en Puerto Rico, cada una juzgada por un evaluador separado contra ${reglas.length || 18} reglas publicadas. Incluye nota de 0 a 12, aprobación, y el detalle de qué regla falló.`,
         creator: { '@type': 'Person', name: 'Angel Anderson' },
         publisher: { '@type': 'Organization', name: 'Puerto Rico Sin Filtros', url: 'https://puertoricosinfiltros.com' },
@@ -25518,7 +25441,7 @@ ${SHARE_COPY_SCRIPT}
       {
         '@type': 'FAQPage', '@id': 'https://puertoricosinfiltros.com/examen#faq',
         mainEntity: [
-          { '@type': 'Question', name: '¿Quién juzga las respuestas de El Veci?', acceptedAnswer: { '@type': 'Answer', text: 'Un proceso separado del que escribe las respuestas, con otro prompt, que corre todas las noches y aplica reglas escritas de antemano. No es autoevaluación: pedirle a un modelo que se califique a sí mismo da notas altas que no significan nada.' } },
+          { '@type': 'Question', name: '¿Quién juzga las respuestas?', acceptedAnswer: { '@type': 'Answer', text: 'Un proceso separado del que escribe las respuestas, con otro prompt, que corre todas las noches y aplica reglas escritas de antemano. No es autoevaluación: pedirle a un modelo que se califique a sí mismo da notas altas que no significan nada.' } },
           { '@type': 'Question', name: '¿Qué porciento de las respuestas pasa el examen?', acceptedAnswer: { '@type': 'Answer', text: `De ${total} respuestas juzgadas desde el ${desde}, pasaron ${pass}, o sea ${pct}%. La nota va de 0 a 12 y se pasa con 11. El fallo más común es no contestar lo que se preguntó.` } },
           { '@type': 'Question', name: '¿Por qué publicar los fallos de tu propia AI?', acceptedAnswer: { '@type': 'Answer', text: 'Porque lo que frena la adopción de AI en Puerto Rico no es falta de herramientas, es que nadie puede responder por lo que la AI hizo. Una AI sin récord público de errores no es una AI confiable: es una AI que nadie está midiendo.' } },
           { '@type': 'Question', name: '¿Qué NO prueba este examen?', acceptedAnswer: { '@type': 'Answer', text: 'Tres cosas: el récord es corto, el juez también puede equivocarse y sus falsos positivos bajan el porciento, y mide el texto de la respuesta, no si el negocio abrió hoy o si el teléfono repica.' } },
@@ -25531,7 +25454,7 @@ ${SHARE_COPY_SCRIPT}
   res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=600')
   res.status(200).send(layout({
     title: 'El Examen · el récord público de una AI que sí se mide',
-    description: `Todas las noches un juez separado le pone nota a El Veci contra ${reglas.length || 18} reglas escritas. De ${total} respuestas, pasaron ${pass}. Las reglas, los fallos y los límites, abiertos.`,
+    description: `Todas las noches un juez separado le pone nota a las respuestas por texto contra ${reglas.length || 18} reglas escritas. De ${total} respuestas, pasaron ${pass}. Las reglas, los fallos y los límites, abiertos.`,
     slug: 'examen', bodyHtml: body, jsonLd, ogImage,
     host: req.headers?.host, canonicalHost: 'https://puertoricosinfiltros.com',
   }))
