@@ -11,7 +11,7 @@ interface SeoEngineProps {
 }
 
 const SeoEngine: React.FC<SeoEngineProps> = ({ 
-  title = "El Veci — El Copiloto del Pueblo", 
+  title = "Mapa de Cabo Rojo — El Copiloto del Pueblo", 
   description = "Navega Cabo Rojo como si vivieras aquí.", 
   image = "https://images.unsplash.com/photo-1599060690625-f70e9c8cb5eb?q=80&w=1200&auto=format&fit=crop",
   place,
@@ -140,7 +140,7 @@ const SeoEngine: React.FC<SeoEngineProps> = ({
         schemaData = {
             "@context": "https://schema.org",
             "@type": "WebSite",
-            "name": "El Veci",
+            "name": "Mapa de Cabo Rojo",
             "url": "https://mapadecaborojo.com/",
             "potentialAction": {
               "@type": "SearchAction",

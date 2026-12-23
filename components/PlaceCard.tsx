@@ -7,7 +7,6 @@ import { getPlaceReviews, submitReview, PlaceReviewSummary } from '../services/s
 import FreshnessBadge from './FreshnessBadge';
 import PlaceCardSponsorBadge from './PlaceCardSponsorBadge';
 import HoursDisplay from './PlaceCardHours';
-import { veciHref } from '../utils/veciLink';
 
 // ============================================================================
 // PlaceCard — responsive detail view
@@ -348,11 +347,6 @@ const PlaceCard: React.FC<PlaceCardProps> = ({
     window.open(`https://wa.me/${intl}?text=${msg}`, '_blank');
   }, [placePhone, placeName]);
 
-  // El Veci SMS deeplink — lockfile rule: full number 787-417-7711, SMS preferred.
-  const handleElVeciSMS = useCallback(() => {
-    window.open(veciHref(placeName || ''), '_self');
-  }, [placeName]);
-
   // Mobile swipe-down to close (only active on mobile bottom-sheet layout)
   const handleTouchStart = useCallback(
     (e: React.TouchEvent) => {
@@ -552,12 +546,6 @@ const PlaceCard: React.FC<PlaceCardProps> = ({
               />
             )}
             <ActionButton icon="share-nodes" label={t('share')} onClick={handleShare} />
-            <ActionButton
-              icon="robot"
-              label="El Veci"
-              onClick={handleElVeciSMS}
-              color="bg-coral-50 dark:bg-coral-500/15 border border-coral-200 dark:border-coral-500/30 text-coral-700 dark:text-coral-300"
-            />
           </nav>
 
           {/* Closed banner */}
@@ -582,7 +570,6 @@ const PlaceCard: React.FC<PlaceCardProps> = ({
                   <i className="fa-solid fa-bolt"></i> Vibe Check
                 </h3>
                 <p className="text-sm font-medium text-ink italic leading-relaxed">"{vibeCheck.text}"</p>
-                <p className="text-[9px] text-fuchsia-400/70 mt-1 text-right">Updated via El Veci</p>
               </div>
             </section>
           )}

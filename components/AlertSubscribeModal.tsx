@@ -57,7 +57,7 @@ const AlertSubscribeModal: React.FC<AlertSubscribeModalProps> = ({ isOpen, onClo
 
             <input
               type="tel"
-              placeholder="787-417-7711"
+              placeholder="787-555-1234"
               value={phone}
               onChange={e => setPhone(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl border border-line bg-paper-2 text-sm mb-3 focus:outline-none focus:ring-2 focus:ring-brand-500"

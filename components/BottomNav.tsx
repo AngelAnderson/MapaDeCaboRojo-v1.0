@@ -14,7 +14,7 @@ const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onTabChange, onAction 
     { id: 'map',     label: t('nav_map'),  icon: 'map',           isTab: true,  action: ''             },
     { id: 'explore', label: 'Explorar',    icon: 'compass',       isTab: true,  action: ''             },
     { id: 'event',   label: 'Evento',      icon: 'calendar-plus', isTab: false, action: 'submit_event' },
-    { id: 'concierge', label: 'El Veci',   icon: 'comments',      isTab: false, action: 'help'         },
+    { id: 'concierge', label: 'Buscador',  icon: 'comments',      isTab: false, action: 'help'         },
   ];
 
   return (

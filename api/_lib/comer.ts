@@ -19,7 +19,6 @@
 type Deps = { layout: (opts: any) => string; escapeHtml: (s: string) => string; supabase: any }
 
 const SITE_URL = 'https://www.mapadecaborojo.com'
-const VECI_TEL = '787-417-7711'
 const RUTA_TAG = 'ruta-joyuda-2026'
 
 // ---------- Hora de Puerto Rico ----------
@@ -383,7 +382,7 @@ ${fav}
 <section aria-labelledby="tres" class="not-prose mt-6 rounded-2xl p-4" style="background:#f0fdfa;border:2px solid #0f766e" data-vista="${esc(rec.opciones.map((o) => o.place.slug).join(',').slice(0, 190))}">
   <h2 id="tres" style="font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:800;margin:0;color:#1c1917">Tus 3 opciones</h2>
   ${rec.aviso ? `<p style="font-size:17px;font-weight:600;color:#9a3412;margin:8px 0 0">${esc(rec.aviso)}</p>` : ''}
-  ${!rec.opciones.length && !rec.aviso ? `<p style="font-size:17px;margin:8px 0 0">Ahora no hay nada abierto que cuadre. Mira la lista completa abajo o textéale al Veci.</p>` : ''}
+  ${!rec.opciones.length && !rec.aviso ? `<p style="font-size:17px;margin:8px 0 0">Ahora no hay nada abierto que cuadre. Mira la lista completa abajo.</p>` : ''}
   <ol class="mt-3 space-y-3" style="padding:0;margin:12px 0 0">${items}</ol>
   ${rec.opciones.length ? `<div class="mt-4 flex flex-wrap gap-2">
     <a href="${esc(wa)}" target="_blank" rel="noopener noreferrer" class="${BTN} text-white" style="${BTN_ST}background:#166534;">Mándalas por WhatsApp</a>
@@ -418,7 +417,7 @@ ${fav}
     + (Object.values(f).some(Boolean) ? `<a href="${PATH}${qs(base, {})}" class="inline-flex items-center px-2" style="min-height:48px;font-size:17px;font-weight:600;color:#0f766e;text-decoration:underline">Quitar filtros</a>` : '')
   const listaHtml = lista.length
     ? `<ul class="mt-3 space-y-3" style="padding:0;margin:12px 0 0">${lista.map((r) => tarjeta(r.p, r.e)).join('')}</ul>`
-    : `<p style="font-size:17px;margin:8px 0 0">${falla ? `No pudimos cargar la lista. Intenta de nuevo en un rato o textea COMER al ${VECI_TEL}.` : n ? 'Ninguno cumple esos filtros ahora. Quita uno.' : 'Todavía no tenemos restaurantes en esta zona.'}</p>`
+    : `<p style="font-size:17px;margin:8px 0 0">${falla ? `No pudimos cargar la lista. Intenta de nuevo en un rato.` : n ? 'Ninguno cumple esos filtros ahora. Quita uno.' : 'Todavía no tenemos restaurantes en esta zona.'}</p>`
 
   const tramos = x.zona === 'joyuda' ? tramosMapa(places) : []
 
@@ -429,14 +428,14 @@ ${fav}
   const lunes = conPromo(places.filter((p) => abreEseDia(p, 1)))
   const nivel = (l: string) => places.filter((p) => p.price_level === l).length
   const faq: { q: string; a: string }[] = [
-    { q: `¿Qué restaurantes abren los domingos ${enDonde}?`, a: domingo.length ? `Según el horario que tenemos guardado, ${domingo.length} de los ${n} abren los domingos: ${nombres(domingo)}. Llama antes, que el horario cambia.` : `Todavía no tenemos horario de domingo confirmado aquí. Llama antes o textea COMER al ${VECI_TEL}.` },
-    { q: `¿Qué está abierto un lunes ${enDonde}?`, a: lunes.length ? `El lunes muchos cierran. Abren ${lunes.length}: ${nombres(lunes)}.` : `No tenemos ninguno con horario de lunes confirmado aquí. Textea COMER al ${VECI_TEL}.` },
+    { q: `¿Qué restaurantes abren los domingos ${enDonde}?`, a: domingo.length ? `Según el horario que tenemos guardado, ${domingo.length} de los ${n} abren los domingos: ${nombres(domingo)}. Llama antes, que el horario cambia.` : `Todavía no tenemos horario de domingo confirmado aquí. Llama antes.` },
+    { q: `¿Qué está abierto un lunes ${enDonde}?`, a: lunes.length ? `El lunes muchos cierran. Abren ${lunes.length}: ${nombres(lunes)}.` : `No tenemos ninguno con horario de lunes confirmado aquí. Llama antes.` },
     { q: `¿Cuánto cuesta comer ${enDonde}?`, a: `De los ${n}, ${nivel('$')} son de nivel $ (unos $15 a $25 por persona) y ${nivel('$$')} de nivel $$ (unos $25 a $45). Es un estimado por nivel de precio, no un menú: llama antes.` },
     { q: '¿De dónde salen estos datos?', a: `De la ficha de cada negocio en el Mapa de Cabo Rojo. ${corroborados90} de los ${n} se corroboraron en los últimos 90 días y cada ficha dice cuándo. Si llamas y el número está malo, la hoja "¿Te contestaron?" lo anota y la ficha se corrige.` },
   ]
   if (x.zona === 'joyuda') {
     const ost = conPromo(places.filter((p) => tagsDe(p).includes('ostiones')))
-    faq.splice(2, 0, { q: '¿Dónde comer ostiones en Joyuda?', a: ost.length ? `Marcados con ostiones: ${nombres(ost)}.` : `Todavía no tenemos restaurantes marcados con ostiones. Textea JOYUDA al ${VECI_TEL} o llama a los de mariscos antes de ir.` })
+    faq.splice(2, 0, { q: '¿Dónde comer ostiones en Joyuda?', a: ost.length ? `Marcados con ostiones: ${nombres(ost)}.` : `Todavía no tenemos restaurantes marcados con ostiones. Llama a los de mariscos antes de ir.` })
   }
 
   // ----- JSON-LD -----
@@ -467,8 +466,6 @@ ${fav}
 
   const esJoyuda = x.zona === 'joyuda'
   const h1 = esJoyuda ? 'Ruta Joyuda: dónde comer hoy, con teléfono y horario' : x.zona ? `Dónde comer hoy en ${zonaLabel}` : '¿Dónde comemos hoy en Cabo Rojo?'
-  const veciKw = esJoyuda ? 'JOYUDA' : 'COMER'
-  const veciUrl = `https://wa.me/17874177711?text=${veciKw}`
 
   const body = `
 <h1>${esc(h1)}</h1>
@@ -487,11 +484,9 @@ ${tres}
 </section>
 ${tramos.length ? `<section class="not-prose mt-8"><h2 style="font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:800;margin:0">La ruta en el mapa</h2><p style="font-size:16px;color:#57534e;margin:6px 0 0">Por el kilómetro de la carretera 102, de 5 en 5 paradas.</p><div class="flex flex-wrap gap-2 mt-2">${tramos.map((t) => `<a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer" class="${btnS}" data-ev="directions_click" data-record="${RECORD}">🗺️ Paradas ${t.desde} a ${t.hasta}</a>`).join('')}</div></section>` : ''}
 <section class="not-prose mt-8 rounded-2xl p-5 text-white" style="background:#0f766e">
-  <h2 style="font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:800;margin:0;color:#fff">¿En la carretera y sin datos? Textea al Veci</h2>
-  <p style="font-size:17px;margin:6px 0 0">Textea ${veciKw} al ${VECI_TEL} y te contesta lo que está abierto, con teléfono.</p>
-  <a href="${veciUrl}" target="_blank" rel="noopener noreferrer" class="${BTN} mt-3 bg-white" style="${BTN_ST}color:#0f766e;">Textear ${veciKw} al ${VECI_TEL}</a>
-  <p style="font-size:17px;margin:16px 0 0">¿Un dato malo o falta un sitio? Textea CORRIGE y el nombre del lugar.</p>
-  <a href="https://wa.me/17874177711?text=CORRIGE%20" target="_blank" rel="noopener noreferrer" class="${BTN} mt-2" style="${BTN_ST}border:2px solid #fff;color:#fff;">Textear CORRIGE</a>
+  <h2 style="font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:800;margin:0;color:#fff">¿Un dato malo o falta un sitio?</h2>
+  <p style="font-size:17px;margin:6px 0 0">Escríbenos a angel@angelanderson.com con el nombre del lugar.</p>
+  <a href="mailto:angel@angelanderson.com?subject=Corregir%20un%20restaurante" class="${BTN} mt-3 bg-white" style="${BTN_ST}color:#0f766e;">Escribir un correo</a>
 </section>
 <section class="not-prose mt-8">
   <h2 style="font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:800;margin:0">Preguntas que nos hacen</h2>

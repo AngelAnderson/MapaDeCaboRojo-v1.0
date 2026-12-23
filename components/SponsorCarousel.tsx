@@ -54,7 +54,7 @@ const SponsorCarousel: React.FC<SponsorCarouselProps> = ({ places, onSelect }) =
               <div className="min-w-0 text-left flex-1">
                 <div className="font-bold text-xs text-ink truncate">{p.name}</div>
                 <div className={`text-[10px] font-bold truncate ${isVitrina ? 'text-amber-600 dark:text-amber-400' : 'text-brand-600 dark:text-brand-400'}`}>
-                  {isVitrina ? 'Vitrina' : 'Recom. El Veci'}
+                  {isVitrina ? 'Vitrina' : 'Recomendado'}
                 </div>
               </div>
             </button>

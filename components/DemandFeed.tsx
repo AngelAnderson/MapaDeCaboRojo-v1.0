@@ -112,7 +112,7 @@ const DemandFeed: React.FC<Props> = ({ onSelectTerm }) => {
       )}
       {!collapsed && (
         <div className="border-t border-line px-3 py-2 text-[10px] text-ink-muted">
-          Cada búsqueda al bot *7711 entra acá.
+          Cada búsqueda por texto entra acá.
         </div>
       )}
     </aside>

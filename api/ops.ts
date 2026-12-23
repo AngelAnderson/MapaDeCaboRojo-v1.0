@@ -341,7 +341,7 @@ async function handleSyncVibe({ placeId, googlePlaceId }: any, res: any) {
     if (gData.status !== 'OK' || !gData.result.reviews) throw new Error('No reviews found');
 
     const reviewsText = gData.result.reviews.slice(0, 8).map((r: any) => `"${r.text}"`).join('\n');
-    const prompt = `Act as "El Veci". Summarize VIBE of "${gData.result.name}": ${reviewsText}. Max 15 words. Puerto Rican Spanish.`;
+    const prompt = `Act as a local guide. Summarize VIBE of "${gData.result.name}": ${reviewsText}. Max 15 words. Puerto Rican Spanish.`;
     
     const aiResponse = await ai.models.generateContent({ model: 'gemini-2.5-flash', contents: prompt });
     const vibeSummary = aiResponse.text?.trim() || "Buen ambiente.";

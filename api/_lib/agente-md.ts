@@ -130,10 +130,6 @@ export function construirMd(doc: DocMd): string {
   }
 
   p.push('')
-  p.push('## Cómo preguntar algo que no está aquí')
-  p.push('')
-  p.push('Escríbele al Veci por texto o WhatsApp al **787-417-7711**. Contesta con datos verificados de Puerto Rico, no con estimados.')
-  p.push('')
   p.push(`Versión para leer en el navegador: ${doc.canonical}`)
   p.push('')
   p.push('---')

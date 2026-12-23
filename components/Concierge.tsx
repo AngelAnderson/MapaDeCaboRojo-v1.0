@@ -208,7 +208,7 @@ const Concierge: React.FC<ConciergeProps> = ({ isOpen, onClose, places, events, 
                 <i className="fa-solid fa-user-astronaut text-emerald-600 text-2xl"></i>
             </div>
             <div>
-              <h2 className="text-white font-black text-xl">El Veci</h2>
+              <h2 className="text-white font-black text-xl">El buscador</h2>
               <p className="text-emerald-100 text-xs font-medium">{greeting} ¿Qué buscas en Cabo Rojo?</p>
             </div>
           </div>

@@ -1,5 +1,5 @@
 // sponsorTier.ts — visual hierarchy that maps to revenue.
-// Vitrina (paid) > Comp boost (recommended by El Veci) > Free.
+// Vitrina (paid) > Comp boost (recommended) > Free.
 // If they all look the same, nobody pays.
 
 import { Place } from '../types';
@@ -26,11 +26,11 @@ export function getSponsorTier(place: Place): SponsorTierInfo {
       borderClass: 'border-2 border-amber-400 dark:border-amber-500',
     };
   }
-  // Comp = is_featured but plan='free' (recomendado por El Veci, perpetual free boost)
+  // Comp = is_featured but plan='free' (recomendado, perpetual free boost)
   if (place.is_featured) {
     return {
       tier: 'comp',
-      label: 'Recomendado por El Veci',
+      label: 'Recomendado',
       badgeIcon: 'thumbs-up',
       badgeClass: 'bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300',
       borderClass: 'border border-teal-200 dark:border-teal-800',

@@ -65,7 +65,7 @@ export async function handleRentas(req: any, res: any, deps: Deps) {
       : ''
     const tel = r.contacto_phone
       ? `<a href="tel:${escapeHtml(String(r.contacto_phone).replace(/[^\d+]/g, ''))}" class="inline-block mt-3 px-4 py-2 rounded-xl bg-teal-600 text-white font-bold text-sm">Llamar ${escapeHtml(r.contacto_phone)}</a>`
-      : `<a href="sms:+17874177711?body=CASA" class="inline-block mt-3 px-4 py-2 rounded-xl bg-teal-600 text-white font-bold text-sm">Pregúntale al Veci</a>`
+      : ''
 
     return `<article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
       <div class="flex items-start justify-between gap-3">
@@ -93,8 +93,7 @@ export async function handleRentas(req: any, res: any, deps: Deps) {
 
   const vacio = `<div class="rounded-2xl border-2 border-dashed border-slate-300 p-8 text-center">
     <p class="text-lg font-black text-slate-900">Ahora mismo la lista está vacía.</p>
-    <p class="text-slate-600 mt-2">Prefiero no tener nada que tener casas que ya se rentaron. Escríbele CASA al 787-417-7711 y te aviso yo cuando entre algo.</p>
-    <a href="sms:+17874177711?body=CASA" class="inline-block mt-4 px-5 py-2.5 rounded-xl bg-teal-600 text-white font-bold">Que me avisen</a>
+    <p class="text-slate-600 mt-2">Prefiero no tener nada que tener casas que ya se rentaron.</p>
   </div>`
 
   const vacioEnZona = `<div class="rounded-2xl border-2 border-dashed border-slate-300 p-8 text-center">
@@ -104,7 +103,7 @@ export async function handleRentas(req: any, res: any, deps: Deps) {
   </div>`
 
   const errorBox = `<div class="rounded-2xl bg-amber-50 border border-amber-200 p-5 text-amber-900">
-    No pude leer la lista ahora mismo. Escríbele CASA al 787-417-7711 y te contesto por texto.</div>`
+    No pude leer la lista ahora mismo. Intenta de nuevo en un rato.</div>`
 
   const cuerpo = dbError ? errorBox
     : rows.length ? cards
@@ -121,8 +120,8 @@ export async function handleRentas(req: any, res: any, deps: Deps) {
 
     <div class="mt-6 rounded-2xl bg-slate-900 text-white p-5">
       <p class="font-black text-lg">¿Tienes una pa' rentar?</p>
-      <p class="text-slate-300 text-sm mt-1">Escríbeme RENTA al 787-417-7711 con qué es, la zona, cuántos cuartos y cuánto. Yo la reviso y la pongo.</p>
-      <a href="sms:+17874177711?body=RENTA" class="inline-block mt-3 px-4 py-2 rounded-xl bg-white text-slate-900 font-bold text-sm">Poner la mía</a>
+      <p class="text-slate-300 text-sm mt-1">Escríbeme a angel@angelanderson.com con qué es, la zona, cuántos cuartos y cuánto. Yo la reviso y la pongo.</p>
+      <a href="mailto:angel@angelanderson.com?subject=Casa%20para%20rentar" class="inline-flex items-center min-h-[48px] mt-3 px-4 py-2 rounded-xl bg-white text-slate-900 font-bold text-base">Poner la mía</a>
     </div>
 
     ${todas.length ? `<div class="mt-8 flex flex-wrap gap-2">${filtros}</div>` : ''}

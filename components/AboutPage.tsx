@@ -39,25 +39,6 @@ const AboutPage: React.FC<AboutPageProps> = ({ isOpen, onClose }) => {
       <main className="flex-1 overflow-y-auto p-4 md:p-8">
         <div className="max-w-2xl mx-auto space-y-8 pb-12 animate-slide-up">
             
-            {/* El Veci Card */}
-            <section className="bg-paper rounded-3xl p-6 md:p-8 shadow-xl border border-line relative overflow-hidden group">
-                <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                    <i className="fa-solid fa-user-astronaut text-9xl text-brand-600 dark:text-brand-400 transform rotate-12"></i>
-                </div>
-                <div className="relative z-10">
-                    <div className="w-16 h-16 bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-sm">
-                        <i className="fa-solid fa-robot"></i>
-                    </div>
-                    <h2 className="text-3xl font-black text-ink mb-4">{t('about_el_veci_title')}</h2>
-                    <p className="text-ink-soft leading-relaxed text-lg">
-                        {t('about_el_veci_desc')}
-                    </p>
-                    <div className="mt-6 flex flex-wrap gap-2">
-                        <span className="bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 px-4 py-1.5 rounded-full text-xs font-bold border border-brand-100 dark:border-brand-800 shadow-sm">105-Year Rule</span>
-                        <span className="bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 px-4 py-1.5 rounded-full text-xs font-bold border border-brand-100 dark:border-brand-800 shadow-sm">Boricua Sano</span>
-                    </div>
-                </div>
-            </section>
 
             {/* Mission */}
             <section className="space-y-4 px-2">

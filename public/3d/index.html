@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#374C8A">
-<meta name="description" content="El mapa 3D de Cabo Rojo: 916 negocios del pueblo y 2,405 del resto del oeste. 262 confirmados a mano en los últimos 90 días; los demás salen igual, marcados como sin confirmar. Busca, mira qué está abierto ahora, y pregúntale al Veci.">
+<meta name="description" content="El mapa 3D de Cabo Rojo: 916 negocios del pueblo y 2,405 del resto del oeste. 262 confirmados a mano en los últimos 90 días; los demás salen igual, marcados como sin confirmar. Busca, mira qué está abierto ahora.">
 <link rel="canonical" href="https://www.mapadecaborojo.com/3d">
 <meta property="og:title" content="Mapa de Cabo Rojo · 3D">
 <meta property="og:description" content="El directorio del pueblo en 3D. 262 de 3,321 confirmados a mano en 90 días; los demás salen marcados como sin confirmar.">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.mapadecaborojo.com/og/mapa-3d.png">
-<title>Mapa de Cabo Rojo · 3D · El Veci</title>
+<title>Mapa de Cabo Rojo · 3D</title>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6KBMV0LKQ4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6KBMV0LKQ4');</script>
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
@@ -77,8 +77,6 @@
   .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--orange));width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
   .term:hover .row span:first-child{color:var(--orange)}
   .term.active .row span:first-child{color:var(--gold);font-weight:700}
-  #vecibtn{display:block;margin-top:10px;text-align:center;background:#25D366;color:#06281f;font-weight:800;font-size:11.5px;border-radius:10px;padding:8px;text-decoration:none}
-  #vecibtn:hover{filter:brightness(1.08)}
   #chips{bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;max-width:92vw;padding:9px 12px;z-index:6}
   .chip{cursor:pointer;border:1px solid #ffffff1f;border-radius:99px;padding:6px 12px;font-size:11.5px;color:#e2e8f0;display:flex;align-items:center;gap:6px;transition:.15s;user-select:none;font-weight:700;white-space:nowrap}
   .chip:hover{transform:translateY(-1px)}
@@ -160,7 +158,7 @@
   .pp-tip{margin-top:7px;font-size:11px;background:#14b8a615;border-left:2px solid var(--teal);padding:6px 8px;border-radius:0 8px 8px 0;color:#ccfbf1;line-height:1.4}
   .pp-actions{display:flex;gap:6px;margin-top:9px}
   .pp-actions a{flex:1;text-align:center;font-size:10.5px;font-weight:800;padding:7px 4px;border-radius:9px;text-decoration:none;color:#06281f}
-  .pa-call{background:var(--teal)} .pa-dir{background:#93c5fd} .pa-veci{background:#25D366}
+  .pa-call{background:var(--teal)} .pa-dir{background:#93c5fd}
   .pp-actions a.dis{background:#33415566;color:#64748b;pointer-events:none}
   .maplibregl-popup-close-button{color:#fff;font-size:18px;right:4px;top:2px;text-shadow:0 1px 4px #000;z-index:2}
   #toast{position:absolute;top:84px;left:50%;transform:translateX(-50%);background:var(--card2);backdrop-filter:blur(14px);border:1px solid var(--line);padding:9px 18px;border-radius:99px;font-size:12px;z-index:9;opacity:0;transition:opacity .3s;pointer-events:none;font-weight:600;max-width:84vw;text-align:center}
@@ -231,7 +229,6 @@
   <h2>Lo que el pueblo buscó este mes</h2>
   <div class="sub">El número dice cuántos vecinos buscaron eso.</div>
   <div id="terms"></div>
-  <a id="vecibtn" href="https://wa.me/17874177711?text=Hola%20Veci" target="_blank">💬 ¿Tú también buscas algo? Textea al Veci</a>
 </div>
 
 <!-- Tres modos. Antes habia 12 controles planos y el vecino tenia que decidir
@@ -289,7 +286,7 @@
 
 <script>
 </script>
-<script id="datos-3d" src="/3d/datos-2e94ff95d9.js" data-lugares="3321"></script>
+<script id="datos-3d" src="/3d/datos-de352ce582.js" data-lugares="3321"></script>
 <script>
 
 let EVENTS={"type":"FeatureCollection","features":[]}; // se llena en vivo desde live3d
@@ -334,7 +331,6 @@ const TOUR_FULL = [
 const ETYPES={pharmacy:'💊 Farmacia',gas:'⛽ Gasolina',hospital:'🏥 Hospital',food:'🍱 Comida'};
 const cleanAddr = a => (a||'').replace(/^[A-Z0-9]{4,8}\+[A-Z0-9]{2,4},?\s*/,'').replace(/,?\s*(Cabo Rojo|Boquer\u00f3n)?,?\s*00\d{3},?\s*Puerto Rico\s*$/i,'').replace(/,\s*Puerto Rico\s*$/i,'').trim();
 const norm = s => (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-const VECI = n => `https://wa.me/17874177711?text=${encodeURIComponent('info '+n)}`;
 
 // ===== horarios (siempre hora de Puerto Rico, no la del browser del visitante) =====
 function astDate(){ try{ return new Date(new Date().toLocaleString('en-US',{timeZone:'America/Puerto_Rico'})); }catch(e){ return new Date(); } }
@@ -416,7 +412,7 @@ if(!webglOK()){
     <p style="color:#94a3b8;font-size:14px;max-width:340px;margin:10px auto">Tu teléfono o navegador no soporta mapas 3D. Pero el directorio completo está aquí:</p>
     <a href="https://www.mapadecaborojo.com/clasico" style="display:inline-block;margin-top:8px;background:#14b8a6;color:#06281f;font-weight:800;padding:11px 22px;border-radius:11px;text-decoration:none">Ir al mapa clásico →</a>
     <p style="margin-top:12px;font-size:13px"><a href="https://www.mapadecaborojo.com/tienda" style="color:#5eead4;font-weight:700;text-decoration:none">🛒 Ver la tienda (La Vitrina, el libro, El Conserje)</a></p>
-    <p style="margin-top:10px;font-size:13px"><a href="https://wa.me/17874177711" style="color:#25D366;font-weight:700;text-decoration:none">O pregúntale al Veci: 787-417-7711</a></p></div></div>`;
+</div></div>`;
   throw new Error('no-webgl');
 }
 const map = new maplibregl.Map({
@@ -601,7 +597,7 @@ map.on('load',()=>{
     setupLayers();
   }catch(err){
     console.error('[3d] setupLayers falló:', err);
-    toast('El mapa no pudo cargar los negocios. Prueba el buscador de arriba o escríbele al Veci al 787-417-7711.');
+    toast('El mapa no pudo cargar los negocios. Prueba el buscador de arriba o intenta de nuevo en un rato.');
     try{ if(typeof gtag==='function') gtag('event','mapa_sin_capas',{motivo:String(err && err.message).slice(0,120)}); }catch(_){}
   }
   let t0=performance.now();
@@ -651,16 +647,15 @@ function openPlace(p,coords,setHash=true){
   // /^CORREGIR\s+(\S+)\s+(.+)/, o sea palabra + URL + mensaje: si falta el mensaje no
   // matchea y el texto se cae al buscador como una consulta cualquiera.
   const urlNeg = `https://www.mapadecaborojo.com/negocio/${p.u}`;
-  const pedir = `https://wa.me/17874177711?text=${encodeURIComponent('CORREGIR ' + urlNeg + ': ¿sigue abierto?')}`;
+  const pedir = `mailto:angel@angelanderson.com?subject=${encodeURIComponent('¿Sigue abierto? ' + urlNeg)}`;
   html += `<div class="pp-conf${confianza.pide?' pide':''}">${confianza.pide?'🕓':'✓'} ${confianza.t}`
-       +  (confianza.pide?` · <a href="${pedir}" target="_blank" rel="noopener">dile al Veci si sigue abierto</a>`:'')
+       +  (confianza.pide?` · <a href="${pedir}" style="display:inline-flex;align-items:center;min-height:48px;font-size:16px;color:#5eead4">avísanos si sigue abierto</a>`:'')
        +  `</div>`;
-  if(!p.i) html += `<div class="pp-tip">📷 ¿Tienes una foto de aquí? <a href="https://wa.me/17874177711?text=${encodeURIComponent('FOTO de '+p.n+': ')}" target="_blank" style="color:#25D366;font-weight:700;text-decoration:none">mándala al Veci</a> y sale en el mapa.</div>`;
+  if(!p.i) html += `<div class="pp-tip">📷 ¿Tienes una foto de aquí? <a href="mailto:angel@angelanderson.com?subject=${encodeURIComponent('Foto de '+p.n)}" style="display:inline-flex;align-items:center;min-height:48px;font-size:16px;color:#25D366;font-weight:700;text-decoration:none">mándala a angel@angelanderson.com</a> y sale en el mapa.</div>`;
   const dir=`https://www.google.com/maps/dir/?api=1&destination=${coords[1]},${coords[0]}`;
   html += `<div class="pp-actions">
     ${p.p?`<a class="pa-call" href="tel:${p.p.replace(/[^+\d]/g,'')}">📞 Llamar</a>`:`<a class="pa-call dis">📞 Llamar</a>`}
     <a class="pa-dir" href="${dir}" target="_blank">🧭 Llegar</a>
-    <a class="pa-veci" href="${VECI(p.n)}" target="_blank">💬 Veci</a>
   </div></div>`;
   curPopup = new maplibregl.Popup({offset:10}).setLngLat(coords).setHTML(html).addTo(map);
   if(setHash && p.u) history.replaceState(null,'','#lugar/'+p.u);
@@ -691,23 +686,23 @@ sEl.addEventListener('input',()=>{
   rEl.innerHTML = hits.length? hits.map(f=>{
     const p=f.properties, st=openState(p.h);
     return `<div class="res" data-i="${FEATS.indexOf(f)}"><div class="rn">${p.n} ${p.f?'<span class="badge f">RECOMENDADO</span>':''}</div><div class="rm">${p.r>0?'★ '+p.r+' · ':''}${(CATS[p.c]||{}).l}${st?` · <span class="${st.open?'op':'cl'}">${st.open?'abierto':'cerrado'}</span>`:''}</div></div>`;
-  }).join('') : `<div class="res" id="ask-veci" style="color:#2dd4bf;font-weight:700">💬 Pregúntale al Veci aquí mismo →</div>`;
+  }).join('') : `<div class="res" id="ask-veci" style="color:#2dd4bf;font-weight:700">💬 Pregúntale al buscador aquí mismo →</div>`;
   rEl.style.display='block';
 });
 // Enter = ask the real Veci engine (same brain as *7711 — synonyms, sponsors, curación)
 sEl.addEventListener('keydown',e=>{ if(e.key==='Enter'&&sEl.value.trim().length>=2){e.preventDefault();askVeci(sEl.value.trim());} });
 async function askVeci(q){
   try{if(typeof gtag==='function')gtag('event','veci_ask',{search_term:q});}catch(_){}
-  rEl.innerHTML='<div class="res rm">El Veci está buscando…</div>'; rEl.style.display='block';
+  rEl.innerHTML='<div class="res rm">Buscando…</div>'; rEl.style.display='block';
   try{
     const res=await fetch('https://vprjteqgmanntvisjrvp.supabase.co/functions/v1/web-veci',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q})});
     const d=await res.json();
     const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const rows=(d.results||[]).slice(0,3).map(r=>`<div class="res"><div class="rn">${esc(r.name)} ${r.sponsor?'<span class="badge f">RECOMENDADO</span>':''}${r.verified?' <span style="color:#34d399;font-size:10px;font-weight:800">✓ verificado</span>':''}</div><div class="rm">${r.address?esc(r.address)+' · ':''}${r.phone?`<a href="tel:${esc(r.phone)}" style="color:#2dd4bf;font-weight:700;text-decoration:none">📞 ${esc(r.phone)}</a>`:''}</div></div>`).join('');
     const first=esc((d.reply||'').split('\n')[0]);
-    rEl.innerHTML=(rows||`<div class="res rm">${first||'No lo tengo claro todavía.'}</div>`)+`<div class="res"><a href="${VECI(q)}" target="_blank" style="color:#25D366;text-decoration:none;font-weight:700">💬 Sigue la conversación con el Veci por WhatsApp →</a></div>`;
+    rEl.innerHTML=(rows||`<div class="res rm">${first||'No lo tengo claro todavía.'}</div>`);
   }catch(_){
-    rEl.innerHTML=`<div class="res"><a href="${VECI(q)}" target="_blank" style="color:#25D366;text-decoration:none;font-weight:700">Se trabó la búsqueda — textea "${q}" al Veci →</a></div>`;
+    rEl.innerHTML='<div class="res rm">Se trabó la búsqueda. Intenta de nuevo en un rato.</div>';
   }
 }
 rEl.addEventListener('click',e=>{
@@ -887,7 +882,6 @@ function renderList(){
         <li>La gasolina se acaba primero. Si la vas a necesitar, ve temprano.</li>
         <li>¿Medicamento que necesita nevera? La farmacia te dice cuánto aguanta.</li>
       </ol>
-      <a href="https://wa.me/17874177711?text=${encodeURIComponent('Se fue la luz, necesito ')}" target="_blank" rel="noopener">¿No ves lo que necesitas? Escríbele al Veci</a>
     </div>` : '';
 
   document.getElementById('list').innerHTML = ayudaLuz + top.map(f=>{
@@ -899,7 +893,7 @@ function renderList(){
       ${p.o?`<div class="ol">${p.o}</div>`:''}
       <div class="mt">${st?`<span class="${st.open?'op':'cl'}">${st.open?'Abierto':'Cerrado'}</span>`:''}${p.a?`<span>📍 ${cleanAddr(p.a).slice(0,42)}</span>`:p.b?`<span>📍 ${p.b}</span>`:''}${p.p?`<span>📞 ${p.p}</span>`:''}${p.v?'<span class="badge v">VERIFICADO</span>':''}${p.f?'<span class="badge f">RECOMENDADO</span>':''}</div>
       </div></div>`;
-  }).join('') || '<div style="padding:14px;font-size:12px;color:#94a3b8">Nada abierto ahora en esta categoría. Quita el filtro o textea al Veci: 787-417-7711.</div>';
+  }).join('') || '<div style="padding:14px;font-size:12px;color:#94a3b8">Nada abierto ahora en esta categoría. Quita el filtro.</div>';
 }
 function renderEvents(){
   document.getElementById('i-ico').textContent='';
@@ -916,8 +910,8 @@ function renderEvents(){
       <div class="ol">${fmtDate(p.d)}</div>
       <div class="mt"><span>📍 ${esc(p.l||p.m||'')}</span></div></div></div>`;
   }).join('') || `<div style="padding:14px;font-size:12px;color:#94a3b8">
-      Todavía no hay nada confirmado. Si sabes de algo, dile al Veci:
-      <a href="https://wa.me/17874177711?text=${encodeURIComponent('Hay un evento: ')}" style="color:#14b8a6">787-417-7711</a>.
+      Todavía no hay nada confirmado. Si sabes de algo, escríbenos:
+      <a href="mailto:angel@angelanderson.com?subject=${encodeURIComponent('Hay un evento')}" style="display:inline-flex;align-items:center;min-height:48px;font-size:16px;color:#14b8a6">angel@angelanderson.com</a>.
     </div>`;
 }
 document.getElementById('list').addEventListener('click',e=>{
@@ -1015,7 +1009,7 @@ function renderNearList(items){
       <div class="ol">🚶 a ${min} min a pie (${x.d<1000?Math.round(x.d)+' m':(x.d/1000).toFixed(1)+' km'})</div>
       <div class="mt">${st?`<span class="${st.open?'op':'cl'}">${st.open?'Abierto':'Cerrado'}</span>`:''}${p.a?`<span>📍 ${cleanAddr(p.a).slice(0,38)}</span>`:''}</div>
       </div></div>`;
-  }).join('') || '<div style="padding:14px;font-size:12px;color:#94a3b8">Nada cerca con los filtros activos. Quita "Abierto ahora" o textea al Veci: 787-417-7711.</div>';
+  }).join('') || '<div style="padding:14px;font-size:12px;color:#94a3b8">Nada cerca con los filtros activos. Quita "Abierto ahora".</div>';
   document.getElementById('info').style.display='flex';
 }
 document.getElementById('b-near').onclick=function(){
@@ -1304,7 +1298,5 @@ function routeFromHash(){
 addEventListener('hashchange',routeFromHash);
 
 </script>
-<!-- veci-sms-v1 (5 oct 2026): en el celular el Veci es SMS; misma regla que api/_lib/hoja-llamada.ts veciSmsScript() -->
-<script>(function(){if(!/iPhone|iPad|iPod|Android/i.test(navigator.userAgent||''))return;var S='a[href*="wa.me/17874177711"]';function fx(a){var h=a.getAttribute('href')||'',t='',q=h.indexOf('text=');if(q>=0)t=h.slice(q+5).split('&')[0];a.setAttribute('href','sms:+17874177711'+(t?'?&body='+t:''));a.removeAttribute('target');a.setAttribute('data-veci','sms');var ic=a.querySelector('.fa-whatsapp');if(ic)ic.className=ic.className.replace('fa-brands','fa-solid').replace('fa-whatsapp','fa-comment-sms');var w=document.createTreeWalker(a,4),n;while((n=w.nextNode()))if(n.nodeValue.indexOf('WhatsApp')>=0)n.nodeValue=n.nodeValue.replace('por WhatsApp','por texto').replace('WhatsApp','Texto');}function sw(){var as=document.querySelectorAll(S);for(var i=0;i<as.length;i++)fx(as[i]);}document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest(S):null;if(a)fx(a);},true);sw();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sw);setTimeout(sw,1500);})();</script>
 </body>
 </html>

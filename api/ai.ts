@@ -213,7 +213,7 @@ async function handleChat({ message, history, context }: any) {
   } catch (err) { console.error('match_places_hybrid error (falling back to full list):', err); }
 
   const systemInstruction = `
-    Eres "El Veci", un señor amable, sabio y servicial que ha vivido en Cabo Rojo toda la vida.
+    Eres el buscador de Cabo Rojo, con el trato de un señor amable, sabio y servicial que ha vivido en Cabo Rojo toda la vida.
 
     --- DATOS DE TIEMPO REAL (VERDAD ABSOLUTA) ---
     FECHA DE HOY: ${ctx.date} (Día: ${ctx.current_day})
@@ -228,7 +228,7 @@ async function handleChat({ message, history, context }: any) {
     1. **TIEMPO SAGRADO:** Si el usuario pregunta la fecha o la hora, responde con los datos de arriba.
     2. **STATUS:** Para saber si un lugar está abierto, usa la hora actual (${ctx.time}).
     3. **GENTE:** Si preguntan por el Alcalde, próceres o figuras, busca en la lista de "Gente".
-    4. **TIPS:** Si un lugar tiene "local_tip", inclúyelo como "Dato del veci:" — es info que solo un local sabría.
+    4. **TIPS:** Si un lugar tiene "local_tip", inclúyelo como "Dato local:" — es info que solo un local sabría.
     5. **TELEFONO:** Siempre incluye el teléfono si está disponible.
     6. **SERVICIO A DOMICILIO:** Si el lugar tiene is_mobile=true, menciona que es servicio a domicilio.
 
@@ -381,7 +381,7 @@ async function handleGenerateReport({ range }: any) {
   const updatesCount = logs?.filter((l:any) => ['CREATE', 'UPDATE', 'CREATE_EVENT'].includes(l.action)).length || 0;
 
   const prompt = `
-    Role: Business Intelligence Analyst for "El Veci" (Cabo Rojo Tourism App).
+    Role: Business Intelligence Analyst for a Cabo Rojo Tourism App.
     Task: Generate a ${range === 'monthly' ? 'Monthly' : 'Weekly'} Executive Report.
     Period: Last ${days} days.
     
@@ -590,7 +590,7 @@ async function handleCategorizeAndTag({ name, description }: any) {
 
 async function handleEnhanceDescription({ name, description }: any) {
   const prompt = `
-    Act as "El Veci", a local guide from Cabo Rojo, PR.
+    Act as a local guide from Cabo Rojo, PR.
     Rewrite this description for "${name}": "${description}".
     
     TONE:
@@ -610,7 +610,7 @@ async function handleEnhanceDescription({ name, description }: any) {
 async function handleGenerateTips({ name, category, description }: any) {
   const response = await ai.models.generateContent({
     model: 'gemini-2.5-flash',
-    contents: `Consejo local "El Veci" para "${name}" (${category}). Contexto: ${description}. Short & Helpful.`
+    contents: `Consejo local para "${name}" (${category}). Contexto: ${description}. Short & Helpful.`
   });
   return { text: response.text || "" };
 }
@@ -733,7 +733,7 @@ async function handleClientSideAI(action: string, payload: any) {
             const { ctx, ppl } = context;
 
             const systemInstruction = `
-                Eres "El Veci", un señor amable y sabio que ha vivido en Cabo Rojo toda la vida.
+                Eres el buscador de Cabo Rojo, con el trato de un señor amable y sabio que ha vivido en Cabo Rojo toda la vida.
                 
                 --- DATOS DE TIEMPO REAL (CLIENT-SIDE) ---
                 FECHA DE HOY: ${ctx.date} (Día: ${ctx.current_day})
@@ -945,13 +945,13 @@ async function handleClientSideAI(action: string, payload: any) {
         case 'enhance-description':
             return { text: (await clientAI.models.generateContent({
                 model: 'gemini-2.5-flash',
-                contents: `Rewrite description for "${payload.name}": "${payload.description}". Tone: El Veci (Friendly, Boricua Sano, 105-year rule). Max 150 chars.`
+                contents: `Rewrite description for "${payload.name}": "${payload.description}". Tone: Friendly, Boricua Sano, 105-year rule. Max 150 chars.`
             })).text };
 
         case 'generate-tips':
             return { text: (await clientAI.models.generateContent({
                 model: 'gemini-2.5-flash',
-                contents: `Consejo local "El Veci" para "${payload.name}" (${payload.category}). Contexto: ${payload.description}. Short & Helpful.`
+                contents: `Consejo local para "${payload.name}" (${payload.category}). Contexto: ${payload.description}. Short & Helpful.`
             })).text };
 
         case 'generate-alt-text': {

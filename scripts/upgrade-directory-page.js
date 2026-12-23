@@ -116,8 +116,7 @@ const CTA_HTML = `<div class="crd-cta-block">
 <h3>Tu negocio merece estar aquí</h3>
 <p>Aparece gratis en el directorio más útil de Cabo Rojo, o destácalo para que más gente te encuentre.</p>
 <div class="crd-cta-buttons">
-<a class="crd-cta-btn cta-primary" href="https://wa.me/17874177711?text=Quiero%20agregar%20mi%20negocio%20al%20directorio" target="_blank" rel="noreferrer noopener">Agregar mi negocio GRATIS</a>
-<a class="crd-cta-btn cta-secondary" href="https://wa.me/17874177711?text=Me%20interesa%20destacar%20mi%20negocio%20en%20CaboRojo.com" target="_blank" rel="noreferrer noopener">⭐ Destacar mi negocio</a>
+<a class="crd-cta-btn cta-primary" href="https://www.mapadecaborojo.com/?page=negocio" target="_blank" rel="noreferrer noopener">Agregar mi negocio GRATIS</a>
 </div>
 </div>`;
 

@@ -115,13 +115,6 @@ export async function handleBarrios(req: any, res: any, deps: Deps) {
   <div class="absolute bottom-3 left-3 z-[500] bg-white/95 rounded-xl px-3 py-2 shadow text-xs text-slate-600 hidden sm:block">💡 Pasa el mouse por un barrio · toca pa' entrar</div>
 </div>
 <div id="lista-barrios" class="not-prose mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">${cards}</div>
-<div class="not-prose mt-8 bg-teal-700 text-white rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
-  <div>
-    <div class="text-xl font-black">¿No sabes en qué barrio queda lo que buscas?</div>
-    <p class="text-teal-100 text-sm mt-1">Escríbele al Veci con lo que necesitas y te contesta con lo verificado, 24/7.</p>
-  </div>
-  <a href="https://wa.me/17874177711?text=${encodeURIComponent('Busco algo en Cabo Rojo')}" class="shrink-0 bg-white text-teal-800 font-bold px-5 py-2.5 rounded-full text-center">Textea al 787-417-7711</a>
-</div>
 <p class="not-prose text-xs text-slate-500 mt-4">Límites de barrio: Census Bureau (TIGER/Line). Lugares: verificados a mano por MapaDeCaboRojo.com.</p>
 ${LEAFLET_TAGS}
 <script>
@@ -210,15 +203,10 @@ ${LEAFLET_TAGS}
 <p class="not-prose"><a href="#lista-lugares" class="sr-only sr-only-focusable">Saltar el mapa e ir a la lista de lugares</a></p>
 <div class="not-prose mt-5 rounded-2xl overflow-hidden border border-slate-200 shadow-lg relative" style="height:380px"><div id="bmap" style="height:100%" role="application" aria-label="Mapa de ${escapeHtml(barrio.name)} con sus lugares verificados. La misma información está en la lista debajo del mapa."></div></div>
 <div id="lista-lugares">${sections}</div>
-<div class="not-prose mt-10 text-white rounded-2xl p-6" style="background:${barrio.color}">
-  <div class="text-xl font-black">¿Buscas algo en ${escapeHtml(barrio.short)} y no aparece?</div>
-  <p class="mt-1 text-white/85 text-sm">Antes de dar vueltas, escríbele al Veci. Contesta 24/7 con lo verificado.</p>
-  <a href="https://wa.me/17874177711?text=${encodeURIComponent(barrio.kw)}" class="inline-block mt-3 bg-white font-bold px-5 py-2.5 rounded-full" style="color:${barrio.color}">Escríbele ${escapeHtml(barrio.kw)} al 787-417-7711</a>
-</div>
 <div class="not-prose mt-4 bg-slate-100 border border-slate-200 rounded-2xl p-5">
   <div class="font-black text-slate-800">¿Qué falta en ${escapeHtml(barrio.short)}?</div>
   <p class="text-sm text-slate-600 mt-1">Si tienes que salir del barrio a buscar algo, eso es un dato que vale. Cuéntamelo y queda anotado.</p>
-  <a href="https://wa.me/17874177711?text=${encodeURIComponent('En ' + barrio.short + ' falta ')}" class="inline-block mt-2 text-sm font-bold text-teal-700">Dime qué falta → 787-417-7711</a>
+  <a href="mailto:angel@angelanderson.com?subject=${encodeURIComponent('Falta en ' + barrio.short)}" class="inline-flex items-center min-h-[48px] mt-2 text-base font-bold text-teal-700">Dime qué falta → angel@angelanderson.com</a>
 </div>
 ${LEAFLET_TAGS}
 <script>
@@ -252,7 +240,7 @@ ${LEAFLET_TAGS}
   const jsonLd = { '@context': 'https://schema.org', '@type': 'Place', name: `${barrio.name}, Cabo Rojo, Puerto Rico`, url: `https://www.mapadecaborojo.com/barrio/${slug}`, description: `${barrio.tagline} ${rows.length} negocios y lugares verificados.`, containedInPlace: { '@type': 'City', name: 'Cabo Rojo', address: { '@type': 'PostalAddress', addressRegion: 'PR', addressCountry: 'US' } } }
   res.status(200).send(layout({
     title: `${barrio.name}, Cabo Rojo — ${rows.length} lugares verificados en el barrio`,
-    description: `${barrio.tagline} Negocios, playas y servicios de ${barrio.name} verificados a mano, con mapa. Si falta algo, textea al 787-417-7711.`,
+    description: `${barrio.tagline} Negocios, playas y servicios de ${barrio.name} verificados a mano, con mapa.`,
     slug: `barrio/${slug}`, bodyHtml: body, jsonLd, ogImage: `/og/barrios/${slug}.png`, host: req.headers?.host,
   }))
 }
