@@ -7879,10 +7879,16 @@ async function handleEspecialista(req: any, res: any) {
   const actionBtns = `${centralHtml}<div class="not-prose grid grid-cols-2 gap-2 ${centralHtml ? 'mt-3' : 'mt-5'}">
     ${telLink ? `<a href="${telLink}" data-rg-p="${escapeHtml(String((place as any).npi || place.slug || ''))}" onclick="try{gtag('event','click_to_call',{${evtAttr}})}catch(e){}" class="col-span-2 flex items-center justify-center gap-2 bg-teal-700 hover:bg-teal-800 text-white font-bold px-5 min-h-[56px] rounded-xl text-lg no-underline"><i class="fa-solid fa-phone"></i> ${T.call} ${escapeHtml(place.phone)}</a>` : ''}
     ${telLink ? altMedicareBtn : ''}
-    ${waLink ? `<a href="${waLink}" onclick="try{gtag('event','click_whatsapp',{${evtAttr}})}catch(e){}" class="flex items-center justify-center gap-2 bg-white border border-stone-300 text-stone-800 font-bold px-3 min-h-[48px] rounded-xl text-base no-underline hover:bg-teal-50"><i class="fa-brands fa-whatsapp text-lg"></i> ${T.wa}</a>` : ''}
-    <a href="https://wa.me/17874177711?text=${spec ? spec.kw : 'ESPECIALISTA'}" class="${waLink ? '' : 'col-span-2 '}flex items-center justify-center gap-2 bg-white border border-stone-300 text-stone-800 font-bold px-3 min-h-[48px] rounded-xl text-base no-underline hover:bg-teal-50"><i class="fa-brands fa-whatsapp"></i> ${T.veci}</a>
+    ${waLink ? `<a href="${waLink}" onclick="try{gtag('event','click_whatsapp',{${evtAttr}})}catch(e){}" class="col-span-2 flex items-center justify-center gap-2 bg-white border border-stone-300 text-stone-800 font-bold px-3 min-h-[48px] rounded-xl text-base no-underline hover:bg-teal-50"><i class="fa-brands fa-whatsapp text-lg"></i> ${t('WhatsApp de la oficina', 'Office WhatsApp')}</a>` : ''}
     ${webUrl ? `<a href="${escapeHtml(webUrl)}" target="_blank" rel="noopener nofollow" class="col-span-2 flex items-center justify-center gap-2 bg-white border border-stone-300 text-stone-800 font-bold px-3 min-h-[48px] rounded-xl text-base no-underline hover:bg-teal-50"><i class="fa-solid fa-globe"></i> ${t('Página web de la oficina', 'Office website')}</a>` : ''}
     ${paginaOficinaUrl ? `<a href="${escapeHtml(paginaOficinaUrl)}" target="_blank" rel="noopener" class="col-span-2 flex items-center justify-center gap-2 bg-white border border-stone-300 text-stone-800 font-bold px-3 min-h-[48px] rounded-xl text-base no-underline hover:bg-teal-50"><i class="fa-solid fa-house-medical"></i> ${t('Página de la oficina', 'Office page')}</a>` : ''}
+  </div>
+  <!-- 16 nov 2026: el botón del Veci estaba pegado al WhatsApp del médico y con el mismo estilo.
+       39 personas en una semana le escribieron al 787-417-7711 creyendo que era la oficina
+       (citas, recetas, "llámenme"). Se separa, se ve distinto y dice que no es la oficina. -->
+  <div class="not-prose mt-3 rounded-xl border border-dashed border-amber-300 bg-amber-50 px-4 py-3 text-sm text-stone-700">
+    <b>${t('¿No contestan?', 'No answer?')}</b> ${t('El Veci te busca otra opción. Ojo: el Veci es un directorio gratis, <b>no es la oficina</b> de este médico; no ve citas ni recetas.', 'El Veci can find you another option. Note: El Veci is a free directory, <b>not this doctor\'s office</b>; it can\'t see appointments or prescriptions.')}
+    <a href="https://wa.me/17874177711?text=${spec ? spec.kw : 'ESPECIALISTA'}" onclick="try{gtag('event','veci_click',{${evtAttr}})}catch(e){}" class="block mt-2 font-bold text-amber-800 underline">${t('Pregúntale al Veci por otra opción', 'Ask El Veci for another option')}</a>
   </div>${telLink ? `<div id="rg-mia-f" class="not-prose" data-rg-d="${escapeHtml(String(place.phone || '').replace(/\D/g, '').slice(-10))}"></div>` : ''}
   <p class="not-prose mt-3 text-base font-semibold text-stone-800" style="font-size:16px">${t('Antes de ir, pregunta: ¿aceptan mi plan 2027?', 'Before you go, ask: do you take my 2027 plan?')}</p>${place.hours ? `<p class="not-prose mt-3 text-base text-stone-700"><b>${t('Horario', 'Hours')}:</b> ${horasLegibles(place.hours, t)}</p>` : ''}`
 
@@ -18689,6 +18695,7 @@ ${SHARE_COPY_SCRIPT}
           html += '<div class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mt-3 mb-2">' + (j.answer ? 'Las fuentes' : 'Lo que dice el récord (verbatim)') + '</div>' +
             '<div class="space-y-2">' + j.facts.map(factCard).join('') + '</div>';
         }
+        if (!html && j.limite) html = '<div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-slate-600">Hoy ya se hicieron muchas preguntas. Vuelve mañana y con gusto te contestamos.</div>';
         if (!html) html = '<div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-slate-600">El récord todavía no tiene datos pa\\' contestar eso — y la pregunta quedó anotada pa\\' decidir qué récord construir próximo.</div>';
         askOut.innerHTML = html;
       })
@@ -18730,6 +18737,18 @@ async function handleBuscarIa(req: any, res: any) {
   const q = String(req.query?.q || '').slice(0, 200).trim()
   if (q.length < 3) return res.status(400).json({ error: 'query muy corta' })
   const OPENAI_KEY = process.env.OPENAI_API_KEY || ''
+  // Tope diario (19 dic 2026, Angel: "Ponle tope"). Esta búsqueda gasta OpenAI en cada
+  // pregunta y estaba abierta sin límite: un bot podía gastar de la cuenta. Usa el mismo
+  // contador que /ia (ia_usage_daily, día de PR, IA_DAILY_CAP o 200). Fail-closed: si no se
+  // puede verificar el contador, no se gasta.
+  if (!OPENAI_KEY) return res.status(200).json({ answer: null, facts: [] })
+  try {
+    const { data: cupo, error: cupoErr } = await supabase.rpc('ia_usage_bump', { p_cap: parseInt(process.env.IA_DAILY_CAP || '200', 10) })
+    const fila: any = Array.isArray(cupo) ? cupo[0] : cupo
+    if (cupoErr || !fila?.allowed) return res.status(200).json({ answer: null, facts: [], limite: true })
+  } catch (_) {
+    return res.status(200).json({ answer: null, facts: [], limite: true })
+  }
   const fetchJson = async (url: string, body: any, ms: number) => {
     const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), ms)
     try {
