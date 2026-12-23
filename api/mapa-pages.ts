@@ -173,7 +173,7 @@ document.addEventListener('submit', async function(e) {
       if (status) { status.className = 'text-sm text-teal-700 mt-2 font-semibold'; status.textContent = '✓ ' + (data.message || 'Listo. Te enviamos un correo de bienvenida.'); }
       form.querySelector('input[name="email"]').value = '';
     } else {
-      if (status) { status.className = 'text-sm text-red-600 mt-2'; status.textContent = '✗ ' + (data.error || 'Error · intenta de nuevo o textea al 787-417-7711'); }
+      if (status) { status.className = 'text-sm text-red-600 mt-2'; status.textContent = '✗ ' + (data.error || 'Error · intenta de nuevo en un rato'); }
     }
   } catch (err) {
     if (status) { status.className = 'text-sm text-red-600 mt-2'; status.textContent = '✗ Error de red · intenta de nuevo'; }
@@ -467,12 +467,10 @@ document.addEventListener('click',function(e){if(!n.hidden&&!n.contains(e.target
 <a href="/como-sabemos${isEn ? '?lang=en' : ''}" class="hover:text-teal-700">${isEn ? 'How it is verified' : 'Cómo se verifica'}</a>
 <a href="/quien-esta-detras${isEn ? '?lang=en' : ''}" class="hover:text-teal-700">${isEn ? 'Who is behind it' : 'Quién está detrás'}</a>
 <a href="mailto:angel@angelanderson.com" class="hover:text-teal-700">${isEn ? 'Report an outdated fact' : 'Reporta un dato viejo'}</a>
-<a href="https://wa.me/17874177711?text=ESPECIALISTA" class="hover:text-teal-700">${isEn ? 'Ask El Veci (WhatsApp)' : 'Pregúntale al Veci (WhatsApp)'}</a>
 ${isEn ? '' : libroLinksFooterRegistro()}
 </div></div>
 </div>
-<p class="mt-8 text-[15px] text-slate-600 text-center">${isEn ? 'Questions about who to see? Text El Veci:' : '¿Dudas de a quién ir? Escríbele al Veci:'} <strong>${PHONE_CTA}</strong>. ${isEn ? '' : 'Si te sirve, llégate.'}</p>
-<p class="mt-3 text-[15px] text-slate-600 text-center">🚑 ${isEn ? 'Is it an emergency? Do not search here: call 911 or go to the nearest ER.' : '¿Es una emergencia? No busques aquí: llama al 911 o ve a la sala más cercana.'}</p>
+<p class="mt-8 text-[15px] text-slate-600 text-center">🚑 ${isEn ? 'Is it an emergency? Do not search here: call 911 or go to the nearest ER.' : '¿Es una emergencia? No busques aquí: llama al 911 o ve a la sala más cercana.'}</p>
 <p class="mt-2 text-[15px] text-slate-600 text-center">🧠 ${isEn ? 'If it is an emotional crisis, do not wait for an appointment:' : 'Si es una crisis emocional, no esperes cita:'} <strong>${isEn ? '988 Lifeline' : 'Línea PAS 988'}</strong> (${isEn ? 'or' : 'o'} 1-800-981-0023), 24/7, ${isEn ? 'free' : 'gratis'}.</p>
 <p class="mt-2 text-[15px] text-slate-600 text-center">${isEn ? 'You do not have to memorize anything. The registry stays here for whenever you or yours need it.' : 'No tienes que memorizar nada. El registro se queda aquí, para cuando te haga falta a ti o a los tuyos.'}</p>
 <p class="mt-4 text-sm text-slate-600 text-center max-w-xl mx-auto">${isEn
@@ -499,10 +497,7 @@ ${LIBRO_CLICK_SCRIPT}
 <a href="/demanda" class="hover:text-teal-600">Lo que busca la gente</a>
 <a href="/mision" class="hover:text-teal-600">Misión</a>
 <a href="/equipo" class="hover:text-teal-600">Equipo</a>
-</div>
-<p class="mt-4 text-[15px] text-slate-600">Textea al <strong>${PHONE_CTA}</strong> · El Veci te contesta. Si te sirve, llégate. Si no, sigue tu camino.</p>
-<p class="mt-3 text-[15px] text-slate-600"><strong>CABO ROJO 2036</strong> · ¿Qué Cabo Rojo quieres en 10 años? Dilo en 1 oración: textea <strong>2036</strong> y tu oración al <strong>${PHONE_CTA}</strong>. A las 100 oraciones se publica la vara del pueblo.</p>
-</div>
+</div></div>
 </footer>`
 
   return `<!DOCTYPE html>
@@ -718,7 +713,7 @@ function introAngelCorta(): string {
   <h2 id="por-que-existe-registro" class="text-2xl font-black text-slate-900 m-0">Por qué existe este registro</h2>
   <div class="text-lg leading-relaxed text-slate-800 mt-4 space-y-4">
     <p class="m-0">Soy Angel Anderson. Serví 20 años en la Fuerza Aérea y trabajo en marketing desde 2003.</p>
-    <p class="m-0">Regresé a Puerto Rico a ayudar negocios a conseguir clientes. Creé CaboRojo.com y El Veci, un vecino que contesta por texto.</p>
+    <p class="m-0">Regresé a Puerto Rico a ayudar negocios a conseguir clientes. Creé CaboRojo.com.</p>
     <p class="m-0"><strong>Pero en mayo nos tocó buscar un médico para mi esposa. Nos dijeron que llamáramos en octubre. ¡5 meses solamente para llamar!</strong></p>
     <p class="m-0">Así que construí una herramienta, conseguimos la cita y la compartí como RegistroMedicoPR.com.</p>
     <p class="m-0">Hoy reúne información de más de <strong>30,000 proveedores</strong> y la usan más de <strong>22,000 personas al mes, sin publicidad</strong>.</p>
@@ -792,7 +787,7 @@ function handleMision(_req: any, res: any) {
 
 <div class="bg-teal-50 border border-teal-200 rounded-lg p-6 mt-8 text-center">
 <p class="text-lg font-semibold">Mira el mapa antes de dar vueltas.</p>
-<p class="mt-2"><a href="sms:+17874177711" class="text-teal-600 font-bold underline">Textea al ${PHONE_CTA}</a> · El Veci te contesta.</p>
+<p class="mt-2"><a href="/" class="text-teal-600 font-bold underline">Abre el mapa</a></p>
 <p class="text-sm text-slate-600 mt-2 italic">Si te sirve, llégate. Si no, sigue tu camino — todos vamos pa' diferentes sitios.</p>
 </div>
 `
@@ -925,7 +920,7 @@ async function handleMisionSinFiltros(req: any, res: any) {
 </div>
 
 <h2>Las 2 decisiones que esta casa sirve</h2>
-<p>El resto del sistema resuelve las decisiones del día a día: <a href="https://www.mapadecaborojo.com" class="text-teal-700 font-semibold">el Mapa</a> te encuentra el negocio, <a href="https://registromedicopr.com" class="text-teal-700 font-semibold">el Registro</a> te dice a cuál médico llamas hoy, y el Veci te contesta por texto. Sin Filtros existe pa\' las 2 decisiones más caras que hay:</p>
+<p>El resto del sistema resuelve las decisiones del día a día: <a href="https://www.mapadecaborojo.com" class="text-teal-700 font-semibold">el Mapa</a> te encuentra el negocio y <a href="https://registromedicopr.com" class="text-teal-700 font-semibold">el Registro</a> te dice a cuál médico llamas hoy. Sin Filtros existe pa\' las 2 decisiones más caras que hay:</p>
 <ul>
   <li><strong>"¿Esta promesa me la creo o no?"</strong> — se contesta con <a href="/contradicciones" class="text-teal-700 font-semibold">el marcador de contradicciones</a>, <a href="/quien-responde" class="text-teal-700 font-semibold">las promesas con recibo</a> y los expedientes.</li>
   <li><strong>"¿Nos quedamos en Puerto Rico o nos vamos?"</strong> — se contesta con el récord completo: <a href="/decidir" class="text-teal-700 font-semibold">¿Me quedo o me voy?</a>, <a href="/predicciones" class="text-teal-700 font-semibold">las predicciones con fecha</a> y <a href="/retiro" class="text-teal-700 font-semibold">El Huracán Lento</a>.</li>
@@ -1239,9 +1234,9 @@ ${failBanner}
 <ul class="text-sm">
 <li>8 semanas: top 200 (subset crítico) a 80% verified</li>
 <li>Phase 2: expandir a top 500</li>
-<li>Phase 3: resto via DATO crowdsource (textea info al *7711)</li>
+<li>Phase 3: el resto, con los datos que manda la gente</li>
 </ul>
-<p class="text-xs text-slate-600 mt-2"><strong>¿Quieres ayudar?</strong> Textea al <strong>${PHONE_CTA}</strong> con <code>MEMORIA: [negocio] [info]</code>. Cada anécdota verificada aparece como 📜 en la página del negocio.</p>
+<p class="text-xs text-slate-600 mt-2"><strong>¿Quieres ayudar?</strong> Escribe a <a href="mailto:angel@angelanderson.com" class="underline font-semibold">angel@angelanderson.com</a> con el nombre del negocio y lo que sabes. Cada anécdota verificada aparece como 📜 en la página del negocio.</p>
 </div>
 
 <h2>🔧 Cómo lo hacemos</h2>
@@ -1258,7 +1253,7 @@ ${failBanner}
 
 <div class="bg-teal-50 border border-teal-200 rounded-lg p-6 mt-8 text-center">
 <p class="text-lg font-semibold">¿Encontraste algo en el mapa que ya no es verdad?</p>
-<p class="mt-2"><a href="sms:+17874177711" class="text-teal-600 font-bold underline">Textea al ${PHONE_CTA}</a> con "MEMORIA: [negocio] [qué cambió]"</p>
+<p class="mt-2">Escribe a <a href="mailto:angel@angelanderson.com" class="text-teal-600 font-bold underline">angel@angelanderson.com</a> con el nombre del negocio y qué cambió.</p>
 </div>
 `
 
@@ -1541,7 +1536,7 @@ function handleMoonshots(_req: any, res: any) {
 <div class="bg-fuchsia-50 border-l-4 border-fuchsia-400 p-5 my-4">
 <h3 class="font-bold">🚀 #3 — Reverse Vitrina · gratis si dueño self-verifies weekly</h3>
 <p class="text-sm text-slate-500 mt-1">Status: CONSIDERANDO (high risk) · Decision deadline: 2026-07-15</p>
-<p class="mt-2"><strong>El bet:</strong> Ofrecer Vitrina GRATIS a dueños que texteen weekly a *7711 confirmando datos. Trade el ingreso de la Vitrina por verification velocity.</p>
+<p class="mt-2"><strong>El bet:</strong> Ofrecer Vitrina GRATIS a dueños que confirmen sus datos cada semana. Trade el ingreso de la Vitrina por verification velocity.</p>
 <ul class="text-sm mt-2">
 <li><strong>Shipping requires:</strong> opt-in flow + tracking + 30-day pilot con 5 dueños</li>
 <li><strong>Downside:</strong> se pierde el ingreso de la Vitrina si 20 dueños toman gratis · sponsors actuales molestos</li>
@@ -1578,7 +1573,7 @@ function handleMoonshots(_req: any, res: any) {
 
 <div class="bg-teal-50 border border-teal-200 rounded-lg p-6 mt-8 text-center">
 <p class="text-lg font-semibold">¿Cuál de las 4 moonshots de arriba te resuena (o te asusta más)?</p>
-<p class="mt-2"><a href="sms:+17874177711" class="text-teal-600 font-bold underline">Textea al ${PHONE_CTA}</a> con "MOONSHOT #N: [tu reacción]". Esa data ALIMENTA el approval pattern.</p>
+<p class="mt-2">Escribe a <a href="mailto:angel@angelanderson.com" class="text-teal-600 font-bold underline">angel@angelanderson.com</a> con "MOONSHOT #N: [tu reacción]". Esa data ALIMENTA el approval pattern.</p>
 </div>
 `
 
@@ -1616,7 +1611,7 @@ async function handleMiraLaVuelta(_req: any, res: any) {
   const liveBlock = topSearches.length > 0
     ? `
 <h2>🔥 Demanda real · últimos 30 días (live)</h2>
-<p class="text-sm text-slate-600">Lo que la gente le está texteando al bot *7711 esta semana. Si tu categoría sale aquí, hay demanda real esperando supply.</p>
+<p class="text-sm text-slate-600">Lo que la gente busca por texto. Si tu categoría sale aquí, hay demanda real esperando supply.</p>
 <table class="text-sm">
 <thead><tr><th class="text-right">#</th><th>Categoría buscada</th><th class="text-right">Veces (30d)</th></tr></thead>
 <tbody>${topSearches.map((s: any, i: number) => `
@@ -1639,7 +1634,7 @@ async function handleMiraLaVuelta(_req: any, res: any) {
 <div class="grid sm:grid-cols-3 gap-3 mt-6 not-prose">
   <div class="bg-teal-50 border border-teal-200 rounded-lg p-4">
     <div class="text-xs font-bold text-teal-700 uppercase tracking-wide mb-2">¿Qué significa?</div>
-    <p class="text-sm text-slate-700 leading-snug">Cada búsqueda, clic, mensaje y pregunta al bot deja una pista. El mapa convierte esas pistas en señales de demanda real.</p>
+    <p class="text-sm text-slate-700 leading-snug">Cada búsqueda, clic, mensaje y pregunta deja una pista. El mapa convierte esas pistas en señales de demanda real.</p>
   </div>
   <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
     <div class="text-xs font-bold text-amber-700 uppercase tracking-wide mb-2">¿Por qué importa?</div>
@@ -1647,7 +1642,7 @@ async function handleMiraLaVuelta(_req: any, res: any) {
   </div>
   <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
     <div class="text-xs font-bold text-blue-700 uppercase tracking-wide mb-2">¿Qué hago con esto?</div>
-    <p class="text-sm text-slate-700 leading-snug">Mira la matemática del pueblo en <a href="/pueblo-en-numeros" class="text-blue-700 underline font-semibold">/pueblo-en-numeros</a>. Textea <strong>VUELTA + tu categoría</strong> al <strong>${PHONE_CTA}</strong> pa' un reporte específico.</p>
+    <p class="text-sm text-slate-700 leading-snug">Mira la matemática del pueblo en <a href="/pueblo-en-numeros" class="text-blue-700 underline font-semibold">/pueblo-en-numeros</a> antes de decidir.</p>
   </div>
 </div>
 
@@ -1661,12 +1656,12 @@ async function handleMiraLaVuelta(_req: any, res: any) {
 
 <p>Qué incluye:</p>
 <ul>
-<li><strong>Qué se busca</strong> — top categorías más consultadas al bot *7711 en los últimos 90 días</li>
+<li><strong>Qué se busca</strong> — top categorías más buscadas por texto en los últimos 90 días</li>
 <li><strong>Qué falta</strong> — categorías con demanda alta + supply en directorio &lt; 3 negocios (el pueblo te necesita 🔥)</li>
 <li><strong>Qué se repite</strong> — categorías saturadas confirmadas por matemática TAM/SAM/SOM</li>
 <li><strong>Qué zona se mueve</strong> — concentración geográfica por barrio · dónde hay competencia · dónde hay vacío</li>
 <li><strong>Qué negocios reciben atención</strong> — patterns de búsqueda + clic dentro del directorio</li>
-<li><strong>Qué preguntas hace la gente</strong> — queries del bot que el sistema no entiende todavía (señal pre-supply de demanda no servida)</li>
+<li><strong>Qué preguntas hace la gente</strong> — preguntas que el sistema no entiende todavía (señal pre-supply de demanda no servida)</li>
 <li><strong>Qué oportunidades parecen invisibles</strong> — categorías con búsqueda alta pero zero presencia en Google/Yelp/FB</li>
 </ul>
 
@@ -1678,7 +1673,7 @@ async function handleMiraLaVuelta(_req: any, res: any) {
 ${liveBlock}
 
 <h2>Ejemplos editoriales — categorías con demanda crónica</h2>
-<p>Categorías que el bot *7711 recibe consistentemente pero el directorio tiene casi nadie listed:</p>
+<p>Categorías que la gente pide por texto una y otra vez, y el directorio casi no tiene a nadie:</p>
 <ul>
 <li>🔥 <strong>Plomero</strong> — decenas de búsquedas/mes · directorio casi vacío</li>
 <li>🔥 <strong>Aire acondicionado / AC tech</strong> — domingos con 90 grados afuera, demanda emergencia</li>
@@ -1695,7 +1690,7 @@ ${liveBlock}
 
 <p>Esto no es bolsa. No es predicciones. Son <strong>señales reales de comportamiento local</strong> medidas todos los días.</p>
 
-<p>El producto formal "Reporte de Oportunidades Locales" está en construcción Q3 2026. Si quieres el preview manual antes, textea <strong>INVERSION</strong> al ${PHONE_CTA}.</p>
+<p>El producto formal "Reporte de Oportunidades Locales" está en construcción Q3 2026. Si quieres el preview manual antes, escribe a <a href="mailto:angel@angelanderson.com" class="text-teal-600 hover:underline font-semibold">angel@angelanderson.com</a>.</p>
 
 <h2>Versión estratégica</h2>
 <p><strong>El mapa convierte intención local en oportunidad económica.</strong></p>
@@ -1710,7 +1705,7 @@ ${subscribeForm('mira-la-vuelta', { audience: 'emprendedor' })}
 <h2>Comparte el espejo</h2>
 <p>Si conoces a alguien que está pensando abrir negocio (o ya abrió y va lento) — mándale este espejo. Si lo lee antes de firmar el préstamo, le ahorra meses de pérdida.</p>
 <div class="flex flex-col sm:flex-row gap-2 not-prose">
-  <a href="https://wa.me/?text=${encodeURIComponent('Mira la vuelta antes de abrir negocio en Cabo Rojo — el bot *7711 mide qué busca la gente y dónde no hay competencia: https://www.mapadecaborojo.com/mira-la-vuelta')}" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-green-500 hover:bg-green-600 text-white font-bold no-underline">
+  <a href="https://wa.me/?text=${encodeURIComponent('Mira la vuelta antes de abrir negocio en Cabo Rojo: qué busca la gente y dónde no hay competencia: https://www.mapadecaborojo.com/mira-la-vuelta')}" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-green-500 hover:bg-green-600 text-white font-bold no-underline">
     <i class="fa-brands fa-whatsapp text-lg"></i>
     Compartir por WhatsApp
   </a>
@@ -1722,8 +1717,7 @@ ${subscribeForm('mira-la-vuelta', { audience: 'emprendedor' })}
 
 <div class="bg-teal-50 border border-teal-200 rounded-lg p-6 mt-8 text-center">
 <p class="text-lg font-semibold">Antes de abrir otro negocio igual, mira la vuelta.</p>
-<p class="mt-2"><a href="sms:+17874177711?body=VUELTA" class="text-teal-600 font-bold underline">Textea VUELTA + tu categoría al ${PHONE_CTA}</a></p>
-<p class="text-sm text-slate-600 mt-2 italic">Te mando la matemática específica de tu categoría + las 3 banderas pa' revisar antes de firmar contrato. Gratis. Sin agendas.</p>
+<p class="mt-2"><a href="/pueblo-en-numeros" class="text-teal-600 font-bold underline">Mira la matemática de tu categoría</a></p>
 </div>
 `
 
@@ -1805,9 +1799,9 @@ function handlePonTuNegocio(_req: any, res: any) {
   <div class="bg-white border border-slate-200 rounded-lg p-5">
     <div class="text-xs font-bold text-slate-500 uppercase tracking-wide">Gratis</div>
     <h3 class="text-xl font-bold mt-1">Verificado</h3>
-    <p class="text-sm text-slate-600 mt-2">Tu negocio aparece en el directorio + en el mapa + en las búsquedas del bot. Badge "verificado" si confirmamos que está abierto.</p>
+    <p class="text-sm text-slate-600 mt-2">Tu negocio aparece en el directorio + en el mapa + en las búsquedas. Badge "verificado" si confirmamos que está abierto.</p>
     <p class="text-xs text-slate-500 mt-3">Gratis · pa' siempre · sin trampa.</p>
-    <p class="mt-4"><a href="sms:+17874177711?body=NEGOCIO" class="text-teal-600 font-bold underline">Textea NEGOCIO al ${PHONE_CTA}</a></p>
+    <p class="mt-4"><a href="mailto:angel@angelanderson.com?subject=Pon%20mi%20negocio%20en%20el%20mapa" class="text-teal-600 font-bold underline">Escribe a angel@angelanderson.com</a></p>
   </div>
   <div class="bg-teal-50 border-2 border-teal-400 rounded-lg p-5">
     <div class="text-xs font-bold text-teal-700 uppercase tracking-wide">Opcional</div>
@@ -1822,7 +1816,6 @@ function handlePonTuNegocio(_req: any, res: any) {
     <p class="mt-4"><a href="https://caborojo.com/vitrina/?de=mapa" class="text-teal-700 font-bold underline">Mira qué incluye y cuánto cuesta</a></p>
   </div>
 </div>
-<p class="mt-3">¿Ya sabes cuál quieres? <a href="sms:+17874177711?body=VITRINA" class="text-teal-700 font-bold underline">Textea VITRINA al ${PHONE_CTA}</a>.</p>
 
 <h2>Por qué este mapa y no Google</h2>
 <p><strong>Google tiene datos. Facebook tiene ruido. Nosotros tenemos contexto local.</strong></p>
@@ -1831,7 +1824,7 @@ function handlePonTuNegocio(_req: any, res: any) {
 
 <div class="bg-teal-50 border border-teal-200 rounded-lg p-6 mt-8 text-center">
 <p class="text-lg font-semibold">¿Listo pa' que la gente que ya busca te encuentre?</p>
-<p class="mt-2"><a href="sms:+17874177711?body=NEGOCIO" class="text-teal-600 font-bold underline">Textea NEGOCIO + tu nombre al ${PHONE_CTA}</a></p>
+<p class="mt-2">Escribe a <a href="mailto:angel@angelanderson.com?subject=Pon%20mi%20negocio%20en%20el%20mapa" class="text-teal-600 font-bold underline">angel@angelanderson.com</a> con el nombre y el teléfono de tu negocio.</p>
 <p class="text-sm text-slate-600 mt-2 italic">Si te sirve, llégate. Si no, sigue tu camino. El directorio sigue funcionando con o sin ti.</p>
 </div>
 `
@@ -1870,9 +1863,7 @@ function handlePonTuNegocio(_req: any, res: any) {
 // Orden directa de Angel (2026-08-11): una página donde CUALQUIERA, sin importar
 // destreza con teléfonos, encuentra un negocio de Cabo Rojo apretando UN botón.
 // Botones grandes agrupados por NECESIDAD (lenguaje de abuela), no por categoría
-// técnica. Cada destino es una /categoria/:slug verificada 200 en vivo. El Veci
-// (787-417-7711) es la salida universal — arriba y abajo, siempre — pa'l que no
-// encuentra su botón.
+// técnica. Cada destino es una /categoria/:slug verificada 200 en vivo.
 const FACIL_BOTONES: Array<{ e: string; label: string; href: string }> = [
   { e: '🔧', label: 'Se dañó la nevera o el aire', href: '/categoria/ac' },
   { e: '🚰', label: 'El agua, la pluma o el baño', href: '/categoria/plomero' },
@@ -1892,17 +1883,6 @@ const FACIL_BOTONES: Array<{ e: string; label: string; href: string }> = [
 ]
 
 function handleFacil(_req: any, res: any) {
-  const vecinoBlock = (id: string) => `
-<div class="not-prose bg-teal-700 rounded-3xl p-6 sm:p-8 text-center text-white shadow-lg" id="${id}">
-  <p class="text-2xl sm:text-3xl font-black leading-tight">¿No lo encuentras?</p>
-  <p class="text-lg sm:text-xl mt-2 text-teal-50">Escríbele al Veci y él te contesta.</p>
-  <p class="text-3xl sm:text-4xl font-black mt-3 tracking-wide">📱 787-417-7711</p>
-  <div class="mt-5 flex flex-col sm:flex-row gap-3 justify-center">
-    <a href="https://wa.me/17874177711" class="inline-flex items-center justify-center gap-3 bg-white text-teal-800 font-black text-xl px-6 py-5 rounded-2xl min-h-[64px] hover:bg-teal-50"><i class="fa-brands fa-whatsapp text-2xl"></i> WhatsApp</a>
-    <a href="sms:+17874177711" class="inline-flex items-center justify-center gap-3 bg-teal-900 text-white font-black text-xl px-6 py-5 rounded-2xl min-h-[64px] hover:bg-teal-800"><i class="fa-solid fa-comment-sms text-2xl"></i> Mensaje de Texto</a>
-  </div>
-</div>`
-
   const botonesHtml = FACIL_BOTONES.map(b => `
   <a href="${b.href}" class="flex items-center gap-4 bg-white border-2 border-slate-200 rounded-2xl px-5 py-6 min-h-[64px] shadow-sm hover:border-teal-500 hover:bg-teal-50 active:scale-[0.98] transition">
     <span class="text-4xl leading-none shrink-0">${b.e}</span>
@@ -1912,8 +1892,6 @@ function handleFacil(_req: any, res: any) {
   const body = `
 <h1>Búscalo Fácil</h1>
 <p class="text-xl text-slate-600 mt-2">Aprieta lo que necesitas.</p>
-
-${vecinoBlock('facil-veci-top')}
 
 <div class="not-prose mt-8">
   <label for="facil-q" class="block text-lg font-bold text-slate-800 mb-2">O escribe lo que buscas:</label>
@@ -1927,10 +1905,6 @@ ${vecinoBlock('facil-veci-top')}
 
 <div class="not-prose mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
 ${botonesHtml}
-</div>
-
-<div class="not-prose mt-10">
-${vecinoBlock('facil-veci-bottom')}
 </div>
 `
 
@@ -1967,14 +1941,14 @@ ${vecinoBlock('facil-veci-bottom')}
       var list = Array.isArray(data.results) ? data.results.slice(0, 5) : [];
       status.classList.add('hidden');
       if (!list.length) {
-        results.innerHTML = '<div style="background:#fffbeb;border:2px solid #fcd34d;border-radius:16px;padding:1.1rem;font-size:1.05rem;color:#78350f;">No encontramos eso. Escríbele al Veci arriba, o textea <strong>'+esc(q)+'</strong> al <strong>787-417-7711</strong> y él te contesta.</div>';
+        results.innerHTML = '<div style="background:#fffbeb;border:2px solid #fcd34d;border-radius:16px;padding:1.1rem;font-size:1.05rem;color:#78350f;">No encontramos <strong>'+esc(q)+'</strong>. Prueba con otra palabra o toca uno de los botones de abajo.</div>';
         return;
       }
       results.innerHTML = list.map(card).join('');
       try { fetch('/api/public?action=log-search', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ q: q, hits: data.resultCount || list.length, source: 'facil' }) }); } catch(e){}
     } catch(e) {
       status.classList.remove('hidden');
-      status.textContent = 'No pudimos buscar ahora. Escríbele al Veci arriba.';
+      status.textContent = 'No pudimos buscar ahora. Intenta de nuevo en un rato o toca uno de los botones de abajo.';
     }
   }
   form.addEventListener('submit', function(e){ e.preventDefault(); buscar(input.value); });
@@ -1985,7 +1959,7 @@ ${vecinoBlock('facil-veci-bottom')}
   res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=3600')
   res.status(200).send(layout({
     title: 'Búscalo Fácil · Aprieta lo que necesitas',
-    description: 'Encuentra plomero, electricista, farmacia, doctor, dentista, comida y más en Cabo Rojo con un botón grande. Si no lo encuentras, escríbele al Veci al 787-417-7711.',
+    description: 'Encuentra plomero, electricista, farmacia, doctor, dentista, comida y más en Cabo Rojo con un botón grande. Gratis y sin cuenta.',
     slug: 'facil',
     ogImage: '/og/pon-tu-negocio-en-el-mapa.png',
     bodyHtml: body + script,
@@ -2080,7 +2054,7 @@ async function handleSenalesDelPueblo(_req: any, res: any) {
   const failBanner = dataFailed
     ? `<div class="bg-amber-50 border-l-4 border-amber-400 p-4 my-4 rounded-r-lg">
   <p class="font-semibold text-amber-900">⚠️ Los números no están actualizando ahora mismo.</p>
-  <p class="text-sm text-amber-800 mt-1">El sistema que mide está temporal con problema. Vuelve en 10-15 minutos. Si persiste, textea al <strong>${PHONE_CTA}</strong>.</p>
+  <p class="text-sm text-amber-800 mt-1">El sistema que mide está temporal con problema. Vuelve en 10-15 minutos.</p>
 </div>`
     : ''
 
@@ -2105,7 +2079,7 @@ async function handleSenalesDelPueblo(_req: any, res: any) {
   const body = `
 <h1>Las señales del pueblo, en vivo.</h1>
 
-<p class="text-lg text-slate-600 mt-4">Cada búsqueda, clic, mensaje y pregunta al bot *7711 deja una pista. <strong>El mapa convierte esas pistas en señales reales de demanda local.</strong> Esta página muestra esas señales actualizadas todos los días — el lado de <em>demanda</em>.</p>
+<p class="text-lg text-slate-600 mt-4">Cada búsqueda, clic, mensaje y pregunta por texto deja una pista. <strong>El mapa convierte esas pistas en señales reales de demanda local.</strong> Esta página muestra esas señales actualizadas todos los días — el lado de <em>demanda</em>.</p>
 <p class="text-sm text-slate-600">¿Buscas el otro lado — <strong>la oferta</strong> (qué está verificado, qué falta verificar)? Mira <a href="/transparencia" class="text-teal-600 hover:underline font-semibold">/transparencia</a>.</p>
 ${failBanner}
 
@@ -2113,7 +2087,7 @@ ${failBanner}
 <div class="grid sm:grid-cols-3 gap-3 mt-6 not-prose">
   <div class="bg-teal-50 border border-teal-200 rounded-lg p-4">
     <div class="text-xs font-bold text-teal-700 uppercase tracking-wide mb-2">¿Qué significa?</div>
-    <p class="text-sm text-slate-700 leading-snug">Son las búsquedas y preguntas reales que la gente le hace al directorio + al bot *7711. Sin filtros. Sin top picks subjetivos.</p>
+    <p class="text-sm text-slate-700 leading-snug">Son las búsquedas y preguntas reales que la gente le hace al directorio y por texto. Sin filtros. Sin top picks subjetivos.</p>
   </div>
   <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
     <div class="text-xs font-bold text-amber-700 uppercase tracking-wide mb-2">¿Por qué importa?</div>
@@ -2127,7 +2101,7 @@ ${failBanner}
 
 ${topTrends.length > 0 ? `
 <h2>📈 Tendencia por categoría · últimas 12 semanas</h2>
-<p class="text-sm text-slate-600">Sparklines de búsquedas semanales del bot por categoría. ↑ subiendo · ↓ bajando · → estable. Compara semana vs promedio.</p>
+<p class="text-sm text-slate-600">Sparklines de búsquedas semanales por categoría. ↑ subiendo · ↓ bajando · → estable. Compara semana vs promedio.</p>
 <div class="grid sm:grid-cols-2 gap-3 not-prose mt-3">
 ${topTrends.map(t => `
 <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-center justify-between gap-3">
@@ -2143,14 +2117,14 @@ ${topTrends.map(t => `
 <p class="text-xs text-slate-500 mt-3 italic">Tendencia = última semana vs promedio anterior. Updated semanal. Sin spin: si una categoría sube por un evento puntual, la sparkline lo muestra. La data está fría hasta que se acumula.</p>
 ` : ''}
 
-<h2>🔍 Top 15 búsquedas del bot · últimos 30 días</h2>
-<p class="text-sm text-slate-600">Estas son las preguntas reales que la gente le textea al *7711 — qué buscan, qué necesitan resolver. Updated diario.</p>
+<h2>🔍 Top 15 búsquedas por texto · últimos 30 días</h2>
+<p class="text-sm text-slate-600">Estas son las preguntas reales de la gente: qué buscan, qué necesitan resolver. Updated diario.</p>
 <table class="text-sm">
 <thead><tr><th class="text-right">#</th><th>Búsqueda</th><th class="text-right">Veces</th></tr></thead>
 <tbody>${topSearchesRows}</tbody>
 </table>
 
-<p class="text-xs text-slate-500 mt-2 italic">Cada fila = una pista de demanda. Si tu categoría aparece arriba, hay gente buscando lo que tú ofreces. Si NO aparece nadie de tu categoría — quizás están buscando con otra palabra. Textea al ${PHONE_CTA} y lo investigamos.</p>
+<p class="text-xs text-slate-500 mt-2 italic">Cada fila = una pista de demanda. Si tu categoría aparece arriba, hay gente buscando lo que tú ofreces. Si NO aparece nadie de tu categoría — quizás están buscando con otra palabra.</p>
 
 <h2>✅ Verificaciones recientes</h2>
 <p class="text-sm text-slate-600">Los últimos negocios que se confirmaron a mano (llamada · visita · email). Esto es la prueba de que el mapa vive.</p>
@@ -2173,7 +2147,7 @@ ${topTrends.map(t => `
 <li>🔥 <strong>Repostería con licencia</strong> — economía informal grande, opciones visibles casi cero</li>
 </ul>
 
-<p>Si tienes la habilidad y entras al directorio, eres el primero que el bot recomienda. Cero competencia visible.</p>
+<p>Si tienes la habilidad y entras al directorio, eres el primero que aparece. Cero competencia visible.</p>
 
 <h2>🗺️ Qué hace el mapa con estas señales</h2>
 <p>Estas señales no se quedan en una pantalla. Se convierten en:</p>
@@ -2203,7 +2177,7 @@ ${subscribeForm('senales-del-pueblo', { audience: 'general' })}
 <h2>Comparte el espejo del pueblo</h2>
 <p>Esto es lo que la gente está buscando esta semana. Si conoces a alguien con un negocio que podría servir lo que el pueblo pide — mándaselo. Si conoces alguien pensando en abrir — más todavía.</p>
 <div class="flex flex-col sm:flex-row gap-2 not-prose">
-  <a href="https://wa.me/?text=${encodeURIComponent('El espejo del pueblo: qué busca Cabo Rojo esta semana, en vivo del bot *7711. Si lo que vendes está aquí — el pueblo te necesita: https://www.mapadecaborojo.com/senales-del-pueblo')}" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-green-500 hover:bg-green-600 text-white font-bold no-underline">
+  <a href="https://wa.me/?text=${encodeURIComponent('El espejo del pueblo: qué busca Cabo Rojo, en vivo. Si lo que vendes está aquí, el pueblo te necesita: https://www.mapadecaborojo.com/senales-del-pueblo')}" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-green-500 hover:bg-green-600 text-white font-bold no-underline">
     <i class="fa-brands fa-whatsapp text-lg"></i>
     Compartir por WhatsApp
   </a>
@@ -2215,8 +2189,8 @@ ${subscribeForm('senales-del-pueblo', { audience: 'general' })}
 
 <div class="bg-teal-50 border border-teal-200 rounded-lg p-6 mt-8 text-center">
 <p class="text-lg font-semibold">¿Vas a abrir negocio? ¿Tienes negocio que no aparece aquí?</p>
-<p class="mt-2"><a href="sms:+17874177711" class="text-teal-600 font-bold underline">Textea al ${PHONE_CTA}</a></p>
-<p class="text-sm text-slate-600 mt-2 italic">Si tu categoría sale arriba en las búsquedas — el pueblo te está pidiendo. Si no sale — quizás están buscando con otra palabra. Lo investigamos juntos.</p>
+<p class="mt-2"><a href="/pon-tu-negocio-en-el-mapa" class="text-teal-600 font-bold underline">Pon tu negocio en el mapa</a></p>
+<p class="text-sm text-slate-600 mt-2 italic">Si tu categoría sale arriba en las búsquedas, el pueblo te está pidiendo. Si no sale, quizás están buscando con otra palabra.</p>
 </div>
 `
 
@@ -2278,12 +2252,9 @@ async function handleDemanda(req: any, res: any) {
     return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
   }
 
-  const dato = (cat: string) => `https://wa.me/17874177711?text=${encodeURIComponent(`DATO ${cat}`)}`
-  const pregunta = (cat: string) => `https://wa.me/17874177711?text=${encodeURIComponent(cat)}`
-
   const contenido = senal
     ? `
-<p class="text-xs text-slate-500 not-prose">Verificado contra la base el ${senal.generadoEl}. Fuente: mensajes reales al ${PHONE_CTA} (demand_signals_humano — sin tráfico de prueba).</p>
+<p class="text-xs text-slate-500 not-prose">Verificado contra la base el ${senal.generadoEl}. Fuente: búsquedas reales por texto (demand_signals_humano, sin tráfico de prueba).</p>
 
 <div class="grid sm:grid-cols-3 gap-3 mt-4 not-prose">
   <div class="bg-white border border-slate-200 rounded-xl p-4 text-center"><p class="text-3xl font-black text-slate-900">${senal.personasTotal28}</p><p class="text-xs text-slate-500 font-semibold uppercase tracking-wide mt-1">vecinos distintos · 28 días</p></div>
@@ -2298,7 +2269,7 @@ ${senal.huecosSemana.length ? `
 ${senal.huecosSemana.map((h: SenalCategoria) => `<div class="bg-red-50 border border-red-200 rounded-xl p-4">
   <p class="font-bold text-slate-900">${escapeHtml(h.nombre)}</p>
   <p class="text-sm text-slate-600 mt-1">${h.n7} vecino${h.n7 === 1 ? '' : 's'} lo pidió esta semana · ${h.sinRespuesta28} sin respuesta en 28 días</p>
-  <a href="${dato(h.nombre)}" target="_blank" rel="noopener" class="inline-block mt-2 text-xs font-bold text-white bg-red-600 hover:bg-red-700 rounded-lg px-3 py-1.5 no-underline">¿Tienes este negocio? Manda DATO →</a>
+  <a href="/pon-tu-negocio-en-el-mapa" class="inline-block mt-2 text-xs font-bold text-white bg-red-600 hover:bg-red-700 rounded-lg px-3 py-1.5 no-underline">¿Tienes este negocio? Ponlo en el mapa →</a>
 </div>`).join('')}
 </div>` : ''}
 
@@ -2315,8 +2286,8 @@ ${senal.categorias.map((c: SenalCategoria) => `<tr class="border-t border-slate-
   <td class="pr-2">${spark(c.semanas)}</td>
   <td>${c.sinRespuesta28 === 0 ? '<span class="text-teal-700 text-xs font-bold">✓ sí</span>' : `<span class="text-amber-700 text-xs font-bold">⚠️ ${c.sinRespuesta28} sin respuesta</span>`}</td>
   <td>${c.sinRespuesta28 / c.n28 >= 0.5
-      ? `<a href="${dato(c.nombre)}" target="_blank" rel="noopener" class="text-xs font-bold text-red-700 hover:underline no-underline">¿Lo resuelves? Manda DATO →</a>`
-      : `<a href="${pregunta(c.nombre)}" target="_blank" rel="noopener" class="text-xs font-bold text-teal-700 hover:underline no-underline">Pregúntale a El Veci →</a>`}</td>
+      ? `<a href="/pon-tu-negocio-en-el-mapa" class="text-xs font-bold text-red-700 hover:underline no-underline">¿Lo resuelves? Ponlo en el mapa →</a>`
+      : `<a href="/facil" class="text-xs font-bold text-teal-700 hover:underline no-underline">Búscalo →</a>`}</td>
 </tr>`).join('')}
 </tbody>
 </table>
@@ -2329,17 +2300,17 @@ ${senal.huecos.length ? `
 ${senal.huecos.map((h: SenalCategoria) => `<div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
   <p class="font-bold text-slate-900">${escapeHtml(h.nombre)}</p>
   <p class="text-sm text-slate-600 mt-1">${h.personas28} vecino${h.personas28 === 1 ? '' : 's'} en 28 días · ${h.sinRespuesta28} sin respuesta</p>
-  <a href="${dato(h.nombre)}" target="_blank" rel="noopener" class="inline-block mt-2 text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-lg px-3 py-1.5 no-underline">¿Tienes este negocio? Manda DATO →</a>
+  <a href="/pon-tu-negocio-en-el-mapa" class="inline-block mt-2 text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-lg px-3 py-1.5 no-underline">¿Tienes este negocio? Ponlo en el mapa →</a>
 </div>`).join('')}
 </div>` : ''}
 
 <h2>De dónde sale esto</h2>
-<p class="text-sm text-slate-600">Son los mensajes reales que los vecinos le textean a El Veci (${PHONE_CTA}), agregados por categoría y contados por vecino distinto (no por mensaje repetido). Solo se cuentan los mensajes que piden algo concreto: los saludos y la conversación suelta no entran. Los mensajes crudos nunca se publican: aquí no hay nombres, ni teléfonos, ni textos de nadie. El tráfico de prueba del sistema está excluido (incluido el del canal web, filtrado 2026-08-23). Se actualiza solo, todos los días. Última actualización: ${senal.generadoEl}.</p>
+<p class="text-sm text-slate-600">Son búsquedas por texto que hicieron los vecinos, agregadas por categoría y contados por vecino distinto (no por mensaje repetido). Solo se cuentan los mensajes que piden algo concreto: los saludos y la conversación suelta no entran. Los mensajes crudos nunca se publican: aquí no hay nombres, ni teléfonos, ni textos de nadie. El tráfico de prueba del sistema está excluido (incluido el del canal web, filtrado 2026-08-23). Se actualiza solo, todos los días. Última actualización: ${senal.generadoEl}.</p>
 `
     : `
 <div class="bg-amber-50 border-l-4 border-amber-400 p-4 my-6 rounded-r-lg not-prose">
   <p class="font-semibold text-amber-900">La Señal está descansando ahora mismo.</p>
-  <p class="text-sm text-amber-800 mt-1">Los números no están cargando y aquí no se enseñan números inventados. Vuelve más tarde, o textea al <strong>${PHONE_CTA}</strong> y pregunta directo.</p>
+  <p class="text-sm text-amber-800 mt-1">Los números no están cargando y aquí no se enseñan números inventados. Vuelve más tarde.</p>
 </div>`
 
   const body = `
@@ -2347,14 +2318,14 @@ ${senal.huecos.map((h: SenalCategoria) => `<div class="bg-amber-50 border border
 
 <h1 class="mt-4">Lo que Cabo Rojo está buscando</h1>
 
-<p class="text-lg text-slate-600 mt-3">Cada mensaje a El Veci deja una pista: qué necesita la gente, qué encuentra, y qué se queda sin respuesta. Aquí está esa señal, en números y sin adornos. <strong>No es lo que creemos que el pueblo pide. Es lo que pidió.</strong></p>
+<p class="text-lg text-slate-600 mt-3">Cada búsqueda por texto deja una pista: qué necesita la gente, qué encuentra, y qué se queda sin respuesta. Aquí está esa señal, en números y sin adornos. <strong>No es lo que creemos que el pueblo pide. Es lo que pidió.</strong></p>
 
 ${contenido}
 
 <div class="not-prose mt-8 grid sm:grid-cols-2 gap-3">
   <div class="bg-white border border-slate-200 rounded-xl p-5">
     <p class="font-bold text-slate-900">¿Buscas algo tú?</p>
-    <p class="text-sm text-slate-600 mt-1">No des vueltas. Textea lo que necesitas al <strong>${PHONE_CTA}</strong> y El Veci te contesta con quién resuelve.</p>
+    <p class="text-sm text-slate-600 mt-1">No des vueltas. <a href="/facil" class="underline font-semibold text-teal-700">Búscalo Fácil</a>: escribes lo que necesitas y sale quién lo resuelve.</p>
   </div>
   <div class="bg-teal-900 text-white rounded-xl p-5">
     <p class="font-bold">¿Tienes negocio en una de estas categorías?</p>
@@ -2371,7 +2342,7 @@ ${contenido}
   res.setHeader('Cache-Control', 'public, max-age=1800, s-maxage=3600')
   res.status(200).send(layout({
     title: 'La Señal · Lo que Cabo Rojo está buscando',
-    description: 'Las búsquedas reales del pueblo por El Veci (787-417-7711), agregadas por categoría: qué se pidió, qué encontró respuesta y qué se quedó sin quién. Se actualiza sola todos los días.',
+    description: 'Las búsquedas reales del pueblo por texto, agregadas por categoría: qué se pidió, qué encontró respuesta y qué se quedó sin quién. Se actualiza sola todos los días.',
     slug: 'demanda',
     bodyHtml: body,
     jsonLd: {
@@ -2380,7 +2351,7 @@ ${contenido}
       distribution: { '@type': 'DataDownload', contentUrl: `${SITE_URL}/demanda`, encodingFormat: 'text/html' },
       license: 'https://creativecommons.org/licenses/by/4.0/',
       name: 'La Señal · demanda local real de Cabo Rojo',
-      description: 'Búsquedas reales de vecinos por el canal El Veci (*7711) agregadas por categoría, con tasa de respuesta y huecos de mercado. Sin mensajes crudos, sin data sintética.',
+      description: 'Búsquedas reales de vecinos por texto, agregadas por categoría, con tasa de respuesta y huecos de mercado. Sin mensajes crudos, sin data sintética.',
       url: `${SITE_URL}/demanda`,
       dateModified: senal?.generadoEl || undefined,
       creator: { '@type': 'Person', name: 'Angel Anderson', url: 'https://www.angelanderson.com' },
@@ -2528,7 +2499,7 @@ ${subscribeForm('menos-revolu', { audience: 'general' })}
 <!-- CTA final -->
 <div class="bg-teal-50 border border-teal-200 rounded-lg p-6 mt-8 text-center">
 <p class="text-lg font-semibold">Antes de dar vueltas, mira el mapa. Antes de meter chavos, mira la vuelta.</p>
-<p class="mt-2"><a href="sms:+17874177711" class="text-teal-600 font-bold underline">Textea al ${PHONE_CTA}</a> · El Veci te contesta.</p>
+<p class="mt-2"><a href="/" class="text-teal-600 font-bold underline">Abre el mapa</a></p>
 <p class="text-sm text-slate-600 mt-2 italic">Si te sirve, llégate. Si no, sigue tu camino — todos vamos pa' diferentes sitios.</p>
 </div>
 `
@@ -2568,11 +2539,11 @@ ${subscribeForm('menos-revolu', { audience: 'general' })}
 const FAQ_ENTRIES: Array<{ q: string; a: string }> = [
   {
     q: '¿Qué es MapaDeCaboRojo.com?',
-    a: 'Un mapa vivo pa\' poner orden en el revolú de Cabo Rojo. Es un directorio de los negocios reales del pueblo — verificados a mano, llamando al dueño — más un panel de matemática del pueblo (TAM/SAM/SOM por categoría) y señales de demanda en vivo del bot *7711. No es Google Maps · no es Yelp · no es Facebook. Es lo que el pueblo le falta: un mapa que sí está al día.',
+    a: 'Un mapa vivo pa\' poner orden en el revolú de Cabo Rojo. Es un directorio de los negocios reales del pueblo — verificados a mano, llamando al dueño — más un panel de matemática del pueblo (TAM/SAM/SOM por categoría) y señales de demanda en vivo. No es Google Maps · no es Yelp · no es Facebook. Es lo que el pueblo le falta: un mapa que sí está al día.',
   },
   {
     q: '¿Cuánto cuesta poner mi negocio en el mapa?',
-    a: 'Verificado: gratis pa\' siempre. Si alguien (Angel o Noelia) llama a tu número y confirma que sigues abierto, te entra el badge "verificado" sin costo. La Vitrina (opcional): 1 publicación por semana en el Facebook de CaboRojo.com, ficha completa con fotos reales y una página en CaboRojo.com hecha para que Google te encuentre. Detalles y precio en caborojo.com/vitrina. El Veci no se vende: recomienda lo que le sirve al vecino, no importa quién pague.',
+    a: 'Verificado: gratis pa\' siempre. Si alguien (Angel o Noelia) llama a tu número y confirma que sigues abierto, te entra el badge "verificado" sin costo. La Vitrina (opcional): 1 publicación por semana en el Facebook de CaboRojo.com, ficha completa con fotos reales y una página en CaboRojo.com hecha para que Google te encuentre. Detalles y precio en caborojo.com/vitrina.',
   },
   {
     q: '¿Cómo se diferencia de Google Maps o Yelp?',
@@ -2584,19 +2555,15 @@ const FAQ_ENTRIES: Array<{ q: string; a: string }> = [
   },
   {
     q: '¿Qué es la Vitrina?',
-    a: 'Es la opción pa\' negocios que quieren más presencia en CaboRojo.com. Incluye 1 publicación por semana en el Facebook de CaboRojo.com, tu ficha completa en el directorio con fotos reales, una página en CaboRojo.com hecha para que Google te encuentre, 1 línea cada 3 meses con lo que se entregó y 1 reporte al año. El Veci no se vende: recomienda lo que le sirve al vecino, no importa quién pague. Detalles y precio en caborojo.com/vitrina. Si tu boca-a-boca ya te llena la agenda, el verificado gratis es suficiente.',
-  },
-  {
-    q: '¿Qué es el bot *7711 (El Veci)?',
-    a: 'El Veci es el asistente de Cabo Rojo via SMS/WhatsApp. Le texteas y te contesta — recomendaciones de negocios, horarios, direcciones, lo que sea sobre el pueblo. Número: 787-417-7711. WhatsApp: wa.me/17874177711. Funciona 24/7. Cada búsqueda alimenta /senales-del-pueblo (la página de demanda en vivo) — por eso es señal valiosa pa\' emprendedores e inversionistas.',
+    a: 'Es la opción pa\' negocios que quieren más presencia en CaboRojo.com. Incluye 1 publicación por semana en el Facebook de CaboRojo.com, tu ficha completa en el directorio con fotos reales, una página en CaboRojo.com hecha para que Google te encuentre, 1 línea cada 3 meses con lo que se entregó y 1 reporte al año. Detalles y precio en caborojo.com/vitrina. Si tu boca-a-boca ya te llena la agenda, el verificado gratis es suficiente.',
   },
   {
     q: '¿Cómo puedo ayudar al proyecto?',
-    a: 'Textea al *7711 con "MEMORIA: [negocio] [info]" pa\' contribuir data verificable. Si conoces a alguien con un negocio en CR que no aparece, recomiéndale reclamar perfil gratis. Comparte páginas como /senales-del-pueblo y /mira-la-vuelta cuando le sirvan a alguien. Si eres dev/periodista/agencia, escribe a angel@angelanderson.com — hay acceso programático via api.vecinoai.com.',
+    a: 'Escribe a angel@angelanderson.com con el nombre del negocio y el dato que sabes. Si conoces a alguien con un negocio en CR que no aparece, recomiéndale reclamar perfil gratis. Comparte páginas como /senales-del-pueblo y /mira-la-vuelta cuando le sirvan a alguien. Si eres dev/periodista/agencia, escribe a angel@angelanderson.com — hay acceso programático via api.vecinoai.com.',
   },
   {
     q: '¿Es gratis usar el mapa?',
-    a: 'Sí, gratis pa\' siempre. Buscar negocios · ver listings · usar el bot *7711 · leer /transparencia · /senales-del-pueblo · /pueblo-en-numeros · /mira-la-vuelta · todo gratis. La única cosa de pago es la Vitrina opcional pa\' dueños de negocio que quieran promocionarse (detalles en caborojo.com/vitrina).',
+    a: 'Sí, gratis pa\' siempre. Buscar negocios · ver listings · leer /transparencia · /senales-del-pueblo · /pueblo-en-numeros · /mira-la-vuelta · todo gratis. La única cosa de pago es la Vitrina opcional pa\' dueños de negocio que quieran promocionarse (detalles en caborojo.com/vitrina).',
   },
   {
     q: '¿Cuántos negocios tienen?',
@@ -2607,12 +2574,12 @@ const FAQ_ENTRIES: Array<{ q: string; a: string }> = [
     a: 'Angel Anderson — vecino de Cabo Rojo. Mi esposa Noelia me ayuda algunos lunes llamando negocios. El resto del trabajo lo hacen 13 empleados invisibles — programas pequeños que corren solos en horarios fijos. Sin empleados humanos. Sin VC. La idea: si funciona con 1 persona + AI en CR (50,000 hab), funciona en cualquier pueblo. Detalles en /equipo.',
   },
   {
-    q: '¿Tienen política de privacidad? ¿Qué hacen con los datos del bot?',
-    a: 'Las búsquedas del bot se guardan agregadas (qué se busca, cuántas veces) — eso alimenta /senales-del-pueblo. NO compartimos números de teléfono individuales con terceros · NO vendemos datos personales · NO usamos las búsquedas pa\' identificar usuarios. Si quieres que borremos tu historial, textea "BORRAR" al 787-417-7711. Política completa en /privacidad.',
+    q: '¿Tienen política de privacidad? ¿Qué hacen con los datos de las búsquedas?',
+    a: 'Las búsquedas se guardan agregadas (qué se busca, cuántas veces) — eso alimenta /senales-del-pueblo. NO compartimos números de teléfono individuales con terceros · NO vendemos datos personales · NO usamos las búsquedas pa\' identificar usuarios. Si quieres que borremos tu historial, escribe a angel@angelanderson.com. Política completa en /privacidad.',
   },
   {
     q: '¿Por qué algunas categorías están "saturadas" o "te necesitan"?',
-    a: 'La página /pueblo-en-numeros calcula TAM/SAM/SOM por categoría. Si el revenue promedio por negocio es menor que lo mínimo para no quebrar, la categoría se marca ⚪ (saturada). Si nadie tiene supply pero el bot recibe demanda real, se marca 🔥 (te necesitan). Ejemplos crónicos 🔥: plomero, electricista, aire acondicionado, cardiólogo, ginecólogo. Si tienes habilidad en una de esas, abrir paga rápido.',
+    a: 'La página /pueblo-en-numeros calcula TAM/SAM/SOM por categoría. Si el revenue promedio por negocio es menor que lo mínimo para no quebrar, la categoría se marca ⚪ (saturada). Si nadie tiene supply pero la gente lo está buscando, se marca 🔥 (te necesitan). Ejemplos crónicos 🔥: plomero, electricista, aire acondicionado, cardiólogo, ginecólogo. Si tienes habilidad en una de esas, abrir paga rápido.',
   },
   {
     q: '¿Puedo replicar este modelo pa\' mi pueblo o municipio?',
@@ -2634,14 +2601,14 @@ function handlePreguntas(_req: any, res: any) {
   const body = `
 <h1>Preguntas frecuentes</h1>
 
-<p class="text-lg text-slate-600 mt-4">Las preguntas que más nos hacen sobre MapaDeCaboRojo.com. Si la tuya no está aquí, textea al <strong>${PHONE_CTA}</strong> y la respondemos — y si vale la pena, se agrega a esta lista.</p>
+<p class="text-lg text-slate-600 mt-4">Las preguntas que más nos hacen sobre MapaDeCaboRojo.com. Si la tuya no está aquí, escribe a <a href="mailto:angel@angelanderson.com" class="text-teal-600 underline font-semibold">angel@angelanderson.com</a> y la respondemos.</p>
 
 <div class="mt-6">
 ${faqHtml}
 </div>
 
 <h2 class="mt-10">¿No encontraste la tuya?</h2>
-<p>Textea <strong>PREGUNTA</strong> + lo que quieres saber al <strong>${PHONE_CTA}</strong>. Si la respuesta interesa a más gente, la agregamos aquí.</p>
+<p>Escribe lo que quieres saber a <a href="mailto:angel@angelanderson.com" class="text-teal-600 underline font-semibold">angel@angelanderson.com</a>. Si la respuesta interesa a más gente, la agregamos aquí.</p>
 
 <div class="bg-teal-50 border border-teal-200 rounded-lg p-6 mt-8 text-center">
 <p class="text-lg font-semibold">¿Listo pa' empezar?</p>
@@ -2657,7 +2624,7 @@ ${faqHtml}
   res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=3600')
   res.status(200).send(layout({
     title: 'Preguntas frecuentes · MapaDeCaboRojo.com',
-    description: 'Respuestas a las preguntas que más nos hacen sobre MapaDeCaboRojo.com: cuánto cuesta poner tu negocio, cómo verificamos, qué es la Vitrina, qué hace el bot *7711, cómo replicar el modelo. Updated continuo.',
+    description: 'Respuestas a las preguntas que más nos hacen sobre MapaDeCaboRojo.com: cuánto cuesta poner tu negocio, cómo verificamos, qué es la Vitrina, cómo replicar el modelo. Updated continuo.',
     slug: 'preguntas',
     bodyHtml: body,
     jsonLd: {
@@ -2710,13 +2677,12 @@ function handleHistoria(_req: any, res: any) {
 <h2>2025 enero-abril · El experimento</h2>
 <p>Empecé llamando negocios uno por uno. Llamada · ¿siguen abiertos? · ¿cambió horario? · ¿se mudaron? · ¿quién contesta el teléfono ahora?</p>
 <p>Después de 50 llamadas me di cuenta de algo: <strong>no soy escalable solo.</strong> Si quiero mantener un directorio de 3,900 negocios al día, necesito ayuda. Y como no quería empleados ni VC, la ayuda tenía que ser AI.</p>
-<p>Empecé a construir programas pequeños que corrieran solos: uno que escanea Google Maps · uno que vigila el sitio · uno que escribe drafts de posts cuando algo cambia · uno que llama mi atención cuando el bot recibe demanda que no podemos servir.</p>
+<p>Empecé a construir programas pequeños que corrieran solos: uno que escanea Google Maps · uno que vigila el sitio · uno que escribe drafts de posts cuando algo cambia · uno que llama mi atención cuando la gente pide algo que no podemos servir.</p>
 <p>Para abril 2026 tenía 13 programas — los "empleados invisibles" que ahora cuidan el mapa cuando yo no estoy frente a la computadora. Eso es lo que está en <a href="/equipo" class="text-teal-600 hover:underline">/equipo</a>.</p>
 
-<h2>2025 mayo · El bot *7711</h2>
-<p>El mapa tenía data, pero la gente no buscaba en una página web. Buscaban en su teléfono — texteando preguntas. Así que monté el bot *7711.</p>
-<p>El bot vive en SMS y WhatsApp. Le textea cualquiera: <em>"¿quién tiene farmacia abierta domingo?"</em> y contesta con los negocios verificados más cerca. Funciona 24/7.</p>
-<p>Y aquí pasó algo que NO planeé: cada vez que alguien le pregunta al bot algo que no podemos contestar bien, eso es una <strong>señal de demanda</strong>. Si 40 personas en un mes preguntan por plomero y el directorio tiene 2, eso quiere decir que el pueblo necesita plomeros con presencia digital.</p>
+<h2>2025 mayo · Las preguntas por texto</h2>
+<p>El mapa tenía data, pero mucha gente no buscaba en una página web. Buscaban en su teléfono, texteando preguntas como <em>"¿quién tiene farmacia abierta domingo?"</em>. Así que empecé a contestarlas por texto con lo que había en el directorio.</p>
+<p>Y aquí pasó algo que NO planeé: cada vez que alguien pregunta algo que no podemos contestar bien, eso es una <strong>señal de demanda</strong>. Si 40 personas en un mes preguntan por plomero y el directorio tiene 2, eso quiere decir que el pueblo necesita plomeros con presencia digital.</p>
 <p>Esa señal acabó siendo el activo más valioso. La pagina <a href="/senales-del-pueblo" class="text-teal-600 hover:underline">/señales-del-pueblo</a> publica esto en vivo.</p>
 
 <h2>2025 mayo-julio · El primer Vitrina</h2>
@@ -3651,7 +3617,7 @@ async function handleSubscribe(req: any, res: any) {
     res.status(200).json({ ok: true, message: 'Listo · te enviamos un correo de bienvenida' })
   } catch (e: any) {
     console.error('[subscribe] error:', e)
-    res.status(500).json({ ok: false, error: 'Error al guardar — intenta de nuevo o textea al 787-417-7711' })
+    res.status(500).json({ ok: false, error: 'Error al guardar. Intenta de nuevo en un rato.' })
   }
 }
 
@@ -3789,7 +3755,7 @@ function handleDefensaYLimpieza(_req: any, res: any) {
 
   function beachSection(b: typeof beaches[0]): string {
     const c = colorMap[b.color]
-    const emptyMsg = '<div class="text-sm text-slate-400 italic">No hay opciones cercanas verificadas. ¿Conoces una? Textéala al 787-417-7711.</div>'
+    const emptyMsg = '<div class="text-sm text-slate-400 italic">No hay opciones cercanas verificadas. ¿Conoces una? Escríbela a angel@angelanderson.com.</div>'
     const foodCards = b.food.length ? b.food.map(p => placeCard(p, SITE_URL)).join('\n') : emptyMsg
     const gasCards = b.gas.length ? b.gas.map(p => placeCard(p, SITE_URL)).join('\n') : emptyMsg
     const saludCards = b.salud.length ? b.salud.map(p => placeCard(p, SITE_URL)).join('\n') : emptyMsg
@@ -3922,7 +3888,7 @@ function handleDefensaYLimpieza(_req: any, res: any) {
     Lo que necesitas cerca de cada playa
   </h1>
   <p class="text-lg text-slate-600 mt-3 leading-relaxed">
-    Compilado por <strong>caborojo.com</strong> pa' los voluntarios y visitantes del evento. Si no encuentras algo, escríbele al Veci.
+    Compilado por <strong>caborojo.com</strong> pa' los voluntarios y visitantes del evento.
   </p>
 
   <!-- quick jump nav -->
@@ -3935,7 +3901,7 @@ function handleDefensaYLimpieza(_req: any, res: any) {
     <span class="text-2xl">🧹</span>
     <div class="text-sm text-slate-700 leading-relaxed">
       <strong>Sábado 30 de mayo · 4 playas de Cabo Rojo.</strong>
-      Esta guía muestra qué hay disponible cerca de cada punto de limpieza — baños, comida, gasolina, y dónde ir si algo pasa. Los datos vienen del directorio verificado de mapadecaborojo.com. Si algo está desactualizado, textea <strong>787-417-7711</strong>.
+      Esta guía muestra qué hay disponible cerca de cada punto de limpieza — baños, comida, gasolina, y dónde ir si algo pasa. Los datos vienen del directorio verificado de mapadecaborojo.com. Si algo está desactualizado, escribe a <strong>angel@angelanderson.com</strong>.
       <br><br>
       <strong>Lo que conviene llevar:</strong> agua, protector solar, gorra, y una bolsa o zafacón extra. En cada playa reparten guantes, pero si tienes los tuyos, mejor.
     </div>
@@ -3949,30 +3915,11 @@ ${allSections}
   <span class="text-2xl">✍️</span>
   <div>
     <p class="font-bold text-amber-900">¿Falta un negocio o ves un error?</p>
-    <p class="text-sm text-slate-700 mt-1 leading-relaxed">Esta guía la mantiene el pueblo. Si conoces un baño, una comida, una gasolinera o una farmacia cerca de alguna playa — o si algo aquí está mal — díselo al Veci y lo arreglamos.</p>
-    <a href="https://wa.me/17874177711?text=Defensa%20y%20Limpieza%3A%20" class="inline-flex items-center gap-2 mt-3 bg-amber-600 text-white font-semibold px-4 py-2 rounded-full text-sm hover:bg-amber-700 transition-colors">
-      <i class="fa-brands fa-whatsapp"></i>Aportar o corregir · 787-417-7711
+    <p class="text-sm text-slate-700 mt-1 leading-relaxed">Esta guía la mantiene el pueblo. Si conoces un baño, una comida, una gasolinera o una farmacia cerca de alguna playa — o si algo aquí está mal — escríbenos y lo arreglamos.</p>
+    <a href="mailto:angel@angelanderson.com?subject=Defensa%20y%20Limpieza" class="inline-flex items-center gap-2 mt-3 bg-amber-600 text-white font-semibold px-4 py-2 rounded-full text-sm hover:bg-amber-700 transition-colors">
+      Aportar o corregir por correo
     </a>
   </div>
-</div>
-
-<!-- footer CTA -->
-<div class="not-prose mt-8 bg-teal-700 rounded-2xl p-6 text-center text-white">
-  <p class="text-lg font-bold mb-1">¿Necesitas algo en vivo el día del evento?</p>
-  <p class="text-sm text-teal-100 mb-4">El Veci contesta sobre Cabo Rojo las 24 horas. Textea al <strong>787-417-7711</strong>:</p>
-  <div class="flex flex-wrap gap-3 justify-center">
-    <a href="https://wa.me/17874177711?text=EVENTOS"
-       class="inline-flex items-center gap-2 bg-white text-teal-800 font-bold px-5 py-2.5 rounded-full text-sm hover:bg-teal-50 transition-colors">
-      <i class="fa-brands fa-whatsapp text-lg"></i>
-      EVENTOS — qué hay este fin
-    </a>
-    <a href="https://wa.me/17874177711?text=PLAYA"
-       class="inline-flex items-center gap-2 bg-white text-teal-800 font-bold px-5 py-2.5 rounded-full text-sm hover:bg-teal-50 transition-colors">
-      <i class="fa-brands fa-whatsapp text-lg"></i>
-      PLAYA — playas de CR
-    </a>
-  </div>
-  <p class="text-xs text-teal-200 mt-4">— caborojo.com | Menos revolú, más sistema, mejor vida.</p>
 </div>
 `
 
@@ -4060,10 +4007,9 @@ function handleAcceso(_req: any, res: any) {
       +'<p style="font-size:17px;line-height:1.5;color:#0f172a;margin:0 0 14px;">'+msg+'</p>'
       +'<div style="font-size:14px;color:#334155;line-height:1.6;">'
       +'<div style="margin-bottom:8px;"><b>👉 Qué pedir:</b> dile a tu médico primario un <b>"referido a '+s.ref+'"</b>. Y pregunta si está en tu plan médico.</div>'
-      +'<div><b>📞 Los teléfonos:</b> <a id="ac-dir" href="/categoria/'+s.slug+'" style="color:#0f766e;font-weight:700;text-decoration:underline;">ver la lista</a> &middot; o escríbele <a id="ac-bot" href="https://wa.me/17874177711?text='+s.kw+'" style="color:#0f766e;font-weight:700;text-decoration:underline;">'+s.kw+' al 787-417-7711</a></div>'
+      +'<div><b>📞 Los teléfonos:</b> <a id="ac-dir" href="/categoria/'+s.slug+'" style="color:#0f766e;font-weight:700;text-decoration:underline;">ver la lista</a></div>'
       +'</div></div>';
     var d=document.getElementById('ac-dir');if(d)d.addEventListener('click',function(){track('click_directory',sp.value,tw.value);});
-    var b=document.getElementById('ac-bot');if(b)b.addEventListener('click',function(){track('click_bot',sp.value,tw.value);});
     track('lookup',sp.value,tw.value);
   }
   sp.addEventListener('change',render);tw.addEventListener('change',render);
@@ -4197,10 +4143,9 @@ function handleAcceso(_req: any, res: any) {
 
 <div class="not-prose mt-8 bg-teal-700 rounded-2xl p-6 text-center text-white">
   <p class="text-lg font-bold mb-1">¿Buscas un especialista cerca?</p>
-  <p class="text-sm text-teal-100 mb-4">El Veci te dice quién resuelve, sin dar vueltas. Textea al <strong>${PHONE_CTA}</strong>:</p>
+  <p class="text-sm text-teal-100 mb-4">Busca por especialidad y pueblo, con nombre y teléfono. Gratis y sin cuenta.</p>
   <div class="flex flex-wrap gap-3 justify-center">
-    <a href="https://wa.me/17874177711?text=FISIATRA" class="inline-flex items-center gap-2 bg-white text-teal-800 font-bold px-5 py-2.5 rounded-full text-sm hover:bg-teal-50 transition-colors"><i class="fa-brands fa-whatsapp text-lg"></i> FISIATRA</a>
-    <a href="https://wa.me/17874177711?text=CARDIOLOGO" class="inline-flex items-center gap-2 bg-white text-teal-800 font-bold px-5 py-2.5 rounded-full text-sm hover:bg-teal-50 transition-colors"><i class="fa-brands fa-whatsapp text-lg"></i> CARDIOLOGO</a>
+    <a href="https://registromedicopr.com/registro" class="inline-flex items-center gap-2 bg-white text-teal-800 font-bold px-5 py-2.5 rounded-full text-sm hover:bg-teal-50 transition-colors">Buscar en el Registro Médico PR</a>
   </div>
   <p class="text-xs text-teal-200 mt-4">— Menos revolú, más sistema, mejor vida.</p>
 </div>
@@ -4773,8 +4718,8 @@ async function handleNecesito(req: any, res: any) {
 
     if (quiereMarkdown(req)) {
       return enviarMd(res, {
-        pregunta: '¿Hay un directorio médico de Puerto Rico al que pueda escribirle por texto o WhatsApp, y cómo averiguo qué médico está aceptando pacientes nuevos?',
-        respuesta: 'Sí. Le escribes por texto o WhatsApp al 787-417-7711 (El Veci) y le dices qué necesitas y en qué pueblo. Contesta con nombre, teléfono y la fecha en que se verificó el dato. Es gratis y no hay que abrir cuenta.',
+        pregunta: '¿Hay un directorio médico gratis de Puerto Rico, y cómo averiguo qué médico está aceptando pacientes nuevos?',
+        respuesta: 'Sí. En registromedicopr.com buscas por especialidad y pueblo, y sale el nombre, el teléfono y la fecha en que se verificó el dato. Es gratis y no hay que abrir cuenta.',
         contexto: 'Sobre quién está aceptando pacientes nuevos: ese dato casi no existe en Puerto Rico, y conviene saberlo antes de perder el día llamando.'
           + (resol.medicos ? ` De los ${resol.medicos.toLocaleString('en-US')} proveedores del registro federal con práctica en la isla, solo ${resol.c1} tienen confirmado si están aceptando pacientes nuevos, y ${resol.c4} han sido confirmados por una persona de la oficina.` : '')
           + ' Ningún directorio de plan médico publica ese dato, y el registro federal tampoco lo pide. Por eso la respuesta práctica no es una lista: es llamar con las preguntas correctas, o pedirle a alguien que llame por ti.',
@@ -4788,8 +4733,6 @@ async function handleNecesito(req: any, res: any) {
               '3. **Pide que te pongan en la lista de cancelaciones.** Casi ninguna oficina lo ofrece sin que se lo pidas, y es la vía más rápida a una cita.',
               '4. **Pide el referido el mismo día.** Sin referido, muchas oficinas de especialista ni cogen la llamada.',
               '5. **Amplía el pueblo antes de ampliar la espera.** Un pueblo al lado suele tener cita semanas antes.',
-              '',
-              'Si prefieres no llamar tú, escribe al 787-417-7711 y dinos qué especialidad y qué pueblo.',
             ].join('\n'),
           },
           {
@@ -4816,8 +4759,8 @@ async function handleNecesito(req: any, res: any) {
 ${resol.medicos ? `<div class="not-prose bg-amber-50 border border-amber-300 rounded-2xl p-5 mt-4">
   <p class="font-black text-slate-900">${te('¿Qué médicos en Puerto Rico están aceptando pacientes nuevos?', 'Which doctors in Puerto Rico are accepting new patients?')}</p>
   <p class="text-sm text-slate-700 mt-2">${te(`La respuesta honesta: <strong>casi nadie lo publica</strong>. De los ${resol.medicos.toLocaleString('en-US')} proveedores del registro federal en Puerto Rico, solo <strong>${resol.c1}</strong> tienen confirmado que aceptan pacientes nuevos, y <strong>${resol.c4}</strong> los confirmó una persona. El resto es copia de un registro que nadie actualiza cuando un médico se va, se retira o cierra la agenda.`, `The honest answer: <strong>almost nobody publishes it</strong>. Of the ${resol.medicos.toLocaleString('en-US')} providers in the federal registry for Puerto Rico, only <strong>${resol.c1}</strong> have confirmed they accept new patients, and <strong>${resol.c4}</strong> were confirmed by a person. The rest is a copy of a registry nobody updates when a doctor leaves, retires or closes their panel.`)}</p>
-  <p class="text-sm text-slate-700 mt-2">${te('Así se averigua sin dar vueltas: escríbele al 787-417-7711 por texto o WhatsApp con la especialidad y el pueblo. Te contesta con nombre, teléfono y la fecha en que se verificó el dato, y te dice cuando el dato es copia de registro en vez de hacerse el que sabe.', 'How to find out without the runaround: text or WhatsApp 787-417-7711 with the specialty and the town. It answers with name, phone and the date the data was verified, and tells you when the data is just a registry copy instead of pretending to know.')}</p>
-  <p class="text-xs text-slate-500 mt-2">${te('Números leídos en vivo de la base al cargar esta página. Cómo se juzga lo que contesta:', 'Numbers read live from the database on page load. How its answers are judged:')} <a href="https://puertoricosinfiltros.com/examen" class="text-teal-700 font-semibold">${te('El Examen', 'The Exam')} →</a></p>
+  <p class="text-sm text-slate-700 mt-2">${te('Así se averigua sin dar vueltas: busca por especialidad y pueblo. Cada ficha trae el nombre, el teléfono y la fecha en que se verificó el dato, y dice cuando el dato es solo copia del registro.', 'How to find out without the runaround: search by specialty and town. Each profile shows the name, the phone and the date the data was verified, and says when the data is just a registry copy.')}</p>
+  <p class="text-xs text-slate-500 mt-2">${te('Números leídos en vivo de la base al cargar esta página.', 'Numbers read live from the database on page load.')}</p>
 </div>` : ''}
 <p class="text-lg text-slate-600 mt-2">${te('La gente no busca "neumólogo". Busca "necesito cita rápido" o "cuido a mami desde afuera". Empieza por la tuya: cada una tiene pasos concretos, sin vueltas.', 'People do not search for "pulmonologist". They search for "I need an appointment fast" or "I care for mom from afar". Start with yours: each one has concrete steps, no runaround.')}</p>
 <div class="not-prose mt-5 grid sm:grid-cols-2 gap-3">${cards}</div>
@@ -4866,9 +4809,8 @@ ${specChips ? `<h2>${te('Especialistas que suelen tocar en esto', 'Specialists u
 <div class="not-prose mt-3 flex flex-wrap gap-2">${specChips}</div>` : ''}
 <div class="not-prose mt-8 bg-teal-700 rounded-2xl p-6 text-center text-white">
   <p class="text-lg font-bold mb-1">${te("¿Sigues trancao'?", 'Still stuck?')}</p>
-  <p class="text-sm text-teal-100 mb-4">${te('Escríbele al Veci al', 'Text El Veci at')} <strong>${PHONE_CTA}</strong>${te(', o déjale una nota a Angel en el registro y te escribe él mismo.', ', or leave Angel a note in the registry and he will write you back himself.')}</p>
+  <p class="text-sm text-teal-100 mb-4">${te('Busca por especialidad y pueblo, o déjale una nota a Angel en el registro.', 'Search by specialty and town, or leave Angel a note in the registry.')}</p>
   <div class="flex flex-wrap gap-3 justify-center">
-    <a href="https://wa.me/17874177711?text=ESPECIALISTA" class="inline-flex items-center gap-2 bg-white text-teal-800 font-bold px-5 py-2.5 rounded-full text-sm hover:bg-teal-50"><i class="fa-brands fa-whatsapp text-lg"></i> ESPECIALISTA</a>
     <a href="/registro${lp}" class="inline-flex items-center gap-2 bg-teal-800 text-white font-bold px-5 py-2.5 rounded-full text-sm hover:bg-teal-900"><i class="fa-solid fa-magnifying-glass"></i> ${te('Buscar en el registro', 'Search the registry')}</a>
   </div>
 </div>
@@ -5232,12 +5174,6 @@ ${SHARE_COPY_SCRIPT}`
 </div>`
   })()
 
-  const veciBlock = town.municipio === 'Cabo Rojo' ? `
-<div class="not-prose mt-6 bg-teal-50 border-2 border-teal-200 rounded-2xl p-5">
-  <p class="font-bold text-teal-900 text-base">💬 ${te('¿No consigues cita? Pregúntale al Veci', 'Cannot get an appointment? Ask El Veci')}</p>
-  <p class="text-sm text-teal-800 mt-1">${te('Textea <strong>DENTISTA</strong> o <strong>PSICOLOGO</strong> al <a href="sms:7874177711" class="font-bold underline">787-417-7711</a> y El Veci te contesta con quién hay en el pueblo, 24 horas, gratis. Y si lo que buscas no aparece, te avisa cuando llegue.', 'Text <strong>DENTISTA</strong> or <strong>PSICOLOGO</strong> to <a href="sms:7874177711" class="font-bold underline">787-417-7711</a> and El Veci replies with who is in town, 24 hours, free. And if what you need is not there yet, it lets you know when it arrives.')}</p>
-</div>` : ''
-
   // 📋 Datos citables del pueblo — cada dato con botón Copiar y la fuente pegada (prensa, alcaldías, IA)
   const fuente = te(`Fuente: registro federal NPPES + Censo · registromedicopr.com/pueblo/${slug}`, `Source: federal NPPES registry + Census · registromedicopr.com/pueblo/${slug}`)
   const datos: string[] = []
@@ -5321,7 +5257,6 @@ ${espejoBlock}
 ${hpsaBlock}
 ${contradiccionesBlock}
 ${dineroBlock}
-${veciBlock}
 ${present.length ? `<h2>${te(`Lo que HAY en ${escapeHtml(town.municipio)}`, `What ${escapeHtml(town.municipio)} HAS`)}</h2>
 <p class="text-slate-600 -mt-2">${te("Toca cualquiera pa' ver la lista completa con nombres y teléfonos.", 'Tap any to see the full list with names and phone numbers.')}</p>
 <div class="not-prose mt-3 flex flex-wrap gap-2">${presentChips}</div>
@@ -5705,7 +5640,7 @@ ${Object.entries(llamadasPorResultado).sort((a, b) => b[1] - a[1]).map(([k, v]) 
 </ul>
 
 <h2 class="font-display">${te('Cómo corregir un dato', 'How to correct a fact')}</h2>
-<p>${te(`Cada ficha tiene el botón "¿Es tu perfil?" para que la oficina misma corrija sus datos. Si prefieres, escribe a <a href="mailto:angel@angelanderson.com">angel@angelanderson.com</a> o textea al <strong>787-417-7711</strong>.`, `Every profile has an "Is this your profile?" button so the office itself can correct its data. You can also write to <a href="mailto:angel@angelanderson.com">angel@angelanderson.com</a> or text <strong>787-417-7711</strong>.`)}</p>
+<p>${te(`Cada ficha tiene el botón "¿Es tu perfil?" para que la oficina misma corrija sus datos. Si prefieres, escribe a <a href="mailto:angel@angelanderson.com">angel@angelanderson.com</a>.`, `Every profile has an "Is this your profile?" button so the office itself can correct its data. You can also write to <a href="mailto:angel@angelanderson.com">angel@angelanderson.com</a>.`)}</p>
 
 <p class="text-base text-slate-700 mt-6">${te('Más:', 'More:')} <a href="/cambios${en ? '?lang=en' : ''}" class="text-teal-700 font-semibold">${te('Historial de cambios →', 'Change history →')}</a> · <a href="/recibo" class="text-teal-700 font-semibold">${te('El recibo público →', 'The public receipt →')}</a> · <a href="/quien-esta-detras${en ? '?lang=en' : ''}" class="text-teal-700 font-semibold">${te('Quién está detrás →', 'Who is behind it →')}</a></p>
 <p class="text-base text-slate-600 mt-6">${te(`Actualizado ${hoy}.`, `Updated ${hoy}.`)}</p>
@@ -5753,7 +5688,7 @@ async function handleQuienEstaDetras(req: any, res: any) {
 
 <h2 class="font-display">${te('Quién soy', 'Who I am')}</h2>
 <p>${te('Serví 20 años en la Fuerza Aérea de Estados Unidos, gran parte como Instructor de Sistemas de Armamento. Después trabajé en marketing y negocios en Estados Unidos, Arabia Saudita, Alaska y Puerto Rico.', 'I served 20 years in the United States Air Force, much of it as a Weapons Systems Instructor. Then I worked in marketing and business in the United States, Saudi Arabia, Alaska and Puerto Rico.')}</p>
-<p>${te('Desde Cabo Rojo documento el pueblo con número, fecha y fuente: <a href="https://caborojo.com">CaboRojo.com</a>, <a href="https://www.mapadecaborojo.com">MapaDeCaboRojo.com</a> y El Veci, que contesta por texto al <strong>787-417-7711</strong>. Mi página: <a href="https://www.angelanderson.com">angelanderson.com</a>.', 'From Cabo Rojo I document my town with numbers, dates and sources: <a href="https://caborojo.com">CaboRojo.com</a>, <a href="https://www.mapadecaborojo.com">MapaDeCaboRojo.com</a> and El Veci, who answers by text at <strong>787-417-7711</strong>. My page: <a href="https://www.angelanderson.com">angelanderson.com</a>.')}</p>
+<p>${te('Desde Cabo Rojo documento el pueblo con número, fecha y fuente: <a href="https://caborojo.com">CaboRojo.com</a> y <a href="https://www.mapadecaborojo.com">MapaDeCaboRojo.com</a>. Mi página: <a href="https://www.angelanderson.com">angelanderson.com</a>.', 'From Cabo Rojo I document my town with numbers, dates and sources: <a href="https://caborojo.com">CaboRojo.com</a> and <a href="https://www.mapadecaborojo.com">MapaDeCaboRojo.com</a>. My page: <a href="https://www.angelanderson.com">angelanderson.com</a>.')}</p>
 
 <h2 class="font-display">${te('Lo que este sitio no es', 'What this site is not')}</h2>
 <ul>
@@ -5768,7 +5703,7 @@ async function handleQuienEstaDetras(req: any, res: any) {
 <p>${te(`Cuánto es solo copia del registro federal y cuánto está confirmado, con número y fecha: <a href="/como-sabemos${q}">Cómo sabemos lo que decimos</a>. Cada cambio queda anotado en <a href="/cambios${q}">el historial</a>.`, `How much is just a copy of the federal registry and how much is confirmed, with numbers and dates: <a href="/como-sabemos${q}">How we know what we say</a>. Every change is logged in <a href="/cambios${q}">the history</a>.`)}</p>
 
 <h2 class="font-display">${te('Si ves algo mal', 'If you see something wrong')}</h2>
-<p>${te('Escríbeme a <a href="mailto:angel@angelanderson.com">angel@angelanderson.com</a> o textea al <strong>787-417-7711</strong>. Te contesto yo. Si eres el médico o la oficina, cada ficha tiene el botón "¿Es tu perfil?" para corregir tus datos gratis.', 'Write to me at <a href="mailto:angel@angelanderson.com">angel@angelanderson.com</a> or text <strong>787-417-7711</strong>. I answer myself. If you are the doctor or the office, every profile has an "Is this your profile?" button to fix your data for free.')}</p>
+<p>${te('Escríbeme a <a href="mailto:angel@angelanderson.com">angel@angelanderson.com</a>. Te contesto yo. Si eres el médico o la oficina, cada ficha tiene el botón "¿Es tu perfil?" para corregir tus datos gratis.', 'Write to me at <a href="mailto:angel@angelanderson.com">angel@angelanderson.com</a>. I answer myself. If you are the doctor or the office, every profile has an "Is this your profile?" button to fix your data for free.')}</p>
 
 <div class="not-prose mt-8 mb-2">
   <p class="text-base text-slate-700 mb-4">${te('La historia de por qué existe, en 3 minutos.', 'The story of why it exists, in 3 minutes.')}</p>
@@ -5902,7 +5837,7 @@ async function handlePorQueExiste(req: any, res: any) {
   const tile = (big: string, txt: string, f: string) => `<div class="bg-white border-2 border-slate-200 rounded-2xl p-5"><div class="text-3xl font-black text-teal-800 leading-none">${big}</div><div class="text-[17px] text-slate-800 mt-2">${txt}</div><div class="text-base text-slate-600 mt-2">${f}</div></div>`
   const btn = (href: string, txt: string, cls = 'bg-teal-700 hover:bg-teal-800 text-white') => `<a href="${href}" class="inline-flex items-center justify-center gap-2 ${cls} font-bold px-5 rounded-full text-[17px]" style="min-height:48px">${txt}</a>`
   const esp = (s: string) => escapeHtml(String(s).toLowerCase())
-  const waCuenta = 'https://wa.me/17874177711?text=' + encodeURIComponent('Quiero contar cómo me fue buscando médico: llamé a __ oficinas y contestó __.')
+  const correoCuenta = 'mailto:angel@angelanderson.com?subject=' + encodeURIComponent('Cómo me fue buscando médico') + '&amp;body=' + encodeURIComponent('Llamé a __ oficinas y contestó __.')
 
   const body = `
 <section class="max-w-3xl mx-auto px-4 pt-10 prose-narrative" lang="es">
@@ -5910,7 +5845,7 @@ async function handlePorQueExiste(req: any, res: any) {
 <h1 class="font-display mt-2">¿Cuántas llamadas hay que hacer para conseguir un médico en Puerto Rico?</h1>
 <p class="text-xl text-slate-900"><strong>De cada 10 llamadas a un médico que la gente nos contó, en ${de10(NOCONT)} no contestaron.</strong> <span class="text-base text-slate-600">${nf(T)} llamadas contadas en 90 días, ${fLlam}. <a href="/quien-contesta" class="underline text-teal-800">Lee el informe</a>.</span></p>
 <p class="text-xl font-semibold text-slate-900">Vine a conseguir clientes. Terminé buscando soluciones para pacientes.</p>
-<p class="text-[17px]">Soy <strong>Angel Anderson</strong>. Regresé a Puerto Rico en 2021 a ayudar negocios a conseguir clientes. Creé <a href="https://caborojo.com">CaboRojo.com</a> y El Veci, un vecino que contesta por texto al <strong>787-417-7711</strong>. Terminé investigando por qué es tan difícil conseguir cuidado médico.</p>
+<p class="text-[17px]">Soy <strong>Angel Anderson</strong>. Regresé a Puerto Rico en 2021 a ayudar negocios a conseguir clientes. Creé <a href="https://caborojo.com">CaboRojo.com</a>. Terminé investigando por qué es tan difícil conseguir cuidado médico.</p>
 
 <h2 class="font-display">Encontrar un médico es fácil. Conseguir que te atienda es otra cosa.</h2>
 <p class="text-[17px]">Hoy puedes encontrar un doctor en 10 segundos. El cuidado médico es otra cosa, porque:</p>
@@ -5919,7 +5854,7 @@ async function handlePorQueExiste(req: any, res: any) {
 <li>muchas <strong>no contestan el teléfono</strong>, por el volumen de pacientes que ya tienen;</li>
 <li>y muchas veces <strong>hay que llegar hasta la oficina</strong> para conseguir una cita.</li>
 </ul>
-<blockquote class="text-[17px] border-l-4 border-slate-300 pl-4 italic text-slate-700">«Llevo 2 semanas comunicándome.» <span class="not-italic text-base">Un vecino, por texto al 787-417-7711, octubre de 2026.</span></blockquote>
+<blockquote class="text-[17px] border-l-4 border-slate-300 pl-4 italic text-slate-700">«Llevo 2 semanas comunicándome.» <span class="not-italic text-base">Un vecino, por texto, octubre de 2026.</span></blockquote>
 <p class="text-[17px]">Nos pasó a nosotros. En mayo de 2026 nos tocó buscar un médico para mi esposa y nos dijeron: «llamen en octubre, cuando abramos la agenda». <strong>5 meses para poder llamar.</strong> No quise esperar. Construí una herramienta, conseguimos la cita y la publiqué como RegistroMedicoPR.com.</p>
 
 <h2 class="font-display">Lo que hace el Registro</h2>
@@ -5963,19 +5898,18 @@ ${btn('/registro/pediatra/oeste', 'Pediatras del oeste')}
 ${btn('/registro/cardiologo/oeste', 'Cardiólogos del oeste')}
 ${btn('/registro', 'Otra especialidad u otra región', 'bg-white border-2 border-teal-700 text-teal-800 hover:bg-teal-50')}
 </div>
-<p class="text-[17px]">Si prefieres por texto: escribe la especialidad y tu pueblo al <strong>787-417-7711</strong> y El Veci te contesta.</p>
 
 <h2 class="font-display">Si tu oficina está cogiendo pacientes nuevos, dilo. Te ponemos al frente.</h2>
-<p class="text-[17px]">Los vecinos nos preguntan todos los días: «no contesta, ¿tienen otro?». Si tu oficina contesta y está cogiendo pacientes, eso es exactamente lo que ellos quieren saber. Confirmarlo es gratis y toma 1 texto.</p>
+<p class="text-[17px]">Los vecinos nos preguntan todos los días: «no contesta, ¿tienen otro?». Si tu oficina contesta y está cogiendo pacientes, eso es exactamente lo que ellos quieren saber. Confirmarlo es gratis: busca tu ficha y toca el botón «¿Es tu perfil?».</p>
 <div class="not-prose flex flex-col gap-3 my-4">
-${btn('https://wa.me/17874177711?text=CONFIRMA', '🩺 Textea CONFIRMA al 787-417-7711')}
+${btn('/registro', '🩺 Buscar mi ficha')}
 ${btn('/tu-ficha', 'Qué controlas tú en tu ficha', 'bg-white border-2 border-teal-700 text-teal-800 hover:bg-teal-50')}
 </div>
-<p class="text-[17px]">También puedes usar el botón «¿Es tu perfil?» que hay en cada ficha. Lo que confirmes sale en tu ficha y en <a href="/los-que-si">Los que sí</a> con la fecha. A los 90 días vuelve a «sin confirmar», porque esto cambia. <strong>Nadie paga por aparecer ni por salir primero.</strong></p>
+<p class="text-[17px]">Lo que confirmes sale en tu ficha y en <a href="/los-que-si">Los que sí</a> con la fecha. A los 90 días vuelve a «sin confirmar», porque esto cambia. <strong>Nadie paga por aparecer ni por salir primero.</strong></p>
 
 <h2 class="font-display">Cuéntame cómo te fue</h2>
 <p class="text-[17px]">Cada llamada que nos cuentas le ahorra la misma llamada al próximo vecino. Si ya llamaste a 2, 3 o 6 oficinas, dinos cuáles contestaron.</p>
-<div class="not-prose my-4">${btn(waCuenta, '💬 Contar cómo me fue, por WhatsApp')}</div>
+<div class="not-prose my-4">${btn(correoCuenta, 'Contar cómo me fue, por correo')}</div>
 
 <div class="not-prose bg-slate-100 rounded-2xl p-5 my-6">
 <p class="font-black text-slate-900 m-0 text-[17px]">Vuelve</p>
@@ -6069,9 +6003,7 @@ ${row('No contestaron', '849')}${row('El número estaba malo', '78')}${row('Cont
 <p class="text-[17px] text-slate-700">En la próxima edición vienen los capítulos de dónde no hay nadie y qué busca la gente. Esta vez no se volvieron a medir.</p>
 
 <div class="not-prose flex flex-col gap-3 my-6">
-${btn('/los-que-si', 'Ver quién sí contestó')}
-${btn('sms:+17874177711', 'Textea al 787-417-7711', 'bg-white border-2 border-teal-700 text-teal-800 hover:bg-teal-50')}
-</div>
+${btn('/los-que-si', 'Ver quién sí contestó')}</div>
 </section>
 `
   res.setHeader('Content-Type', 'text/html; charset=utf-8')
@@ -6124,9 +6056,7 @@ async function handleCambios(req: any, res: any) {
   <p class="text-xs font-bold uppercase tracking-widest text-teal-800 mb-2">¿Primera vez aquí?</p>
   <p class="text-base text-slate-700 leading-relaxed m-0">Registro Médico PR es una lista <strong>gratis</strong> de los médicos y facilidades de salud de Puerto Rico: en español, por pueblo y con el teléfono al lado. La base sale del registro federal de EE.UU. (se llama NPPES; ahí cada médico tiene un número único, el NPI). Nosotros la ponemos en orden pa' que la uses sin cuenta y sin plan.</p>
   <div class="flex flex-wrap items-center gap-3 mt-4">
-    <a href="/registro" class="inline-flex items-center gap-2 bg-teal-700 hover:bg-teal-800 text-white font-bold px-4 py-2 rounded-lg text-sm no-underline"><i class="fa-solid fa-magnifying-glass"></i> Buscar un médico</a>
-    <span class="text-sm text-slate-600">o textea DENTISTA al <strong>787-417-7711</strong> y el Veci te contesta</span>
-  </div>
+    <a href="/registro" class="inline-flex items-center gap-2 bg-teal-700 hover:bg-teal-800 text-white font-bold px-4 py-2 rounded-lg text-sm no-underline"><i class="fa-solid fa-magnifying-glass"></i> Buscar un médico</a>  </div>
 </div>
 
 <div class="not-prose mt-4 flex flex-wrap gap-2 text-xs">
@@ -6151,7 +6081,7 @@ async function handleCambios(req: any, res: any) {
   <div class="bg-white border-2 border-teal-300 rounded-xl p-5">
     <div class="text-xs font-bold uppercase tracking-widest text-teal-700 mb-1">13 agosto 2026 · La entrada más reciente</div>
     <p class="font-bold text-slate-900 text-lg m-0">La ficha de cada especialista ahora contesta la pregunta que importa: ¿está cogiendo pacientes?</p>
-    <p class="text-sm text-slate-600 mt-2">Cuando una oficina confirma que acepta (o no acepta) pacientes nuevos, ese dato sale con fecha en su ficha pública — verde si acepta, y si no acepta te ahorra la llamada. El dato caduca a los 90 días, igual que en el <a href="/registro/censo" class="text-teal-700 font-semibold">Censo</a>. El Censo también estrena una línea de frescura en vivo: cuántos proveedores hay, cuándo fue la última sincronización con el registro federal, y cuántas fichas han corregido las propias oficinas. Por debajo, la verificación ahora se dirige por demanda real: lo que los vecinos más piden por el 787-417-7711 es lo primero que se verifica.</p>
+    <p class="text-sm text-slate-600 mt-2">Cuando una oficina confirma que acepta (o no acepta) pacientes nuevos, ese dato sale con fecha en su ficha pública — verde si acepta, y si no acepta te ahorra la llamada. El dato caduca a los 90 días, igual que en el <a href="/registro/censo" class="text-teal-700 font-semibold">Censo</a>. El Censo también estrena una línea de frescura en vivo: cuántos proveedores hay, cuándo fue la última sincronización con el registro federal, y cuántas fichas han corregido las propias oficinas. Por debajo, la verificación ahora se dirige por demanda real: lo que los vecinos más piden por texto es lo primero que se verifica.</p>
   </div>
   <div class="bg-white border border-slate-200 rounded-xl p-5">
     <div class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">12 agosto 2026</div>
@@ -6249,7 +6179,7 @@ async function handleCambios(req: any, res: any) {
     <details class="mt-2">
       <summary class="text-sm font-semibold text-teal-700 cursor-pointer select-none">Ver los detalles</summary>
       <ul class="text-sm text-slate-600 mt-2 space-y-1 list-disc pl-5">
-        <li><strong>Naturópatas (142)</strong> y <strong>acupunturistas (10)</strong>: medicina natural y alternativa, pedido real de un usuario del Veci.</li>
+        <li><strong>Naturópatas (142)</strong> y <strong>acupunturistas (10)</strong>: medicina natural y alternativa, pedido real de un vecino por texto.</li>
         <li><strong>Del cajón "dentista":</strong> dentistas pediátricos (93), ortodoncistas (88) y cirujanos orales y maxilofaciales (52).</li>
         <li>280 proveedores nuevos + 105 reclasificados por su especialidad federal. 61 categorías en total tras esta pasada.</li>
       </ul>
@@ -6323,7 +6253,7 @@ async function handleCambios(req: any, res: any) {
 </ul>
 
 <h2>Úsalo hoy</h2>
-<p>Busca por especialidad y pueblo en <a href="/registro">el registro</a>, o textea el nombre del especialista (DENTISTA, INTERNISTA, CLINICA…) al <strong>787-417-7711</strong> y el Veci te contesta. Gratis, sin cuenta.</p>
+<p>Busca por especialidad y pueblo en <a href="/registro">el registro</a>. Gratis, sin cuenta.</p>
 <p>Si tu médico no aparece, <a href="/registro#claim">dímelo y lo añado</a>. Así es que esto crece.</p>
 
 <script>
@@ -6477,10 +6407,6 @@ async function handleRegistro(req: any, res: any) {
 
 <p class="not-prose mt-3 text-base text-slate-700 text-center"><a href="/cambios" class="underline text-slate-800">${t(`Última actualización del registro: ${ultimaIngestaEs}`, `Registry last updated: ${ultimaIngestaEn}`)}</a></p>
 
-<div class="not-prose mt-5 bg-teal-50 border-2 border-teal-200 rounded-2xl p-5">
-  <p class="text-lg text-slate-900 m-0">${t(`<strong>¿Prefieres preguntar por texto?</strong> Escribe lo que buscas (ej: <em>neurólogo Mayagüez</em>) al <a href="sms:+17874177711" class="font-bold text-teal-800 underline whitespace-nowrap">787-417-7711</a> y te contesta El Veci, con nombre y teléfono. Gratis.`, `<strong>Prefer to ask by text?</strong> Text what you need (e.g. <em>neurologist Mayagüez</em>) to <a href="sms:+17874177711" class="font-bold text-teal-800 underline whitespace-nowrap">787-417-7711</a> and El Veci answers with a name and phone number. Free.`)}</p>
-</div>
-
 <div class="not-prose mt-5 grid gap-3">
   <a href="/registro/mapa" class="flex items-center justify-between gap-3 bg-white border-2 border-slate-200 rounded-xl px-4 py-3 min-h-[56px] hover:border-teal-500 no-underline"><span class="text-lg font-semibold text-teal-800">${t('Mira el mapa: qué especialista hay en cada pueblo', 'See the map: which specialists each town has')}</span><span class="text-teal-800 text-xl" aria-hidden="true">→</span></a>
   <a href="/registro/desiertos${en ? '?lang=en' : ''}" class="flex items-center justify-between gap-3 bg-white border-2 border-slate-200 rounded-xl px-4 py-3 min-h-[56px] hover:border-teal-500 no-underline"><span class="text-lg font-semibold text-teal-800">${t('Los desiertos médicos: dónde no hay', 'The medical deserts: where there is no one')}</span><span class="text-teal-800 text-xl" aria-hidden="true">→</span></a>
@@ -6540,8 +6466,7 @@ async function handleRegistro(req: any, res: any) {
 
 <!-- 2026-09-01: el bloque "por que existe esta pagina" - el finding del dossier de
      directorios (29 ago) como prueba visible, no escondido en About. Los 3 numeros
-     llevan año y fuente (regla: todo numero lleva fecha). El CTA enlista al vecino:
-     el Veci tiene respuesta curada en local_knowledge (topic registro_quiero_ayudar_a_verificar). -->
+     llevan año y fuente (regla: todo numero lleva fecha). -->
 <div class="not-prose mt-8 bg-slate-900 rounded-2xl p-6 sm:p-8 text-white">
   <p class="text-base uppercase tracking-wide text-rose-200 font-bold">🔍 ${t('Por qué existe esta página', 'Why this page exists')}</p>
   <h3 class="text-2xl font-black mt-1 leading-snug">${t('El problema no es que falten listas de médicos', 'The problem is not a lack of doctor lists')}</h3>
@@ -6555,15 +6480,14 @@ async function handleRegistro(req: any, res: any) {
   <div class="mt-5 bg-white/10 border border-white/20 rounded-xl p-5">
     <p class="font-black m-0">${t('Ayúdanos a medir lo que pasa cuando Puerto Rico intenta conseguir una cita.', 'Help us measure what happens when Puerto Rico tries to get an appointment.')}</p>
     <p class="text-slate-300 mt-1 m-0">${t('Una llamada. Un dato. Una mejora. No importa quién se lleve el crédito. Importa que funcione.', 'One call. One data point. One improvement. It does not matter who gets the credit. It matters that it works.')}</p>
-    <a href="https://wa.me/17874177711?text=Quiero%20ayudar%20a%20verificar" class="inline-flex items-center gap-2 mt-3 bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-bold px-5 py-3 rounded-full text-base">💬 ${t('Quiero ayudar a verificar', 'I want to help verify')}</a>
-    <span class="block text-base text-slate-200 mt-2">${t('Te contesta El Veci por WhatsApp al 787-417-7711. Gratis, sin cuenta.', 'El Veci answers on WhatsApp at 787-417-7711. Free, no account.')}</span>
+    <span class="block text-base text-slate-200 mt-2">${t('Cuando llames, vuelve a la ficha y marca si contestaron. Gratis, sin cuenta.', 'After you call, go back to the profile and mark whether they answered. Free, no account.')}</span>
   </div>
   <!-- Apuesta ficha-confirmada-oficina (2026-09-10): la oficina que confirma sus datos sale con la
        fecha de hoy. Sin precio en la página (Capa Discovery 2026-08-27): lo que se paga se conversa 1-a-1. -->
   <div class="mt-3 bg-white text-slate-900 rounded-xl p-5">
     <p class="font-black m-0">${t('¿Es tu oficina? Confírmala.', 'Is this your office? Confirm it.')}</p>
-    <p class="text-slate-700 text-base mt-1 m-0">${t('Un texto desde el teléfono de la oficina: teléfono, planes que aceptan y si están cogiendo pacientes nuevos. Sale publicado con la fecha de hoy, arriba de lo que dice el registro federal. Confirmar es gratis.', 'One text from the office phone: phone number, accepted plans, and whether you are taking new patients. Published with today\'s date, above what the federal registry says. Confirming is free.')}</p>
-    <a href="https://wa.me/17874177711?text=CONFIRMA" class="inline-flex items-center gap-2 mt-3 bg-teal-700 hover:bg-teal-800 text-white font-bold px-5 py-3 rounded-full text-base">🩺 ${t('Textea CONFIRMA al 787-417-7711', 'Text CONFIRMA to 787-417-7711')}</a>
+    <p class="text-slate-700 text-base mt-1 m-0">${t('Busca tu ficha y toca “¿Es tu perfil?”: teléfono, planes que aceptan y si están cogiendo pacientes nuevos. Sale publicado con la fecha de hoy, arriba de lo que dice el registro federal. Confirmar es gratis.', 'Find your profile and tap “Is this your profile?”: phone number, accepted plans, and whether you are taking new patients. Published with today\'s date, above what the federal registry says. Confirming is free.')}</p>
+    <a href="/tu-ficha" class="inline-flex items-center gap-2 mt-3 bg-teal-700 hover:bg-teal-800 text-white font-bold px-5 py-3 rounded-full text-base">🩺 ${t('Qué controlas tú en tu ficha', 'What you control on your profile')}</a>
   </div>
 </div>
 
@@ -6630,7 +6554,7 @@ ${introAngelCorta()}
       .then(function(r){return r.json();})
       .then(function(d){
         var list=(d&&d.providers)||[];
-        if(!list.length){try{gtag('event','search_no_results',{spec:spec,region:region})}catch(e){}box.innerHTML='<div style="color:#475569;font-size:16px;">No hay teléfonos cargados pa\\'esta combinación todavía. Escríbele al Veci abajo.</div>';return;}
+        if(!list.length){try{gtag('event','search_no_results',{spec:spec,region:region})}catch(e){}box.innerHTML='<div style="color:#475569;font-size:16px;">No hay teléfonos cargados pa\\'esta combinación todavía. Prueba otra región.</div>';return;}
         var plan=pl&&pl.value?pl.value:'';
         if(plan){
           try{gtag('event','filter_plan',{plan:plan,spec:spec,region:region})}catch(e){}
@@ -6723,7 +6647,7 @@ ${introAngelCorta()}
     out.innerHTML='<div style="background:'+bg+';border:2px solid '+bd+';border-radius:14px;padding:18px 20px;">'
       +'<p style="font-size:17px;line-height:1.5;color:#0f172a;margin:0 0 14px;">'+msg+'</p>'
       +'<div style="font-size:16px;color:#334155;line-height:1.6;margin-bottom:12px;">'
-      +'<b>👉 Qué hacer:</b> pídele a tu médico primario un <b>referido</b> y pregunta si está en tu plan. ¿Buscas rápido? Escríbele <a href="https://wa.me/17874177711?text='+x.kw+'" style="color:#0f766e;font-weight:700;text-decoration:underline;">'+x.kw+' al 787-417-7711</a>.'
+      +'<b>👉 Qué hacer:</b> pídele a tu médico primario un <b>referido</b> y pregunta si está en tu plan.'
       +'</div>'
       +'<div id="rg-list"></div>'
       +shareRow(x,region,n)
@@ -6874,15 +6798,6 @@ ${introAngelCorta()}
 </details>
 
 ${regDisclaimer(en)}
-
-<div class="not-prose mt-8 bg-teal-700 rounded-2xl p-6 text-center text-white">
-  <p class="text-lg font-bold mb-1">${t('¿No sabes por dónde empezar?', 'Not sure where to start?')}</p>
-  <p class="text-base text-white mb-4">${t('Antes de dar vueltas, escríbele al Veci. Te dice quién resuelve, sin enredos. Al', 'Before driving around, text El Veci. He tells you who can help, no hassle. At')} <strong>${PHONE_CTA}</strong>:</p>
-  <div class="flex flex-wrap gap-3 justify-center">
-    <a href="https://wa.me/17874177711?text=ESPECIALISTA" class="inline-flex items-center gap-2 bg-white text-teal-800 font-bold px-5 py-3 rounded-full text-base hover:bg-teal-50"><i class="fa-brands fa-whatsapp text-lg"></i> ESPECIALISTA</a>
-  </div>
-  <p class="text-base text-white mt-4">Menos revolú. Más vida.</p>
-</div>
 `
   const jsonLd = [
     {
@@ -7123,11 +7038,11 @@ async function handleEspecialistaRemover(req: any, res: any) {
     title: 'Quitar mi ficha del registro', description: 'Saca tu ficha de registromedicopr.com.',
     slug: 'registro', bodyHtml: html, host: req.headers?.host, canonicalHost: 'https://registromedicopr.com',
   }))
-  const tel = `<a href="sms:+17874177711" class="text-teal-700 font-semibold">787-417-7711</a>`
+  const correo = `<a href="mailto:angel@angelanderson.com" class="text-teal-700 font-semibold">angel@angelanderson.com</a>`
   if (!slug) { pagina(400, '<h1>Falta la ficha</h1>'); return }
   let yaSalio = false
   try { yaSalio = await fueRemovidoAPeticion(slug) } catch { responderBaseCaida(res); return }
-  const hecho = `<h1>Listo. Tu ficha salió del registro.</h1><p class="text-slate-600">Borramos el teléfono, la dirección y la web, y la página ya no se publica. Le pedimos a Google que la saque (puede tardar unos días). La actualización mensual del registro federal no la va a volver a poner.</p><p class="text-slate-600 mt-3">Si fue un error, escríbenos por texto al ${tel}.</p>`
+  const hecho = `<h1>Listo. Tu ficha salió del registro.</h1><p class="text-slate-600">Borramos el teléfono, la dirección y la web, y la página ya no se publica. Le pedimos a Google que la saque (puede tardar unos días). La actualización mensual del registro federal no la va a volver a poner.</p><p class="text-slate-600 mt-3">Si fue un error, escríbenos a ${correo}.</p>`
   const { data: place } = await supabase.from('places')
     .select('name,slug').eq('slug', slug).not('npi', 'is', null).maybeSingle()
   if (!place && !yaSalio) {
@@ -7143,7 +7058,7 @@ async function handleEspecialistaRemover(req: any, res: any) {
 <form method="post" class="mt-5 space-y-4"><input type="hidden" name="paso" value="confirmar"><input type="hidden" name="peticion" value="${escapeHtml(peticion)}">
 <input name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required class="border border-slate-300 rounded-lg px-3 py-2 w-40 text-2xl tracking-widest">
 <button type="submit" class="block bg-red-700 text-white font-bold rounded-lg px-5 py-3">Quitar mi ficha</button></form>
-<p class="text-sm text-slate-500 mt-5">¿Ese teléfono ya no es tuyo? Escríbenos por texto al ${tel} y lo verificamos a mano.</p>`
+<p class="text-sm text-slate-500 mt-5">¿Ese teléfono ya no es tuyo? Escríbenos a ${correo} y lo verificamos a mano.</p>`
 
   if (req.method === 'POST') {
     const b: any = typeof req.body === 'string' ? Object.fromEntries(new URLSearchParams(req.body)) : (req.body || {})
@@ -7152,7 +7067,7 @@ async function handleEspecialistaRemover(req: any, res: any) {
       const peticion = String(b.peticion || '').slice(0, 40)
       const { data, error } = await supabase.rpc('remocion_confirmar', {
         p_peticion: peticion, p_code: String(b.codigo || '').replace(/\D/g, '').slice(0, 6), p_ip: ip, p_ua: ua })
-      if (error || !data) { pagina(500, `<h1>No pudimos completarlo</h1><p class="text-slate-600">Escríbenos por texto al ${tel}.</p>`); return }
+      if (error || !data) { pagina(500, `<h1>No pudimos completarlo</h1><p class="text-slate-600">Escríbenos a ${correo}.</p>`); return }
       if (data.ok) { pagina(200, hecho); return }
       if (data.error === 'codigo') { pagina(400, formCodigo(peticion, `Ese código no es. Te quedan ${Math.max(0, data.quedan)} intentos.`)); return }
       pagina(400, `<h1>El código venció</h1><p class="text-slate-600">Dura 15 minutos y 5 intentos.</p>${volver}`); return
@@ -7162,10 +7077,10 @@ async function handleEspecialistaRemover(req: any, res: any) {
     const { data, error } = await supabase.rpc('remocion_pedir', {
       p_slug: slug, p_contacto: String(b.contacto || '').slice(0, 160),
       p_motivo: String(b.motivo || '').slice(0, 500), p_ip: ip, p_ua: ua })
-    if (error || !data) { pagina(500, `<h1>No pudimos completarlo</h1><p class="text-slate-600">Escríbenos por texto al ${tel}.</p>`); return }
+    if (error || !data) { pagina(500, `<h1>No pudimos completarlo</h1><p class="text-slate-600">Escríbenos a ${correo}.</p>`); return }
     if (!data.ok) {
       pagina(429, data.error === 'limite'
-        ? `<h1>Demasiadas solicitudes hoy</h1><p class="text-slate-600">Por seguridad hay un límite diario. Escríbenos por texto al ${tel}.</p>`
+        ? `<h1>Demasiadas solicitudes hoy</h1><p class="text-slate-600">Por seguridad hay un límite diario. Escríbenos a ${correo}.</p>`
         : '<h1>No encontramos esa ficha</h1>'); return
     }
     if (data.estado === 'ejecutada') { pagina(200, hecho); return }
@@ -7188,7 +7103,7 @@ async function handleEspecialistaRemover(req: any, res: any) {
     if (estado === 'codigo_enviado') {
       pagina(200, formCodigo(data.peticion, `Te mandamos un código de 6 números por texto al teléfono que aparece en la ficha (${escapeHtml(data.tel_mask)}). Así sabemos que eres tú y no otra persona.`)); return
     }
-    pagina(200, `<h1>Recibimos tu solicitud</h1><p class="text-slate-600">Para proteger a los proveedores, no sacamos una ficha sin confirmar que quien lo pide es la persona. Esta ficha no tiene un celular donde mandarte un código, así que la revisamos a mano en menos de 2 días laborables${b.contacto ? ' y te escribimos al contacto que dejaste' : ''}. Puede que te pidamos una foto de tu licencia.</p><p class="text-slate-600 mt-3">Mientras tanto la ficha sigue igual. ¿Prisa? Escríbenos por texto al ${tel}.</p>`)
+    pagina(200, `<h1>Recibimos tu solicitud</h1><p class="text-slate-600">Para proteger a los proveedores, no sacamos una ficha sin confirmar que quien lo pide es la persona. Esta ficha no tiene un celular donde mandarte un código, así que la revisamos a mano en menos de 2 días laborables${b.contacto ? ' y te escribimos al contacto que dejaste' : ''}. Puede que te pidamos una foto de tu licencia.</p><p class="text-slate-600 mt-3">Mientras tanto la ficha sigue igual. ¿Prisa? Escríbenos a ${correo}.</p>`)
     return
   }
 
@@ -7200,7 +7115,7 @@ async function handleEspecialistaRemover(req: any, res: any) {
 <label class="flex gap-2 items-start"><input type="checkbox" name="confirmo" value="si" required class="mt-1"><span class="text-slate-700">Soy la persona de esta ficha (o la represento) y quiero que la saquen. Entiendo que guardamos la IP y la hora de esta solicitud.</span></label>
 <button type="submit" class="bg-red-700 text-white font-bold rounded-lg px-5 py-3">Mandarme el código</button>
 </form>
-<p class="text-sm text-slate-500 mt-5">¿Solo quieres corregir un dato? No hace falta salir: escríbenos por texto al ${tel}.</p>`)
+<p class="text-sm text-slate-500 mt-5">¿Solo quieres corregir un dato? No hace falta salir: escríbenos a ${correo}.</p>`)
 }
 
 async function handleEspecialista(req: any, res: any) {
@@ -7747,7 +7662,7 @@ async function handleEspecialista(req: any, res: any) {
   const stDate = stFresh ? new Date(String(stFresh.verified_at) + 'T12:00:00').toLocaleDateString(lang === 'en' ? 'en-US' : 'es-PR', { day: 'numeric', month: 'long', year: 'numeric' }) : null
   const dispoHtml = !stFresh || stFresh.accepting_patients == null ? '' : stFresh.accepting_patients
     ? `<div class="bg-emerald-50 border-2 border-emerald-300 rounded-xl p-4 sm:col-span-2"><div class="text-xs uppercase tracking-wide text-emerald-700 font-bold">${lang === 'en' ? '✓ Accepting new patients' : '✓ Aceptando pacientes nuevos'}</div><div class="text-emerald-900 font-semibold mt-1">${lang === 'en' ? `Confirmed ${stDate}` : `Confirmado ${stDate}`}${stFresh.wait_note ? ` · ${escapeHtml(stFresh.wait_note)}` : ''}</div><div class="text-xs text-emerald-700 mt-1">${lang === 'en' ? 'Verified directly, with a date — part of the Real Medical Census. Things change: confirm when you call.' : 'Verificado directo, con fecha — parte del Censo Médico Real. Esto cambia: confirma cuando llames.'}</div></div>`
-    : `<div class="bg-rose-50 border border-rose-200 rounded-xl p-4 sm:col-span-2"><div class="text-xs uppercase tracking-wide text-rose-700 font-bold">${lang === 'en' ? 'Not accepting new patients' : 'No está aceptando pacientes nuevos'}</div><div class="text-rose-900 font-semibold mt-1">${lang === 'en' ? `Confirmed ${stDate}` : `Confirmado ${stDate}`}${stFresh.wait_note ? ` · ${escapeHtml(stFresh.wait_note)}` : ''}</div><div class="text-xs text-rose-700 mt-1">${lang === 'en' ? 'Save the call. See other options below, or have El Veci ask the offices for you:' : 'Ahórrate la llamada. Mira otras opciones más abajo, o deja que el Veci les pregunte por ti:'} <a href="https://wa.me/17874177711?text=${spec ? spec.kw : 'ESPECIALISTA'}" class="font-bold underline">${PHONE_CTA}</a></div></div>`
+    : `<div class="bg-rose-50 border border-rose-200 rounded-xl p-4 sm:col-span-2"><div class="text-xs uppercase tracking-wide text-rose-700 font-bold">${lang === 'en' ? 'Not accepting new patients' : 'No está aceptando pacientes nuevos'}</div><div class="text-rose-900 font-semibold mt-1">${lang === 'en' ? `Confirmed ${stDate}` : `Confirmado ${stDate}`}${stFresh.wait_note ? ` · ${escapeHtml(stFresh.wait_note)}` : ''}</div><div class="text-xs text-rose-700 mt-1">${lang === 'en' ? 'Save the call. See other options below.' : 'Ahórrate la llamada. Mira otras opciones más abajo.'}</div></div>`
 
   // ═══ Lo que dijo la OFICINA sobre sus planes ═══
   // Va ARRIBA de los bloques de directorio a propósito, y esa jerarquía es la doctrina
@@ -7882,13 +7797,6 @@ async function handleEspecialista(req: any, res: any) {
     ${waLink ? `<a href="${waLink}" onclick="try{gtag('event','click_whatsapp',{${evtAttr}})}catch(e){}" class="col-span-2 flex items-center justify-center gap-2 bg-white border border-stone-300 text-stone-800 font-bold px-3 min-h-[48px] rounded-xl text-base no-underline hover:bg-teal-50"><i class="fa-brands fa-whatsapp text-lg"></i> ${t('WhatsApp de la oficina', 'Office WhatsApp')}</a>` : ''}
     ${webUrl ? `<a href="${escapeHtml(webUrl)}" target="_blank" rel="noopener nofollow" class="col-span-2 flex items-center justify-center gap-2 bg-white border border-stone-300 text-stone-800 font-bold px-3 min-h-[48px] rounded-xl text-base no-underline hover:bg-teal-50"><i class="fa-solid fa-globe"></i> ${t('Página web de la oficina', 'Office website')}</a>` : ''}
     ${paginaOficinaUrl ? `<a href="${escapeHtml(paginaOficinaUrl)}" target="_blank" rel="noopener" class="col-span-2 flex items-center justify-center gap-2 bg-white border border-stone-300 text-stone-800 font-bold px-3 min-h-[48px] rounded-xl text-base no-underline hover:bg-teal-50"><i class="fa-solid fa-house-medical"></i> ${t('Página de la oficina', 'Office page')}</a>` : ''}
-  </div>
-  <!-- 16 nov 2026: el botón del Veci estaba pegado al WhatsApp del médico y con el mismo estilo.
-       39 personas en una semana le escribieron al 787-417-7711 creyendo que era la oficina
-       (citas, recetas, "llámenme"). Se separa, se ve distinto y dice que no es la oficina. -->
-  <div class="not-prose mt-3 rounded-xl border border-dashed border-amber-300 bg-amber-50 px-4 py-3 text-sm text-stone-700">
-    <b>${t('¿No contestan?', 'No answer?')}</b> ${t('El Veci te busca otra opción. Ojo: el Veci es un directorio gratis, <b>no es la oficina</b> de este médico; no ve citas ni recetas.', 'El Veci can find you another option. Note: El Veci is a free directory, <b>not this doctor\'s office</b>; it can\'t see appointments or prescriptions.')}
-    <a href="https://wa.me/17874177711?text=${spec ? spec.kw : 'ESPECIALISTA'}" onclick="try{gtag('event','veci_click',{${evtAttr}})}catch(e){}" class="block mt-2 font-bold text-amber-800 underline">${t('Pregúntale al Veci por otra opción', 'Ask El Veci for another option')}</a>
   </div>${telLink ? `<div id="rg-mia-f" class="not-prose" data-rg-d="${escapeHtml(String(place.phone || '').replace(/\D/g, '').slice(-10))}"></div>` : ''}
   <p class="not-prose mt-3 text-base font-semibold text-stone-800" style="font-size:16px">${t('Antes de ir, pregunta: ¿aceptan mi plan 2027?', 'Before you go, ask: do you take my 2027 plan?')}</p>${place.hours ? `<p class="not-prose mt-3 text-base text-stone-700"><b>${t('Horario', 'Hours')}:</b> ${horasLegibles(place.hours, t)}</p>` : ''}`
 
@@ -7967,7 +7875,7 @@ async function handleEspecialista(req: any, res: any) {
       const dr = (place as any).dato_reportado
       const fc = fechaCortaAT(dr.at)
       filas.push({ q, nivel: 'alerta', a: t(`Un vecino nos reportó${fc ? ` el ${fc}` : ''} que ${TM_FRASE[dr.tipo] || 'este dato está malo'}.`, 'A neighbor reported that this phone did not work when dialed.') + otro,
-        src: t('Todavía no lo hemos confirmado. ¿Es tu número y está bueno? Texto al 787-417-7711 y se corrige el mismo día.', 'Not confirmed yet. Is this your number and it works? Text 787-417-7711 and it gets fixed the same day.'),
+        src: t('Todavía no lo hemos confirmado. ¿Es tu número y está bueno? Toca “¿Es tu perfil?” en esta página y se corrige.', 'Not confirmed yet. Is this your number and it works? Tap “Is this your profile?” on this page and we fix it.'),
         extra: `<a href="/telefonos-muertos" class="text-sm font-semibold text-teal-700 underline">${t('El marcador de teléfonos reportados →', 'The reported-phones board →')}</a>` })
     } else if (esPersona) {
       filas.push({ q, nivel: 'persona', a: t(`Sí. Lo confirmó una persona el ${selloFecha}.`, `Yes. A person confirmed it on ${selloFecha}.`) + otro })
@@ -8191,13 +8099,13 @@ ${puertaHub}
       <button type="button" class="tel-chip ${chip}" data-tel="no_contesta">${t('No contestó nadie', 'Nobody answered')}</button>
       <button type="button" class="tel-chip ${chip}" data-tel="equivocado">${t('Número equivocado', 'Wrong number')}</button>
     </div>
-    <div id="tel-ok" hidden class="mt-2 text-sm text-teal-800 font-semibold">✓ ${t('Anotado. Si fue un problema, el Veci lo va a verificar antes de publicarlo.', 'Noted. If it was a problem, El Veci will verify it before publishing.')}</div>` : ''}
+    <div id="tel-ok" hidden class="mt-2 text-sm text-teal-800 font-semibold">✓ ${t('Anotado. Si fue un problema, se verifica antes de publicarlo.', 'Noted. If it was a problem, it gets verified before publishing.')}</div>` : ''}
     <p class="m-0 font-bold text-stone-800 text-sm mt-4">${t('¿Están cogiendo pacientes nuevos?', 'Are they taking new patients?')}</p>
     <div id="ac-chips" class="flex flex-wrap gap-2 mt-2" data-place="${escapeHtml(place.id)}">
       <button type="button" class="ac-chip ${chip}" data-acepta="si">✓ ${t('Sí', 'Yes')}</button>
       <button type="button" class="ac-chip ${chip}" data-acepta="no">✕ ${t('No', 'No')}</button>
     </div>
-    <div id="ac-ok" hidden class="mt-2 text-sm text-teal-800 font-semibold">✓ ${t('Anotado. El Veci le va a preguntar a la oficina pa\' confirmarlo con fecha.', 'Noted. El Veci will re-check with the office to confirm it with a date.')}</div>
+    <div id="ac-ok" hidden class="mt-2 text-sm text-teal-800 font-semibold">✓ ${t('Anotado. Sale con fecha cuando la oficina lo confirme.', 'Noted. It gets published with a date once the office confirms it.')}</div>
     <p class="m-0 font-bold text-stone-800 text-sm mt-4">${t('¿Qué planes te dijeron que aceptan?', 'Which plans did they say they take?')}</p>
     <div id="pr-chips" class="flex flex-wrap gap-2 mt-2" data-place="${escapeHtml(place.id)}">
       ${PR_PLANS.map(p => `<button type="button" class="pr-chip ${chip}" data-plan="${escapeHtml(p.v)}">${escapeHtml(p.l)}</button>`).join('')}
@@ -8315,7 +8223,7 @@ ${puertaHub}
        .then(function(r){return r.json();}).then(function(d){
          st.classList.remove('hidden');st.className='text-sm text-emerald-700 font-semibold';
          st.textContent='✓ Gracias. Lo revisamos y te confirmamos. - Angel';f.querySelector('button').style.display='none';
-       }).catch(function(){st.classList.remove('hidden');st.className='text-sm text-red-600';st.textContent='No se pudo enviar. Escríbele al Veci al 787-417-7711.';btn.disabled=false;btn.textContent='Enviar confirmación';});
+       }).catch(function(){st.classList.remove('hidden');st.className='text-sm text-red-600';st.textContent='No se pudo enviar. Intenta de nuevo en un rato o escribe a angel@angelanderson.com.';btn.disabled=false;btn.textContent='Enviar confirmación';});
     });
   })();
   </script>`
@@ -8353,10 +8261,8 @@ ${claimForm}
 ${othersHtml}
 
 <div class="not-prose mt-8 bg-teal-700 rounded-2xl p-6 text-center text-white">
-  <p class="text-lg font-bold mb-1">${escapeHtml(T.notFound)}</p>
-  <p class="text-sm text-teal-100 mb-4">Antes de dar vueltas, escríbele al Veci. Te dice quién resuelve, en qué región, sin enredos. Al <strong>${PHONE_CTA}</strong>:</p>
+  <p class="text-lg font-bold mb-4">${escapeHtml(T.notFound)}</p>
   <div class="flex flex-wrap gap-3 justify-center">
-    <a href="https://wa.me/17874177711?text=${spec ? spec.kw : 'ESPECIALISTA'}" class="inline-flex items-center gap-2 bg-white text-teal-800 font-bold px-5 py-2.5 rounded-full text-sm hover:bg-teal-50"><i class="fa-brands fa-whatsapp text-lg"></i> ${spec ? spec.kw : 'ESPECIALISTA'}</a>
     <a href="/registro" class="inline-flex items-center gap-2 bg-teal-800 text-white font-bold px-5 py-2.5 rounded-full text-sm hover:bg-teal-900"><i class="fa-solid fa-magnifying-glass"></i> Buscar otro especialista</a>
   </div>
 </div>
@@ -8368,7 +8274,7 @@ ${regDisclaimer(lang === 'en')}
   : `El NPI <strong>${escapeHtml(npi)}</strong> <strong>ya no aparece</strong> en el <strong>NPPES</strong>, el registro oficial del gobierno federal de EE.UU. Eso suele pasar cuando el proveedor se retiró, se mudó, o el número se dio de baja. No quiere decir que la persona no exista ni que hiciera algo malo, pero sí quiere decir que <strong>este dato no lo respalda hoy el registro federal</strong>, así que llama antes de ir. ¿Sigues ejerciendo y esto está mal? Dínoslo y se corrige el mismo día: <a href="mailto:angel@angelanderson.com" class="text-teal-700 underline">angel@angelanderson.com</a>.`}</p>
 
 <div class="not-prose mt-3 border border-amber-200 bg-amber-50 rounded-xl px-4 py-3">
-  <p class="text-sm text-amber-900"><strong>¿Eres ${escapeHtml(name)}?</strong> Si aquí aparece una dirección personal en vez de tu oficina, o el teléfono o los planes están mal, escríbenos a <a href="mailto:angel@angelanderson.com" class="font-semibold underline">angel@angelanderson.com</a> o al <a href="sms:+17874177711" class="font-semibold underline">787-417-7711</a> y <strong>se corrige el mismo día</strong>. El registro federal a veces publica la dirección postal de un proveedor; corregirlo aquí es gratis y no requiere cuenta.</p>
+  <p class="text-sm text-amber-900"><strong>¿Eres ${escapeHtml(name)}?</strong> Si aquí aparece una dirección personal en vez de tu oficina, o el teléfono o los planes están mal, escríbenos a <a href="mailto:angel@angelanderson.com" class="font-semibold underline">angel@angelanderson.com</a> y <strong>se corrige el mismo día</strong>. El registro federal a veces publica la dirección postal de un proveedor; corregirlo aquí es gratis y no requiere cuenta.</p>
 </div>
 ${SHARE_COPY_SCRIPT}
 `
