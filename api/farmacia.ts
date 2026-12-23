@@ -19,7 +19,6 @@
  * - See scripts/nppes-import-phase2.ts stub at bottom of this repo
  */
 
-import { veciSmsScript } from './_lib/hoja-llamada.js'
 import { createClient } from '@supabase/supabase-js';
 import { opcionesConPlazo } from './_lib/db-plazo.js'
 import { correctButtonHtml } from './_lib/correct-button.js';
@@ -235,7 +234,6 @@ export default async function handler(req: any, res: any) {
 <body>
   <h1>404 – ${config.label} no encontrado</h1>
   <p><a href="${siteOrigin}/categoria/${type}">Ver todos</a></p>
-${veciSmsScript()}
 </body>
 </html>`);
     return;
@@ -273,7 +271,7 @@ ${veciSmsScript()}
     inCaboRojo: 'in Cabo Rojo', address: 'Address', phone: 'Phone', hours: 'Hours', website: 'Website',
     info: 'Information', faq: 'Frequently asked questions',
     openNow: 'Open now', closedNow: 'Closed now', open24h: 'Open 24 hours', hoursUnknown: 'Hours not confirmed',
-    callNow: 'Call now', waDirect: 'WhatsApp directly', textVeci: 'Text El Veci',
+    callNow: 'Call now', waDirect: 'WhatsApp directly',
     needSomething: 'Need something from', verified: 'Verified',
     relatedSearches: 'Related searches in Cabo Rojo',
     viewOnMap: (n: string) => `See ${n} on the interactive map`,
@@ -293,7 +291,7 @@ ${veciSmsScript()}
     inCaboRojo: 'en Cabo Rojo', address: 'Dirección', phone: 'Teléfono', hours: 'Horario', website: 'Web',
     info: 'Información', faq: 'Preguntas frecuentes',
     openNow: 'Abierta ahora', closedNow: 'Cerrada ahora', open24h: 'Abierto 24 horas', hoursUnknown: 'Horario no confirmado',
-    callNow: 'Llamar ahora', waDirect: 'WhatsApp directo', textVeci: 'Textea a El Veci',
+    callNow: 'Llamar ahora', waDirect: 'WhatsApp directo',
     needSomething: '¿Necesitas algo de', verified: 'Verificado',
     relatedSearches: 'Búsquedas relacionadas en Cabo Rojo',
     viewOnMap: (n: string) => `Ver ${n} en el mapa interactivo`,
@@ -371,7 +369,6 @@ ${veciSmsScript()}
   const realtimeKnown = openNow !== null;
   const isOpen        = openNow === true;
   const ldHours     = jsonLdOpeningHours(place.opening_hours);
-  const smsBody     = encodeURIComponent(place.name);
 
   // NPI / NPPES verification badge
   // The npi field may be stored in amenities.npi or as a top-level column depending on import
@@ -683,17 +680,17 @@ ${veciSmsScript()}
       const headerEn = '💳 Insurance plans accepted';
       const updatedEs = plans?.updated_at ? `<p style="font-size:1rem;color:#475569;margin-top:0.5rem;">Actualizado: ${esc(String(plans.updated_at))} · siempre confirma con tu plan antes de la cita.</p>` : '';
       const updatedEn = plans?.updated_at ? `<p style="font-size:1rem;color:#475569;margin-top:0.5rem;">Updated: ${esc(String(plans.updated_at))} · always confirm with your insurance before your appointment.</p>` : '';
-      const noteEs = '<p style="font-size:1rem;color:#475569;margin-top:0.75rem;">Los datos vienen de la práctica. Si ves algo desactualizado, textea <strong>PLANES ' + esc(place.name) + '</strong> al 787-417-7711.</p>';
-      const noteEn = '<p style="font-size:1rem;color:#475569;margin-top:0.75rem;">Data provided by the practice. See something outdated? Text <strong>PLANES ' + esc(place.name) + '</strong> to 787-417-7711.</p>';
+      const noteEs = '<p style="font-size:1rem;color:#475569;margin-top:0.75rem;">Los datos vienen de la práctica. Si ves algo desactualizado, usa <a href="#cb-root" onclick="var b=document.getElementById(\'cb-open\');if(b){b.click();return false;}">«Avísanos»</a> al final de la página.</p>';
+      const noteEn = '<p style="font-size:1rem;color:#475569;margin-top:0.75rem;">Data provided by the practice. See something outdated? Use <a href="#cb-root" onclick="var b=document.getElementById(\'cb-open\');if(b){b.click();return false;}">«Avísanos»</a> at the bottom of the page.</p>';
       const emptyEs = `
         <p style="color:#475569;font-size:1rem;margin-bottom:0.75rem;">Aún no tenemos los planes médicos confirmados de ${placeName}.</p>
         <div style="background:#fef3c7;border-left:3px solid #f59e0b;padding:0.75rem 1rem;border-radius:6px;font-size:1rem;color:#78350f;">
-          <strong>¿Eres dueño o trabajas aquí?</strong> Textea <strong>PLANES ${esc(place.name)}</strong> al 787-417-7711 con los planes que aceptan y lo actualizamos. Pacientes con tu plan te encuentran primero.
+          <strong>¿Eres dueño o trabajas aquí?</strong> Usa <a href="#cb-root" onclick="var b=document.getElementById('cb-open');if(b){b.click();return false;}">«Avísanos»</a> al final de la página para decirnos los planes que aceptan y lo actualizamos. Pacientes con tu plan te encuentran primero.
         </div>`;
       const emptyEn = `
         <p style="color:#475569;font-size:1rem;margin-bottom:0.75rem;">We don't yet have confirmed insurance data for ${placeName}.</p>
         <div style="background:#fef3c7;border-left:3px solid #f59e0b;padding:0.75rem 1rem;border-radius:6px;font-size:1rem;color:#78350f;">
-          <strong>Are you the owner or staff?</strong> Text <strong>PLANES ${esc(place.name)}</strong> to 787-417-7711 with the plans you accept and we update it. Patients with your insurance find you first.
+          <strong>Are you the owner or staff?</strong> Use <a href="#cb-root" onclick="var b=document.getElementById('cb-open');if(b){b.click();return false;}">«Avísanos»</a> at the bottom of the page to tell us the plans you accept and we update it. Patients with your insurance find you first.
         </div>`;
       const table = hasData ? `
         <table style="width:100%;border-collapse:collapse;margin-top:0.5rem;">
@@ -719,18 +716,10 @@ ${veciSmsScript()}
     })()}
 
     ${(() => {
-      // #7 Native reviews section — moderated, plan-specific, via bot *7711
+      // #7 Native reviews section — moderated, plan-specific
       if (!['fisiatra','medico','dentista','laboratorio','optica','salud-mental','quiropractico','hospital','farmacia'].includes(type)) return '';
       const heading = lang === 'en' ? '⭐ What vecinos say' : '⭐ Lo que dicen los vecinos';
-      const empty = lang === 'en'
-        ? `<p style="color:#475569;font-size:1rem;margin-bottom:0.75rem;">No reviews yet for ${placeName}.</p>
-           <div style="background:#dbeafe;border-left:3px solid #3b82f6;padding:0.75rem 1rem;border-radius:6px;font-size:1rem;color:#1e3a8a;">
-             <strong>Been here? Help other vecinos.</strong> Text <strong>REVIEW ${esc(place.name)} [1-5] [your experience]</strong> to 787-417-7711. We review it before it goes up. Plan-specific reviews = trust signal for diáspora.
-           </div>`
-        : `<p style="color:#475569;font-size:1rem;margin-bottom:0.75rem;">Aún no hay reseñas de vecinos para ${placeName}.</p>
-           <div style="background:#dbeafe;border-left:3px solid #3b82f6;padding:0.75rem 1rem;border-radius:6px;font-size:1rem;color:#1e3a8a;">
-             <strong>¿Has ido? Ayuda a otros vecinos.</strong> Textea <strong>REVIEW ${esc(place.name)} [1-5] [tu experiencia]</strong> al 787-417-7711. La revisamos antes de publicarla. Reseñas con tu plan médico = señal de confianza pa' diáspora.
-           </div>`;
+      if (!reviews.length) return '';
       const renderReview = (r: any) => {
         const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
         const planChip = r.plan_medico ? `<span style="background:#f1f5f9;color:#475569;padding:2px 8px;border-radius:10px;font-size:1rem;margin-left:6px;">${esc(r.plan_medico)}</span>` : '';
@@ -759,7 +748,7 @@ ${veciSmsScript()}
             </div>
           </div>`
         : '';
-      const list = reviews.length > 0 ? reviews.map(renderReview).join('') : empty;
+      const list = reviews.map(renderReview).join('');
       return `
     <div style="background:white;border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1.25rem;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
       <h2 style="font-size:1.05rem;font-weight:700;color:${config.color};margin-bottom:0.75rem;">${heading}</h2>
@@ -768,14 +757,13 @@ ${veciSmsScript()}
     </div>`;
     })()}
 
-    <div class="cta">
+    ${displayPhone ? `<div class="cta">
       <p>&#128140; ${T.ctaSubtitle(placeName)}</p>
       <div class="btn-row">
         ${waLink ? `<a class="wa-btn" href="${waLink}" target="_blank" rel="noopener">WhatsApp directo</a>` : ''}
-        <a href="https://wa.me/17874177711?text=${smsBody}" style="display:inline-flex;align-items:center;gap:0.5rem;background:#9a3412;color:white;text-decoration:none;padding:0.65rem 1.5rem;border-radius:8px;font-weight:600;font-size:1rem;">Textea a El Veci</a>
       </div>
       ${displayPhone ? `<p style="margin-top:0.5rem;font-size:1rem;"><a ${trackCall} href="tel:${esc(displayPhone)}" style="color:rgba(255,255,255,0.9);">&#128222; Llamar al ${esc(displayPhone)}</a></p>` : ''}
-    </div>
+    </div>` : ''}
 
     <div class="faq">
       <h2>Preguntas frecuentes</h2>
@@ -789,38 +777,31 @@ ${veciSmsScript()}
       <div class="faq-item">
         <h3>¿Está abierta ${placeName} hoy?</h3>
         <p>${!realtimeKnown
-          ? `No tenemos el horario confirmado de ${placeName}. Llama al ${place.phone || '787-417-7711'} para confirmar antes de visitar.`
+          ? `No tenemos el horario confirmado de ${placeName}. ${place.phone ? `Llama al ${place.phone} para confirmar antes de visitar.` : ''}`
           : isOpen
             ? `${placeName} aparece como abierta. Horario: ${hoursText}. Verifica directamente antes de visitar.`
-            : `${placeName} aparece como cerrada. Llama al ${place.phone || '787-417-7711'} para confirmar.`}</p>
+            : `${placeName} aparece como cerrada.${place.phone ? ` Llama al ${place.phone} para confirmar.` : ''}`}</p>
       </div>
       <div class="faq-item">
         <h3>¿Cuál es el teléfono de ${placeName}?</h3>
         <p>${place.phone
-          ? `El teléfono de ${placeName} es <a ${trackCall} href="tel:${esc(place.phone)}">${esc(place.phone)}</a>. También puedes textear el nombre al 787-417-7711 para más info.`
-          : `Textea "${esc(place.name)}" al 787-417-7711 y El Veci te ayuda.`}</p>
+          ? `El teléfono de ${placeName} es <a ${trackCall} href="tel:${esc(place.phone)}">${esc(place.phone)}</a>.`
+          : `Todavía no tenemos su teléfono.`}</p>
       </div>
     </div>
 
     ${(place.plan && place.plan !== 'free')
       ? `<div class="reclaim-card">
       <h2>★ Eres parte de La Vitrina</h2>
-      <p>Para actualizar tu información, fotos u horarios, textea al 787-417-7711.</p>
-      <a class="reclaim-btn" href="https://wa.me/17874177711?text=ACTUALIZAR%20${encodeURIComponent(place.name)}">Actualizar mi información</a>
+      <p>Para actualizar tu información, fotos u horarios, escríbenos a angel@angelanderson.com.</p>
+      <a class="reclaim-btn" href="mailto:angel@angelanderson.com?subject=Actualizar%20mi%20negocio%3A%20${encodeURIComponent(place.name)}">Actualizar mi información</a>
     </div>`
       : `<div class="reclaim-card">
       <h2>${T.isYourBusiness}</h2>
       <p>${T.standOut(localizedLabel, isCaboRojo)}</p>
-      <a class="reclaim-btn" href="https://wa.me/17874177711?text=VITRINA%20${encodeURIComponent(place.name)}">${T.learnVitrina}</a>
-      <a href="https://wa.me/17874177711?text=RECLAMAR%20${encodeURIComponent(place.name)}" style="display:inline-block;background:transparent;color:white;text-decoration:underline;padding:0.4rem 1rem;font-size:1rem;margin-top:0.5rem;">Solo verificar mi info (gratis)</a>
-      <p style="color:rgba(255,255,255,0.75);font-size:1rem;margin-top:0.75rem;">Textea al 787-417-7711 y El Veci te guía paso a paso.</p>
+      <a class="reclaim-btn" href="https://caborojo.com/vitrina">${T.learnVitrina}</a>
+      <a href="#cb-root" onclick="var b=document.getElementById('cb-open');if(b){b.click();return false;}" style="display:inline-block;min-height:48px;line-height:40px;background:transparent;color:white;text-decoration:underline;padding:0.4rem 1rem;font-size:1rem;margin-top:0.5rem;">Solo verificar mi info (gratis)</a>
     </div>`}
-
-    <div style="background:white;border-radius:12px;padding:1.25rem 1.5rem;box-shadow:0 2px 8px rgba(0,0,0,0.08);margin-bottom:1rem;">
-      <h2 style="font-size:1rem;font-weight:600;color:${MEDICAL_GREEN};margin-bottom:0.5rem;">&#129302; Pregúntale a El Veci sobre ${placeName}</h2>
-      <p style="font-size:1rem;color:#475569;margin-bottom:0.75rem;">El Veci es tu vecino digital. Pregúntale lo que quieras — horarios, servicios, cómo llegar, o qué ${config.labelPlural.toLowerCase()} están disponibles ahora.</p>
-      <a href="https://wa.me/17874177711?text=${encodeURIComponent(`¿Está abierta ${place.name}?`)}" style="display:inline-block;background:${MEDICAL_GREEN};color:white;text-decoration:none;padding:0.6rem 1.25rem;border-radius:8px;font-weight:600;font-size:1rem;">Textea a El Veci</a>
-    </div>
 
     ${(() => {
       // #9 Cross-link health verticals — surface complementary categories per type
@@ -860,7 +841,6 @@ ${veciSmsScript()}
     </footer>
   </div>
   ${correctButtonHtml({ pageType: 'farmacia', placeId: place.id })}
-${veciSmsScript()}
 </body>
 </html>`;
 

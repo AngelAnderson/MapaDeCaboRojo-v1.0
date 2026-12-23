@@ -479,9 +479,6 @@ export default async function handler(req: any, res: any) {
   const parking = formatAmenity(place.amenities, 'parking');
   const petFriendly = formatAmenity(place.amenities, 'pet_friendly');
   const wifi = formatAmenity(place.amenities, 'wifi');
-  // El prellenado dice a quién le escribe: al Veci, no al negocio (24 oct 2026: una clínica
-  // leyó "Textea <su nombre> al 787-417-7711" como si el 7711 fuera su número).
-  const smsBody = encodeURIComponent(`Hola Veci, tengo una pregunta sobre ${place.name}`);
   const ldHours = jsonLdOpeningHours(place.opening_hours);
 
   // LA SEÑAL en la ficha (EL SALTO v2 · 2026-08-19): cuántas búsquedas reales tuvo
@@ -502,7 +499,7 @@ export default async function handler(req: any, res: any) {
         .or(`category.ilike.${subRaw},category.ilike.${subPlain}`);
       if ((count || 0) >= 3) {
         senalFicha = `<div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1rem;">
-      <p style="margin: 0; color: #134e4a; font-size: 1rem;"><strong>📡 ${count} búsquedas</strong> de ${esc(subRaw)} le llegaron a El Veci en los últimos 28 días. <a href="https://www.mapadecaborojo.com/demanda" style="color: #0f766e; font-weight: 600;">Lo que Cabo Rojo está buscando →</a></p>
+      <p style="margin: 0; color: #134e4a; font-size: 1rem;"><strong>📡 ${count} búsquedas</strong> por texto de ${esc(subRaw)} en los últimos 28 días. <a href="https://www.mapadecaborojo.com/demanda" style="color: #0f766e; font-weight: 600;">Lo que Cabo Rojo está buscando →</a></p>
     </div>`;
       }
     }
@@ -557,14 +554,14 @@ export default async function handler(req: any, res: any) {
         name: `¿Está abierto ${place.name} hoy?`,
         acceptedAnswer: { '@type': 'Answer', text: isOpen
           ? `${place.name} aparece como abierto.${hoursKnown ? ` Horario: ${hoursText}.` : ''}`
-          : `${place.name} aparece como cerrado actualmente. Comunícate al ${place.phone ? formatPhone(place.phone) : '787-417-7711'} para confirmar.` },
+          : `${place.name} aparece como cerrado actualmente. ${place.phone ? `Comunícate al ${formatPhone(place.phone)} para confirmar.` : ''}`.trim() },
       },
       {
         '@type': 'Question',
         name: `¿Cuál es el teléfono de ${place.name}?`,
         acceptedAnswer: { '@type': 'Answer', text: place.phone
           ? `El teléfono de ${place.name} es ${formatPhone(place.phone)}.${avisoTel ? ` ${avisoTel.texto}` : ''}`
-          : `Todavía no tenemos su teléfono. Pregúntale al Veci al 787-417-7711 y te buscamos el contacto.` },
+          : `Todavía no tenemos su teléfono.` },
       },
     ],
   };
@@ -743,7 +740,7 @@ export default async function handler(req: any, res: any) {
     <div class="info-card">
       <h2>Información</h2>
       ${place.address ? `<div class="info-row"><span class="info-label">📍 Dirección</span><span class="info-value">${esc(place.address)}</span></div>` : ''}
-      ${place.phone ? `<div class="info-row"><span class="info-label">📞 Teléfono</span><span class="info-value"><a href="tel:${esc(place.phone)}" ${telClick}>${esc(formatPhone(place.phone))}</a>${avisoTel ? `<div style="margin-top:6px;font-size:1rem;line-height:1.45;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px"><strong>⚠️ Dato reportado.</strong> ${esc(avisoTel.texto)} Si es tu negocio y el número está bien, escríbenos al <strong>787-417-7711</strong> y lo corregimos.</div>` : ''}</span></div>` : ''}
+      ${place.phone ? `<div class="info-row"><span class="info-label">📞 Teléfono</span><span class="info-value"><a href="tel:${esc(place.phone)}" ${telClick}>${esc(formatPhone(place.phone))}</a>${avisoTel ? `<div style="margin-top:6px;font-size:1rem;line-height:1.45;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px"><strong>⚠️ Dato reportado.</strong> ${esc(avisoTel.texto)} Si es tu negocio y el número está bien, usa <a href="#cb-root" onclick="var b=document.getElementById('cb-open');if(b){b.click();return false;}">«Avísanos»</a> al final de la página y lo corregimos.</div>` : ''}</span></div>` : ''}
       ${hoursKnown ? `<div class="info-row"><span class="info-label">🕐 Horario</span><span class="info-value">${hoursText}</span></div>` : ''}
       ${place.website ? `<div class="info-row"><span class="info-label">🌐 Web</span><span class="info-value"><a href="${esc(place.website)}" target="_blank" rel="noopener">${esc(place.website)}</a></span></div>` : ''}
       ${place.gmaps_url ? `<div class="info-row"><span class="info-label">🗺️ Google Maps</span><span class="info-value"><a href="${esc(place.gmaps_url)}" target="_blank" rel="noopener">Ver en Maps</a></span></div>` : ''}
@@ -760,12 +757,6 @@ export default async function handler(req: any, res: any) {
       ${wifi !== 'No especificado' ? `<div class="info-row"><span class="info-label">📶 WiFi</span><span class="info-value">${wifi}</span></div>` : ''}
     </div>` : ''}
 
-    <div class="cta">
-      <p>¿Tienes dudas sobre ${esc(place.name)}? El Veci te ayuda por texto, gratis.</p>
-      <a href="https://wa.me/17874177711?text=${smsBody}">Pregúntale al Veci: 787-417-7711</a>
-      <p class="cta-nota">El Veci es el servicio de CaboRojo.com. No es parte de ${esc(place.name)}.</p>
-    </div>
-
     <div class="faq">
       <h2>Preguntas frecuentes</h2>
       <div class="faq-item">
@@ -776,17 +767,17 @@ export default async function handler(req: any, res: any) {
         <h3>¿Está abierto ${esc(place.name)} hoy?</h3>
         <p>${isOpen
           ? `${esc(place.name)} aparece como abierto.${hoursKnown ? ` Horario: ${hoursText}.` : ''} Verifica directamente antes de visitar${place.phone ? `, al ${esc(formatPhone(place.phone))}` : ''}.`
-          : `${esc(place.name)} aparece como cerrado actualmente. Comunícate al ${place.phone ? esc(formatPhone(place.phone)) : '787-417-7711'} para confirmar.`}</p>
+          : `${esc(place.name)} aparece como cerrado actualmente.${place.phone ? ` Comunícate al ${esc(formatPhone(place.phone))} para confirmar.` : ''}`}</p>
       </div>
       <div class="faq-item">
         <h3>¿Cuál es el teléfono de ${esc(place.name)}?</h3>
         <p>${place.phone
           ? `El teléfono de ${esc(place.name)} es <a href="tel:${esc(place.phone)}" ${telClick}>${esc(formatPhone(place.phone))}</a>.${avisoTel ? ` ${esc(avisoTel.texto)}` : ''}`
-          : `Todavía no tenemos su teléfono. Pregúntale al Veci al <strong>787-417-7711</strong> y te buscamos el contacto.`}</p>
+          : `Todavía no tenemos su teléfono.`}</p>
       </div>
       ${parking !== 'No especificado' ? `<div class="faq-item">
         <h3>¿Tiene estacionamiento ${esc(place.name)}?</h3>
-        <p>Estacionamiento: ${parking}. Para más detalles, pregúntale al Veci al <strong>787-417-7711</strong>.</p>
+        <p>Estacionamiento: ${parking}.</p>
       </div>` : ''}
     </div>
 
@@ -797,16 +788,15 @@ export default async function handler(req: any, res: any) {
     ${(place.plan && place.plan !== 'free')
       ? `<div style="background: linear-gradient(135deg, #0f766e 0%, #f97316 100%); border-radius: 12px; padding: 1.75rem 1.5rem; text-align: center; margin-bottom: 1rem;">
       <h2 style="color: white; font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem;">★ Eres parte de La Vitrina</h2>
-      <p style="color: rgba(255,255,255,0.95); font-size: 1rem; margin-bottom: 1.25rem;">Para actualizar tu información, fotos u horarios, textea al 787-417-7711.</p>
-      <a href="https://wa.me/17874177711?text=ACTUALIZAR%20${encodeURIComponent(place.name)}" style="display: inline-block; background: white; color: #0f766e; text-decoration: none; padding: 0.75rem 1.75rem; border-radius: 8px; font-weight: 700; font-size: 1rem;">Actualizar mi información</a>
+      <p style="color: rgba(255,255,255,0.95); font-size: 1rem; margin-bottom: 1.25rem;">Para actualizar tu información, fotos u horarios, escríbenos a angel@angelanderson.com.</p>
+      <a href="mailto:angel@angelanderson.com?subject=Actualizar%20mi%20negocio%3A%20${encodeURIComponent(place.name)}" style="display: inline-block; background: white; color: #0f766e; text-decoration: none; padding: 0.75rem 1.75rem; border-radius: 8px; font-weight: 700; font-size: 1rem;">Actualizar mi información</a>
     </div>`
       : `<div style="background: linear-gradient(135deg, #0f766e 0%, #f97316 100%); border-radius: 12px; padding: 1.75rem 1.5rem; text-align: center; margin-bottom: 1rem;">
       <h2 style="color: white; font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem;">¿Es tu negocio?</h2>
       <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin-bottom: 1.25rem;">Verifica tu información y actualiza tus horarios.</p>
-      <a href="https://wa.me/17874177711?text=RECLAMAR%20${encodeURIComponent(place.name)}" style="display: inline-block; background: white; color: #0f766e; text-decoration: none; padding: 0.75rem 1.75rem; border-radius: 8px; font-weight: 700; font-size: 1rem; margin-bottom: 1rem;">Verificar mi información</a>
+      <a href="#cb-root" onclick="var b=document.getElementById('cb-open');if(b){b.click();return false;}" style="display: inline-block; background: white; color: #0f766e; text-decoration: none; padding: 0.75rem 1.75rem; border-radius: 8px; font-weight: 700; font-size: 1rem; margin-bottom: 1rem;">Verificar mi información</a>
       <br>
-      <a href="https://wa.me/17874177711?text=VITRINA%20${encodeURIComponent(place.name)}" style="color: rgba(255,255,255,0.9); font-size: 1rem; text-decoration: underline;">Mira La Vitrina en caborojo.com/vitrina →</a>
-      <p style="color: rgba(255,255,255,0.75); font-size: 1rem; margin-top: 0.75rem; margin-bottom: 0;">Textea al 787-417-7711 y El Veci te guía paso a paso.</p>
+      <a href="https://caborojo.com/vitrina" style="color: rgba(255,255,255,0.9); font-size: 1rem; text-decoration: underline;">Mira La Vitrina en caborojo.com/vitrina →</a>
     </div>`}
 
     ${senalFicha}
