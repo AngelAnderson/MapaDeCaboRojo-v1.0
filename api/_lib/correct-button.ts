@@ -7,8 +7,7 @@
 //   ${correctButtonHtml({ pageType: 'categoria', placeId: null })}
 //
 // Routes feedback to:
-//   1. WhatsApp deep-link (wa.me/17874177711, primary) → bot intent CORREGIR
-//   2. Form POST to /functions/v1/submit-correction (fallback)
+//   Form POST to /functions/v1/submit-correction
 
 interface CorrectButtonOpts {
   pageType?: string;       // 'categoria' | 'negocio' | 'farmacia' | 'pueblo_en_numeros' | 'municipio' | 'otro'
@@ -45,11 +44,8 @@ export function correctButtonHtml(opts: CorrectButtonOpts = {}): string {
     <input type="text" id="cb-website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
 
     <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
-      <a id="cb-wa" href="#" style="display:block;background:#15803D;color:#fff;text-align:center;padding:12px 16px;border-radius:8px;text-decoration:none;font-weight:600;font-size:1rem">
-        Enviar por WhatsApp (787-417-7711)
-      </a>
-      <button id="cb-submit" type="button" style="background:#0f172a;color:#fff;border:0;padding:12px 16px;border-radius:8px;font-weight:600;font-size:1rem;cursor:pointer">
-        O enviar aquí
+      <button id="cb-submit" type="button" style="width:100%;min-height:56px;background:#0f172a;color:#fff;border:0;padding:14px 16px;border-radius:8px;font-weight:700;font-size:1.125rem;cursor:pointer">
+        Enviar
       </button>
     </div>
 
@@ -65,23 +61,13 @@ export function correctButtonHtml(opts: CorrectButtonOpts = {}): string {
   var modal = document.getElementById('cb-modal');
   var closeBtn = document.getElementById('cb-close');
   var msgEl = document.getElementById('cb-msg');
-  var waLink = document.getElementById('cb-wa');
   var submitBtn = document.getElementById('cb-submit');
   var feedback = document.getElementById('cb-feedback');
   var websiteEl = document.getElementById('cb-website');
   var PAGE_TYPE = ${JSON.stringify(pageType)};
   var PLACE_ID = ${JSON.stringify(placeId)};
   var SUBMIT_URL = ${JSON.stringify(SUBMIT_URL)};
-  var PHONE = '17874177711';
 
-  function buildWaUrl() {
-    var url = window.location.href;
-    var msg = msgEl.value.trim();
-    var body = 'CORREGIR ' + url + ': ' + (msg || '');
-    return 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(body);
-  }
-
-  function refreshWa(){ waLink.href = buildWaUrl(); }
 
   function setFeedback(text, ok){
     feedback.style.display = 'block';
@@ -92,13 +78,10 @@ export function correctButtonHtml(opts: CorrectButtonOpts = {}): string {
 
   openBtn.addEventListener('click', function(){
     modal.style.display = 'flex';
-    refreshWa();
     setTimeout(function(){ msgEl.focus(); }, 50);
   });
   closeBtn.addEventListener('click', function(){ modal.style.display = 'none'; });
   modal.addEventListener('click', function(e){ if (e.target === modal) modal.style.display = 'none'; });
-  msgEl.addEventListener('input', refreshWa);
-  waLink.addEventListener('click', refreshWa);
 
   submitBtn.addEventListener('click', function(){
     var msg = msgEl.value.trim();
@@ -119,20 +102,20 @@ export function correctButtonHtml(opts: CorrectButtonOpts = {}): string {
       if (r.ok) {
         setFeedback('Gracias, vecino. Ya nos llegó.', true);
         msgEl.value = '';
-        setTimeout(function(){ modal.style.display = 'none'; submitBtn.disabled = false; submitBtn.textContent = 'O enviar aquí'; feedback.style.display = 'none'; }, 2500);
+        setTimeout(function(){ modal.style.display = 'none'; submitBtn.disabled = false; submitBtn.textContent = 'Enviar'; feedback.style.display = 'none'; }, 2500);
       } else if (r.status === 429) {
         setFeedback('Demasiadas correcciones desde tu IP. Inténtalo en unos minutos.', false);
         submitBtn.disabled = false;
-        submitBtn.textContent = 'O enviar aquí';
+        submitBtn.textContent = 'Enviar';
       } else {
-        setFeedback('No pude enviar ahora. Usa el botón de WhatsApp.', false);
+        setFeedback('No pude enviar ahora. Intenta de nuevo en un rato.', false);
         submitBtn.disabled = false;
-        submitBtn.textContent = 'O enviar aquí';
+        submitBtn.textContent = 'Enviar';
       }
     }).catch(function(){
-      setFeedback('No pude enviar ahora. Usa el botón de WhatsApp.', false);
+      setFeedback('No pude enviar ahora. Intenta de nuevo en un rato.', false);
       submitBtn.disabled = false;
-      submitBtn.textContent = 'O enviar aquí';
+      submitBtn.textContent = 'Enviar';
     });
   });
 })();

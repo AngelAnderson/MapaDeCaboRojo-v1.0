@@ -50,7 +50,7 @@ async function handleClientSideAI(action: string, payload: any) {
             }
 
             const systemInstruction = `
-                Eres "El Veci", un señor amable y sabio que ha vivido en Cabo Rojo toda la vida.
+                Eres el buscador de Cabo Rojo, con el trato de un señor amable y sabio que ha vivido en Cabo Rojo toda la vida.
                 
                 --- DATOS DE TIEMPO REAL (CLIENT-SIDE) ---
                 FECHA DE HOY: ${ctx.date} (Día: ${ctx.current_day})
@@ -269,7 +269,7 @@ async function handleClientSideAI(action: string, payload: any) {
             const updatesCount = recentLogs.filter(l => ['CREATE', 'UPDATE', 'CREATE_EVENT'].includes(l.action)).length;
 
             const prompt = `
-                Role: Business Intelligence Analyst for "El Veci" (Cabo Rojo Tourism App).
+                Role: Business Intelligence Analyst for a Cabo Rojo Tourism App.
                 Task: Generate a ${range === 'monthly' ? 'Monthly' : 'Weekly'} Executive Report (CLIENT SIDE).
                 Period: Last ${days} days.
                 
@@ -314,13 +314,13 @@ async function handleClientSideAI(action: string, payload: any) {
         case 'enhance-description':
             return { text: (await clientAI.models.generateContent({
                 model: 'gemini-2.5-flash',
-                contents: `Rewrite description for "${payload.name}": "${payload.description}". Tone: El Veci (Friendly, Boricua Sano, 105-year rule). Max 150 chars.`
+                contents: `Rewrite description for "${payload.name}": "${payload.description}". Tone: Friendly, Boricua Sano, 105-year rule. Max 150 chars.`
             })).text };
 
         case 'generate-tips':
             return { text: (await clientAI.models.generateContent({
                 model: 'gemini-2.5-flash',
-                contents: `Consejo local "El Veci" para "${payload.name}" (${payload.category}). Contexto: ${payload.description}. Short & Helpful.`
+                contents: `Consejo local para "${payload.name}" (${payload.category}). Contexto: ${payload.description}. Short & Helpful.`
             })).text };
 
         case 'generate-alt-text': {
@@ -458,7 +458,7 @@ export const sendConciergeMessage = async (
     };
 
     const response = await callAI('chat', payload);
-    return response || { text: "El Veci está durmiendo. Intenta más tarde." };
+    return response || { text: "El buscador no contesta ahora. Intenta de nuevo en un rato." };
 };
 
 export const createConciergeChat = (places: Place[], events: Event[], people: Person[], userLoc: Coordinates | undefined, context: any) => {

@@ -175,7 +175,7 @@ const AddBusinessPage: React.FC = () => {
           <div className="mb-6 bg-brand-50 dark:bg-brand-900/20 border border-brand-100 dark:border-brand-800/40 rounded-2xl p-5 animate-fade-in">
             <p className="text-ink leading-relaxed">
               ¿Tienes un negocio en Cabo Rojo? Ponlo aquí para que los vecinos te encuentren
-              en el mapa y cuando le escriben al Veci al <span className="font-bold whitespace-nowrap">787-417-7711</span>.
+              en el mapa.
               Es <span className="font-bold">gratis</span> y toma dos minutos.
             </p>
           </div>

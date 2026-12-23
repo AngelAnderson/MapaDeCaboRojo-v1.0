@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Place } from '../types';
 import { isOpenNow } from '../utils/timeUtils';
-import { veciHref } from '../utils/veciLink';
 
 /**
  * VeciHero — the home stops being "a map you look at" and becomes
@@ -102,7 +101,7 @@ const VeciHero: React.FC<Props> = ({ places, onSelectPlace, onClose, onShowNumer
       <div className="px-5 pt-5 pb-3 flex items-start justify-between gap-3">
         <div>
           <h1 className="text-xl md:text-2xl font-black text-ink leading-tight">¿Qué necesitas resolver hoy?</h1>
-          <p className="text-xs text-ink-soft mt-1">El Veci te contesta con negocios verificados de Cabo Rojo y el oeste.</p>
+          <p className="text-xs text-ink-soft mt-1">El buscador te contesta con negocios verificados de Cabo Rojo y el oeste.</p>
         </div>
         <button onClick={onClose} aria-label="Cerrar" className="text-ink-muted hover:text-ink p-1 shrink-0">
           <i className="fa-solid fa-xmark text-lg"></i>
@@ -147,8 +146,7 @@ const VeciHero: React.FC<Props> = ({ places, onSelectPlace, onClose, onShowNumer
       <div className="px-5 py-4 overflow-y-auto flex-1 min-h-0">
         {error && (
           <div className="text-sm text-ink-soft bg-amber-500/10 border border-amber-500/30 rounded-xl p-3">
-            Se me trabó la búsqueda. Textea tu pregunta al{' '}
-            <a className="font-bold text-brand-600" href={veciHref()}>787-417-7711</a> y te contesto por ahí.
+            Se me trabó la búsqueda. Intenta de nuevo en un rato.
           </div>
         )}
 
@@ -180,11 +178,6 @@ const VeciHero: React.FC<Props> = ({ places, onSelectPlace, onClose, onShowNumer
                 </div>
               );
             })}
-            {results.length === 0 && (
-              <a href={veciHref()} className="inline-block text-xs font-bold text-brand-600 border border-brand-500/40 rounded-lg px-3 py-1.5 hover:bg-brand-500/10">
-                Textea al 787-417-7711 y El Veci te lo consigue
-              </a>
-            )}
           </div>
         )}
 
@@ -218,9 +211,6 @@ const VeciHero: React.FC<Props> = ({ places, onSelectPlace, onClose, onShowNumer
         <button onClick={onShowNumeros} className="font-bold text-ink-soft hover:text-ink">
           📊 El pueblo en números
         </button>
-        <a href={veciHref()} className="font-bold text-brand-600 hover:text-brand-500">
-          <i className="fa-brands fa-whatsapp mr-1"></i>*7711
-        </a>
       </div>
     </div>
   );

@@ -109,7 +109,8 @@ const features = filas
     if (tel) props.p = tel;
     const barrio = p.barrio || p.book_barrio;
     if (barrio) props.b = barrio;
-    if (p.one_liner) props.o = p.one_liner;
+    // 23 dic 2026: el texto guardado puede saludar ", Veci"; en la página no sale.
+    if (p.one_liner) props.o = p.one_liner.replace(/,? *\bVeci\b/g, '');
     if (p.subcategory) props.s = p.subcategory;
     if (Array.isArray(p.tags) && p.tags.length) props.g = p.tags.join(' ');
     const h = horasCompactas(p.opening_hours);
@@ -214,7 +215,7 @@ lineas.splice(ini, fin - ini,
   const desc = `El mapa 3D de Cabo Rojo: ${mil(crAqui)} negocios del pueblo y ` +
     `${mil(features.length - crAqui)} del resto del oeste. ` +
     `${mil(frescos)} confirmados a mano en los últimos 90 días; los demás salen igual, ` +
-    `marcados como sin confirmar. Busca, mira qué está abierto ahora, y pregúntale al Veci.`;
+    `marcados como sin confirmar. Busca, mira qué está abierto ahora.`;
   const iMeta = lineas.findIndex(l => l.includes('name="description"'));
   if (iMeta !== -1) lineas[iMeta] = `<meta name="description" content="${desc.replace(/"/g, '&quot;')}">`;
   // og:description también decía "verificado uno a uno". Se arregló el meta normal y

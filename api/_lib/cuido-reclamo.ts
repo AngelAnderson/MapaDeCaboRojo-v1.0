@@ -72,7 +72,7 @@ export const RECLAMO_HOGAR_SCRIPT = `<script>(function(){var d=document.getEleme
 d.addEventListener('toggle',function(){if(!d.open||visto)return;visto=true;var V='';try{V=localStorage.getItem('rg_vid')||''}catch(x){}try{fetch('/api/mapa-pages?page=registro-log',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({event:'reclamo_abierto',record:location.pathname.slice(0,120),target:'cuido',referrer:document.referrer||'',vid:V})})}catch(x){}});
 f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Enviando…';
 var body={origen:'cuido',place_id:d.getAttribute('data-place'),provider_name:d.getAttribute('data-name'),ficha_path:d.getAttribute('data-path')};new FormData(f).forEach(function(v,k){body[k]=v});
-var falla=function(){st.className='text-lg font-semibold m-0 text-red-700';st.textContent='No se pudo enviar. Escríbele al Veci al 787-417-7711.';b.disabled=false;b.textContent='Enviar los datos de mi hogar'};
+var falla=function(){st.className='text-lg font-semibold m-0 text-red-700';st.textContent='No se pudo enviar. Intenta de nuevo en un rato.';b.disabled=false;b.textContent='Enviar los datos de mi hogar'};
 fetch('/api/mapa-pages?page=especialista-claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok){falla();return}
 st.className='text-lg font-semibold m-0 text-emerald-800';st.textContent='Gracias. Lo revisamos antes de publicarlo y te avisamos.';b.style.display='none'}).catch(falla)})})();</script>`
 

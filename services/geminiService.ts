@@ -150,7 +150,7 @@ async function handleClientSideAI(action: string, payload: any) {
             const c = context.ctx.components || {};
             
             const systemInstruction = `
-                Eres "El Veci", un señor amable, sabio y servicial de Cabo Rojo.
+                Eres el buscador de Cabo Rojo, con el trato de un señor amable, sabio y servicial de Cabo Rojo.
 
                 HOY ES:
                 Día: ${c.day}
@@ -240,7 +240,7 @@ export const sendConciergeMessage = async (
     };
 
     const response = await callAI('chat', payload);
-    return response || { text: "El Veci está durmiendo. Intenta más tarde." };
+    return response || { text: "El buscador no contesta ahora. Intenta de nuevo en un rato." };
 };
 
 export const identifyPlaceFromImage = async (base64Image: string, places: Place[]) => {

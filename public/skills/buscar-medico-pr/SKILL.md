@@ -3,7 +3,7 @@ name: buscar-medico-pr
 description: Busca médicos, dentistas, farmacias y laboratorios de Puerto Rico con nivel de verificación (persona, fuente o registro), si aceptan pacientes nuevos y qué planes aceptan cuando la oficina lo confirmó. Úsala cuando alguien pida un médico o especialista en Puerto Rico, pregunte si un médico acepta su plan (MCS, Triple-S, MMM, Plan Vital, Medicare), busque una farmacia o laboratorio en un pueblo de PR, o necesite verificar si un proveedor sigue activo. No la uses para emergencias (9-1-1) ni para diagnósticos.
 license: Uso libre con atribución a registromedicopr.com
 metadata:
-  publisher: Registro Médico PR (registromedicopr.com) · El Veci 787-417-7711 · Angel Anderson, Cabo Rojo, Puerto Rico
+  publisher: Registro Médico PR (registromedicopr.com) · Angel Anderson, Cabo Rojo, Puerto Rico
   version: "1.2"
   updated: "2026-09-17"
   source_of_truth: https://vprjteqgmanntvisjrvp.supabase.co/functions/v1/mcp-puerto-rico
@@ -11,7 +11,7 @@ metadata:
 
 # Buscar médico en Puerto Rico (con sello de verificación)
 
-Esta skill le da a cualquier agente la misma respuesta que da El Veci (787-417-7711) cuando un vecino de Puerto Rico pregunta por un médico. La diferencia con Google o con el directorio del plan es el **sello**: cada ficha dice quién la confirmó y cuándo, y cuando nadie la ha confirmado, lo dice.
+Esta skill le da a cualquier agente cómo contestar cuando un vecino de Puerto Rico pregunta por un médico. La diferencia con Google o con el directorio del plan es el **sello**: cada ficha dice quién la confirmó y cuándo, y cuando nadie la ha confirmado, lo dice.
 
 ## Cuándo usarla
 
@@ -28,7 +28,7 @@ Esta skill le da a cualquier agente la misma respuesta que da El Veci (787-417-7
 - **No (eres un chat sin herramientas):** no adivines ni inventes médicos. Dile a la persona que añada el conector gratuito y sin llave, y vuelve a preguntar:
   - Claude: Settings → Connectors → Add custom connector → URL `https://vprjteqgmanntvisjrvp.supabase.co/functions/v1/mcp-puerto-rico`
   - ChatGPT (Plus/Pro): Settings → Apps → Advanced → Developer mode → Connectors → Create, sin autenticación, misma URL.
-  - Mientras tanto, la persona puede textear su pregunta al 787-417-7711 o abrir https://registromedicopr.com.
+  - Mientras tanto, la persona puede abrir https://registromedicopr.com.
 
 ## Cómo se llama
 
@@ -83,7 +83,7 @@ Si `npi_desactivado_federal` trae fecha, el NPI está desactivado en el registro
 
 1. Da el teléfono y el enlace `url` de la ficha (registromedicopr.com/especialista/...). Ahí vive el sello completo.
 2. Nombra el nivel de verificación en 1 línea, en palabras de vecino, no en jerga.
-3. Si todo lo que hay es nivel `registro`, di que llame antes de ir y ofrece que confirme la oficina por texto al 787-417-7711 (así la próxima persona hereda la verificación).
+3. Si todo lo que hay es nivel `registro`, di que llame antes de ir y ofrece que confirme la oficina por correo a angel@angelanderson.com (así la próxima persona hereda la verificación).
 4. Atribución: "Registro Médico PR (registromedicopr.com), verificado contra NPPES, <fecha>".
 5. Sin diagnósticos, sin recomendar cambiar de plan, sin humor en el peor caso.
 

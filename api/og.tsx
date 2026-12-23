@@ -184,7 +184,6 @@ export default async function handler(req: Request) {
 
   // ---- Señal del Día (demanda real *7711) ----
   if (senal) {
-    const KW = kw.toUpperCase();
     // Sanitiza para el header (evita inyección en Content-Disposition): solo a-z0-9-
     const kwFile = kw.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 24) || 'senal';
     return new ImageResponse(
@@ -193,7 +192,7 @@ export default async function handler(req: Request) {
           <div style={{ height: 14, width: '100%', background: '#1b4b5a' }} />
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '54px 66px' }}>
             <div style={{ display: 'flex', fontSize: 26, fontWeight: 700, letterSpacing: 3, textTransform: 'uppercase', color: '#d4603a' }}>
-              Señal del día · El Veci *7711
+              Señal del día · búsquedas por texto
             </div>
             <div style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', width: '100%' }}>
               <span style={{ fontFamily: 'Fraunces', fontWeight: 900, fontSize: 150, lineHeight: 0.9, color: '#1b4b5a', marginRight: 30 }}>{n}</span>
@@ -208,9 +207,6 @@ export default async function handler(req: Request) {
               </div>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', width: '100%', gap: 14 }}>
-              <div style={{ display: 'flex', background: '#fff', border: '2px solid #e8e2d9', borderRadius: 18, padding: '20px 26px', fontSize: 30, fontWeight: 700, color: '#2c2418' }}>
-                {`¿${kw} en Cabo Rojo? Escríbele ${KW} al 787-417-7711`}
-              </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 22, fontWeight: 800 }}>
                 <span style={{ color: '#1b4b5a' }}>CaboRojo.com</span>
                 <span style={{ color: '#8a7e6f' }}>Demanda real, no inventada</span>

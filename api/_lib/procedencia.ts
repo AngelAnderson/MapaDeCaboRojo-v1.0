@@ -123,7 +123,7 @@ export const EDITOR_REGISTRO = {
   publishingPrinciples: 'https://registromedicopr.com/como-sabemos',
   correctionsPolicy: 'https://registromedicopr.com/como-sabemos',
   ownershipFundingInfo: 'https://registromedicopr.com/como-sabemos',
-  contactPoint: { '@type': 'ContactPoint', contactType: 'corrections', email: 'angel@angelanderson.com', telephone: '+1-787-417-7711', availableLanguage: ['es', 'en'] },
+  contactPoint: { '@type': 'ContactPoint', contactType: 'corrections', email: 'angel@angelanderson.com', availableLanguage: ['es', 'en'] },
 };
 
 // La fuente de la que sale cada ficha. Se declara como base (isBasedOn), no como verificación.
@@ -360,7 +360,7 @@ export function bloqueProcedencia(place: any, opts: { categoriaUrl?: string | nu
   const linea = nivel === 'persona'
     ? `Verificado a mano por <a href="${ANGEL_URL}" style="color:#0f766e;text-decoration:underline">Angel Anderson</a> el ${fecha}.`
     : nivel === 'fuente'
-      ? `Confirmado el ${fecha} contra la fuente pública del negocio. <strong>Todavía no lo ha confirmado la oficina.</strong> Si eres del negocio, escribe <strong>CONFIRMAR MIS DATOS</strong> al 787-417-7711 y lo sellamos con tu nombre.`
+      ? `Confirmado el ${fecha} contra la fuente pública del negocio. <strong>Todavía no lo ha confirmado la oficina.</strong> Si eres del negocio, escribe <strong>CONFIRMAR MIS DATOS</strong> a <a href="mailto:angel@angelanderson.com?subject=CONFIRMAR%20MIS%20DATOS" style="color:#0f766e;text-decoration:underline">angel@angelanderson.com</a> y lo sellamos con tu nombre.`
       : `Esta ficha viene del registro público y <strong>todavía no la ha verificado un humano</strong>. Si conoces el negocio, corrígenos.`;
 
   // Un solo enlace lateral, el mas relevante. Los proveedores con NPI viven en el Registro

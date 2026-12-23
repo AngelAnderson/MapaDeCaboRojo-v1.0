@@ -41,7 +41,6 @@
     '  .mdc-pill { background: rgba(13,148,136,.25); color: #5eead4; }',
     '  .mdc-badge-open { background: #14532d; color: #86efac; }',
     '  .mdc-badge-closed { background: #450a0a; color: #fca5a5; }',
-    '  .mdc-btn-veci { background: #0f172a; color: #5eead4; border-color: #0d9488; }',
     '}',
 
     /* Photo / gradient header */
@@ -146,11 +145,6 @@
     '  background: #0d9488;',
     '  color: #ffffff;',
     '}',
-    '.mdc-btn-veci {',
-    '  background: #f8fafc;',
-    '  color: #0d9488;',
-    '  border-color: #0d9488;',
-    '}',
 
     /* Footer */
     '.mdc-footer {',
@@ -189,7 +183,6 @@
   var ICON_PHONE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.4 2 2 0 0 1 3.6 2.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.91-.9a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
   var ICON_PIN   = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
   var ICON_MAP   = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>';
-  var ICON_MSG   = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
   var ICON_BIZ   = '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>';
 
   /* ─── DOM helpers ─── */
@@ -248,7 +241,6 @@
     var oh       = biz.opening_hours || biz.horario || null;
     var status   = getOpenStatus(oh);
     var detailURL = BASE_URL + '/negocio/' + encodeURIComponent(slug);
-    var veciSMS   = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent||'') ? 'sms:+17874177711?&body=' + encodeURIComponent(name) : 'https://wa.me/17874177711?text=' + encodeURIComponent(name); // 5 oct 2026: SMS en el celular
 
     var card = el('div', 'mdc-card');
     card.setAttribute('role', 'article');
@@ -332,12 +324,6 @@
     mapBtn.appendChild(document.createTextNode(' Ver en el mapa'));
     actions.appendChild(mapBtn);
 
-    var veciBtn = document.createElement('a');
-    veciBtn.className = 'mdc-btn mdc-btn-veci';
-    veciBtn.href = veciSMS; // sms: URI — name is encodeURIComponent'd
-    veciBtn.appendChild(svgNode(ICON_MSG)); // static SVG
-    veciBtn.appendChild(document.createTextNode(' Pregunta a El Veci'));
-    actions.appendChild(veciBtn);
 
     body.appendChild(actions);
     card.appendChild(body);

@@ -13,7 +13,6 @@ import PlaceCardSponsorBadge from './PlaceCardSponsorBadge';
 import AudienceToggle from './AudienceToggle';
 import { isFresh } from '../utils/freshness';
 import { AudienceMode, sortCategoriesByAudience } from '../utils/audience';
-import { veciHref } from '../utils/veciLink';
 
 interface ExplorerSheetProps {
   places: Place[];
@@ -299,7 +298,7 @@ const ExplorerSheet: React.FC<ExplorerSheetProps> = ({
                 <p className="text-base font-bold text-ink-muted">{t('no_results')}</p>
                 {searchText && (
                   <p className="text-xs text-ink-muted max-w-xs">
-                    Si "{searchText}" debería existir en Cabo Rojo y no está, pregúntale al Veci. Cada búsqueda fallida es data para mejorar el mapa.
+                    Si "{searchText}" debería existir en Cabo Rojo y no está, pregúntale al buscador. Cada búsqueda fallida es data para mejorar el mapa.
                   </p>
                 )}
                 <div className="flex flex-col sm:flex-row gap-2 items-center">
@@ -308,17 +307,8 @@ const ExplorerSheet: React.FC<ExplorerSheetProps> = ({
                       className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold px-5 py-3 rounded-full shadow-lg shadow-emerald-500/30 transition-all active:scale-95"
                   >
                       <i className="fa-solid fa-comments"></i>
-                      Pregúntale a El Veci aquí
+                      Pregúntale al buscador aquí
                   </button>
-                  <a
-                    href={veciHref(searchText || 'Hola Veci')}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 bg-white dark:bg-slate-700 border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 text-sm font-bold px-5 py-3 rounded-full shadow-sm transition-all active:scale-95 hover:bg-emerald-50 dark:hover:bg-slate-600"
-                  >
-                    <i className="fa-brands fa-whatsapp"></i>
-                    Textea al *7711
-                  </a>
                 </div>
             </div>
         ) : viewMode === 'grid' ? (

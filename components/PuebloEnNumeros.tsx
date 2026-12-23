@@ -119,7 +119,7 @@ const PuebloEnNumeros: React.FC<Props> = ({ places, onClose }) => {
   // es "cuántos vecinos pidieron algo y no hubo quién contestara".
   const demandaTile = {
     label: 'Lo que busca el pueblo',
-    sub: 'búsquedas reales al *7711, con huecos y sin respuesta',
+    sub: 'búsquedas reales por texto, con huecos y sin respuesta',
     icon: 'magnifying-glass-chart',
     color: 'from-red-500 to-orange-500',
     href: '/demanda',
