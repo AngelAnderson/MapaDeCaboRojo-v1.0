@@ -22737,7 +22737,7 @@ ${renderPromesometroRows(PROMESAS_CABOROJO)}
     <div class="text-2xl">🐕</div>
     <div class="font-bold text-slate-900 mt-1">Animales realengos en la calle</div>
     <div class="text-sm text-slate-600 mt-1">No es culpa del perro. Es de quien lo suelta. La solución de fondo es esterilizar.</div>
-    <div class="mt-2 text-xs bg-teal-50 border border-teal-200 rounded p-2"><strong>Reporta a:</strong> el municipio · <a href="tel:7878511025">787-851-1025</a> · o pregúntale al Veci quién esteriliza</div>
+    <div class="mt-2 text-xs bg-teal-50 border border-teal-200 rounded p-2"><strong>Reporta a:</strong> el municipio · <a href="tel:7878511025">787-851-1025</a></div>
   </div>
   <div class="bg-white border border-slate-200 rounded-lg p-4">
     <div class="text-2xl">🗑️</div>
