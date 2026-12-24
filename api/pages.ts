@@ -1611,7 +1611,7 @@ async function handle_turismo(req: any, res: any) {
 
     <!-- WHY SECTION -->
     <h2 style="font-size:1.75rem;font-weight:700;text-align:center;margin-bottom:12px;">¿Para qué sirve esto?</h2>
-    <p style="text-align:center;color:#64748b;margin-bottom:40px;max-width:600px;margin-left:auto;margin-right:auto;">Miles de personas textean "playa", "pizza", "tour" al bot de Cabo Rojo todos los días. Esos datos son oro para planificar tu negocio o destino.</p>
+    <p style="text-align:center;color:#64748b;margin-bottom:40px;max-width:600px;margin-left:auto;margin-right:auto;">La gente busca "playa", "pizza" y "tour" en Cabo Rojo todos los días. Esos datos son oro para planificar tu negocio o destino.</p>
 
     <table style="width:100%;border-collapse:collapse;margin-bottom:48px;">
       <tr>
@@ -5667,7 +5667,7 @@ a{color:inherit}
         <div style="font-size:13px;color:#94a3b8;margin-top:4px;line-height:1.5;">${n}</div>
       </div>`).join('')}
     </div>
-    <p style="font-size:12px;color:#64748b;margin-top:12px;">Nadie textea al bot pidiendo "compounding". Estos huecos se ven a mano, mirando el pueblo. Por eso ningún directorio genérico los tiene.</p>
+    <p style="font-size:12px;color:#64748b;margin-top:12px;">Nadie pide "compounding" por texto. Estos huecos se ven a mano, mirando el pueblo. Por eso ningún directorio genérico los tiene.</p>
   </div>
 
   <!-- CAPA 3 · PRODUCTOS E IDENTIDAD (curado, visto a mano) -->

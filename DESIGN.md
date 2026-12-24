@@ -87,10 +87,10 @@ Use them only to say "what kind of place", never as UI accents.
 - **Footer:** the promise ("Cada ficha de aquí la verificó una persona..."), data timestamp, link row, "Verificado a mano, uno por uno, desde Cabo Rojo."
 
 ## Copy rules inside the design
-Spanish first, abuelita-friendly. "El Veci", never bot or AI. CTA phone **787-417-7711**. Numbers in digits with a date ("Datos al 17 de septiembre a las 10:22 p. m."). "Verificado" only where a person verified it (`procedenciaSello()` is the single source). Verification badge is free; La Vitrina buys prominence, never verification. No public prices.
+Spanish first, abuelita-friendly. **Since 2026-12-23 neither El Veci nor 787-417-7711 appears on these 3 sites** (Angel: "quita el Veci y el número... Todo"): not in text, titles, descriptions, JSON-LD, share images or `llms.txt`. Corrections go through the "Avísanos" form or the email. `scripts/smoke.mjs` fails if either comes back. Numbers in digits with a date ("Datos al 17 de septiembre a las 10:22 p. m."). "Verificado" only where a person verified it (`procedenciaSello()` is the single source). Verification badge is free; La Vitrina buys prominence, never verification. No public prices.
 
 ## Debt (verified 2026-09-17, fix in this order)
-1. **Coral button fails contrast (2.80:1).** `.btn{background:var(--coral)}` with white text. Fix: button background `#c2410c` (5.18:1), keep `--coral` for borders and hovers. It is the rescue button on an empty search ("escríbele al Veci"). **FIXED 2026-09-18 (`fe15195`)** via `--coral-ink`.
+1. **Coral button fails contrast (2.80:1).** `.btn{background:var(--coral)}` with white text. Fix: button background `#c2410c` (5.18:1), keep `--coral` for borders and hovers. It is the rescue button on an empty search. **FIXED 2026-09-18 (`fe15195`)** via `--coral-ink`.
 2. **`--ink-mut` used as readable text (2.40:1)** in the timestamp and footer lines. Fix: `#78716c` (4.56:1) for text; keep `#a8a29e` for placeholders only. **FIXED 2026-09-18** via `--ink-cap`.
 3. **White chips on teal (3.74:1)** at 14.4px bold. **FIXED 2026-09-18:** header gradient now `#0f766e → #115e59` (white text 5.47:1+), nothing under 15px on the portada.
 4. **`theme-color` in `index.html` is `#374C8A`** (a blue that exists nowhere in the system). **FIXED 2026-09-18.** (The portada already had `#0d9488`; the blue was the app shell.)

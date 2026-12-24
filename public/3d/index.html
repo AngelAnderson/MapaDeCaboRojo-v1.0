@@ -689,7 +689,7 @@ sEl.addEventListener('input',()=>{
   }).join('') : `<div class="res" id="ask-veci" style="color:#2dd4bf;font-weight:700">💬 Pregúntale al buscador aquí mismo →</div>`;
   rEl.style.display='block';
 });
-// Enter = ask the real Veci engine (same brain as *7711 — synonyms, sponsors, curación)
+// Enter = pregunta al motor de búsqueda
 sEl.addEventListener('keydown',e=>{ if(e.key==='Enter'&&sEl.value.trim().length>=2){e.preventDefault();askVeci(sEl.value.trim());} });
 async function askVeci(q){
   try{if(typeof gtag==='function')gtag('event','veci_ask',{search_term:q});}catch(_){}

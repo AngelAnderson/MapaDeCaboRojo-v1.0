@@ -55,7 +55,6 @@ const supabase = createClient(
 )
 
 const SITE_URL = 'https://www.mapadecaborojo.com'
-const PHONE_CTA = '787-417-7711'
 // 17 nov 2026: los correos ya no salen directo a Resend. La RESEND_API_KEY de este proyecto de
 // Vercel no era una llave de la cuenta (401 desde el 10 nov; el formulario "¿Es tu perfil?" llevaba
 // 7 días sin avisar a nadie). Pasan por la función `correo-relay` de Supabase, que tiene la llave
@@ -741,7 +740,7 @@ function handleMision(_req: any, res: any) {
   </div>
   <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
     <div class="text-xs font-bold text-blue-700 uppercase tracking-wide mb-2">¿Qué hago con esto?</div>
-    <p class="text-sm text-slate-700 leading-snug">Mira el mapa <a href="/" class="text-blue-700 underline font-semibold">aquí</a> antes de dar vueltas. O textea al <strong>${PHONE_CTA}</strong>. Si tienes negocio, reclama tu perfil gratis.</p>
+    <p class="text-sm text-slate-700 leading-snug">Mira el mapa <a href="/" class="text-blue-700 underline font-semibold">aquí</a> antes de dar vueltas. Si tienes negocio, reclama tu perfil gratis.</p>
   </div>
 </div>
 
@@ -1175,7 +1174,7 @@ async function handleTransparencia(_req: any, res: any) {
   const failBanner = metricsFailed
     ? `<div class="bg-amber-50 border-l-4 border-amber-400 p-4 my-4 rounded-r-lg">
   <p class="font-semibold text-amber-900">⚠️ Los números no están actualizando ahora mismo.</p>
-  <p class="text-sm text-amber-800 mt-1">El sistema que mide está temporal con problema. La página se queda visible (la verdad es que falló — no la escondemos). Vuelve en 10-15 minutos. Si persiste, textea al <strong>${PHONE_CTA}</strong>.</p>
+  <p class="text-sm text-amber-800 mt-1">El sistema que mide está temporal con problema. La página se queda visible (la verdad es que falló — no la escondemos). Vuelve en 10-15 minutos.</p>
 </div>`
     : ''
 
@@ -1207,7 +1206,7 @@ ${failBanner}
 
 <p class="text-sm text-slate-600 mt-3"><strong>¿Por qué tantos sin verificar?</strong> El directorio lleva 5+ años creciendo con data inicial recopilada automática. La verificación humana uno por uno empezó como prioridad en mayo 2026.</p>
 
-<p class="text-sm text-slate-600 mt-2"><strong>¿Qué hago si veo uno "nunca verificado"?</strong> Textea al <strong>${PHONE_CTA}</strong> y dile <code>MEMORIA: [negocio] sigue abierto</code> — eso lo entra al queue de verificación.</p>
+<p class="text-sm text-slate-600 mt-2"><strong>¿Qué hago si veo uno "nunca verificado"?</strong> Usa el formulario al final de la página de ese negocio y dinos si sigue abierto.</p>
 
 <h2>📍 Esta semana</h2>
 <table>
@@ -1349,7 +1348,7 @@ function handleEquipo(_req: any, res: any) {
 <h3 class="font-bold">¿Eres alcalde / periodista / dev que quiere replicar este modelo?</h3>
 <p class="mt-2"><strong>Escríbeme:</strong> angel@angelanderson.com</p>
 <p class="mt-2"><strong>Si tienes un negocio en Cabo Rojo:</strong> Reclama tu perfil gratis en la página de tu negocio.</p>
-<p class="mt-2"><strong>Si solo necesitas información:</strong> Textea al <strong>${PHONE_CTA}</strong>.</p>
+<p class="mt-2"><strong>Si solo necesitas información:</strong> <a href="/facil" class="text-teal-600 underline font-semibold">Búscalo Fácil</a>.</p>
 </div>
 `
 
@@ -1474,7 +1473,7 @@ function handleVision(_req: any, res: any) {
 <ul class="mt-2 list-none pl-0">
 <li><strong>Alcalde / periodista / dev:</strong> angel@angelanderson.com</li>
 <li><strong>Dueño de negocio en CR:</strong> reclama tu perfil (gratis)</li>
-<li><strong>Necesitas información:</strong> Textea al <strong>${PHONE_CTA}</strong></li>
+<li><strong>Necesitas información:</strong> <a href="/facil" class="text-teal-600 underline font-semibold">Búscalo Fácil</a></li>
 </ul>
 </div>
 `
@@ -1760,7 +1759,7 @@ function handlePonTuNegocio(_req: any, res: any) {
   </div>
   <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
     <div class="text-xs font-bold text-blue-700 uppercase tracking-wide mb-2">¿Qué hago con esto?</div>
-    <p class="text-sm text-slate-700 leading-snug">Textea <strong>NEGOCIO</strong> al <strong>${PHONE_CTA}</strong> con tu nombre + categoría. Te entramos al directorio. El badge "verificado" es gratis.</p>
+    <p class="text-sm text-slate-700 leading-snug">Escribe a <a href="mailto:angel@angelanderson.com?subject=Pon%20mi%20negocio%20en%20el%20mapa" class="text-blue-700 underline font-semibold">angel@angelanderson.com</a> con tu nombre, lo que haces y tu teléfono. Te entramos al directorio. El badge "verificado" es gratis.</p>
   </div>
 </div>
 
@@ -2134,7 +2133,7 @@ ${topTrends.map(t => `
 </table>
 
 <h2>💡 Cómo se convierte demanda en oportunidad</h2>
-<p>Cada vez que alguien busca algo en el directorio o textea al bot y NO encuentra resultado — eso es <strong>señal pre-supply</strong>. Demanda sin oferta visible.</p>
+<p>Cada vez que alguien busca algo en el directorio o pregunta por texto y NO encuentra resultado — eso es <strong>señal pre-supply</strong>. Demanda sin oferta visible.</p>
 
 <p>Si esa categoría se repite (10+ búsquedas / mes con 0-2 negocios listed), aparece con bandera 🔥 en <a href="/pueblo-en-numeros" class="text-teal-600 hover:underline font-semibold">la tabla del pueblo</a>. Eso quiere decir: <strong>el pueblo te necesita.</strong></p>
 
@@ -4134,7 +4133,7 @@ function handleAcceso(_req: any, res: any) {
 
 <div class="not-prose border border-dashed border-slate-300 rounded-2xl p-5 mt-4 bg-slate-50">
   <div class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Próximamente</div>
-  <p class="text-sm text-slate-600">Ginecólogos · Gastroenterólogos · Dermatólogos · Urólogos. Cada uno con su reporte verificado. ¿Cuál te urge? Escríbele <strong>SALUD</strong> al ${PHONE_CTA}.</p>
+  <p class="text-sm text-slate-600">Ginecólogos · Gastroenterólogos · Dermatólogos · Urólogos. Cada uno con su reporte verificado.</p>
 </div>
 
 <h2>Cómo lo medimos</h2>
@@ -5900,12 +5899,12 @@ ${btn('/registro', 'Otra especialidad u otra región', 'bg-white border-2 border
 </div>
 
 <h2 class="font-display">Si tu oficina está cogiendo pacientes nuevos, dilo. Te ponemos al frente.</h2>
-<p class="text-[17px]">Los vecinos nos preguntan todos los días: «no contesta, ¿tienen otro?». Si tu oficina contesta y está cogiendo pacientes, eso es exactamente lo que ellos quieren saber. Confirmarlo es gratis: busca tu ficha y toca el botón «¿Es tu perfil?».</p>
+<p class="text-[17px]">Los vecinos nos preguntan todos los días: “no contesta, ¿tienen otro?”. Si tu oficina contesta y está cogiendo pacientes, eso es exactamente lo que ellos quieren saber. Confirmarlo es gratis: busca tu ficha y toca el botón “¿Es tu perfil?”.</p>
 <div class="not-prose flex flex-col gap-3 my-4">
 ${btn('/registro', '🩺 Buscar mi ficha')}
 ${btn('/tu-ficha', 'Qué controlas tú en tu ficha', 'bg-white border-2 border-teal-700 text-teal-800 hover:bg-teal-50')}
 </div>
-<p class="text-[17px]">Lo que confirmes sale en tu ficha y en <a href="/los-que-si">Los que sí</a> con la fecha. A los 90 días vuelve a «sin confirmar», porque esto cambia. <strong>Nadie paga por aparecer ni por salir primero.</strong></p>
+<p class="text-[17px]">Lo que confirmes sale en tu ficha y en <a href="/los-que-si">Los que sí</a> con la fecha. A los 90 días vuelve a “sin confirmar”, porque esto cambia. <strong>Nadie paga por aparecer ni por salir primero.</strong></p>
 
 <h2 class="font-display">Cuéntame cómo te fue</h2>
 <p class="text-[17px]">Cada llamada que nos cuentas le ahorra la misma llamada al próximo vecino. Si ya llamaste a 2, 3 o 6 oficinas, dinos cuáles contestaron.</p>
@@ -13799,7 +13798,7 @@ async function handleRecibo(req: any, res: any) {
   try {
     const r1 = await supabase.from('recibo_cero').select('capa,medida,valor,fuente'); hoy = r1.data || []
     const r2 = await supabase.from('recibo_snapshots').select('medida,valor,dia').lte('dia', new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10)).order('dia', { ascending: false }).limit(60); hace7 = r2.data || []
-    // Contador 50K (23 sep 2026): personas únicas que reportaron algo (QUITA/RETO al 7711, "sí" al Veci).
+    // Contador 50K (23 sep 2026): personas únicas que reportaron algo (QUITA/RETO por texto, o un "sí").
     // Vive en vidas_ayudadas; 1 persona = 1 aunque llame 3 veces. Nunca views ni proyecciones.
     const r3 = await supabase.from('recibo_cero_contador').select('capa,medida,valor,fuente'); hoy = hoy.concat(r3.data || [])
   } catch { /* página vive vacía */ }

@@ -680,17 +680,17 @@ export default async function handler(req: any, res: any) {
       const headerEn = '💳 Insurance plans accepted';
       const updatedEs = plans?.updated_at ? `<p style="font-size:1rem;color:#475569;margin-top:0.5rem;">Actualizado: ${esc(String(plans.updated_at))} · siempre confirma con tu plan antes de la cita.</p>` : '';
       const updatedEn = plans?.updated_at ? `<p style="font-size:1rem;color:#475569;margin-top:0.5rem;">Updated: ${esc(String(plans.updated_at))} · always confirm with your insurance before your appointment.</p>` : '';
-      const noteEs = '<p style="font-size:1rem;color:#475569;margin-top:0.75rem;">Los datos vienen de la práctica. Si ves algo desactualizado, usa <a href="#cb-root" onclick="var b=document.getElementById(\'cb-open\');if(b){b.click();return false;}">«Avísanos»</a> al final de la página.</p>';
-      const noteEn = '<p style="font-size:1rem;color:#475569;margin-top:0.75rem;">Data provided by the practice. See something outdated? Use <a href="#cb-root" onclick="var b=document.getElementById(\'cb-open\');if(b){b.click();return false;}">«Avísanos»</a> at the bottom of the page.</p>';
+      const noteEs = '<p style="font-size:1rem;color:#475569;margin-top:0.75rem;">Los datos vienen de la práctica. Si ves algo desactualizado, usa <a href="#cb-root" onclick="var b=document.getElementById(\'cb-open\');if(b){b.click();return false;}">“Avísanos”</a> al final de la página.</p>';
+      const noteEn = '<p style="font-size:1rem;color:#475569;margin-top:0.75rem;">Data provided by the practice. See something outdated? Use <a href="#cb-root" onclick="var b=document.getElementById(\'cb-open\');if(b){b.click();return false;}">“Avísanos”</a> at the bottom of the page.</p>';
       const emptyEs = `
         <p style="color:#475569;font-size:1rem;margin-bottom:0.75rem;">Aún no tenemos los planes médicos confirmados de ${placeName}.</p>
         <div style="background:#fef3c7;border-left:3px solid #f59e0b;padding:0.75rem 1rem;border-radius:6px;font-size:1rem;color:#78350f;">
-          <strong>¿Eres dueño o trabajas aquí?</strong> Usa <a href="#cb-root" onclick="var b=document.getElementById('cb-open');if(b){b.click();return false;}">«Avísanos»</a> al final de la página para decirnos los planes que aceptan y lo actualizamos. Pacientes con tu plan te encuentran primero.
+          <strong>¿Eres dueño o trabajas aquí?</strong> Usa <a href="#cb-root" onclick="var b=document.getElementById('cb-open');if(b){b.click();return false;}">“Avísanos”</a> al final de la página para decirnos los planes que aceptan y lo actualizamos. Pacientes con tu plan te encuentran primero.
         </div>`;
       const emptyEn = `
         <p style="color:#475569;font-size:1rem;margin-bottom:0.75rem;">We don't yet have confirmed insurance data for ${placeName}.</p>
         <div style="background:#fef3c7;border-left:3px solid #f59e0b;padding:0.75rem 1rem;border-radius:6px;font-size:1rem;color:#78350f;">
-          <strong>Are you the owner or staff?</strong> Use <a href="#cb-root" onclick="var b=document.getElementById('cb-open');if(b){b.click();return false;}">«Avísanos»</a> at the bottom of the page to tell us the plans you accept and we update it. Patients with your insurance find you first.
+          <strong>Are you the owner or staff?</strong> Use <a href="#cb-root" onclick="var b=document.getElementById('cb-open');if(b){b.click();return false;}">“Avísanos”</a> at the bottom of the page to tell us the plans you accept and we update it. Patients with your insurance find you first.
         </div>`;
       const table = hasData ? `
         <table style="width:100%;border-collapse:collapse;margin-top:0.5rem;">

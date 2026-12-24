@@ -127,8 +127,6 @@ function cleanAnswer(s: string): string {
     .trim();
 }
 
-const WA = (text: string) => `https://wa.me/17874177711?text=${encodeURIComponent(text)}`;
-
 function shell(inner: string, opts: { noindex?: boolean; title: string; desc: string }): string {
   return `<!DOCTYPE html><html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -190,16 +188,12 @@ function result(name: string, cat: string, r: Check): string {
     ? `<div class="card">
         <p class="verdict yes">✅ La IA sí te nombra.</p>
         <p style="margin:0;color:var(--sub)">Cuando alguien pregunta por <strong>${escapeHTML(cat)}</strong> en Cabo Rojo, la IA menciona a <strong>${escapeHTML(name)}</strong>. Bien. La próxima pregunta: ¿sales de primero, o de tercero? Aparecer no es lo mismo que ganar.</p>
-        <div class="snippet">${snippet}</div>
-        <a class="cta wa" href="${WA(`Vi que la IA sí me nombra pa' ${cat}. Quiero salir de primero. ¿Cómo?`)}">Quiero salir de primero →</a>
-      </div>`
+        <div class="snippet">${snippet}</div>      </div>`
     : `<div class="card">
         <p class="verdict no">❌ La IA no te conoce.</p>
         <p style="margin:0;color:var(--sub)">Cuando alguien le pregunta a la IA por <strong>${escapeHTML(cat)}</strong> en Cabo Rojo, <strong>${escapeHTML(name)}</strong> no aparece. Recomienda a otros. Esto es lo que contestó:</p>
         <div class="snippet">${snippet}</div>
-        <p style="margin:0 0 8px;font-weight:600">Si no te ven, no te compran.</p>
-        <a class="cta wa" href="${WA(`Vi que la IA no me encuentra pa' ${cat} en Cabo Rojo. Quiero que me consiga. ¿Qué hago?`)}">Quiero que la IA me encuentre →</a>
-        <a class="cta" href="https://www.mapadecaborojo.com/pon-tu-negocio-en-el-mapa">Cómo funciona el índice verificado →</a>
+        <p style="margin:0 0 8px;font-weight:600">Si no te ven, no te compran.</p>        <a class="cta" href="https://www.mapadecaborojo.com/pon-tu-negocio-en-el-mapa">Cómo funciona el índice verificado →</a>
       </div>`;
   return shell(`
     <div class="bar"></div>
@@ -207,7 +201,7 @@ function result(name: string, cat: string, r: Check): string {
     <p class="lede">Le preguntamos a la IA: <em>"${escapeHTML(cat)} en Cabo Rojo"</em>.</p>
     ${block}
     <a class="cta" style="background:#fff;color:var(--teal-d);border:1px solid var(--line)" href="/ia">← Probar otro negocio</a>
-    <p class="muted">Hecho con IA + búsqueda web en vivo. Es una foto del momento; la respuesta puede variar. Lo que no varía: quien está en el índice verificado del Veci aparece cuando lo buscan. — <a href="https://www.mapadecaborojo.com">MapaDeCaboRojo.com</a></p>
+    <p class="muted">Hecho con IA + búsqueda web en vivo. Es una foto del momento; la respuesta puede variar. Lo que no varía: quien está en el índice verificado aparece cuando lo buscan. — <a href="https://www.mapadecaborojo.com">MapaDeCaboRojo.com</a></p>
   `, { noindex: true, title: `${r.cited ? "✅" : "❌"} ${name} · ¿Te conoce la IA?`, desc: "Chequeo de visibilidad en IA para negocios de Cabo Rojo." });
 }
 

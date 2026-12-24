@@ -266,7 +266,7 @@ async function runVibe(res: any) {
 
       if (gData.status === 'OK' && gData.result.reviews) {
         const reviewsText = gData.result.reviews.slice(0, 5).map((r: any) => `"${r.text}"`).join('\n');
-        const prompt = `Act as "El Veci". Summarize the VIBE of "${place.name}" based on reviews: ${reviewsText}. Max 15 words. Puerto Rican Spanish. Be honest.`;
+        const prompt = `Summarize the VIBE of "${place.name}" based on reviews: ${reviewsText}. Max 15 words. Puerto Rican Spanish. Be honest.`;
 
         const aiResponse = await ai.models.generateContent({
           model: 'gemini-2.5-flash',
@@ -638,7 +638,7 @@ const RUTAS_CONOCIDAS: Record<string, string> = {
 };
 // Marca del SPA: si una ruta de PRSF devuelve 200 pero sirve esto, es soft-404 con el sitio
 // equivocado. Ese fue el modo de fallo silencioso de /cuatro-economias antes del rewrite.
-const SPA_MARK = 'El Veci — El Copiloto del Pueblo';
+const SPA_MARK = 'Mapa de Cabo Rojo — El Copiloto del Pueblo';
 // Respaldo si BUSCAR_INDEX no carga. Se desincroniza con el tiempo: el email lo dice
 // cuando se usa, para que se note en vez de fingir cobertura completa.
 const RUTAS_RESPALDO = ['/agua','/basura','/costo-de-vida','/cuatro-economias','/cupon','/exposicion-ai','/historial','/investigacion','/luz','/no-se-mide','/prediccion','/promesas','/recuperacion','/retiro','/rompelo','/sigue-el-dinero','/trabajo'];

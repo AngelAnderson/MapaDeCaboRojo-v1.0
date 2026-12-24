@@ -967,7 +967,7 @@ export default async function handler(req: any, res: any) {
       ${farmaciaTarde.length ? `<p style="margin:0 0 0.25rem;"><strong>Cierran más tarde entre semana:</strong> ${farmaciaTarde.map((f: any) => `${farmaciaLink(f)} (${esc(f.h)})`).join(' · ')}</p>` : ''}
       ${farmaciaDelivery.length ? `<p style="margin:0 0 0.25rem;"><strong>Con delivery:</strong> ${farmaciaDelivery.map((f: any) => farmaciaLink({ name: f.name, slug: f.slug || f.id })).join(' · ')}</p>` : ''}
       <p style="margin:0.35rem 0 0.25rem;"><strong>Pa' la nevera:</strong> <a href="${baseUrl}/nevera" style="color:#0f766e;font-weight:600;">los números que resuelven en Cabo Rojo</a>, con fecha de verificación y PDF gratis.</p>
-      <p style="margin:0.35rem 0 0;font-size:1rem;color:#475569;">Horarios según lo que cada farmacia publica. Si encuentras uno cambiado, usa <a href="#cb-root" onclick="var b=document.getElementById('cb-open');if(b){b.click();return false;}" style="color:#0f766e;">«Avísanos»</a> al final de la página y lo corregimos.</p>
+      <p style="margin:0.35rem 0 0;font-size:1rem;color:#475569;">Horarios según lo que cada farmacia publica. Si encuentras uno cambiado, usa <a href="#cb-root" onclick="var b=document.getElementById('cb-open');if(b){b.click();return false;}" style="color:#0f766e;">“Avísanos”</a> al final de la página y lo corregimos.</p>
     </div>` : '';
 
   // Resolve capture-category key + singular noun for FAQ + urgency banner
@@ -1058,7 +1058,7 @@ export default async function handler(req: any, res: any) {
   }
 
   const cardsHtml = filtered.length === 0
-    ? `<p style="color:var(--piedra-honda);text-align:center;padding:3rem 1rem;">Todavía no tenemos negocios en esta categoría. Si conoces uno, usa <a href="#cb-root" onclick="var b=document.getElementById('cb-open');if(b){b.click();return false;}">«Avísanos»</a> al final de la página.</p>`
+    ? `<p style="color:var(--piedra-honda);text-align:center;padding:3rem 1rem;">Todavía no tenemos negocios en esta categoría. Si conoces uno, usa <a href="#cb-root" onclick="var b=document.getElementById('cb-open');if(b){b.click();return false;}">“Avísanos”</a> al final de la página.</p>`
     : filtered.map((p: any) => {
         const slug = p.slug || p.id;
         const rc = Number(p.google_review_count) || 0;

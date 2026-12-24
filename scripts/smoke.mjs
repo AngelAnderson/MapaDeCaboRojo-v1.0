@@ -281,6 +281,45 @@ async function capaHttp() {
     check('el sitemap no trae /api/feed, /api/feed.json, /llms.txt ni /llms-full.txt',
           malos.length === 0, `trae: ${malos.join(', ')}`);
   }
+  await sinVeciNiNumero();
+}
+
+// 23 dic 2026 (Angel: "quita el Veci y el 787-417-7711 del Mapa y del Registro… Todo"):
+// 1 página de cada plantilla de los 2 mapas de sitio, más las que no salen en ellos. Mira el
+// HTML entero: texto, título, descripción, JSON-LD y etiquetas de compartir. Antes: 78 de 79.
+const VECI = /\bVeci\b|417[-. ·)]*7711|\*7711/;
+async function sinVeciNiNumero() {
+  console.log('\nSin El Veci ni el 7711');
+  const REG = 'https://registromedicopr.com', PSF = 'https://puertoricosinfiltros.com';
+  const urls = [BASE, REG, PSF].flatMap(h => ['/', '/llms.txt', '/robots.txt'].map(r => h + r))
+    .concat(['/3d', '/clasico', '/privacidad', '/nevera', '/facil', '/ia', '/llms-full.txt'].map(r => BASE + r))
+    .concat(['/privacidad', '/remover', '/telefonos-muertos', '/demanda'].map(r => REG + r));
+  for (const host of [BASE, REG]) {
+    const sm = await fetch(sinCache(host + '/sitemap.xml')).then(r => r.text()).catch(() => '');
+    const plantillas = new Map();
+    for (const [, u] of sm.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+      const p = new URL(u).pathname.split('/').filter(Boolean);
+      const k = `${p[0] || ''}#${p.length}`;
+      if (!plantillas.has(k)) plantillas.set(k, u);
+    }
+    check(`el mapa de sitio de ${host.replace(/https?:\/\//, '')} trae plantillas (${plantillas.size})`, plantillas.size > 10);
+    urls.push(...plantillas.values());
+  }
+  const con = [], caidas = [];
+  const cola = [...new Set(urls)];
+  const total = cola.length;
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    for (let u; (u = cola.shift());) {
+      try {
+        const r = await fetch(sinCache(u), { signal: AbortSignal.timeout(30000) });
+        const m = (await r.text()).match(VECI);
+        if (r.status >= 500) caidas.push(`${u} dio ${r.status}`);
+        else if (m) con.push(`${u} ("${m[0]}")`);
+      } catch (e) { caidas.push(`${u}: ${e.message}`); }
+    }
+  }));
+  check(`0 de ${total} páginas nombran a El Veci o el 7711`, con.length === 0, `${con.length}: ${con.slice(0, 8).join(' · ')}`);
+  check('todas esas páginas respondieron', caidas.length === 0, caidas.slice(0, 5).join(' · '));
 }
 
 // ── Capa 2: el mapa, en un navegador de verdad. ──────────────────────────────
