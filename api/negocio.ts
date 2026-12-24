@@ -6,6 +6,8 @@ import { bloqueProcedencia, paginaLd, ldScript, CATEGORIA_ENLACE_ES, procedencia
 import { slugVivoPara } from './_lib/redirect-archivada.js';
 import { fueRemovidoAPeticion, responderRemovidoNegocio } from './_lib/removido.js';
 import { rutaDeRecord } from './_lib/rutas-salud.js';
+import { etiquetaSub, agrupaHorario, parrafos } from './_lib/etiquetas.js';
+import { salaDe, salaHtml, SALA_CSS, SALA_LETRA } from './_lib/sala-emergencias.js';
 
 const supabase = createClient(
   process.env.VITE_SUPABASE_URL || '',
@@ -79,39 +81,38 @@ function esSiempreAbierto(opening_hours: any): boolean {
   return t === 'always_open' || t === '24_7' || opening_hours?.always_open === true;
 }
 
-function formatHours(opening_hours: any): string {
-  if (!opening_hours) return 'No disponible';
-  if (opening_hours.note) return esc(opening_hours.note);
-  if (esSiempreAbierto(opening_hours)) return 'Abierto 24 horas';
+// 24-dic-2026: los días iguales se juntan ("Lunes a viernes: 8 AM a 5 PM"). Devuelve líneas ya
+// escapadas; vacío = no se sabe.
+function formatHours(opening_hours: any): string[] {
+  if (!opening_hours) return [];
+  if (opening_hours.note) return [esc(opening_hours.note)];
+  if (esSiempreAbierto(opening_hours)) return ['Abierto 24 horas'];
   const norm = normalizeHours(opening_hours);
-  if (!norm) return 'No disponible';
-  // Monday first: a Puerto Rican reads the week starting Monday, not Sunday.
-  const order = [1, 2, 3, 4, 5, 6, 0];
-  const days = order
-    .filter((i) => norm[i])
-    .map((i) => `${DAY_ES[i]}: ${esc(norm[i].open)} – ${esc(norm[i].close)}`);
-  return days.length > 0 ? days.join(', ') : 'No disponible';
+  if (!norm) return [];
+  const porDia: Record<number, string> = {};
+  for (const [i, h] of Object.entries(norm)) porDia[Number(i)] = `${h.open} – ${h.close}`;
+  const s = opening_hours.structured;
+  if (Array.isArray(s)) for (const v of s) if (v?.isClosed === true && /^[0-6]$/.test(String(v.day)) && !porDia[v.day]) porDia[v.day] = 'cerrado';
+  return agrupaHorario(porDia).map(esc);
 }
 
 // 14-oct-2026: 775 fichas publicadas traen en la columna de texto `hours` el horario de
 // Google como JSON ({"monday": "8:30 AM – 5:00 PM", "saturday": "Closed"}) y la ficha lo
 // imprimía crudo, con llaves y comillas en inglés. Si `hours` es ese JSON, se escribe en
 // español (lunes primero); si no, se respeta el texto libre ("Por cita", "Lun a Vie 8am").
-function horasTexto(hours: string): string {
+function horasTexto(hours: string): string[] {
   const t = hours.trim();
-  if (!t.startsWith('{')) return esc(t);
+  if (!t.startsWith('{')) return t ? [esc(t)] : [];
   let o: Record<string, unknown>;
-  try { o = JSON.parse(t); } catch { return esc(t); }
-  if (!o || typeof o !== 'object') return esc(t);
+  try { o = JSON.parse(t); } catch { return [esc(t)]; }
+  if (!o || typeof o !== 'object') return [esc(t)];
   const porDia: Record<number, string> = {};
   for (const [k, v] of Object.entries(o)) {
     const idx = DAY_INDEX[k.toLowerCase()];
     if (idx === undefined || typeof v !== 'string' || !v.trim()) continue;
-    porDia[idx] = /^closed$/i.test(v.trim()) ? 'cerrado' : /open 24 hours/i.test(v) ? 'abierto 24 horas' : v.trim();
+    porDia[idx] = v.trim();
   }
-  const dias = [1, 2, 3, 4, 5, 6, 0].filter((i) => porDia[i]);
-  if (!dias.length) return 'No disponible';
-  return dias.map((i) => `${DAY_ES[i]}: ${esc(porDia[i])}`).join(', ');
+  return agrupaHorario(porDia).map(esc);
 }
 
 // Cuarentena visible (2026-08-21). El bot ya avisaba al proximo que TEXTEA
@@ -209,7 +210,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   PROJECT: 'Proyecto',
 };
 function categoryLabel(place: any): string {
-  if (place.subcategory) return place.subcategory;
+  if (place.subcategory) return etiquetaSub(place.subcategory);
   const key = (place.category || '').toUpperCase();
   return CATEGORY_LABELS[key] || 'Negocio';
 }
@@ -458,16 +459,17 @@ export default async function handler(req: any, res: any) {
     ? cutAtWord(String(place.seo_description), 158)
     : descCore.length > 158 ? cutAtWord(descCore, 158) : descCore + descTail);
   // Sin foto propia -> tarjeta de marca generada (nombre + categoría), no un default genérico.
-  const ogCard = `${baseUrl}/api/og?t=${encodeURIComponent(place.name)}&k=${encodeURIComponent(place.subcategory || place.category || 'Cabo Rojo')}`;
+  const ogCard = `${baseUrl}/api/og?t=${encodeURIComponent(place.name)}&k=${encodeURIComponent(etiquetaSub(place.subcategory) || place.category || 'Cabo Rojo')}`;
   const image = place.image_url || ogCard;
   // `opening_hours` (jsonb) is the structured source, but many places only carry
   // the free-text `hours` column ("Por cita", "Lun a Vie 8am"). Falling back to it
   // beats printing "No disponible" at a business that told us its schedule.
   const structuredHours = formatHours(place.opening_hours);
-  const hoursText = structuredHours !== 'No disponible'
+  const horasLineas = structuredHours.length
     ? structuredHours
-    : (place.hours ? horasTexto(String(place.hours)) : 'No disponible');
-  const hoursKnown = hoursText !== 'No disponible';
+    : (place.hours ? horasTexto(String(place.hours)) : []);
+  const hoursKnown = horasLineas.length > 0;
+  const hoursText = horasLineas.join('. ');
   const openNow = isOpenNow(place.opening_hours);
   // openNow (computed from hours) wins over the coarse status flag when available
   const isOpen = openNow !== null ? openNow : place.status === 'open';
@@ -476,6 +478,16 @@ export default async function handler(req: any, res: any) {
   const openLabel = openNow === null
     ? (isOpen ? 'Abierto' : 'Cerrado')
     : (openNow ? 'Abierto ahora' : 'Cerrado ahora');
+  // La página vive hasta 24 horas en caché, así que "Abierto ahora" calculado en el servidor
+  // podía salir a las 2 AM. Con horario conocido, el sello se recalcula en el navegador con la
+  // hora de Puerto Rico (UTC-4 todo el año); sin JavaScript queda el del servidor.
+  const normSello = openNow !== null && !esSiempreAbierto(place.opening_hours) ? normalizeHours(place.opening_hours) : null;
+  const horasSello = normSello
+    ? Object.fromEntries(Object.entries(normSello).map(([i, h]) => [i, [to24h(h.open), to24h(h.close)]]))
+    : null;
+  const sello = `<span class="badge ${isOpen ? 'status-open' : 'status-closed'}"${horasSello ? ` id="sello" data-h="${esc(JSON.stringify(horasSello))}"` : ''}>${openLabel}</span>`;
+  const selloScript = horasSello ? `<script>(function(){var s=document.getElementById('sello');if(!s)return;var h=JSON.parse(s.getAttribute('data-h'));function m(t){var p=t.split(':');return p[0]*60+ +p[1]}function v(){var n=new Date(Date.now()-144e5),d=n.getUTCDay(),c=n.getUTCHours()*60+n.getUTCMinutes(),a=false,x=h[d],y=h[(d+6)%7];if(x){var o=m(x[0]),e=m(x[1]);a=e>o?(c>=o&&c<e):c>=o}if(!a&&y&&m(y[1])<=m(y[0]))a=c<m(y[1]);s.textContent=a?'Abierto ahora':'Cerrado ahora';s.className='badge '+(a?'status-open':'status-closed')}v();setInterval(v,6e4)})();</script>` : '';
+  const sala = salaDe(place.slug);
   const parking = formatAmenity(place.amenities, 'parking');
   const petFriendly = formatAmenity(place.amenities, 'pet_friendly');
   const wifi = formatAmenity(place.amenities, 'wifi');
@@ -499,7 +511,7 @@ export default async function handler(req: any, res: any) {
         .or(`category.ilike.${subRaw},category.ilike.${subPlain}`);
       if ((count || 0) >= 3) {
         senalFicha = `<div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1rem;">
-      <p style="margin: 0; color: #134e4a; font-size: 1rem;"><strong>📡 ${count} búsquedas</strong> por texto de ${esc(subRaw)} en los últimos 28 días. <a href="https://www.mapadecaborojo.com/demanda" style="color: #0f766e; font-weight: 600;">Lo que Cabo Rojo está buscando →</a></p>
+      <p style="margin: 0; color: #134e4a; font-size: 1rem;"><strong>📡 ${count} búsquedas</strong> por texto de ${esc(etiquetaSub(subRaw))} en los últimos 28 días. <a href="https://www.mapadecaborojo.com/demanda" style="color: #0f766e; font-weight: 600;">Lo que Cabo Rojo está buscando →</a></p>
     </div>`;
       }
     }
@@ -674,6 +686,7 @@ export default async function handler(req: any, res: any) {
        el patron exacto de "scaled content" que Google marca; el bloque visible se queda. -->
   ${ldScript(paginaLd({ url: pageUrl, nombreNegocio: place.name, fechaIso: place.last_verified_at || place.verified_at, nivel: procedenciaSello(place) }))}
 
+  ${sala ? SALA_LETRA : ''}
   <style>
     /* 29 sep 2026 (orden de Angel): mayores primero. Nada de menos de 16px, contraste 4.5+, botones de 48px o más, teléfono como botón grande. */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -691,6 +704,7 @@ export default async function handler(req: any, res: any) {
     h1 { font-size: 1.75rem; font-weight: 700; color: #0f172a; margin-bottom: 0.5rem; }
     .rating { color: #1e293b; font-size: 1.1rem; font-weight: 600; margin-bottom: 0.75rem; }
     .description { color: #334155; font-size: 1.05rem; }
+    .description + .description { margin-top: 0.75rem; }
     .llamar { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 1rem; min-height: 56px; background: #0f766e; color: #fff; font-size: 1.2rem; font-weight: 700; border-radius: 10px; text-decoration: none; padding: 0.75rem 1rem; }
     .info-card { background: white; border-radius: 12px; padding: 1.25rem 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 1rem; }
     .info-card h2 { font-size: 1.15rem; font-weight: 700; color: #0f766e; margin-bottom: 0.75rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; }
@@ -715,12 +729,18 @@ export default async function handler(req: any, res: any) {
     .map-link a:hover { text-decoration: underline; }
     footer { text-align: center; padding: 1.5rem 0; color: #475569; font-size: 1rem; }
     @media (max-width: 480px) { h1 { font-size: 1.4rem; } .hero-img, .hero-img-placeholder { height: 160px; } }
+    ${sala ? SALA_CSS : ''}
   </style>
 </head>
 <body>
   <div class="container">
     <a class="back" href="${baseUrl}">← Volver al mapa</a>
 
+    ${sala ? salaHtml(sala, {
+      foto: place.image_url || null, sello, direccion: String(place.address || ''),
+      telefono: String(place.phone || '').replace(/\D/g, '').slice(-10), telClick, esc,
+      comoLlegar: place.gmaps_url || `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(String(place.address || ''))}`,
+    }) : `
     <div class="hero">
       ${place.image_url
         ? `<img class="hero-img" src="${esc(place.image_url)}" alt="${esc(place.name)}" loading="lazy">`
@@ -728,11 +748,11 @@ export default async function handler(req: any, res: any) {
       <div class="hero-body">
         <div>
           <span class="badge">${esc(categoryLabel(place))}</span>
-          <span class="badge ${isOpen ? 'status-open' : 'status-closed'}">${openLabel}</span>
+          ${sello}
         </div>
         <h1>${esc(place.name)}</h1>
         ${place.google_rating ? `<div class="rating">⭐ ${place.google_rating}/5</div>` : ''}
-        ${place.description ? `<p class="description">${esc(place.description)}</p>` : ''}
+        ${place.description ? `${parrafos(place.description).map((x) => `<p class="description">${esc(x)}</p>`).join('')}` : ''}
         ${place.phone ? `<a class="llamar" href="tel:${esc(place.phone)}" ${telClick}>📞 Llamar al ${esc(formatPhone(place.phone))}</a>` : ''}
       </div>
     </div>
@@ -741,7 +761,7 @@ export default async function handler(req: any, res: any) {
       <h2>Información</h2>
       ${place.address ? `<div class="info-row"><span class="info-label">📍 Dirección</span><span class="info-value">${esc(place.address)}</span></div>` : ''}
       ${place.phone ? `<div class="info-row"><span class="info-label">📞 Teléfono</span><span class="info-value"><a href="tel:${esc(place.phone)}" ${telClick}>${esc(formatPhone(place.phone))}</a>${avisoTel ? `<div style="margin-top:6px;font-size:1rem;line-height:1.45;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px"><strong>⚠️ Dato reportado.</strong> ${esc(avisoTel.texto)} Si es tu negocio y el número está bien, usa <a href="#cb-root" onclick="var b=document.getElementById('cb-open');if(b){b.click();return false;}">“Avísanos”</a> al final de la página y lo corregimos.</div>` : ''}</span></div>` : ''}
-      ${hoursKnown ? `<div class="info-row"><span class="info-label">🕐 Horario</span><span class="info-value">${hoursText}</span></div>` : ''}
+      ${hoursKnown ? `<div class="info-row"><span class="info-label">🕐 Horario</span><span class="info-value">${horasLineas.map((x) => `<div>${x}</div>`).join('')}</span></div>` : ''}
       ${place.website ? `<div class="info-row"><span class="info-label">🌐 Web</span><span class="info-value"><a href="${esc(place.website)}" target="_blank" rel="noopener">${esc(place.website)}</a></span></div>` : ''}
       ${place.gmaps_url ? `<div class="info-row"><span class="info-label">🗺️ Google Maps</span><span class="info-value"><a href="${esc(place.gmaps_url)}" target="_blank" rel="noopener">Ver en Maps</a></span></div>` : ''}
     </div>
@@ -765,7 +785,9 @@ export default async function handler(req: any, res: any) {
       </div>
       <div class="faq-item">
         <h3>¿Está abierto ${esc(place.name)} hoy?</h3>
-        <p>${isOpen
+        <p>${openNow !== null && hoursKnown
+          ? `Horario: ${hoursText}. Verifica directamente antes de visitar${place.phone ? `, al ${esc(formatPhone(place.phone))}` : ''}.`
+          : isOpen
           ? `${esc(place.name)} aparece como abierto.${hoursKnown ? ` Horario: ${hoursText}.` : ''} Verifica directamente antes de visitar${place.phone ? `, al ${esc(formatPhone(place.phone))}` : ''}.`
           : `${esc(place.name)} aparece como cerrado actualmente.${place.phone ? ` Comunícate al ${esc(formatPhone(place.phone))} para confirmar.` : ''}`}</p>
       </div>
@@ -799,9 +821,9 @@ export default async function handler(req: any, res: any) {
       <a href="https://caborojo.com/vitrina" style="color: rgba(255,255,255,0.9); font-size: 1rem; text-decoration: underline;">Mira La Vitrina en caborojo.com/vitrina →</a>
     </div>`}
 
-    ${senalFicha}
+    ${senalFicha}`}
 
-    ${bloqueProcedencia(place, {
+    ${sala ? '' : bloqueProcedencia(place, {
       categoriaUrl: CATEGORIA_ENLACE_ES[(place.category || '').toUpperCase()] ? `/categoria/${(place.category || '').toLowerCase()}` : null,
       categoriaNombre: CATEGORIA_ENLACE_ES[(place.category || '').toUpperCase()] || null,
     })}
@@ -818,6 +840,7 @@ export default async function handler(req: any, res: any) {
   </div>
   ${correctButtonHtml({ pageType: 'negocio', placeId: place.id })}
 ${hojaLlamadaScript('directorio')}
+${selloScript}
 </body>
 </html>`;
 
