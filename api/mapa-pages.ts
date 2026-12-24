@@ -7272,7 +7272,10 @@ async function handleEspecialista(req: any, res: any) {
   // línea fija. Si la oficina nos dio un WhatsApp público, va `contact_info.whatsapp` y manda.
   // `owner_whatsapp` NO sirve aquí: es el número privado del dueño para hablar con nosotros.
   const waDigits = String((place.contact_info as any)?.whatsapp || '').replace(/\D/g, '')
-  const waLink = waDigits.length >= 10 ? `https://wa.me/1${waDigits.slice(-10)}`
+  // 24 dic 2026 (pedido de un médico, ok de Angel): `contact_info.sin_whatsapp = true` apaga el botón de esa ficha.
+  const sinWhatsapp = (place.contact_info as any)?.sin_whatsapp === true
+  const waLink = sinWhatsapp ? null
+    : waDigits.length >= 10 ? `https://wa.me/1${waDigits.slice(-10)}`
     : phoneDigits.length >= 10 ? `https://wa.me/1${phoneDigits.slice(-10)}` : null
   // Horario de "Ahora mismo no contestan": sale de `hours` si dice "lun-vie 7:30am-4:00pm";
   // si no se entiende, se queda el supuesto viejo de 8:00 a 4:30.
