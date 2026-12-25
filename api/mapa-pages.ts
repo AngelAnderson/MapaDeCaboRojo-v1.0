@@ -19,6 +19,7 @@ import { leerHistorial, renglonesHistorial, historialHtml, historialFilasMd, TIT
 import { isCuidoHost, CUIDO_BASE, slugTexto, slugHogar } from './_lib/cuido-hosts.js'
 import { reclamoHogarHtml, RECLAMO_HOGAR_SCRIPT, notasReclamoHogar, rutaFichaHogar } from './_lib/cuido-reclamo.js'
 import { telefonoAlternoMedicare } from './_lib/telefono-alterno.js'
+import { ordenarLista, d10, type Senal } from './_lib/orden-lista.js'
 import { createClient } from '@supabase/supabase-js'
 import { createHash, createHmac, timingSafeEqual } from 'crypto'
 import { handleActivos } from './_lib/activos.js'
@@ -21641,27 +21642,21 @@ async function handleRegistroHub(req: any, res: any) {
       townReg ? supabase.from('places').select('name,municipality,slug,phone,npi').eq('subcategory', x.s).eq('category', 'HEALTH').not('npi', 'is', null).not('slug', 'is', null).eq('status', 'open').eq('visibility', 'published').or('fuera_de_pr.is.null,fuera_de_pr.eq.false').eq('region', townReg).order('municipality', { ascending: true }).limit(120) : Promise.resolve({ data: [] as any[] }),
     ])
     if (inTownRes.error || (inRegionRes as any).error) { responderBaseCaida(res); return }
-    // 26 oct 2026: los que contestaron en 30 dias van primero y los que solo tienen fallos, al final.
-    // Sin dato = en medio (orden alfabetico de siempre). La vista registro_senal_telefono puede no
-    // existir todavia (migracion sin aplicar): si falla, no se reordena y la pagina sale como antes.
-    const senalTel = new Map<string, { ok: number; fallos: number }>()
-    try {
-      const d10s = Array.from(new Set([...(inTownRes.data || []), ...((inRegionRes as any).data || [])]
-        .map((p: any) => String(p.phone || '').replace(/\D/g, '').slice(-10)).filter((d: string) => d.length === 10)))
-      if (d10s.length) {
-        const { data: sg, error: sgErr } = await supabase.from('registro_senal_telefono').select('d10,ok,fallos').in('d10', d10s)
-        if (!sgErr) (sg || []).forEach((r: any) => senalTel.set(String(r.d10), { ok: Number(r.ok) || 0, fallos: Number(r.fallos) || 0 }))
-      }
-    } catch { /* aditivo: sin senal, mismo orden de siempre */ }
-    const rangoTel = (p: any) => {
-      const g = senalTel.get(String(p.phone || '').replace(/\D/g, '').slice(-10))
-      if (!g) return 1
-      return g.ok > 0 ? 0 : (g.fallos > 0 ? 2 : 1)
+    // Quién sale primero: api/_lib/orden-lista.ts (contestó en 30 días, luego 3+ planes, luego el resto).
+    // Las 2 consultas son aditivas: si una falla, la página sale con lo que haya.
+    const senalTel = new Map<string, Senal>()
+    const planesTel = new Map<string, number>()
+    const d10s = Array.from(new Set([...(inTownRes.data || []), ...((inRegionRes as any).data || [])]
+      .map((p: any) => d10(p.phone)).filter((d: string) => d.length === 10)))
+    if (d10s.length) {
+      const [sg, pt] = await Promise.allSettled([
+        supabase.from('registro_senal_telefono').select('d10,ok,fallos').in('d10', d10s),
+        supabase.rpc('registro_planes_por_telefono', { tels: d10s }),
+      ])
+      if (sg.status === 'fulfilled' && !sg.value.error) (sg.value.data || []).forEach((r: any) => senalTel.set(String(r.d10), { ok: Number(r.ok) || 0, fallos: Number(r.fallos) || 0 }))
+      if (pt.status === 'fulfilled' && !pt.value.error) (pt.value.data || []).forEach((r: any) => planesTel.set(String(r.d10), Number(r.planes) || 0))
     }
-    const porSenal = (list: any[]) => senalTel.size
-      ? list.map((p: any, i: number) => ({ p, i, r: rangoTel(p), ok: senalTel.get(String(p.phone || '').replace(/\D/g, '').slice(-10))?.ok || 0 }))
-          .sort((a, b) => a.r - b.r || (a.r === 0 ? b.ok - a.ok : 0) || a.i - b.i).map(x => x.p)
-      : list
+    const porSenal = (list: any[]) => ordenarLista(list, senalTel, planesTel)
     const inTown = porSenal(inTownRes.data || [])
     // Pueblo sin ninguno: la página sirve (dice a dónde ir), pero no se indexa. Google la
     // contaba como soft 404 ("no hay ninguno" con 200).
