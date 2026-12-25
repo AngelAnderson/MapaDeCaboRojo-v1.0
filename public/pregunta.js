@@ -35,7 +35,7 @@
     var K = 'p1t-' + q.slug; if (lee(K) && !prueba) return;
     var caja = document.querySelector({ registro: 'main', mapa: '.container', caborojo: 'main .entry-content, main' }[sitio] || 'main'); if (!caja) return;
     var antes = hueco(caja, 4); if (!antes) return;
-    var st = el('style'); st.textContent = '#p1t{box-sizing:border-box;grid-column:1/-1;position:relative;clear:both;width:100%;max-width:640px;margin:28px auto;padding:20px 18px 18px;background:#fff;border:2px solid #0f5c57;border-radius:16px;color:#1f2933;font-size:18px;line-height:1.4;text-align:left}' +
+    var st = el('style'); st.textContent = '#p1t{box-sizing:border-box;grid-column:1/-1;position:relative;clear:both;width:100%;max-width:640px;margin:28px auto!important;padding:20px 18px 18px!important;background:#fff;border:2px solid #0f5c57;border-radius:16px;color:#1f2933;font-size:18px;line-height:1.4;text-align:left}' +
       '#p1t *{box-sizing:border-box}#p1t .p1t-q{margin:0 48px 14px 0;font-size:21px;line-height:1.3;font-weight:700;color:#0b3f3c}#p1t .p1t-o{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:560px){#p1t .p1t-o{grid-template-columns:1fr 1fr}}' +
       '#p1t button{font-family:inherit;cursor:pointer}#p1t .p1t-b{min-height:52px;width:100%;padding:10px 14px;border:2px solid #0f5c57;border-radius:12px;background:#fff;color:#0b3f3c;font-size:18px;font-weight:600;text-align:left}' +
       '#p1t .p1t-b:hover,#p1t .p1t-b:focus-visible{background:#0f5c57;color:#fff}#p1t .p1t-b[disabled]{opacity:.6}#p1t .p1t-x{position:absolute;top:6px;right:6px;width:48px;height:48px;border:0;background:transparent;color:#1f2933;font-size:28px;line-height:1}' +
