@@ -841,6 +841,7 @@ export default async function handler(req: any, res: any) {
   ${correctButtonHtml({ pageType: 'negocio', placeId: place.id })}
 ${hojaLlamadaScript('directorio')}
 ${selloScript}
+<script src="/pregunta.js" data-sitio="mapa" defer></script>
 </body>
 </html>`;
 

@@ -6322,6 +6322,32 @@ async function handle_nevera_feedback(req: any, res: any) {
   return res.status(200).json({ ok: true });
 }
 
+// ============ /api/pages?page=pregunta — 1 pregunta de 1 toque (25 dic 2026) ============
+// La usan Registro, Mapa y caborojo.com con public/pregunta.js. GET &sitio= da la pregunta activa; POST guarda 1 voto.
+// Quien valida es la base (pregunta_sitio_votar): opción que no existe, pregunta apagada o 2do voto no guardan nada.
+const PREGUNTA_ORIGEN = /^https:\/\/(www\.)?(caborojo|mapadecaborojo|registromedicopr)\.com$/;
+async function handle_pregunta(req: any, res: any) {
+  const origen = String(req.headers?.origin || '');
+  if (PREGUNTA_ORIGEN.test(origen)) res.setHeader('Access-Control-Allow-Origin', origen);
+  res.setHeader('Vary', 'Origin');
+  if (req.method === 'GET') {
+    const sitio = String(req.query?.sitio || '');
+    if (!/^(registro|mapa|caborojo)$/.test(sitio)) return res.status(400).json({ error: 'sitio' });
+    const { data, error } = await supabase.rpc('pregunta_sitio_activa', { p_sitio: sitio });
+    if (error) { res.setHeader('Cache-Control', 'no-store'); return res.status(503).json({ error: 'base' }); }
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300');
+    return res.status(200).json(data || {});
+  }
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'POST') return res.status(405).json({ error: 'metodo' });
+  if (origen && !PREGUNTA_ORIGEN.test(origen)) return res.status(403).json({ error: 'origen' });
+  let b: any = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = null; } }
+  if (!b || !/^[a-z0-9-]{3,80}$/.test(String(b.slug || '')) || !Number.isInteger(b.opcion) || b.opcion < 1 || b.opcion > 6 || !/^[0-9a-f]{32}$/.test(String(b.persona || ''))) return res.status(400).json({ error: 'datos' });
+  const { data, error } = await supabase.rpc('pregunta_sitio_votar', { p_slug: b.slug, p_opcion: b.opcion, p_persona: b.persona, p_prueba: b.prueba === true });
+  if (error) return res.status(503).json({ error: 'base' });
+  return data === 'ok' || data === 'ya' ? res.status(200).json({ ok: true }) : res.status(409).json({ error: String(data) });
+}
+
 // ============ /nevera — "Se dañó. ¿A quién llamo?" ============
 // Producto: cuando algo se daña en la casa o en el negocio, el número correcto en 5 segundos,
 // con la fecha en que se verificó y cuánta gente lo pidió al Veci. Los 8 oficios salen de lo
@@ -6694,6 +6720,7 @@ export default async function handler(req: any, res: any) {
     case 'privacidad': return handle_privacidad(req, res);
     case 'nevera': return handle_nevera(req, res);
     case 'nevera-feedback': return handle_nevera_feedback(req, res);
+    case 'pregunta': return handle_pregunta(req, res);
     default: return res.status(404).json({ error: 'Page not found' });
   }
 }
