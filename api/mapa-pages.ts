@@ -7851,7 +7851,39 @@ async function handleEspecialista(req: any, res: any) {
       .order('created_at', { ascending: false }).limit(50)
     if (tr && tr.length) telContesto = { n: tr.length, ultimo: String(tr[0].created_at) }
   }
-  const otroTelPlan = (planDir?.otroTel && { plan: 'MMM', tel: planDir.otroTel })
+  // 25 dic 2026: la hoja que sale después de tocar Llamar (registro_resultados_llamada) también cuenta.
+  // Antes la fila 1 leía solo el botón "Sí, contestaron" de esta página: 125 fichas con un aviso de
+  // "contestaron" en la hoja decían "Nadie lo ha probado todavía" (medido el 25 dic contra la vista, 90 días).
+  // Misma regla que /los-que-si: contesto, cita y contesto_no_resolvio; 1 aviso = 1 llamada (cid).
+  // El mismo vecino puede usar el botón y la hoja: se queda el mayor de los 2 conteos, nunca la suma.
+  // Un "no contestaron" sigue sin publicarse aquí. Falla cerrado: sin dato, la fila queda como estaba.
+  let toquesLlamar = 0, siHoja = 0
+  if (place.phone && place.slug) {
+    try {
+      const { data: rl } = await supabase.from('registro_resultados_llamada')
+        .select('cid,resultado,llamo_pr').eq('ficha', '/especialista/' + place.slug)
+        .gte('llamo_pr', new Date(Date.now() - 90 * 86400000).toISOString()).limit(1000)
+      const toques = new Set<string>(), si = new Set<string>()
+      let ultimoSi = ''
+      ;(rl || []).forEach((r: any, i: number) => {
+        const k = String(r.cid || 'fila-' + i)
+        toques.add(k)
+        if (['contesto', 'cita', 'contesto_no_resolvio'].includes(String(r.resultado))) {
+          si.add(k)
+          if (String(r.llamo_pr) > ultimoSi) ultimoSi = String(r.llamo_pr)
+        }
+      })
+      toquesLlamar = toques.size
+      siHoja = si.size
+      if (si.size) {
+        telContesto = {
+          n: Math.max(si.size, telContesto ? telContesto.n : 0),
+          ultimo: telContesto && String(telContesto.ultimo).slice(0, 10) > ultimoSi.slice(0, 10) ? telContesto.ultimo : ultimoSi,
+        }
+      }
+    } catch { /* aditivo */ }
+  }
+  const otroTelPlan =(planDir?.otroTel && { plan: 'MMM', tel: planDir.otroTel })
     || (mcsAdv?.otroTel && { plan: 'MCS', tel: mcsAdv.otroTel })
     || (tsAdv?.otroTel && { plan: 'Triple-S', tel: tsAdv.otroTel })
     || (fmv?.otroTel && { plan: 'Plan Vital · First Medical', tel: fmv.otroTel })
@@ -8137,8 +8169,32 @@ ${puertaHub}
     </div>
     <p class="text-sm text-slate-500 mt-2"><a href="/registro" class="text-teal-700 font-semibold">Ver los ${spec ? spec.t : ''} ${escapeHtml(specPluralEs(2, specLabel))} de toda la isla →</a></p>` : ''
 
+  // ═══ Las llamadas a esta oficina (25 dic 2026, plan aprobado por Angel: "que sientan que necesitan contestar
+  // y quieran salir en la lista de los que sí contestan") ═══
+  // La lista /los-que-si mira al paciente; la oficina no se enteraba de que la miden ni de qué le falta para
+  // entrar. Este bloque se lo dice en su propia ficha, que es donde cae cuando busca su nombre.
+  // SOLO con ?previa=1 hasta el "ok marcador" de Angel (texto público nuevo). Es otra clave de caché.
+  // Reglas: el conteo de toques sale con 5 o más (315 fichas el 25 dic); el de "contestaron" solo con 1 o más;
+  // nunca se escribe que no contestaron. La regla de entrada es la misma que usa handleLosQueSi.
+  // No se llama "marcador" en público: /marcador y /telefonos-muertos ya usan esa palabra.
+  const verLlamadas = String(req.query?.previa || '') === '1' && !!place.phone && !contactoOculto && (toquesLlamar >= 5 || !!telContesto)
+  const enLosQueSi = siHoja > 0 || !!(stFresh && stFresh.accepting_patients === true)
+  const llamadasHtml = verLlamadas ? `<section class="not-prose mt-8 bg-white border-2 border-teal-700 rounded-2xl p-5" aria-labelledby="h-llamadas">
+    <h2 id="h-llamadas" class="m-0 font-display text-[21px] font-bold text-stone-900">${t('Las llamadas a esta oficina', 'Calls to this office')}</h2>
+    <p class="m-0 mt-1 text-[16px] text-stone-700">${t('Lo que pasó con las llamadas que salieron de esta página en los últimos 90 días.', 'What happened with the calls made from this page in the last 90 days.')}</p>
+    <div class="grid sm:grid-cols-2 gap-3 mt-4">
+      ${toquesLlamar >= 5 ? `<div class="bg-stone-100 rounded-xl p-4"><div class="text-4xl font-black text-stone-900 tabular-nums">${toquesLlamar}</div><div class="text-[16px] mt-1 text-stone-800">${t('veces tocaron “Llamar” desde esta página', 'times someone tapped “Call” on this page')}</div></div>` : ''}
+      ${telContesto ? `<div class="bg-teal-700 text-white rounded-xl p-4"><div class="text-4xl font-black tabular-nums">${telContesto.n}</div><div class="text-[16px] mt-1">${t(telContesto.n === 1 ? 'persona nos dijo que contestaron' : 'personas nos dijeron que contestaron', telContesto.n === 1 ? 'person told us someone answered' : 'people told us someone answered')}. ${t(`El último aviso fue el ${fechaTxt(telContesto.ultimo)}.`, `Most recent: ${fechaTxt(telContesto.ultimo)}.`)}</div></div>` : ''}
+    </div>
+    <p class="m-0 mt-4 text-[17px] text-stone-900">${enLosQueSi
+      ? t('Esta oficina sale hoy en <a href="/los-que-si" class="font-semibold text-teal-700 underline">Los que sí</a>. Se queda mientras haya un aviso o una confirmación de los últimos 90 días.', 'This office is on <a href="/los-que-si" class="font-semibold text-teal-700 underline">the Yes list</a> today. It stays while there is a report or a confirmation from the last 90 days.')
+      : t('Para salir en <a href="/los-que-si" class="font-semibold text-teal-700 underline">Los que sí</a> hay 2 caminos: que una persona que llamó nos diga que contestaron, o que la oficina confirme que está cogiendo pacientes nuevos. A los 90 días sin un aviso nuevo, el nombre sale de la lista.', 'There are 2 ways onto <a href="/los-que-si" class="font-semibold text-teal-700 underline">the Yes list</a>: someone who called tells us the office answered, or the office confirms it is taking new patients. After 90 days with no new report, the name comes off the list.')}</p>
+    <a href="#claim-toggle" class="mt-4 flex items-center justify-center min-h-[56px] px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-lg font-bold no-underline text-center">${t('¿Es tu oficina? Confirma tus datos', 'Is this your office? Confirm your details')}</a>
+    <p class="m-0 mt-3 text-[16px] text-stone-700">${t('Nadie paga por aparecer ni por salir primero.', 'Nobody pays to appear or to rank first.')}</p>
+  </section>` : ''
+
   // Claim form (Product 4 — the monetization + data loop)
-  const claimForm = `<div class="not-prose mt-8 bg-amber-50 border-2 border-amber-200 rounded-2xl p-5">
+  const claimForm = `${llamadasHtml}<div class="not-prose mt-8 bg-amber-50 border-2 border-amber-200 rounded-2xl p-5">
     <button type="button" id="claim-toggle" class="w-full flex items-center justify-between text-left">
       <span class="font-bold text-amber-900 text-base"><i class="fa-solid fa-user-check"></i> ${escapeHtml(T.claimH)} Confírmalo y di qué planes médicos aceptas.</span>
       <i class="fa-solid fa-chevron-down text-amber-700" id="claim-chev"></i>
@@ -12394,8 +12450,15 @@ async function handleLosQueSi(req: any, res: any) {
   const contesto: Record<string, { fecha: string; res: string }> = {}
   const sinRespuesta = new Set<string>() // fichas que un paciente intentó llamar y nadie contestó (solo para el denominador local)
   try {
-    const { data } = await supabase.from('registro_resultados_llamada').select('ficha,llamo_pr,resultado').in('resultado', ['contesto', 'cita', 'contesto_no_resolvio', 'no_contestaron']).gte('llamo_pr', desde).like('ficha', '/especialista/%').limit(1000)
-    for (const r of (data || [])) {
+    // 25 dic 2026: se lee por páginas. Con .limit(1000) a secas, el día que pasaran de 1,000 avisos en 90 días
+    // (862 el 25 dic) la lista iba a perder oficinas sin avisar.
+    const avisos: any[] = []
+    for (let i = 0; i < 6; i++) {
+      const { data } = await supabase.from('registro_resultados_llamada').select('ficha,llamo_pr,resultado').in('resultado', ['contesto', 'cita', 'contesto_no_resolvio', 'no_contestaron']).gte('llamo_pr', desde).like('ficha', '/especialista/%').order('llamo_pr', { ascending: false }).order('cid', { ascending: true }).range(i * 1000, i * 1000 + 999)
+      avisos.push(...(data || []))
+      if (!data || data.length < 1000) break
+    }
+    for (const r of avisos) {
       const s = String(r.ficha).replace('/especialista/', '')
       if (r.resultado === 'no_contestaron') { sinRespuesta.add(s); continue }
       if (r.resultado === 'cita' && (!citas[s] || r.llamo_pr > citas[s])) citas[s] = r.llamo_pr
@@ -12478,6 +12541,10 @@ async function handleLosQueSi(req: any, res: any) {
     <a href="mailto:angel@angelanderson.com?subject=Mi%20oficina%20coge%20pacientes%20nuevos" class="mt-3 flex items-center justify-center min-h-[56px] rounded-xl bg-teal-700 text-white text-lg font-bold no-underline">Confírmalo por correo</a>
     <p class="text-[16px] text-slate-800 m-0 mt-3">Nadie paga por aparecer ni por salir primero.</p>
   </div>
+  ${String(req.query?.previa || '') === '1' ? `<div class="bg-white border-2 border-slate-300 rounded-xl p-4 mt-4">
+    <p class="text-[17px] text-slate-900 m-0"><b>Cómo se entra a esta lista:</b> una persona que llamó desde el Registro nos dice que contestaron o que le dieron cita, o la oficina confirma que está cogiendo pacientes nuevos.</p>
+    <p class="text-[17px] text-slate-900 m-0 mt-2"><b>Cómo se sale:</b> a los 90 días sin un aviso nuevo.</p>
+  </div>` : ''}
   <div class="grid grid-cols-2 gap-3 mt-6">
     <div class="bg-teal-700 text-white rounded-xl p-4 col-span-2"><div class="text-4xl font-black">${nf(nContesto)}</div><div class="text-[16px] mt-1">contestaron el teléfono en 90 días</div></div>
     <div class="bg-slate-100 rounded-xl p-4"><div class="text-4xl font-black text-slate-900">${nf(nCitas)}</div><div class="text-[16px] mt-1 text-slate-700">le dieron cita a alguien en los últimos 90 días</div></div>
