@@ -21845,13 +21845,23 @@ ${lineaPAS(x.s, en)}`
     // design-review 28 sep 2026: la lista con los botones Llamar va ANTES del bloque de la
     // reforma. En Ponce el primer "Llamar" caía en y=1004 (debajo del pliegue a 390px) detrás
     // de un párrafo de 13 nombres; la persona vino a llamar, no a leer el directorio del plan.
+    // 26 dic 2026 (plan aprobado por Angel): la lista dice cómo está ordenada. Solo afirma lo que
+    // este render cargó: sin la función de planes, no se nombra el segundo criterio.
+    // Dato: api/_lib/orden-lista.ts (n=1,608 llamadas desde listas). Nunca "recomendado" ni "mejor".
+    const ordenNota = ((inTown.length + nearby.length) > 1 && (senalTel.size || planesTel.size))
+      ? `<p class="not-prose text-[16px] text-slate-600 mt-4">${planesTel.size
+          ? t('Primero salen los que contestaron en los últimos 30 días. Después, los teléfonos que salen en 3 o más directorios de planes: en 1,608 llamadas contestaron 24 de cada 100, contra 12 de los demás. No es una recomendación.',
+              'First come the ones that answered in the last 30 days. Then the phone numbers listed in 3 or more plan directories: out of 1,608 calls they answered 24 of every 100, against 12 for the rest. This is not a recommendation.')
+          : t('Primero salen los que contestaron en los últimos 30 días.', 'First come the ones that answered in the last 30 days.')}</p>`
+      : ''
+    if (inTown.length) bodyT += ordenNota
     if (inTown.length) bodyT += `<div class="not-prose mt-5 overflow-auto border border-slate-200 rounded-xl"><table class="w-full text-sm">${theadOf(false)}<tbody>${rowsOf(inTown, false)}</tbody></table></div>`
     if (inTown.length) bodyT += anuncioLista(1, x.s, en)
     bodyT += `
 ${reformaHtml}
 ${info.treats ? `<p class="text-slate-600 mt-1">${escapeHtml(info.treats)} ${escapeHtml(info.whenToGo)}</p>` : ''}
 ${info.note ? `<p class="text-sm text-slate-500 mt-1"><i class="fa-solid fa-circle-info text-teal-600"></i> ${escapeHtml(info.note)}</p>` : ''}`
-    if (nearby.length) bodyT += `<h2 class="mt-6">${t('También cerca', 'Also nearby')}${townReg ? `, ${t('en el', 'in the')} ${escapeHtml(townReg)}` : ''}</h2><div class="not-prose mt-2 overflow-auto border border-slate-200 rounded-xl"><table class="w-full text-sm">${theadOf(true)}<tbody>${rowsOf(nearby.slice(0, 60), true)}</tbody></table></div>`
+    if (nearby.length) bodyT += `<h2 class="mt-6">${t('También cerca', 'Also nearby')}${townReg ? `, ${t('en el', 'in the')} ${escapeHtml(townReg)}` : ''}</h2>${inTown.length ? '' : ordenNota}<div class="not-prose mt-2 overflow-auto border border-slate-200 rounded-xl"><table class="w-full text-sm">${theadOf(true)}<tbody>${rowsOf(nearby.slice(0, 60), true)}</tbody></table></div>`
     if (inTown.length || nearby.length) bodyT += planNotaHub(en)
     if (x.s === 'geriatra') bodyT += geriatriaSegundaHtml(await geriatriaSegunda({ region: townReg || undefined }), en, lp)
     if (!inTown.length && !nearby.length) bodyT += `<div class="not-prose mt-5 bg-amber-50 border border-amber-200 rounded-xl p-5"><p class="text-amber-900 font-semibold">${t(`No hay ${escapeHtml(x.l.toLowerCase())} verificados cerca de ${escapeHtml(muni.name)}.`, `No verified ${escapeHtml(labelLow)} near ${escapeHtml(muni.name)}.`)}</p><p class="text-sm text-amber-800 mt-1"><a href="/registro/${specUrl}/metro${lp}" class="font-semibold underline">${t('Mira el área metro', 'See the metro area')} (${metroCount}) →</a></p></div>`

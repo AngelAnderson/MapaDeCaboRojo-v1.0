@@ -1,4 +1,4 @@
--- SIN APLICAR (espera el dale de Angel). En cuántos planes sale un teléfono, contando solo la
+-- APLICADA el 26 dic 2026 (plan aprobado por Angel). En cuántos planes sale un teléfono, contando solo la
 -- edición más nueva de cada plan. Solo lectura; usa pds_phones_gin. Medido: 8 a 255 ms.
 -- Revertir: drop function public.registro_planes_por_telefono(text[]);
 create or replace function public.registro_planes_por_telefono(tels text[])
