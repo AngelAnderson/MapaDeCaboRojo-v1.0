@@ -18,6 +18,7 @@ import { hojaLlamadaScript } from './_lib/hoja-llamada.js'
 import { leerHistorial, renglonesHistorial, historialHtml, historialFilasMd, TITULO_HISTORIAL, type Renglon } from './_lib/historial-ficha.js'
 import { isCuidoHost, CUIDO_BASE, slugTexto, slugHogar } from './_lib/cuido-hosts.js'
 import { reclamoHogarHtml, RECLAMO_HOGAR_SCRIPT, notasReclamoHogar, rutaFichaHogar } from './_lib/cuido-reclamo.js'
+import { paginaConfirmar, guardarRespuesta, correoDeConfianza, correoEnlace, enlaceValido, firmarEnlace } from './_lib/confirmar.js'
 import { telefonoAlternoMedicare } from './_lib/telefono-alterno.js'
 import { ordenarLista, d10, type Senal } from './_lib/orden-lista.js'
 import { createClient } from '@supabase/supabase-js'
@@ -7499,7 +7500,7 @@ async function handleEspecialista(req: any, res: any) {
       const desde90c = new Date(Date.now() - 90 * 86400000).toISOString()
       const { data, error } = await supabase.from('provider_claims')
         .select('created_at,horario,acepta_pacientes,telemedicina,notes')
-        .eq('npi', npi).eq('status', 'applied').eq('source', 'especialista_page').gte('created_at', desde90c)
+        .eq('npi', npi).eq('status', 'applied').in('source', ['especialista_page', 'enlace_oficina']).gte('created_at', desde90c)
         .order('created_at', { ascending: false }).limit(1)
       const r = error ? null : (data || [])[0]
       if (r) {
@@ -8195,7 +8196,10 @@ ${puertaHub}
   </section>` : ''
 
   // Claim form (Product 4 — the monetization + data loop)
+  // 28 dic 2026: la puerta corta primero (/confirmar/{slug}: lo que la ficha ya dice, y 1 toque).
+  // El formulario largo se queda debajo para quien quiera añadir más.
   const claimForm = `${llamadasHtml}<div class="not-prose mt-8 bg-amber-50 border-2 border-amber-200 rounded-2xl p-5">
+    ${npi && place.slug ? `<a href="/confirmar/${escapeHtml(place.slug)}" rel="nofollow" class="flex items-center justify-center min-h-[56px] mb-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-lg no-underline">Es mi ficha: revisarla y confirmarla</a>` : ''}
     <button type="button" id="claim-toggle" class="w-full flex items-center justify-between text-left">
       <span class="font-bold text-amber-900 text-base"><i class="fa-solid fa-user-check"></i> ${escapeHtml(T.claimH)} Confírmalo y di qué planes médicos aceptas.</span>
       <i class="fa-solid fa-chevron-down text-amber-700" id="claim-chev"></i>
@@ -8280,8 +8284,9 @@ ${puertaHub}
       fd.forEach(function(v,k){body[k]=v;});body.wants_vitrina=!!fd.get('wants_vitrina');
       fetch('/api/mapa-pages?page=especialista-claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
        .then(function(r){return r.json();}).then(function(d){
+         if(!d||!d.ok)throw d; // 28 dic 2026: decía "Gracias" aunque la fila no se hubiera guardado
          st.classList.remove('hidden');st.className='text-sm text-emerald-700 font-semibold';
-         st.textContent='✓ Gracias. Lo revisamos y te confirmamos. - Angel';f.querySelector('button').style.display='none';
+         st.textContent='✓ Gracias. Lo revisamos y te confirmamos. - Angel';btn.style.display='none';
        }).catch(function(){st.classList.remove('hidden');st.className='text-sm text-red-600';st.textContent='No se pudo enviar. Intenta de nuevo en un rato o escribe a angel@angelanderson.com.';btn.disabled=false;btn.textContent='Enviar confirmación';});
     });
   })();
@@ -8478,6 +8483,82 @@ async function enviarCorreoResend(etiqueta: string, cuerpo: Record<string, unkno
     console.error(`[correo ${etiqueta}] no salió: ${String(e?.message || e).slice(0, 200)}`)
   }
   return false
+}
+
+// =============== /confirmar/{slug} — la oficina confirma su ficha con 1 toque (28 dic 2026) ===============
+// La lógica y la página viven en api/_lib/confirmar.ts (probado en scripts/test-confirmar.mjs).
+// El secreto de los enlaces sale de la llave de servidor que ya existe; CONFIRMAR_SIGNING_KEY lo reemplaza si se pone.
+const CONFIRMAR_SECRET = (process.env.CONFIRMAR_SIGNING_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim()
+async function handleConfirmar(req: any, res: any) {
+  const slug = String(req.query?.slug || '').trim().slice(0, 160)
+  const post = req.method === 'POST'
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow')
+  res.setHeader('Cache-Control', 'no-store')
+  res.setHeader('Referrer-Policy', 'no-referrer')
+  const json = (status: number, o: Record<string, unknown>) => { res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.status(status).send(JSON.stringify(o)) }
+  const ip = getClientIp(req)
+  let place: any = null, estado: any = null, correo: string | null = null
+  try {
+    if (/^[a-z0-9-]+$/i.test(slug)) {
+      if (await fueRemovidoAPeticion(slug)) { if (post) json(410, { ok: false }); else responderRemovido(res, req); return }
+      const { data, error } = await supabase.from('places')
+        .select('id,slug,npi,name,municipality,phone,address,hours,accepted_plans,accepts_new_patients')
+        .eq('slug', slug).eq('category', 'HEALTH').eq('visibility', 'published').eq('status', 'open').not('npi', 'is', null).limit(1)
+      if (error) throw new BaseCaida(error.message)
+      place = data?.[0] || null
+    }
+    if (place) {
+      const [est, rec] = await Promise.all([
+        supabase.from('registro_provider_status').select('accepting_patients,plans,verified_at,verified_by').eq('place_slug', slug).limit(1),
+        supabase.from('provider_claims').select('contact_email,claimant_role,status').eq('place_id', place.id).eq('status', 'applied').not('contact_email', 'is', null).order('created_at', { ascending: false }).limit(10),
+      ])
+      if (est.error || rec.error) throw new BaseCaida(String((est.error || rec.error)?.message))
+      estado = est.data?.[0] || null
+      correo = correoDeConfianza(rec.data || [])
+    }
+  } catch { if (post) json(503, { ok: false }); else responderBaseCaida(res); return }
+
+  if (!place) {
+    if (post) { json(404, { ok: false }); return }
+    res.status(404).send(layout({ title: 'No encontramos esa ficha', description: 'Registro Médico PR', slug: 'registro',
+      bodyHtml: '<h1>No encontramos esa ficha</h1><p class="text-slate-600"><a href="/registro" class="text-teal-700 font-semibold">Busca por nombre en el registro →</a></p>',
+      host: req.headers?.host, canonicalHost: 'https://registromedicopr.com' }))
+    return
+  }
+
+  if (!post) {
+    const t = typeof req.query?.t === 'string' ? req.query.t : ''
+    const vale = enlaceValido(CONFIRMAR_SECRET, String(place.id), t)
+    res.setHeader('Content-Type', 'text/html; charset=utf-8')
+    res.status(200).send(paginaConfirmar({ place, estado, token: vale ? t : null, vencido: !!t && !vale, tieneCorreo: !!correo }))
+    return
+  }
+
+  try {
+    // Solo JSON del mismo sitio: un formulario ajeno no puede mandar application/json sin permiso.
+    if (!/^application\/json/i.test(String(req.headers?.['content-type'] || ''))) { json(415, { ok: false }); return }
+    if (await isRateLimited('confirmar', ip, 6, 10 * 60_000)) { json(429, { ok: false, error: 'espera' }); return }
+    const b = req.body && typeof req.body === 'object' ? req.body : JSON.parse(req.body || '{}')
+    if (b.accion === 'enlace') {
+      if (!correo) { json(200, { ok: false }); return }
+      // Por ficha y no solo por IP: nadie puede llenarle el buzón a una oficina desde varios aparatos.
+      if (await isRateLimited('confirmar-enlace', String(place.id), 2, 24 * 3600_000)) { json(429, { ok: false, error: 'espera' }); return }
+      const t = firmarEnlace(CONFIRMAR_SECRET, String(place.id))
+      const salio = !!t && await enviarCorreoResend('confirmar-enlace', { from: FROM_REGISTRO, to: correo, reply_to: REPLY_TO,
+        ...correoEnlace(place, `https://registromedicopr.com/confirmar/${place.slug}?t=${t}`) })
+      json(200, { ok: salio }); return
+    }
+    const r = await guardarRespuesta({ db: supabase, secreto: CONFIRMAR_SECRET }, place, estado, b)
+    if (r.ok && r.porRevisar) {
+      await enviarCorreoResend('confirmar-aviso', { from: FROM_REGISTRO, to: REPLY_TO, reply_to: REPLY_TO,
+        subject: `Ficha por revisar: ${cleanProviderName(place.name)}`,
+        html: `<p>${r.confirmada ? 'La oficina confirmó con su enlace, y pide cambiar teléfono, dirección o planes.' : 'Alguien contestó sin enlace: hay que verificar quién es. La ficha no cambió.'}</p><p>https://registromedicopr.com/especialista/${escapeHtml(place.slug)}</p>` })
+    }
+    json(200, r)
+  } catch (e: any) {
+    console.error(`[confirmar] ${String(e?.message || e).slice(0, 200)}`)
+    json(500, { ok: false })
+  }
 }
 
 async function handleEspecialistaClaim(req: any, res: any) {
@@ -13752,7 +13833,9 @@ async function handleSinFiltrosLog(req: any, res: any) {
 // medíamos el clic, no la duda. target = tramo de segundos ('0-10','10-30','30-90','90+'), nada más.
 // directions_click, menu_click, recommendation_view (29 oct 2026): /donde-comer-hoy y /ruta-joyuda (api/_lib/comer.ts).
 // reclamo_abierto (10 nov 2026): alguien abrió "¿Este es tu hogar? Ponlo al día" en una ficha de cuido (api/_lib/cuido-reclamo.ts).
-const REGISTRO_EVENTS = new Set(['click_to_call', 'click_whatsapp', 'veci_click', 'symptom_match', 'call_outcome', 'loqueviene_click', 'numero_reportado', 'salida', 'directions_click', 'menu_click', 'recommendation_view', 'libro_click', 'proximo_click', 'reclamo_abierto'])
+// confirmar_* (28 dic 2026): cuántos abren /confirmar/{slug}, cuántos van a corregir y cuántos chocan con un error.
+// Lo enviado se cuenta en provider_claims (source enlace_oficina / confirmar_sin_enlace).
+const REGISTRO_EVENTS = new Set(['click_to_call', 'click_whatsapp', 'veci_click', 'symptom_match', 'call_outcome', 'loqueviene_click', 'numero_reportado', 'salida', 'directions_click', 'menu_click', 'recommendation_view', 'libro_click', 'proximo_click', 'reclamo_abierto', 'confirmar_abierto', 'confirmar_corregir', 'confirmar_error'])
 const SALIDA_TRAMOS = new Set(['0-10', '10-30', '30-90', '90+'])
 // 28 sep 2026: resultado de la llamada ("la verdad después del click"). Solo estas claves.
 // no_llame (28 sep 2026): 72% cerraba la hoja con la ×; las 5 opciones suponían que alguien habló.
@@ -25179,6 +25262,7 @@ export default async function handler(req: any, res: any) {
     case 'registro-search': return await handleRegistroSearch(req, res)
     case 'especialista': return await handleEspecialista(req, res)
     case 'especialista-remover': return await handleEspecialistaRemover(req, res)
+    case 'confirmar': return await handleConfirmar(req, res)
     case 'especialista-claim': return await handleEspecialistaClaim(req, res)
     case 'plan-report': return await handlePlanReport(req, res)
     case 'acepta-report': return await handleAceptaReport(req, res)
