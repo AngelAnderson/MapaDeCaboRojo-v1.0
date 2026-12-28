@@ -6899,15 +6899,15 @@ async function buscarEnRegistro(q: string): Promise<{ providers: any[]; capped: 
       .or('fuera_de_pr.is.null,fuera_de_pr.eq.false')
     if (o.muni) qb = qb.eq('municipality', o.muni)
     for (const w of nombre.slice(0, 5)) qb = qb.ilike('name', `%${o.laxo ? w.replace(/[aeioun]/g, '_') : w}%`)
-    const { data } = await qb.order('name', { ascending: true }).limit(o.laxo ? 200 : TOPE)
+    const { data } = await qb.order('name', { ascending: true }).limit(300)
     const filas = (data || []) as Ficha[]
-    return o.laxo ? filas.filter(p => { const n = palabras(p.name).join(' '); return nombre.every(w => n.includes(w)) }).slice(0, TOPE) : filas
+    return o.laxo ? filas.filter(p => { const n = palabras(p.name).join(' '); return nombre.every(w => n.includes(w)) }) : filas
   }
   const salida = (fichas: Ficha[], nota?: string) => ({
-    providers: ordenarPorParecido(fichas, l).map(p => ({
+    providers: ordenarPorParecido(fichas, l).slice(0, TOPE).map(p => ({ // se ordena antes de cortar: por abecedario se perdía el exacto
       name: p.name, subcategory: p.subcategory, municipality: p.municipality, phone: p.phone, region: p.region, slug: p.slug, ruta: RUTA_BUSCABLE(p),
     })),
-    capped: fichas.length >= TOPE, nota,
+    capped: fichas.length > TOPE, nota,
   })
 
   // Un teléfono: ¿de quién es?

@@ -44,6 +44,9 @@ const F = (name, municipality, subcategory = 'dentista') => ({ name, municipalit
 t('orden', ordenarPorParecido([F('Angelisse Droz Colon', 'Ponce'), F('Angel Colon', 'Lajas')], lee('angel colon'))[0].name === 'Angel Colon')
 t('orden por pueblo', ordenarPorParecido([F('Ana Ruiz', 'Ponce'), F('Ana Ruiz', 'Lajas')], lee('ana ruiz lajas'))[0].municipality === 'Lajas')
 
+t('apellido repetido', ordenarPorParecido([F('Dr(a). Alejandro Jose Loyola Velez', 'Isabela'), F('Dr(a). Jose D Velez Alicea', 'Adjuntas'), F('Dr(a). Jose Gabriel Velez Velez', 'San Germán')], lee('dr jose velez velez'))[0].municipality === 'San Germán')
+t('nombre de pila primero', ordenarPorParecido([F('Dr(a). Abimael Jose Velez Velez', 'Cayey'), F('Dr. Jose Velez Velez', 'San Germán')], lee('jose velez velez'))[0].municipality === 'San Germán')
+
 // 6. Todas las palabras de la guía de síntomas se siguen reconociendo solas
 for (const e of SYM) for (const k of e.k) { const r = leerSintomas(k, SYM); if (!e.s.some(s => r.s.includes(s)) && !(e.x || []).some(x => k.includes(x))) t('guía: ' + k, false, r.s); else ok++ }
 

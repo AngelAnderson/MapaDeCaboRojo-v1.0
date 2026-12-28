@@ -126,9 +126,16 @@ export type Ficha = { id?: string; name: string; subcategory: string; municipali
 // Ordena por lo que se parece más a lo escrito: palabras completas del nombre, el pueblo, la especialidad.
 export function ordenarPorParecido<T extends Ficha>(fichas: T[], l: Lectura): T[] {
   const nota = (p: T) => {
-    const n = ' ' + palabras(p.name).join(' ') + ' '
+    const n = palabras(p.name).filter(w => !['dr', 'dra', 'a'].includes(w))
+    const libres = [...n] // cada palabra del nombre cuenta 1 vez: "jose velez velez" pide 2 Vélez
     let k = 0
-    for (const w of l.pal) k += n.includes(` ${w} `) ? 4 : n.includes(` ${w}`) ? 2 : 0
+    for (const w of l.pal) {
+      let i = libres.indexOf(w)
+      if (i >= 0) k += 4
+      else if ((i = libres.findIndex(x => x.startsWith(w))) >= 0) k += 2
+      if (i >= 0) libres.splice(i, 1)
+    }
+    if (l.pal.length > 1 && l.pal[0] === n[0]) k += 1 // el nombre de pila va primero
     if (l.muni && p.municipality === l.muni) k += 5
     if (l.specs.includes(p.subcategory)) k += 5
     return k
