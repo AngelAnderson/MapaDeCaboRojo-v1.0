@@ -25,7 +25,7 @@ import { correctButtonHtml } from './_lib/correct-button.js';
 import { paginaLd, ldScript, partesAT, selloConFecha } from './_lib/procedencia.js';
 import { slugVivoPara } from './_lib/redirect-archivada.js';
 import { fueRemovidoAPeticion, responderRemovidoNegocio } from './_lib/removido.js';
-import { rutaDeRecord } from './_lib/rutas-salud.js';
+import { rutaDeRecord, destinoRegistro } from './_lib/rutas-salud.js';
 
 const supabase = createClient(
   process.env.VITE_SUPABASE_URL || '',
@@ -257,6 +257,15 @@ export default async function handler(req: any, res: any) {
   // Ahí vive el detalle de los acentos: en `places` hay 621 'quiropráctico' y 11
   // 'óptica' CON tilde, y comparar sin normalizar mandaba 632 fichas buenas a un
   // 301 que no les tocaba.
+  // 28 dic 2026: la ficha médica que también vive en el Registro se va allá (por mitades, ver
+  // MODO_301_REGISTRO en _lib/rutas-salud.ts). Va antes del salto entre rutas del Mapa: 1 solo 301.
+  const alRegistro = destinoRegistro(place);
+  if (alRegistro) {
+    res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400');
+    res.writeHead(301, { Location: `${alRegistro}${req.query.lang === 'en' ? '?lang=en' : ''}` });
+    return res.end();
+  }
+
   const rutaReal = rutaDeRecord(place.category, place.subcategory);
   if (rutaReal !== type) {
     res.writeHead(301, { Location: `${siteOrigin}/${rutaReal}/${place.slug || place.id}` });

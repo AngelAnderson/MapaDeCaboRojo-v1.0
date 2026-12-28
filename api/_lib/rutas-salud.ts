@@ -1,3 +1,5 @@
+import { SPECIALIST_SUBS } from './registro-subs.js'
+
 // rutas-salud.ts — un récord, una ruta. La ÚNICA copia del mapa.
 //
 // POR QUÉ EXISTE (2026-09-01): este mapa vivía copiado en 3 archivos
@@ -64,4 +66,36 @@ export function rutaDeRecord(category: unknown, subcategory: unknown): string {
  */
 export function esDelRegistro(ruta: string, npi: unknown): boolean {
   return Boolean(npi) && REG_ESPECIALISTA_TYPES.has(ruta);
+}
+
+// ── Un récord, un dominio, de verdad (28 dic 2026) ──────────────────────────
+// La canónica hacia registromedicopr.com es una sugerencia, y Google no la siguió: en las 4
+// semanas al 27 dic 2026, 3,035 fichas de proveedores de fuera de Cabo Rojo salieron en Google
+// desde los 2 dominios a la vez (Mapa: 39,920 impresiones, 161 clics, posición 10.3; la misma
+// ficha en el Registro: 51,692 impresiones, 764 clics, posición 8.1). El 301 no es una sugerencia.
+//
+// Va por MITADES para medirlo: se reparte por el penúltimo dígito del NPI (el último está tomado
+// por la prueba del historial hasta el 18 ene 2027). El slug termina en los últimos 4 dígitos del
+// NPI, así que la mitad se lee en el URL de Search Console.
+//   'mitad'   -> 301 si el penúltimo dígito es par. Lectura: 28 días después de publicar.
+//   'todas'   -> 301 para todas las elegibles.
+//   'apagado' -> como antes. El 301 se guarda 1 día en el CDN, así que volver atrás toma 1 día.
+export type Modo301 = 'mitad' | 'todas' | 'apagado'
+export const MODO_301_REGISTRO: Modo301 = 'mitad'
+const SUBS_DEL_REGISTRO = new Set<string>(SPECIALIST_SUBS)
+
+/**
+ * El URL del Registro a donde va esta ficha, o null si se queda en el Mapa. Solo cuando la ficha
+ * del Registro existe y abre: mismas condiciones que handleEspecialista (NPI, abierta, publicada,
+ * categoría del Registro). Cabo Rojo NUNCA se mueve: es el pueblo del Mapa.
+ */
+export function destinoRegistro(p: any, modo: Modo301 = MODO_301_REGISTRO): string | null {
+  if (modo === 'apagado' || !p) return null
+  const npi = String(p.npi ?? '')
+  if (!/^\d{10}$/.test(npi) || !p.slug) return null
+  if (String(p.category ?? '').toUpperCase() !== 'HEALTH' || !SUBS_DEL_REGISTRO.has(String(p.subcategory ?? ''))) return null
+  if (p.status !== 'open' || p.visibility !== 'published' || p.fuera_de_pr === true) return null
+  if (!p.municipality || sinTilde(p.municipality).trim() === 'cabo rojo') return null
+  if (modo === 'mitad' && Number(npi[8]) % 2 !== 0) return null
+  return `https://registromedicopr.com/especialista/${encodeURIComponent(String(p.slug))}`
 }

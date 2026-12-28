@@ -21703,7 +21703,7 @@ async function handleRegistroHub(req: any, res: any) {
     const muniSlug = specToUrl(muni.name)
     const townReg = muni.region || ''
     const [inTownRes, inRegionRes] = await Promise.all([
-      supabase.from('places').select('name,municipality,slug,phone,npi').eq('subcategory', x.s).eq('category', 'HEALTH').not('npi', 'is', null).not('slug', 'is', null).eq('status', 'open').eq('visibility', 'published').or('fuera_de_pr.is.null,fuera_de_pr.eq.false').eq('municipality', muni.name).order('name', { ascending: true }).limit(80),
+      supabase.from('places').select('name,municipality,slug,phone,npi').eq('subcategory', x.s).eq('category', 'HEALTH').not('npi', 'is', null).not('slug', 'is', null).eq('status', 'open').eq('visibility', 'published').or('fuera_de_pr.is.null,fuera_de_pr.eq.false').eq('municipality', muni.name).order('name', { ascending: true }).limit(1000), // 28 dic 2026: con 80, San Juan decía "80 dentistas" y son 386 (y salían solo los primeros del abecedario)
       townReg ? supabase.from('places').select('name,municipality,slug,phone,npi').eq('subcategory', x.s).eq('category', 'HEALTH').not('npi', 'is', null).not('slug', 'is', null).eq('status', 'open').eq('visibility', 'published').or('fuera_de_pr.is.null,fuera_de_pr.eq.false').eq('region', townReg).order('municipality', { ascending: true }).limit(120) : Promise.resolve({ data: [] as any[] }),
     ])
     if (inTownRes.error || (inRegionRes as any).error) { responderBaseCaida(res); return }
@@ -21714,8 +21714,14 @@ async function handleRegistroHub(req: any, res: any) {
     const d10s = Array.from(new Set([...(inTownRes.data || []), ...((inRegionRes as any).data || [])]
       .map((p: any) => d10(p.phone)).filter((d: string) => d.length === 10)))
     if (d10s.length) {
+      // En tandas de 200: un pueblo con 600 teléfonos no cabe en un solo URL de PostgREST.
+      const enTandas = async () => {
+        const r = await Promise.all(Array.from({ length: Math.ceil(d10s.length / 200) }, (_, i) =>
+          supabase.from('registro_senal_telefono').select('d10,ok,fallos').in('d10', d10s.slice(i * 200, i * 200 + 200))))
+        return { data: r.flatMap((q: any) => q.data || []), error: r.find((q: any) => q.error)?.error || null }
+      }
       const [sg, pt] = await Promise.allSettled([
-        supabase.from('registro_senal_telefono').select('d10,ok,fallos').in('d10', d10s),
+        enTandas(),
         supabase.rpc('registro_planes_por_telefono', { tels: d10s }),
       ])
       if (sg.status === 'fulfilled' && !sg.value.error) (sg.value.data || []).forEach((r: any) => senalTel.set(String(r.d10), { ok: Number(r.ok) || 0, fallos: Number(r.fallos) || 0 }))
@@ -21747,6 +21753,15 @@ async function handleRegistroHub(req: any, res: any) {
     const conVital = inTown.filter((p: any) => planMap.get(String(p.npi))?.vital).length
     const conMCS = inTown.filter((p: any) => planMap.get(String(p.npi))?.mcs).length
     const rowsOf = (list: any[], showTown: boolean) => list.map((p: any) => `<tr class="border-t border-slate-100"><td class="py-2 px-3"><a href="/especialista/${encodeURIComponent(p.slug)}${lp}" class="font-semibold text-slate-800 hover:text-teal-700 hover:underline">${escapeHtml(cleanProviderName(p.name))}</a>${verSuPaginaLink(paginasOf, p.npi, en)}</td>${showTown ? `<td class="py-2 px-3 text-slate-600">${escapeHtml(p.municipality || '—')}</td>` : ''}<td class="py-2 px-3">${planBadges(planMap.get(String(p.npi)), en)}</td><td class="py-2 px-3 text-right">${p.phone ? `<a href="tel:${escapeHtml((p.phone || '').replace(/\D/g, ''))}" data-rg-p="${escapeHtml(String(p.npi || p.slug || ''))}" data-rg-n="${escapeHtml(cleanProviderName(p.name))}" data-rg-m="${escapeHtml(p.municipality || '')}" data-rg-g="${showTown ? 2 : 1}" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-3 border border-teal-600 text-teal-700 hover:bg-teal-600 hover:text-white font-bold text-xs rounded-full whitespace-nowrap reg-call"><i class="fa-solid fa-phone"></i> ${t('Llamar', 'Call')}</a>` : `<span class="text-slate-400">${t('sin teléfono', 'no phone')}</span>`}</td></tr>`).join('')
+    // 28 dic 2026: del 81 en adelante, la misma fila (mismo teléfono, mismos planes, mismos data-rg-*
+    // para que "Llevas X de N" cuente bien) con las clases en un <style> en vez de repetidas en cada
+    // celda. Con la fila de siempre, San Juan generalista (643) pesaría casi 1 MB.
+    const FILAS_CON_TODO = 80
+    const planTexto = (h: PlanHit | undefined) => [h?.mmm && 'MMM', h?.mcs && 'MCS', h?.vital && 'Vital FM', h?.vts && 'Vital TS', h?.vmmm && 'Vital MMM', h?.vmen && 'Vital Men', h?.tss && 'Triple-S'].filter(Boolean).join(' · ') || '–'
+    const filasLigeras = (list: any[]) => list.map((p: any) => { const n = escapeHtml(cleanProviderName(p.name)); return `<tr class="rl"><td><a href="/especialista/${encodeURIComponent(p.slug)}${lp}">${n}</a></td><td>${planTexto(planMap.get(String(p.npi)))}</td><td>${p.phone ? `<a href="tel:${escapeHtml((p.phone || '').replace(/\D/g, ''))}" data-rg-p="${escapeHtml(String(p.npi || p.slug || ''))}" data-rg-n="${n}" data-rg-m="${escapeHtml(p.municipality || '')}" data-rg-g="1" class="reg-call">${t('Llamar', 'Call')}</a>` : t('sin teléfono', 'no phone')}</td></tr>` }).join('')
+    const FILAS_LIGERAS_CSS = `<style>tr.rl{border-top:1px solid #e2e8f0}tr.rl td{padding:4px 12px;color:#475569}tr.rl td:last-child{text-align:right}tr.rl td:first-child a{display:inline-flex;align-items:center;min-height:48px;font-weight:600;color:#1e293b}tr.rl .reg-call{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 14px;border:1px solid #0d9488;border-radius:999px;color:#0f766e;font-weight:700;white-space:nowrap}</style>`
+    // Los nombres de quien sale en un directorio se enumeran hasta 25; el resto está marcado en su fila.
+    const nombresHasta25 = (ns: string[], en2 = false) => ns.length <= 25 ? ns.join(', ') : `${ns.slice(0, 25).join(', ')} ${en2 ? 'and' : 'y'} ${ns.length - 25} ${en2 ? 'more' : 'más'}`
     const theadOf = (showTown: boolean) => `<thead><tr class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500"><th class="py-2 px-3">${escapeHtml(label)}</th>${showTown ? `<th class="py-2 px-3">${t('Pueblo', 'Town')}</th>` : ''}<th class="py-2 px-3">${t('Plan', 'Plan')}</th><th class="py-2 px-3 text-right">${t('Teléfono', 'Phone')}</th></tr></thead>`
     // El título compite en posición 8-11 contra "Best/Top 10". Gana el que dice el resultado:
     // cuántos hay y que traen teléfono. Y cuando no hay, decirlo es lo único que nadie más hace.
@@ -21823,10 +21838,10 @@ async function handleRegistroHub(req: any, res: any) {
     } catch { /* aditivo */ }
     const vitalNames = inTown.filter((p: any) => planMap.get(String(p.npi))?.vital).map((p: any) => cleanProviderName(p.name))
     const reformaEs = !nT ? '' : conVital
-      ? `<strong>La reforma (Plan Vital, edición de ${PLAN_ED_VITAL_ES}):</strong> ${conVital} de los ${nT} de ${escapeHtml(muni.name)} aparece${conVital === 1 ? '' : 'n'} en su directorio: ${escapeHtml(vitalNames.join(', '))}.`
+      ? `<strong>La reforma (Plan Vital, edición de ${PLAN_ED_VITAL_ES}):</strong> ${conVital} de los ${nT} de ${escapeHtml(muni.name)} aparece${conVital === 1 ? '' : 'n'} en su directorio: ${escapeHtml(nombresHasta25(vitalNames))}.`
       : `<strong>La reforma (Plan Vital, edición de ${PLAN_ED_VITAL_ES}):</strong> ninguno de los ${nT} de ${escapeHtml(muni.name)} aparece en su directorio.${pvIsla && pvIsla.medicos ? ` En toda la isla ese directorio lista ${pvIsla.medicos} ${escapeHtml(plural(pvIsla.medicos))} en ${pvIsla.pueblos} pueblo${pvIsla.pueblos === 1 ? '' : 's'}.` : ''}`
     const reformaEn = !nT ? '' : conVital
-      ? `<strong>The Reforma (Plan Vital, ${PLAN_ED_VITAL_EN} edition):</strong> ${conVital} of the ${nT} in ${escapeHtml(muni.name)} appear${conVital === 1 ? 's' : ''} in its directory: ${escapeHtml(vitalNames.join(', '))}.`
+      ? `<strong>The Reforma (Plan Vital, ${PLAN_ED_VITAL_EN} edition):</strong> ${conVital} of the ${nT} in ${escapeHtml(muni.name)} appear${conVital === 1 ? 's' : ''} in its directory: ${escapeHtml(nombresHasta25(vitalNames, true))}.`
       : `<strong>The Reforma (Plan Vital, ${PLAN_ED_VITAL_EN} edition):</strong> none of the ${nT} in ${escapeHtml(muni.name)} appear in its directory.${pvIsla && pvIsla.medicos ? ` Island-wide that directory lists ${pvIsla.medicos} in ${pvIsla.pueblos} town${pvIsla.pueblos === 1 ? '' : 's'}.` : ''}`
     const reformaCaveatEs = ` Aparecer en el directorio no es que te cojan como paciente, y no aparecer no prueba que estén fuera de la red: el cruce por número federal identifica el 56% de las filas del Plan Vital de First Medical. Confirma con la oficina.`
     const reformaCaveatEn = ` Appearing in the directory is not the same as taking you as a patient, and not appearing does not prove they are out of network: the federal-number cross-match identifies 56% of Plan Vital's First Medical rows. Confirm with the office.`
@@ -21920,7 +21935,7 @@ ${lineaPAS(x.s, en)}`
           : t('Primero salen los que contestaron en los últimos 30 días.', 'First come the ones that answered in the last 30 days.')}</p>`
       : ''
     if (inTown.length) bodyT += ordenNota
-    if (inTown.length) bodyT += `<div class="not-prose mt-5 overflow-auto border border-slate-200 rounded-xl"><table class="w-full text-sm">${theadOf(false)}<tbody>${rowsOf(inTown, false)}</tbody></table></div>`
+    if (inTown.length) bodyT += `<div class="not-prose mt-5 overflow-auto border border-slate-200 rounded-xl"><table class="w-full text-sm">${theadOf(false)}<tbody>${rowsOf(inTown.slice(0, FILAS_CON_TODO), false)}${filasLigeras(inTown.slice(FILAS_CON_TODO))}</tbody></table></div>${inTown.length > FILAS_CON_TODO ? FILAS_LIGERAS_CSS : ''}`
     if (inTown.length) bodyT += anuncioLista(1, x.s, en)
     bodyT += `
 ${reformaHtml}
@@ -21996,9 +22011,9 @@ ${regDisclaimer(en)}`
         { '@type': 'Question', name: `¿Qué hace un ${labelCorto}?`, acceptedAnswer: { '@type': 'Answer', text: `${info.treats} ${info.whenToGo}` } },
         ...reformaFaq,
         ...(hayPlan ? [{ '@type': 'Question', name: `¿Qué ${labelCorto} de ${muni.name} aparece en el directorio de MMM, MCS o del Plan Vital (la reforma)?`, acceptedAnswer: { '@type': 'Answer', text: [
-          conMMM ? `En el directorio de proveedores de MMM (edición de ${PLAN_ED_MMM_ES}) aparecen ${conMMM}: ${inTown.filter((p: any) => planMap.get(String(p.npi))?.mmm).map((p: any) => cleanProviderName(p.name)).join(', ')}.` : '',
-          conMCS ? `En el de MCS Advantage (edición de ${PLAN_ED_MCS_ES}) aparecen ${conMCS}: ${inTown.filter((p: any) => planMap.get(String(p.npi))?.mcs).map((p: any) => cleanProviderName(p.name)).join(', ')}.` : '',
-          conVital ? `En el del Plan Vital · First Medical (edición de ${PLAN_ED_VITAL_ES}) aparecen ${conVital}: ${inTown.filter((p: any) => planMap.get(String(p.npi))?.vital).map((p: any) => cleanProviderName(p.name)).join(', ')}.` : '',
+          conMMM ? `En el directorio de proveedores de MMM (edición de ${PLAN_ED_MMM_ES}) aparecen ${conMMM}: ${nombresHasta25(inTown.filter((p: any) => planMap.get(String(p.npi))?.mmm).map((p: any) => cleanProviderName(p.name)))}.` : '',
+          conMCS ? `En el de MCS Advantage (edición de ${PLAN_ED_MCS_ES}) aparecen ${conMCS}: ${nombresHasta25(inTown.filter((p: any) => planMap.get(String(p.npi))?.mcs).map((p: any) => cleanProviderName(p.name)))}.` : '',
+          conVital ? `En el del Plan Vital · First Medical (edición de ${PLAN_ED_VITAL_ES}) aparecen ${conVital}: ${nombresHasta25(inTown.filter((p: any) => planMap.get(String(p.npi))?.vital).map((p: any) => cleanProviderName(p.name)))}.` : '',
           `Esto es lo que el plan imprimió en su directorio, no una confirmación de que te van a coger, y que un médico no salga aquí no quiere decir que esté fuera de esa red: el cruce por número federal identifica entre el 28% y el 56% de las filas del Plan Vital, según la aseguradora, y el 52% de las de MMM. Confirma con la oficina antes de cambiarte de plan.`,
         ].filter(Boolean).join(' ') } }] : []),
       ] },

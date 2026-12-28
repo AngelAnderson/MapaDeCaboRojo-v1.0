@@ -5,7 +5,7 @@ import { correctButtonHtml } from './_lib/correct-button.js';
 import { bloqueProcedencia, paginaLd, ldScript, CATEGORIA_ENLACE_ES, procedenciaSello, fechaCortaAT } from './_lib/procedencia.js';
 import { slugVivoPara } from './_lib/redirect-archivada.js';
 import { fueRemovidoAPeticion, responderRemovidoNegocio } from './_lib/removido.js';
-import { rutaDeRecord } from './_lib/rutas-salud.js';
+import { rutaDeRecord, destinoRegistro } from './_lib/rutas-salud.js';
 import { etiquetaSub, agrupaHorario, parrafos } from './_lib/etiquetas.js';
 import { salaDe, salaHtml, SALA_CSS, SALA_LETRA } from './_lib/sala-emergencias.js';
 
@@ -400,6 +400,15 @@ export default async function handler(req: any, res: any) {
 <body><h1>404 – Negocio no encontrado</h1><p><a href="https://www.mapadecaborojo.com">Ver todos los negocios</a></p></body>
 </html>`);
     return;
+  }
+
+  // 28 dic 2026: la ficha médica que también vive en el Registro se va allá (por mitades, ver
+  // MODO_301_REGISTRO en _lib/rutas-salud.ts). Va antes del salto entre rutas del Mapa: 1 solo 301.
+  const alRegistro = destinoRegistro(place);
+  if (alRegistro) {
+    res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400');
+    res.writeHead(301, { Location: alRegistro });
+    return res.end();
   }
 
   // Redirect HEALTH businesses to their enriched route (schema Dentist, Pharmacy, etc.)

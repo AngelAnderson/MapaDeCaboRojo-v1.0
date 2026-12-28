@@ -184,7 +184,6 @@ async function capaHttp() {
   // en el otro dominio. Los 3 mapas copiados viven ahora en _lib/rutas-salud.ts.
   for (const [slug, ruta] of [
     ['david-wittig-san-juan-9376',    'quiropractico'], // 'quiropráctico' CON tilde
-    ['ana-moreira-bou-san-juan-8606', 'quiropractico'],
     ['dr-luis-del-cabo-rojo',         'optica'],        // 'óptica' CON tilde
     ['minette-colon-carolina-4951',   'fisiatra'],      // faltaba en 2 de los 3 mapas
   ]) {
@@ -193,6 +192,25 @@ async function capaHttp() {
     check(`/negocio/${slug.slice(0, 30)}… redirige a /${ruta}/`,
           rr.status === 301 && loc.endsWith(`/${ruta}/${slug}`),
           `dio ${rr.status} -> ${loc || '(sin Location)'}`);
+  }
+  // 28 dic 2026: la mitad (penúltimo dígito del NPI par) de las fichas médicas de fuera de Cabo Rojo
+  // va con 301 al Registro. MODO_301_REGISTRO en api/_lib/rutas-salud.ts.
+  {
+    const destino = 'https://registromedicopr.com/especialista/ana-moreira-bou-san-juan-8606';
+    for (const ruta of ['negocio', 'quiropractico']) {
+      const rr = await fetch(sinCache(`${BASE}/${ruta}/ana-moreira-bou-san-juan-8606`), { redirect: 'manual' });
+      check(`/${ruta}/ana-moreira… va al Registro en 1 solo 301`, rr.status === 301 && rr.headers.get('location') === destino,
+            `dio ${rr.status} -> ${rr.headers.get('location') || '(sin Location)'}`);
+    }
+    const fin = await fetch(sinCache(destino), { redirect: 'manual' });
+    check('la ficha de destino en el Registro abre con 200', fin.status === 200, `dio ${fin.status}`);
+  }
+  // San Juan decía "80 dentistas" porque la consulta cortaba en 80. Son 386 al 28 dic 2026.
+  {
+    const h = await fetch(sinCache('https://registromedicopr.com/registro/dentista/san-juan')).then(r => r.text());
+    const n = Number((h.match(/<title>(\d+) dentistas en San Juan/) || [])[1] || 0);
+    const filas = new Set(h.match(/href="\/especialista\/[^"?]+/g) || []).size;
+    check(`San Juan enseña todos sus dentistas (${n})`, n > 80 && filas >= n, `título dice ${n}, enlaces ${filas}`);
   }
   // Un récord, un dominio: con NPI, la canónica es del Registro.
   {
