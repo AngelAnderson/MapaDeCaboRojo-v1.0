@@ -20,6 +20,7 @@ import { isCuidoHost, CUIDO_BASE, slugTexto, slugHogar } from './_lib/cuido-host
 import { reclamoHogarHtml, RECLAMO_HOGAR_SCRIPT, notasReclamoHogar, rutaFichaHogar } from './_lib/cuido-reclamo.js'
 import { telefonoAlternoMedicare } from './_lib/telefono-alterno.js'
 import { ordenarLista, d10, type Senal } from './_lib/orden-lista.js'
+import { REGISTRO_BUSCADOR_JS, leerBusqueda, ordenarPorParecido, leerSintomas, palabras, PUEBLOS_PR, EXTRA_BUSCABLE, type Ficha } from './_lib/registro-buscador.js'
 import { createClient } from '@supabase/supabase-js'
 import { createHash, createHmac, timingSafeEqual } from 'crypto'
 import { handleActivos } from './_lib/activos.js'
@@ -412,7 +413,8 @@ function layout(opts: {
 <script>(function(){var b=document.getElementById('mnav-btn'),n=document.getElementById('mnav'),i=document.getElementById('mnav-icon');if(!b||!n)return;
 b.addEventListener('click',function(){var open=n.hidden;n.hidden=!open;b.setAttribute('aria-expanded',String(open));i.className=open?'fa-solid fa-xmark':'fa-solid fa-bars';});
 document.addEventListener('click',function(e){if(!n.hidden&&!n.contains(e.target)&&!b.contains(e.target)){n.hidden=true;b.setAttribute('aria-expanded','false');i.className='fa-solid fa-bars';}});})();</script>
-</header>` : `
+</header>${isEn ? `
+<a href="${langHref}" hreflang="es" lang="es" class="block bg-amber-50 border-b border-amber-200 text-amber-900 font-bold text-base text-center px-4 py-3 underline">Esta página está en inglés. Verla en español →</a>` : ''}` : `
 <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
 <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
 <a href="/" class="flex items-center gap-2 text-slate-900 hover:text-teal-600">
@@ -6670,15 +6672,10 @@ ${introAngelCorta()}
   var SYM=${JSON.stringify(SYMPTOM_MAP)};
   var MUNIS=${JSON.stringify(muniNames)};
   function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');}
+  ${REGISTRO_BUSCADOR_JS}
+  // Un síntoma al lado del nombre de una persona no es un síntoma ("yaitza matos" no tiene tos).
   function symChips(qn){
-    if(qn.length<3)return '';
-    var specs=[],urgent=false;
-    SYM.forEach(function(e){
-      if(e.x&&e.x.some(function(w){return qn.indexOf(w)>=0;}))return;var hit=e.k.some(function(kw){return qn.indexOf(kw)>=0||(kw.length>=4&&(kw.indexOf(qn)===0||kw.split(' ').some(function(w){return w.indexOf(qn)===0;})));});
-      if(!hit)return;
-      if(e.u)urgent=true;
-      e.s.forEach(function(s){if(specs.indexOf(s)<0)specs.push(s);});
-    });
+    var r=bqSintomas(qn,SYM),specs=r.s,urgent=r.u;
     if(!specs.length)return '';
     try{gtag('event','symptom_match',{q:qn.slice(0,40)})}catch(ex){}try{fetch('/api/mapa-pages?page=registro-log',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({event:'symptom_match',record:location.pathname.slice(0,120),target:qn.slice(0,80)+' -> '+specs.slice(0,4).join(',')})});}catch(ex){}
     var chips=specs.slice(0,4).map(function(s){
@@ -6693,16 +6690,13 @@ ${introAngelCorta()}
       +'</div>';
   }
   function slugc(s){return norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
-  function muniDetect(qn){
-    var hit=null;
-    MUNIS.forEach(function(m){var mn=norm(m);if(qn.indexOf(mn)>=0||(qn.length>=4&&mn.indexOf(qn)===0)){if(!hit||mn.length>norm(hit).length)hit=m;}});
-    return hit;
-  }
   function muniChips(qn){
-    var m=muniDetect(qn);if(!m)return '';
-    var rest=qn.replace(norm(m),' ').replace(/\s+/g,' ').trim();
-    var specs=rest.length>=3?SPECS.filter(function(x){return norm(x.l).indexOf(rest)>=0||norm(x.s).indexOf(rest)>=0;}).slice(0,4):[];
+    var pu=bqPueblo(qn,MUNIS,true);if(!pu)return '';
+    var m=pu.m,L=bqLeer(qn,MUNIS,SPECS);
+    var specs=L.specs.map(function(z){return SPECS.filter(function(x){return x.s===z;})[0];}).filter(Boolean).slice(0,4);
     if(!specs.length){
+      // Escribió el nombre de alguien y el pueblo: las especialidades sueltas solo estorban.
+      if(L.muni&&L.nombre.length)return '';
       var POP=['internista','medicina de familia','pediatra','dentista','laboratorio clínico','farmacéutico'];
       specs=POP.map(function(s){return SPECS.filter(function(z){return z.s===s;})[0];}).filter(Boolean);
     }
@@ -6713,7 +6707,10 @@ ${introAngelCorta()}
       +'</div></div>';
   }
   function specChips(qn){
-    var hits=SPECS.filter(function(x){return norm(x.l).indexOf(qn)>=0||norm(x.s).indexOf(qn)>=0;}).slice(0,8);
+    var L=bqLeer(qn,MUNIS,SPECS);
+    if(L.muni&&L.specs.length)return ''; // ya salió arriba, con el pueblo
+    var hits=L.specs.map(function(z){return SPECS.filter(function(x){return x.s===z;})[0];}).filter(Boolean);
+    if(!hits.length&&qn.length>=3)hits=SPECS.filter(function(x){return bqPal(x.s+' '+x.l).some(function(w){return w.indexOf(qn)===0;});}).slice(0,8);
     if(!hits.length)return '';
     return '<div style="margin-bottom:10px;"><div style="font-size:16px;color:#475569;margin-bottom:6px;">Especialidades:</div><div style="display:flex;flex-wrap:wrap;gap:6px;">'
       +hits.map(function(x){return '<button type="button" data-jump="'+esc(x.s)+'" style="background:#f0fdfa;border:1px solid #99f6e4;color:#0f766e;font-weight:700;font-size:16px;padding:5px 11px;border-radius:999px;cursor:pointer;">'+x.e+' '+esc(x.l)+' ('+x.t+')</button>';}).join('')
@@ -6724,15 +6721,16 @@ ${introAngelCorta()}
       b.addEventListener('click',function(){jumpToSpec(b.getAttribute('data-jump'));});
     });
   }
-  function renderProviders(list,capped,q){
-    if(!list.length)return '<div style="color:#475569;font-size:16px;padding:6px 0;">No hay nadie con ese nombre en el registro. Prueba con el apellido, o escoge la especialidad abajo.</div>';
+  function renderProviders(list,capped,q,d){
+    var L=bqLeer(q,MUNIS,SPECS);
+    if(!list.length)return (L.nombre.length&&!bqSintomas(q,SYM).s.length)?'<div style="color:#475569;font-size:16px;padding:6px 0;">No encontramos ese nombre en el registro. Prueba con el apellido solo, o escoge la especialidad abajo.</div>':'';
     var rows=list.map(function(p){
-      var lab=(BYID[p.subcategory]&&BYID[p.subcategory].l)||p.subcategory;
+      var lab=(BYID[p.subcategory]&&BYID[p.subcategory].l)||p.subcategory;lab=lab.charAt(0).toUpperCase()+lab.slice(1);
       var tel=p.phone?('<a href="tel:'+esc(p.phone.replace(/[^0-9]/g,''))+'" style="display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:48px;box-sizing:border-box;padding:8px 14px;background:#0d9488;color:#fff;font-weight:700;font-size:16px;border-radius:9999px;text-decoration:none;white-space:nowrap;">📞 Llamar</a>'):'<span style="color:#475569;">sin teléfono</span>';
-      var nm=p.slug?('<a href="/especialista/'+encodeURIComponent(p.slug)+'" style="color:#0f172a;font-weight:600;text-decoration:none;border-bottom:1px dotted #94a3b8;">'+esc(p.name)+'</a>'):esc(p.name);
+      var nm=(p.ruta||p.slug)?('<a href="'+esc(p.ruta||('/especialista/'+encodeURIComponent(p.slug)))+'" style="color:#0f172a;font-weight:600;text-decoration:none;border-bottom:1px dotted #94a3b8;">'+esc(p.name)+'</a>'):esc(p.name);
       return '<tr style="border-top:1px solid #e2e8f0;"><td style="padding:7px 8px;font-weight:600;color:#0f172a;">'+nm+'</td><td style="padding:7px 8px;color:#475569;">'+esc(lab)+'</td><td style="padding:7px 8px;color:#475569;">'+esc(p.municipality||'—')+'</td><td style="padding:7px 8px;text-align:right;">'+tel+'</td></tr>';
     }).join('');
-    return '<div style="font-size:16px;color:#475569;margin:4px 0 6px;">'+list.length+(capped?'+':'')+' con "'+esc(q)+'" en el nombre · fuente NPPES federal</div>'
+    return '<div style="font-size:16px;color:#475569;margin:4px 0 6px;">'+esc(((d&&d.nota)||('Para "'+q+'"'))+': '+list.length+(capped?'+':''))+' · registro federal NPPES y licencias de Familia</div>'
       +'<div style="max-height:340px;overflow:auto;border:1px solid #e2e8f0;border-radius:10px;"><table class="rg-t" style="width:100%;border-collapse:collapse;font-size:16px;"><tbody>'+rows+'</tbody></table></div>';
   }
   var st;
@@ -6749,7 +6747,7 @@ ${introAngelCorta()}
         .then(function(r){return r.json();})
         .then(function(d){
           if(srch.value.trim()!==q)return; // stale response
-          srchOut.innerHTML=muniChips(qn)+symChips(qn)+specChips(qn)+renderProviders((d&&d.providers)||[],d&&d.capped,q);
+          srchOut.innerHTML=muniChips(qn)+symChips(qn)+specChips(qn)+renderProviders((d&&d.providers)||[],d&&d.capped,q,d);
           bindJumps();
         })
         .catch(function(){srchOut.innerHTML=muniChips(qn)+symChips(qn)+specChips(qn)+'<div style="color:#dc2626;font-size:16px;">No se pudo buscar. Intenta de nuevo.</div>';bindJumps();});
@@ -6875,6 +6873,100 @@ async function handleRegistroData(req: any, res: any) {
   }
 }
 
+// Lo que el buscador enseña: las especialidades, más lo que ya tiene página en este sitio y no salía
+// (1,559 farmacias y unos 1,400 hogares licenciados por Familia, contados el 28 dic 2026).
+const BUSCABLE = [...REGISTRY_SPECS, ...EXTRA_BUSCABLE]
+const BUSCABLE_SUBS = [...new Set([...BUSCABLE.map(x => x.s), 'hogar de ancianos'])]
+const RUTA_BUSCABLE = (p: Ficha): string | null =>
+  p.subcategory === 'hogar de ancianos' ? (p.id ? `/cuido/${slugTexto(p.municipality || '')}/${slugHogar(p.name, p.id)}` : null)
+    : p.subcategory === 'farmacia' && p.slug ? `/farmacia/${encodeURIComponent(p.slug)}`
+      : p.slug ? `/especialista/${encodeURIComponent(p.slug)}` : null
+
+// Va de lo exacto a lo flexible y se para en el primer escalón que da algo. Cada escalón se
+// añadió por búsquedas reales que daban cero (prueba de 384 búsquedas, 28 dic 2026).
+async function buscarEnRegistro(q: string): Promise<{ providers: any[]; capped: boolean; nota?: string }> {
+  const TOPE = 40
+  const l = leerBusqueda(q, PUEBLOS_PR, BUSCABLE)
+  // ilike por palabra, en cualquier orden, sin acentos: los nombres de NPPES vienen en ASCII.
+  // laxo: los hogares de Familia sí traen acentos ("Años Dorados"); se pide con comodín y se confirma aquí.
+  const buscar = async (nombre: string[], o: { muni?: string | null; subs?: string[]; laxo?: boolean } = {}): Promise<Ficha[]> => {
+    if (!nombre.length && !o.subs?.length) return []
+    let qb = supabase.from('places')
+      .select('id,name,subcategory,municipality,phone,region,slug')
+      .eq('category', 'HEALTH').eq('status', 'open').eq('visibility', 'published')
+      .in('subcategory', o.subs?.length ? o.subs : BUSCABLE_SUBS)
+      .or('npi.not.is.null,verification_source.eq.SULME_Familia_PR')
+      .or('fuera_de_pr.is.null,fuera_de_pr.eq.false')
+    if (o.muni) qb = qb.eq('municipality', o.muni)
+    for (const w of nombre.slice(0, 5)) qb = qb.ilike('name', `%${o.laxo ? w.replace(/[aeioun]/g, '_') : w}%`)
+    const { data } = await qb.order('name', { ascending: true }).limit(o.laxo ? 200 : TOPE)
+    const filas = (data || []) as Ficha[]
+    return o.laxo ? filas.filter(p => { const n = palabras(p.name).join(' '); return nombre.every(w => n.includes(w)) }).slice(0, TOPE) : filas
+  }
+  const salida = (fichas: Ficha[], nota?: string) => ({
+    providers: ordenarPorParecido(fichas, l).map(p => ({
+      name: p.name, subcategory: p.subcategory, municipality: p.municipality, phone: p.phone, region: p.region, slug: p.slug, ruta: RUTA_BUSCABLE(p),
+    })),
+    capped: fichas.length >= TOPE, nota,
+  })
+
+  // Un teléfono: ¿de quién es?
+  const dig = q.replace(/\D/g, '')
+  if (dig.length >= 7 && /^[\d\s()+.-]+$/.test(q)) {
+    const { data } = await supabase.from('places').select('id,name,subcategory,municipality,phone,region,slug')
+      .eq('category', 'HEALTH').eq('status', 'open').eq('visibility', 'published').in('subcategory', BUSCABLE_SUBS)
+      .like('phone_digits', `%${dig.slice(-10)}`).limit(TOPE)
+    return salida((data || []) as Ficha[], (data || []).length ? 'Con ese número' : undefined)
+  }
+
+  const todas = palabras(q).filter(w => w.length >= 2 && !['dr', 'dra', 'drs', 'de', 'del', 'la', 'el', 'en', 'npi', 'md', 'dmd'].includes(w))
+  const hogares = l.specs.includes('hogar de envejecientes')
+  const subs = l.specs.length ? [...l.specs, ...(hogares ? ['hogar de ancianos'] : [])] : undefined
+  const primera = subs ? [subs[0], ...(hogares ? ['hogar de ancianos'] : [])] : []
+
+  if (l.nombre.length) {
+    let f = await buscar(todas)                                                  // tal como lo escribió
+    if (!f.length && l.muni) f = await buscar(l.pal, { muni: l.muni })           // el nombre, en ese pueblo
+    if (!f.length && subs && l.muni) f = await buscar(l.nombre, { muni: l.muni, subs })
+    if (!f.length && subs) f = await buscar(l.nombre, { subs })
+    if (!f.length && l.muni) f = await buscar(l.pal)                             // el nombre, en otro pueblo
+    // La especialidad que escribió no es la que dice el registro federal. Con 1 sola palabra no se adivina.
+    if (!f.length && subs && l.nombre.length > 1) f = await buscar(l.nombre, { muni: l.muni })
+    if (!f.length) f = await buscar(l.pal, { muni: l.muni, laxo: true })
+    if (f.length) return salida(f)
+    // Es un síntoma ("diabetes"), no el nombre de nadie: lo contesta la guía de síntomas.
+    if (leerSintomas(q, SYMPTOM_MAP).s.length) return salida([])
+    const parecido = `No está escrito igual. Lo más parecido a "${q}"`
+    // Error de dedo: "idelfonso" por Ildefonso (~350 ms, solo aquí).
+    for (const terms of l.nombre.length < l.pal.length ? [l.pal, l.nombre] : [l.pal]) {
+      if (terms.length > 5 || !terms.some(w => w.length >= 4)) continue
+      let { data, error } = await supabase.rpc('registro_buscar_parecido', { terms, cap: TOPE })
+      if (error) ({ data } = await supabase.rpc('registro_search_fuzzy', { terms, cap: TOPE })) // la nueva aún no está en la base
+      const fz = ((data || []) as Ficha[]).filter(p => BUSCABLE_SUBS.includes(p.subcategory) && (terms === l.pal || !subs || subs.includes(p.subcategory)))
+      const aqui = l.muni ? fz.filter(p => p.municipality === l.muni) : fz
+      if (aqui.length || (fz.length && !subs)) return salida(aqui.length ? aqui : fz, parecido)
+    }
+    // Sobra una palabra: "irma gonzález santana" por Irma González. Solo si quedan pocos.
+    if (l.nombre.length >= 3 && l.nombre.length <= 5) {
+      const listas = await Promise.all(l.nombre.map((_, i) => buscar(l.nombre.filter((_, k) => k !== i), { muni: l.muni })))
+      const u = new Map<string, Ficha>()
+      listas.flat().forEach(p => u.set(String(p.id), p))
+      if (u.size && u.size <= 12) return salida([...u.values()], parecido)
+    }
+    // Queda la especialidad y el pueblo: eso sí se le puede enseñar, dicho claro.
+    if (subs && l.muni) {
+      const lista = await buscar([], { muni: l.muni, subs: primera })
+      if (lista.length) return salida(lista, `Ese nombre no aparece. Esto es lo que hay en ${l.muni}`)
+    }
+    return salida([])
+  }
+  if (subs && l.muni) {
+    const lista = await buscar([], { muni: l.muni, subs: primera })
+    if (lista.length) return salida(lista, `En ${l.muni}`)
+  }
+  return salida([])
+}
+
 // =============== /registro free-text name search (folded in, stays under 12-fn limit) ===============
 async function handleRegistroSearch(req: any, res: any) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8')
@@ -6891,36 +6983,9 @@ async function handleRegistroSearch(req: any, res: any) {
     // pattern stays a literal substring — % , ( ) * _ all have meaning to ilike/PostgREST otherwise.
     const safe = q.replace(/[%_,()*]/g, ' ').trim()
     if (safe.length < 3) { res.status(200).send(JSON.stringify({ providers: [] })); return }
-    // Se busca por PALABRAS, no por texto contiguo. Un nombre boricua completo trae
-    // 3 o 4 partes ("Edgar Iván Pérez Soto") y el vecino escribe las 2 que se sabe.
-    // Con un ilike contiguo, "Edgar Pérez" no encuentra a "Edgar Iván Pérez": cada
-    // palabra que el vecino no adivina lo deja fuera. Se piden todas las palabras
-    // presentes, en cualquier orden.
-    // Sin acentos: los nombres NPPES vienen en ASCII ("Jose"), así que "José" tecleado
-    // con acento no matchearía ningún ilike. Se normalizan los términos, no los datos.
-    const terms = safe.split(/\s+/).filter(w => w.length >= 2).slice(0, 5)
-      .map(w => w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase())
-    let query = supabase
-      .from('places')
-      .select('name,subcategory,municipality,phone,region,slug')
-      .eq('category', 'HEALTH').not('npi', 'is', null).or('fuera_de_pr.is.null,fuera_de_pr.eq.false')
-    for (const w of (terms.length ? terms : [safe])) query = query.ilike('name', `%${w}%`)
-    const { data } = await query.order('name', { ascending: true }).limit(40)
-    let providers = (data || [])
-      .filter((p: any) => REGISTRY_SUBS.has(p.subcategory))
-      .map((p: any) => ({ name: p.name, subcategory: p.subcategory, municipality: p.municipality, phone: p.phone, region: p.region, slug: p.slug }))
-    // Fallback fuzzy (RPC registro_search_fuzzy, levenshtein <=1/<=2 por palabra): el vecino
-    // escribe "idelfonso" y el doctor se llama Ildefonso, o "antogiorgi" por Antongiorgi.
-    // GSC 2026-08 probó esas búsquedas muriendo en blanco. Solo corre cuando el exacto dio 0,
-    // así que el camino caliente no paga el costo (~350ms).
-    if (!providers.length && terms.length) {
-      const { data: fz } = await supabase.rpc('registro_search_fuzzy', { terms, cap: 40 })
-      providers = (fz || [])
-        .filter((p: any) => REGISTRY_SUBS.has(p.subcategory))
-        .map((p: any) => ({ name: p.name, subcategory: p.subcategory, municipality: p.municipality, phone: p.phone, region: p.region, slug: p.slug }))
-    }
+    const { providers, capped, nota } = await buscarEnRegistro(safe)
     res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=300')
-    res.status(200).send(JSON.stringify({ providers, capped: providers.length >= 40 }))
+    res.status(200).send(JSON.stringify({ providers, capped, nota }))
   } catch {
     res.status(200).send(JSON.stringify({ providers: [] }))
   }
@@ -13842,8 +13907,8 @@ async function handleAQuienVoy(req: any, res: any) {
   <script>(function(){var SYM=${JSON.stringify(SYMPTOM_MAP)};var LINKS=${JSON.stringify(specLinks)};var q=document.getElementById('aq-q'),out=document.getElementById('aq-out'),tm=null,last='';
   function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function run(){var qn=norm(q.value).trim();if(qn.length<3){out.innerHTML='';return;}var specs=[],urgent=false;
-    SYM.forEach(function(e){if(e.x&&e.x.some(function(w){return qn.indexOf(w)>=0;}))return;var hit=e.k.some(function(kw){return qn.indexOf(kw)>=0||(kw.length>=4&&(kw.indexOf(qn)===0||kw.split(' ').some(function(w){return w.indexOf(qn)===0;})));});if(!hit)return;if(e.u)urgent=true;e.s.forEach(function(s){if(specs.indexOf(s)<0)specs.push(s);});});
+  ${REGISTRO_BUSCADOR_JS}
+  function run(){var qn=norm(q.value).trim();if(qn.length<3){out.innerHTML='';return;}var r=bqSintomas(qn,SYM),specs=r.s,urgent=r.u;
     if(!specs.length){out.innerHTML='<p class="text-stone-700">${t('Todavía no lo reconozco. Prueba con otra palabra.', 'I do not recognize it yet. Try another word.')}</p>';if(qn!==last){last=qn;log(qn,[]);}return;}
     var h=(urgent?'<p class="m-0 mb-3 p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 font-semibold">${t('Si esto es ahora mismo y es fuerte, llama al 911.', 'If this is happening now and it is strong, call 911.')}</p>':'')+'<p class="m-0 font-bold text-stone-900 text-lg">${t('Eso lo ve:', 'That is seen by:')}</p><div class="flex flex-wrap gap-2 mt-2">';
     specs.slice(0,4).forEach(function(s){h+='<a href="'+esc(LINKS[s]||'/registro')+'" class="inline-flex items-center min-h-[52px] px-5 rounded-xl bg-teal-700 text-white font-bold text-lg no-underline">'+esc(s.charAt(0).toUpperCase()+s.slice(1))+' →</a>';});

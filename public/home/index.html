@@ -189,7 +189,11 @@
 
     var enCR=r.filter(function(x){return x.alcance==='cabo_rojo';}).length;
     note.hidden=false;
-    note.textContent = enCR ? (enCR+(enCR===1?' en Cabo Rojo':' en Cabo Rojo')+(r.length>enCR?' · '+(r.length-enCR)+' cerca':''))
+    // Si escribió el pueblo ("autozone san german"), se le dice de su pueblo, no "En Cabo Rojo no hay".
+    var plano=function(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');};
+    var pu=r[0].municipality, enPu=pu&&pu!=='Cabo Rojo'&&(' '+plano(term)+' ').indexOf(' '+plano(pu)+' ')>=0
+      ? r.filter(function(x){return x.municipality===pu;}).length : 0;
+    note.textContent = enPu ? enPu+' en '+pu+(r.length>enPu?' · '+(r.length-enPu)+' en otros pueblos':'') : enCR ? (enCR+(enCR===1?' en Cabo Rojo':' en Cabo Rojo')+(r.length>enCR?' · '+(r.length-enCR)+' cerca':''))
                             : 'En Cabo Rojo no hay. Esto es lo más cerca:';
     r.forEach(function(x){ res.appendChild(tarjeta(x)); });
   }
