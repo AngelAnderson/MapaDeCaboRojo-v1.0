@@ -7873,7 +7873,9 @@ async function handleEspecialista(req: any, res: any) {
   // semana): la gente sabe que nadie contesta. Se le deja pedido y el lunes, si Angel aprueba el
   // lote, el Veci le textea "ya abrieron, llama". Solo se ve fuera de horario (JS decide con la
   // hora de PR) para no estorbar al que sí puede llamar ahora. Kill: 30 días sin 50 pedidas.
-  const citaLunes = telLink ? `<div id="cita-lunes" hidden class="not-prose mt-3 bg-amber-50 border border-amber-200 rounded-xl p-4">
+  // 1 ene 2027 (ok de Angel): una sala de emergencia abierta 24 horas los 7 días no lleva este aviso;
+  // de noche y en fin de semana decía "Ahora mismo no contestan" en un hospital que sí está abierto.
+  const citaLunes = telLink && !abierto24x7(place.hours) ? `<div id="cita-lunes" hidden class="not-prose mt-3 bg-amber-50 border border-amber-200 rounded-xl p-4">
     <p class="m-0 font-bold text-stone-900">${t('Ahora mismo no contestan.', 'Right now nobody answers.')}</p>
     <p class="m-0 text-sm text-stone-700 mt-1">${t('Deja tu número y el lunes en la mañana te texteamos: "ya abrieron, llama". Gratis. Solo ese texto.', 'Leave your number and Monday morning we text you: "they are open, call now". Free. Just that one text.')}</p>
     <form id="cita-form" class="flex flex-wrap gap-2 mt-3">
@@ -25622,6 +25624,15 @@ ${SHARE_COPY_SCRIPT}
     slug: 'examen', bodyHtml: body, jsonLd, ogImage,
     host: req.headers?.host, canonicalHost: 'https://puertoricosinfiltros.com',
   }))
+}
+
+// ¿Los 7 días dicen "Open 24 hours"? Si falta un día o el horario no se entiende, es que no.
+function abierto24x7(hours: unknown): boolean {
+  let o: Record<string, unknown>;
+  try { o = JSON.parse(String(hours ?? '')); } catch { return false; }
+  if (!o || typeof o !== 'object') return false;
+  const porDia = new Map(Object.entries(o).map(([k, v]) => [k.toLowerCase(), String(v ?? '')]));
+  return ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'].every((d) => /open 24 hours/i.test(porDia.get(d) || ''));
 }
 
 // 14-oct-2026: 775 fichas traen en `hours` el horario de Google como JSON ({"monday": "8:30 AM – 5:00 PM"})
